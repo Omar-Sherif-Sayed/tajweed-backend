@@ -19,7 +19,10 @@
 > shapes** — `qf_mushaf_word` (1.8.0), filled by `QfMushafSync` from the Quran Foundation's Content Sync
 > (`mushafs:2`, QCF V1 = the 1405H print), checked against `mushaf_line` before it is stored; `/v1/pages/{page}`
 > gives `qcf` (glyphs by line, the basmala, the credit). `QF_SYNC_ON_START=true` runs the due syncs when the
-> application starts (a new database).
+> application starts (a new database). **2026-11-29 (the author approved the tables): nearby mosques** — module
+> `mosque`, `osm_mosque_cell` / `osm_mosque` (1.9.0), `GET /v1/mosques?cell=` (OpenStreetMap by half-degree square,
+> asked once and kept 30 days); **surah name meanings** in the request's language from the Quran Foundation's chapters
+> (`nameMeaning`, kept in memory a day); the hadith list carries its Arabic `grade`. 109 tests green.
 
 ## Read first
 
@@ -111,6 +114,9 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*)
     radio/                   radio_station, radio_stream: GET /v1/radios, /v1/radios/{id} · scheduler/:
                              RadioStreamHealthChecker (a GET, first 4 KB, up to three tries), daily with ShedLock
+    mosque/                  F46: GET /v1/mosques?cell= — OpenStreetMap's mosques by half-degree square, asked of Overpass
+                             once per square (client/OverpassClient, OsmProperties) and kept in osm_mosque_cell /
+                             osm_mosque; MosqueCell (the squares); © OpenStreetMap contributors, ODbL
     hadith/                  HadeethEnc: GET /v1/hadith-categories, …/{id}/hadiths, /v1/hadiths/{id} · client/
                              (HTTP interface on RestClient) · scheduler/HadeethEncSync (one request a second, 30 days)
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · client/QuranFoundationClient (OAuth2
@@ -225,6 +231,7 @@ Commit `docs/api/openapi.yaml` whenever `integrationTest` changes it — CI fail
 | `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` | the Quran Foundation's keys — never in a file (`docs/setup/quran-foundation-keys.md`) | —, —, `prelive` |
 | `QF_SYNC_ENABLED`, `QF_SYNC_CRON`, `QF_REFRESH_AFTER`, `QF_AUTH_URL`, `QF_API_URL` | the tafsir and mushaf syncs; the two addresses only for tests | `true`, `0 30 2 * * *`, `6d`, their environment's |
 | `QF_SYNC_ON_START` | run the due Quran Foundation syncs when the application starts (a new database; one instance only) | `false` |
+| `OSM_ENABLED`, `OSM_OVERPASS_URL`, `OSM_REFRESH_AFTER`, `OSM_DAILY_CAP`, `OSM_TIMEOUT` | nearby mosques (F46): ask Overpass or serve only kept squares, its address, a square's age before asking again, the day's cap for the whole app, a query's time | `true`, overpass-api.de, `30d`, `2000`, `120s` |
 | `QF_LIVE_TAFSIRS` | `liveTest` only: tafsir ids to sync instead of the chosen list (pre-live offers none of ours — use `169`) | — |
 | (later) `DORAR_API_KEY` | Dorar — never in a file | — |
 

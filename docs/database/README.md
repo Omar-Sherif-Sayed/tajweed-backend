@@ -300,6 +300,39 @@ of theirs a text line of ours holding the same ayahs — the one difference allo
 next line (566 lines, as the King Fahd print sets them; never the next page). Index `ix_qf_mushaf_word_page`
 (mushaf_id, page, position).
 
+## Nearby mosques — `osm_mosque_cell`, `osm_mosque` (module `mosque`, F46, since 1.9.0)
+
+Approved by the author on 2026-11-29 (the columns proposed in `tajweed-docs/docs/data-sources/candidates-2026-11-27.md`
+§3.1). OpenStreetMap's data, © OpenStreetMap contributors, under the ODbL; this is a derived database, offered under
+the same licence through `/v1/mosques`. No migration writes the rows: the service asks Overpass for a half-degree
+square the first time a client asks for it, and again after 30 days (`OSM_REFRESH_AFTER`).
+
+### `osm_mosque_cell` — a square asked once
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `pk_id` | serial | the row |
+| `cell` | varchar(16), unique `uk_osm_mosque_cell_cell` | `latIndex:lonIndex` — the south-west corner times two (`60:62` = 30° – 30.5° N, 31° – 31.5° E) |
+| `mosque_count` | integer ≥ 0 | how many mosques it has — a square with none is kept too, so it is not asked again |
+| `fetched_at` | timestamptz | when Overpass was asked |
+| `created_at`, `updated_at` | timestamptz | audit |
+
+### `osm_mosque` — a mosque as OpenStreetMap maps it
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `pk_id` | serial | the row |
+| `cell_id` | integer → `osm_mosque_cell` (`fk_osm_mosque_cell`, on delete cascade; `ix_osm_mosque_cell`) | the square its centre lies in |
+| `osm_type`, `osm_id` | varchar(8) in (`node`, `way`, `relation`), bigint; unique `uk_osm_mosque` | OpenStreetMap's element (its page: openstreetmap.org/{type}/{id}) |
+| `name`, `name_ar` | varchar(300), null | the tags `name` and `name:ar` as mapped |
+| `latitude`, `longitude` | numeric(9,6) | the node, or the centre of a building's outline |
+| `osm_timestamp` | timestamptz, null | when the element was last edited in OpenStreetMap |
+| `imported_at` | timestamptz | when it was read |
+| `created_at`, `updated_at` | timestamptz | audit |
+
+An element whose centre lies in a neighbouring square is left to that square, so every mosque is kept once. The
+editors' user names and ids, which Overpass returns with `meta`, are never written.
+
 ## Planned (not created yet)
 
 - The other modules of `AGENTS.md` §9 (adhkar, dua, library, the Lives, Dorar …), each written here first.

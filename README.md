@@ -22,6 +22,7 @@ The whole product — its rules, decisions, design and plan — is described in 
 | `GET /v1/recitations/{id}` | one recitation: the surahs it holds, its audio sources in the order a player tries them (with their daily health check), its credits |
 | `GET /v1/recitations/{id}/surahs/{surah}/timings` | when each ayah starts and ends in the surah file (mp3quran's timings, checked against the Tanzil ayah count) |
 | `GET /v1/radios` · `GET /v1/radios/{id}` | Quran radio stations — recitation only: 127 channels of one reciter and 6 of several, from mp3quran; the riwayah where the channel names it; streams with their daily health check |
+| `GET /v1/mosques?cell=60:62` | the mosques of a half-degree square from OpenStreetMap (© OpenStreetMap contributors, ODbL) — the client asks for the squares around the visitor, so the server never learns the place |
 | `GET /v1/hadith-categories` · `GET /v1/hadith-categories/{id}/hadiths` · `GET /v1/hadiths/{id}` | HadeethEnc's encyclopedia (with their permission): categories, hadiths with grade, explanation, benefits, word meanings and references, in Arabic and in the published translation of the request's language — fetched into the database and refreshed every 30 days |
 | `GET /v1/tafsirs` · `GET /v1/surahs/{n}/ayahs/{a}/tafsirs` · `GET /v1/tafsirs/{id}/surahs/{n}/ayahs/{a}` | the tafsirs (Ibn Kathir, al-Tabari, al-Qurtubi, al-Baghawi, al-Sa'di, al-Muyassar, al-Wasit) — synced from the Quran Foundation every 6 days when its keys are set |
 | `GET /v1/content-version` | a fingerprint of the content's sources — the apps refresh their copies when it changes |
@@ -96,6 +97,7 @@ variables. The settings:
 | `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` | the Quran Foundation's keys (never in a file) and `prelive` / `production`; without the keys the tafsirs stay empty | —, —, `prelive` |
 | `QF_SYNC_ENABLED`, `QF_SYNC_CRON`, `QF_REFRESH_AFTER` | the tafsir and mushaf syncs: on or off, the daily look, the refresh age (their limit is 7 days) | `true`, `0 30 2 * * *`, `6d` |
 | `QF_SYNC_ON_START` | run the due Quran Foundation syncs once the server has started (a new database) | `false` |
+| `OSM_ENABLED`, `OSM_OVERPASS_URL`, `OSM_REFRESH_AFTER`, `OSM_DAILY_CAP`, `OSM_TIMEOUT` | nearby mosques: OpenStreetMap's Overpass, asked once per half-degree square and kept 30 days, at most 2,000 queries a day | `true`, overpass-api.de, `30d`, `2000`, `120s` |
 | `SERVER_FORWARDEDHEADERSSTRATEGY` | `native` when the API runs behind a reverse proxy | `none` |
 | `SWAGGER_UI_ENABLED`, `API_DOCS_ENABLED` | the documentation page and the OpenAPI document | `true` |
 

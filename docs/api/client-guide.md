@@ -46,6 +46,11 @@ Error codes (a client shows `message`, or its own text for the code — codes ne
 
 ## 3. The reader (F2) and the index
 
+`GET /v1/surahs` carries `nameMeaning` (since 2026-11-29): the meaning of the surah's name in the request's language
+from the Quran Foundation's chapters, where they have one in that language (12 of ours); `null` otherwise, and for
+Arabic and English (Tanzil's `nameAr` and `nameEn` serve them). Shown beside the name, never instead of it.
+
+
 | Need | Call |
 | --- | --- |
 | The index of the mushaf (114 surahs: names, Makki / Madani, order of revelation, ayahs, first page) | `GET /v1/surahs` |
@@ -161,6 +166,8 @@ Rules:
   `hints`, `wordsMeanings`, `reference`. Nothing is shortened or reworded — their condition and ours.
 - **Credit on every hadith screen**: `credit.name` and a link to `sourceUrl` (the hadith's page on HadeethEnc) — their
   condition of 2026-11-22.
+- A list item carries `grade` — the grade in Arabic as HadeethEnc states it (since 2026-11-29), so a list such as the
+  virtues (F29) shows it and keeps only sahih and hasan.
 - The phones keep what they have read for offline use (their permission covers it); the content is never written into
   a file of a repository.
 
@@ -186,7 +193,22 @@ Rules:
   Sources section. The fonts, the software libraries and the map are credited by each client from its own list.
 - The privacy statement waits for the public e-mail and postal address (`RT-04`).
 
-## 10. What is not here yet
+## 10. Nearby mosques (F46, since 2026-11-29)
+
+| Need | Call |
+| --- | --- |
+| The mosques of a half-degree square | `GET /v1/mosques?cell=60:62` |
+
+- **The place never leaves the device.** The client works out the squares around the visitor — `floor(lat × 2):floor(lon × 2)`,
+  and the neighbours on the nearer sides (2 × 2, ≈ 110 km together) — asks for each, and measures the distances and
+  directions itself.
+- The first request for a square waits for OpenStreetMap (a minute or more in a city); after that it is instant for
+  30 days. Ask the visitor's own square first and show it, then the others. `503 UNAVAILABLE_MOSQUES` when a square
+  was never kept and OpenStreetMap cannot be asked now; `400 INVALID_MOSQUE_CELL` for a malformed square.
+- **Credit on the screen**: `credit.name` («© OpenStreetMap contributors») linked to `credit.url`, and the ODbL. No map
+  tiles come from OpenStreetMap's servers.
+
+## 11. What is not here yet
 
 Prayer times and the Qibla are calculated on the device (no API); the default method of each country is in the
 documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Adhkar, duas, Dorar's encyclopedias, the

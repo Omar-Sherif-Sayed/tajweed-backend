@@ -3,6 +3,7 @@ package io.github.omarsherifsayed.tajweed.business.quran.controller;
 import io.github.omarsherifsayed.tajweed.business.quran.schema.response.DtoAyah;
 import io.github.omarsherifsayed.tajweed.business.quran.schema.response.DtoSurah;
 import io.github.omarsherifsayed.tajweed.business.quran.schema.response.DtoSurahAyahs;
+import io.github.omarsherifsayed.tajweed.business.quran.service.SurahMeaningService;
 import io.github.omarsherifsayed.tajweed.business.quran.service.SurahRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
@@ -38,6 +39,9 @@ public class SurahRetrievalController {
     /** Builds the answers. */
     private final SurahRetrievalService surahRetrievalService;
 
+    /** The meanings of the surahs' names in the request's language. */
+    private final SurahMeaningService surahMeaningService;
+
     /** Reads the success message in the request's language. */
     private final MessageService messages;
 
@@ -50,7 +54,7 @@ public class SurahRetrievalController {
     @Operation(summary = "The 114 surahs: names, Makki / Madani, order of revelation, ayahs, first page")
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<List<DtoSurah>>> getSurahs(Locale locale) {
-        return ok(locale, surahRetrievalService.getSurahs());
+        return ok(locale, surahMeaningService.withMeanings(surahRetrievalService.getSurahs(), locale));
     }
 
     /**

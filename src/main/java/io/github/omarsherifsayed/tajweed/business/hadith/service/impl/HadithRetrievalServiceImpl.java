@@ -118,7 +118,8 @@ public class HadithRetrievalServiceImpl implements HadithRetrievalService {
         for (Integer id : pageIds) {
             HadeethEncHadithText t = own.containsKey(id) ? own.get(id) : arabic.get(id);
             if (t != null) {
-                list.add(new DtoHadithSummary(id, t.getTitle(), t.getLanguage()));
+                HadeethEncHadithText ar = arabic.containsKey(id) ? arabic.get(id) : own.get(id);
+                list.add(new DtoHadithSummary(id, t.getTitle(), t.getLanguage(), ar.getGrade()));
             }
         }
         return new DtoHadithPage(categoryId, list, page, size, ids.size(), HadithMapper.HADEETHENC);

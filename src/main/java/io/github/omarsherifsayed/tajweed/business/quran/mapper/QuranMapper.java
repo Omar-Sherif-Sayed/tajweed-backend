@@ -33,7 +33,7 @@ public final class QuranMapper {
      */
     public static DtoSurah toDto(Surah surah, int startPage) {
         return new DtoSurah(surah.getId(), surah.getNameAr(), surah.getNameTransliteration(), surah.getNameEn(),
-                surah.getRevelationType(), surah.getRevelationOrder(), surah.getAyahCount(), startPage);
+                surah.getRevelationType(), surah.getRevelationOrder(), surah.getAyahCount(), startPage, null);
     }
 
     /**

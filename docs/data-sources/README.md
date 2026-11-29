@@ -69,6 +69,23 @@ its own recitation (38), never a fallback (1.3.2, below). The script and its res
 | HadeethEnc — `hadeethenc.com/api/v1` (no key) | the encyclopedia's categories, hadiths, grades, explanations, benefits, word meanings, references and published translations, in our languages that it publishes (21 of 22 — not Korean) | `HadeethEncSync`: one request a second; refreshed every 30 days; an incomplete answer refused; the SHA-256 of every answer stored | **written permission of 2026-11-22** (no unsuitable advertisements, no change of meaning, HadeethEnc.com credited); the author's decision the same day: database only, never in a repository |
 | Quran Foundation — Content API | the tafsirs of `content/reviewed/tafsirs.csv` (849 bytes, SHA-256 `7f58f30dc596cc833729739e014de83abb3e54f439eb0469a21a9d514e7ff521`: Ibn Kathir, al-Tabari, al-Qurtubi, al-Baghawi, al-Sa'di, al-Muyassar, al-Wasit) | `TafsirSync`: Content Sync (`/resources/sync`, snapshots), every 6 days; credentials only from the environment | their Developer Terms: Content Sync is the only permitted way to keep a copy, synced at least every 7 days; never in a public repository; «Quran data provided by Quran Foundation» |
 
+## OpenStreetMap — nearby mosques (F46), since 1.9.0
+
+| | |
+| --- | --- |
+| What | The mosques of a half-degree square: `amenity=place_of_worship` with `religion=muslim` — nodes, and the centres of ways and relations |
+| From | Overpass API, `https://overpass-api.de/api/interpreter` (`OSM_OVERPASS_URL`), asked by the running backend once per square and again after 30 days; one query at a time; at most `OSM_DAILY_CAP` (2,000) a day for the whole app — the public instance allows 10,000 a day in sum (wiki.openstreetmap.org/wiki/Overpass_API, read 2026-11-27) |
+| Licence | © OpenStreetMap contributors, Open Database License 1.0 (openstreetmap.org/copyright). Our table is a derived database: offered under the ODbL through `/v1/mosques`; the credit on every screen that shows it |
+| Kept | `osm_mosque_cell`, `osm_mosque` — never a file in a repository; no editor's name or id |
+| Checked | 2026-11-29: square `60:62` (Cairo) — 610 mosques, their Arabic names as mapped; the first answer took 86 s |
+
+## The Quran Foundation — surah name meanings, since 2026-11-29
+
+`/api/v4/chapters?language=…` (scope `content.quran.read`, granted to the app): `translated_name` — the meaning of a
+surah's name — in 12 of our languages (ru, es, it, fr, ur, id, zh, tr, bn, ms; checked 2026-11-29); English for the
+others, which is not used. Kept in memory for a day only — never in the database or a file (their terms: a copy kept
+longer than a week only through Content Sync).
+
 ## How a new source file is added
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).

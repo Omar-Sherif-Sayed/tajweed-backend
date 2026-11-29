@@ -806,6 +806,57 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoPage"
+  /v1/mosques:
+    get:
+      tags:
+      - Mosques
+      summary: "The mosques of a half-degree square, from OpenStreetMap (© OpenStreetMap\
+        \ contributors, ODbL)"
+      operationId: getCell
+      parameters:
+      - name: cell
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoMosqueCell"
   /v1/juzs:
     get:
       tags:
@@ -1242,6 +1293,8 @@ components:
         startPage:
           type: integer
           format: int32
+        nameMeaning:
+          type: string
     BaseResponseDtoSurahAyahs:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -1792,6 +1845,65 @@ components:
           type: string
         creditUrl:
           type: string
+    BaseResponseDtoMosqueCell:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoMosqueCell"
+    DtoMosque:
+      type: object
+      description: "A mosque from OpenStreetMap: its element, names and place."
+      properties:
+        osmType:
+          type: string
+        osmId:
+          type: integer
+          format: int64
+        name:
+          type: string
+        nameAr:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+    DtoMosqueCell:
+      type: object
+      description: "The mosques of a half-degree square, from OpenStreetMap (ODbL)."
+      properties:
+        cell:
+          type: string
+        south:
+          type: number
+          format: double
+        west:
+          type: number
+          format: double
+        north:
+          type: number
+          format: double
+        east:
+          type: number
+          format: double
+        fetchedAt:
+          type: string
+          format: date-time
+        mosques:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoMosque"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
     BaseResponseListDtoJuz:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -1972,7 +2084,8 @@ components:
           $ref: "#/components/schemas/DtoCredit"
     DtoHadithSummary:
       type: object
-      description: "A hadith in a list: its id and title."
+      description: "A hadith in a list: its id, title and its grade in Arabic as HadeethEnc\
+        \ states it."
       properties:
         id:
           type: integer
@@ -1980,6 +2093,8 @@ components:
         title:
           type: string
         titleLanguage:
+          type: string
+        grade:
           type: string
     BaseResponseDtoContentVersion:
       type: object

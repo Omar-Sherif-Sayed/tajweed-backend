@@ -43,6 +43,12 @@ public enum ErrorCode {
     /** The request is malformed: a missing or invalid parameter, a body that cannot be read. */
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "error.invalid_request"),
 
+    /** The mosques' square is not written as {@code latIndex:lonIndex} within the world (F46). */
+    INVALID_MOSQUE_CELL(HttpStatus.BAD_REQUEST, "error.invalid_mosque_cell"),
+
+    /** OpenStreetMap could not be asked for a square never kept before (F46). */
+    UNAVAILABLE_MOSQUES(HttpStatus.SERVICE_UNAVAILABLE, "error.unavailable_mosques"),
+
     /** The path exists, but not with this HTTP method (the API is read-only: almost everything is GET). */
     METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "error.method_not_allowed"),
 
