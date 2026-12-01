@@ -43,18 +43,18 @@ class ReciterIntegrationTest {
     private MockMvc mockMvc;
 
     @Test
-    @DisplayName("13 reciters; every non-Hafs recitation is listening only; the incomplete ones list their surahs")
+    @DisplayName("22 reciters; every non-Hafs recitation is listening only; the incomplete ones list their surahs")
     void importsTheCatalogue() {
-        assertThat(count("select count(*) from reciter")).isEqualTo(13);
+        assertThat(count("select count(*) from reciter")).isEqualTo(22);
         assertThat(count("select count(*) from recitation r join riwayah w on w.pk_id = r.riwayah_id "
                 + "where not w.matches_displayed_text")).isEqualTo(7);
         assertThat(count("select surah_count from recitation where mp3quran_moshaf_id = 103")).isEqualTo(38);
         assertThat(count("select surah_count from recitation where mp3quran_moshaf_id = 10924")).isEqualTo(110);
         assertThat(count("select count(*) from recitation_surah s join recitation r on r.pk_id = s.recitation_id "
                 + "where r.mp3quran_moshaf_id = 112")).isEqualTo(114);
-        assertThat(count("select count(*) from recitation where provider = 'MP3QURAN'")).isEqualTo(27);
-        assertThat(count("select count(*) from content_source")).isEqualTo(21);
-        assertThat(count("select count(*) from recitation")).isEqualTo(38);
+        assertThat(count("select count(*) from recitation where provider = 'MP3QURAN'")).isEqualTo(37);
+        assertThat(count("select count(*) from content_source")).isEqualTo(24);
+        assertThat(count("select count(*) from recitation")).isEqualTo(51);
     }
 
     @Test
@@ -68,6 +68,24 @@ class ReciterIntegrationTest {
                 "https://everyayah.com/data/Hudhaify_64kbps/{surah}{ayah}.mp3",
                 "https://everyayah.com/data/Hudhaify_32kbps/{surah}{ayah}.mp3");
         assertThat(count("select count(*) from recitation_surah where recitation_id = 38")).isEqualTo(114);
+    }
+
+    @Test
+    @DisplayName("2026-12-01: the requested reciters — al-Ajamy with his two EveryAyah fallbacks, Rifaat's 31 surahs, timings")
+    void addsTheRequestedReciters() {
+        assertThat(count("select count(*) from reciter where mp3quran_id in (111, 254, 121, 277, 61, 12, 5, 217, 241)"))
+                .isEqualTo(9);
+        int ajamy = count("select pk_id from recitation where mp3quran_moshaf_id = 5");
+        assertThat(jdbcTemplate.queryForList("select url_template from audio_source where recitation_id = ? "
+                + "order by priority", String.class, ajamy)).containsExactly(
+                "https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/{surah}.mp3",
+                "https://everyayah.com/data/ahmed_ibn_ali_al_ajamy_128kbps/{surah}{ayah}.mp3",
+                "https://everyayah.com/data/Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com/{surah}{ayah}.mp3");
+        assertThat(count("select surah_count from recitation where mp3quran_moshaf_id = 241")).isEqualTo(31);
+        assertThat(count("select count(*) from ayah_timing t join recitation r on r.pk_id = t.recitation_id "
+                + "where r.mp3quran_moshaf_id in (5, 12, 61, 122, 217) and t.ayah_number > 0")).isEqualTo(5 * 6236);
+        assertThat(count("select count(*) from recitation where mp3quran_moshaf_id in (111, 254, 121, 277, 241) "
+                + "and has_timings")).isZero();
     }
 
     @Test
@@ -99,7 +117,7 @@ class ReciterIntegrationTest {
                 .andExpect(jsonPath("$.data.recitations[?(@.riwayah.id == 2)].listeningOnly").value(true));
         mockMvc.perform(get("/v1/reciters"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.length()").value(13));
+                .andExpect(jsonPath("$.data.length()").value(22));
     }
 
     @Test

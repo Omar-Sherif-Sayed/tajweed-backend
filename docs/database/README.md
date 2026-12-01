@@ -300,6 +300,12 @@ of theirs a text line of ours holding the same ayahs — the one difference allo
 next line (566 lines, as the King Fahd print sets them; never the next page). Index `ix_qf_mushaf_word_page`
 (mushaf_id, page, position).
 
+### Recitations added on 2026-12-01 (1.11.1, rows only)
+
+Recitations 39 – 51 and reciters 14 – 22, from `content/reviewed/recitations-2026-12-01.csv` — the same columns, the
+same checks as 1.3.1 (every audio file present, every timing file against the Tanzil count, EveryAyah fallbacks only
+when measured the same recording); a new reciter takes the next id with mp3quran's names.
+
 ## Nearby mosques — `osm_mosque_cell`, `osm_mosque` (module `mosque`, F46, since 1.9.0)
 
 Approved by the author on 2026-11-29 (the columns proposed in `tajweed-docs/docs/data-sources/candidates-2026-11-27.md`

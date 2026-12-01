@@ -93,6 +93,21 @@ and `tajweed-docs/docs/data-sources/candidates-2026-11-27.md` §1.1 — each one
 ayahs of the attributes. 2026-12-01: 18 languages × 6,236 ayahs synced from production. Piccardo (Italian, 153) left
 out: his notes are merged into the ayah text in 916 ayahs on the Quran Foundation.
 
+### Reciters added on 2026-12-01 (migration 1.11.1)
+
+| File | Bytes | SHA-256 | What |
+| --- | --- | --- | --- |
+| `content/reviewed/recitations-2026-12-01.csv` | — | `e7286c92450f5fff7fdef72d2f86417e904b76e8d1e9f751b374e82d1e45ed8c` | the selection: 13 recitations of 9 reciters (ours) |
+| `content/reviewed/audio-check-2026-12-01.csv` | — | `8b0e386e07481e2e98be3f51832350059226e719720b19edc202e67add3d966d` | HEAD of 2,425 files: every surah file of the 10 mp3quran moshafs, the first and last ayah of every surah of the 6 EveryAyah folders — all `200 audio/mpeg` |
+| `content/mp3quran/timings/<5, 12, 61, 122, 217>/<surah>.json` and `timings/SHA256SUMS-2026-12-01` | 7,653,639 (570 files) | `b5fc9cd7a26e3ff24df0a1d2f7ee887384ad5d8d3acd65c011f108410e0076d9` (manifest) | `…/ayat_timing?surah=&read=`, 2026-12-01 — all 114 surahs of the 5 moshafs pass the timing rule |
+
+mp3quran's reciter, riwayah and timing-reads lists of 2026-12-01 were byte for byte those of 2026-11-22, so the
+migration reads the same checksummed files. The same-recording test of the EveryAyah folders (one middle ayah per
+surah, its size and bitrate against mp3quran's timing, within 5%): al-Ajamy `ahmed_ibn_ali_al_ajamy_128kbps` 94% and
+`Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com` 91% → fallbacks; `…_128kbps_ketaballah.net` 59%, al-Banna
+`mahmoud_ali_al_banna_32kbps` 0% against the mujawwad → their own recitations; Jibreel (mp3quran without timings) →
+its own. Left out: EveryAyah `warsh/warsh_Abdul_Basit_128kbps` — numbered by Warsh's ayah count, not Hafs's.
+
 ## How a new source file is added
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).

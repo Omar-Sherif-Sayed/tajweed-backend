@@ -206,7 +206,7 @@ public class V1_3_1__ImportRecitations extends BaseJavaMigration {
      * @param timed     the moshafs mp3quran has timings for
      * @return the recitation, checked
      */
-    private static Recitation fromMp3quran(String[] row, JsonNode reciterAr, JsonNode reciterEn,
+    static Recitation fromMp3quran(String[] row, JsonNode reciterAr, JsonNode reciterEn,
                                            Map<Integer, JsonNode> riwayat, Map<String, Boolean> audio, Set<Integer> timed) {
         int moshafId = Integer.parseInt(row[3]);
         JsonNode ar = moshaf(reciterAr, moshafId);
@@ -275,7 +275,7 @@ public class V1_3_1__ImportRecitations extends BaseJavaMigration {
      * @param audio   the audio check
      * @return the source
      */
-    private static Source everyAyahSource(String folder, Map<String, JsonNode> folders, Map<String, Boolean> audio) {
+    static Source everyAyahSource(String folder, Map<String, JsonNode> folders, Map<String, Boolean> audio) {
         JsonNode f = folders.get(folder);
         check(f != null, "EveryAyah folder " + folder + " in its own list");
         String bitrate = f.get("bitrate").asString().toLowerCase(Locale.ROOT);
@@ -608,7 +608,7 @@ public class V1_3_1__ImportRecitations extends BaseJavaMigration {
      * @return index = surah number
      * @throws SQLException if it cannot be read
      */
-    private static int[] ayahCounts(Connection connection) throws SQLException {
+    static int[] ayahCounts(Connection connection) throws SQLException {
         int[] counts = new int[SURAHS + 1];
         try (Statement st = connection.createStatement();
              ResultSet rs = st.executeQuery("select pk_id, ayah_count from surah")) {
@@ -683,7 +683,7 @@ public class V1_3_1__ImportRecitations extends BaseJavaMigration {
      * @param value the value, possibly empty
      * @return the items
      */
-    private static List<String> split(String value) {
+    static List<String> split(String value) {
         List<String> list = new ArrayList<>();
         for (String s : value.split(";")) {
             if (!s.isBlank()) {
@@ -765,6 +765,6 @@ public class V1_3_1__ImportRecitations extends BaseJavaMigration {
      * @param urlTemplate the address template
      * @param bitrate     the bitrate the source states, or {@code null}
      */
-    private record Source(String kind, String provider, String urlTemplate, Integer bitrate) {
+    record Source(String kind, String provider, String urlTemplate, Integer bitrate) {
     }
 }

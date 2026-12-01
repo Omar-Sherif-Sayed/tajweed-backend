@@ -26,6 +26,9 @@
 > author approved the tables): the translations of the meanings** — module `translation`, `translation` /
 > `translation_text` (1.10.0), `TranslationSync` (Content Sync, `content/reviewed/translations.csv`),
 > `GET /v1/surahs/{n}/translation` with the source; the search's small alef and Latin ee / oo. 111 tests green.
+> **2026-12-01 (the author's reciters)**: migration 1.11.1 adds 9 reciters and 13 recitations
+> (`content/reviewed/recitations-2026-12-01.csv`, its audio check and 570 timing files) with the first import's
+> checks — 22 reciters, 51 recitations. 112 tests green.
 
 ## Read first
 
