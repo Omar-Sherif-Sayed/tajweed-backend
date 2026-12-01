@@ -14,7 +14,7 @@ import org.hibernate.annotations.Immutable;
 /**
  * A line of the printed Madinah mushaf, 1405H (table {@code mushaf_line}): a surah header, the basmala, or a run of the
  * Tanzil text's words given by position — never text of its own ({@code AGENTS.md} §6.1, §8.1). Written only by
- * {@code V1_7_1__ImportMushafLines}.
+ * {@code V1_0_3__ImportMushafLines}.
  */
 @Getter
 @Entity

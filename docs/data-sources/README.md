@@ -3,10 +3,11 @@
 Every file the backend imports content from, with its origin, licence and SHA-256. The files live in
 `src/main/resources/content/` (so they ship inside the application and the import can read them), are **never edited**
 (`AGENTS.md` §6.1 of the documentation repository), and `.gitattributes` marks them `-text` so Git never changes a
-byte. The imports (`db.migration.V1_1_1__ImportQuranText`, `V1_2_1__ImportQuranSearchText`, `V1_3_1__ImportRecitations`) refuse any file whose checksum differs; the same
-checksums are recorded in the `content_source` table and served by `GET /v1/content-version`. Since 2026-11-22
-also `V1_3_2__AddHudhaifyRecitation` and `V1_4_1__ImportRadios`; and two sources are **not files at all** — they
-are fetched at run time (below).
+byte. The Quran imports (`db.migration.V1_0_1__ImportQuranText`, `V1_0_2__ImportQuranSearchText`,
+`V1_0_3__ImportMushafLines`) refuse any file whose checksum differs from the constant they hold; the catalogues
+(`R__01_Reciters`, `R__02_Radios` — repeatable, since the squash of 2026-12-01) refuse any file that differs from
+`content/reviewed/catalogue.sha256`. The same checksums are recorded in the `content_source` table and served by
+`GET /v1/content-version`. Some sources are **not files at all** — they are fetched at run time (below).
 
 The product-wide register of every source (including those used only by the clients) is in the documentation
 repository: `docs/data-sources/` and `docs/permissions/README.md`.
@@ -20,7 +21,31 @@ repository: `docs/data-sources/` and `docs/permissions/README.md`.
 | `content/tanzil/quran-simple.txt` | 1,353,702 | `b3638f5cf03e2b05e4000efc0e4b656aafb3cf6ed28f8770b6497c5b43c46089` | Tanzil Quran Text (Simple, Version 1.1) — the **search text with tashkeel**, never displayed — downloaded 2026-11-21 with the author's permission («Yes, download both») from `https://tanzil.net/pub/download/index.php?marks=false&sajdah=false&rub=false&tatweel=false&quranType=simple&outType=txt-2&agree=true`. ⚠ Although the options asked for no marks, Tanzil's file still holds the pause marks, ۞ and ۩; the search's tidying function ignores them (U+06D6 – U+06ED), and the file is kept as received | CC BY 3.0 — verbatim copies only | 6,236 lines in the same surah / ayah order as the Uthmani text (checked by the import); a test compares every stored row with this file |
 | `content/tanzil/quran-simple-clean.txt` | 794,910 | `1862ee63c70fbfc6285e0bb0b9587b89beb5b7891109a4d543d9d2cf8283e8c8` | Tanzil Quran Text (Simple Clean, Version 1.1) — the **search text without tashkeel**, never displayed — same day, same address with `quranType=simple-clean` | CC BY 3.0 — verbatim copies only | as above; in 363 ayahs the words are split differently from the Uthmani spelling (e.g. «يَـٰٓأَيُّهَا» / «يا أيها») — there the search highlights the whole ayah |
 
-### The reciter catalogue (since 1.3.1, 2026-11-22)
+### The catalogues since the squash of 2026-12-01 — `R__01_Reciters`, `R__02_Radios`
+
+The reciter and radio catalogues are **repeatable migrations** (the author's decision, 2026-12-01 —
+`tajweed-docs/docs/plan/review-2026-12-01.md` §3): one reviewed file per kind, every file's SHA-256 in
+`content/reviewed/catalogue.sha256`, and Flyway runs both again whenever that manifest changes. They write only the
+difference with the database; the ids of recitations, reciters and stations are in the files and never change.
+
+| File | SHA-256 | What |
+| --- | --- | --- |
+| `content/reviewed/catalogue.sha256` | — (its CRC-32 is the migrations' checksum) | the SHA-256 of every file below; written by `./gradlew catalogueSums` |
+| `content/reviewed/catalogue-sources.csv` | `633b161af850546796da6e098ee78b90f8358906f5b6daa48d5a3adeac4901ca` | the rows of `content_source` for the catalogue files (code, path, date, licence, link, name) |
+| `content/reviewed/recitations.csv` | `62da10178915d016a5b1acf8c06adb8bf585a6113898c6568ad64ad02a8ee4b9` | the 95 recitations of 48 reciters — the files of 2026-11-22 and 2026-12-01 merged; columns as before plus `reciter_id` |
+| `content/reviewed/audio-check.csv` | `e8be1a9c5bd4c7f0edf4745823dc71aff6a4e8ac0ab181d64b9b4d3c52e1a3d3` | the four audio checks merged — 19,674 files |
+| `content/reviewed/timing-exclusions.csv` | `3149e278e34728278f9c089a2b2b262e45cf8979ac1834a04ade511961e04305` | the two lists merged — 12 rows |
+| `content/mp3quran/timings/SHA256SUMS` and `timings/<moshaf>.zip` | `a2991da124ba8e3d678f6965751419c1009b0e55df470c21cf54295d0453e259` (manifest) | the 4,218 timing files of 37 moshafs, byte for byte, one zip per moshaf (10.9 MB instead of 66 MB); the manifest holds each file's own SHA-256 |
+| `content/reviewed/radios.csv` | `fb3bea720082c4dcf8fa62e9646de8b02a8a20437008e7d5f16b3b0a2c084c76` | the decisions of 2026-11-22 with a new first column, `station_id` — the ids already in use |
+| mp3quran's lists, EveryAyah's list, `radio-check.csv` | unchanged — see the tables below | |
+
+**Adding a reciter:** fetch and check its files as before (the scripts of the session records), add its rows to
+`recitations.csv` and `audio-check.csv` (and its timing zip, manifest lines, exclusions), run
+`./gradlew catalogueSums`, run the tests. No migration is written.
+
+The sections below are the history of the files as they were first imported.
+
+### The reciter catalogue (1.3.1, 2026-11-22 — history: merged on 2026-12-01, see above)
 
 | File | Bytes | SHA-256 | Origin | Licence | Checks |
 | --- | ---: | --- | --- | --- | --- |
@@ -47,13 +72,13 @@ trusted — and was left out until **the author identified it on 2026-11-22 as S
 its own recitation (38), never a fallback (1.3.2, below). The script and its results are in the session record of
 2026-11-22.
 
-### Added after the first import (1.3.2, 2026-11-22)
+### Added after the first import (1.3.2, 2026-11-22 — history: now row 38 of `recitations.csv`)
 
 | File | Bytes | SHA-256 | Origin | Licence | Checks |
 | --- | ---: | --- | --- | --- | --- |
 | `content/reviewed/recitations-added.csv` | 638 | `13afa3b27e9e42c66bc53de9cc23ed638a807fcea55730b081092d00635b9c77` | ours: recitation 38, EveryAyah's «Hudhaify» = Ali al-Hudhaifi (the author, 2026-11-22) | MIT (this project) | the same checks as 1.3.1: the folders in EveryAyah's list with their bitrate; the first and last ayah of every surah answered with audio (`audio-check.csv`); the reciter already in the catalogue |
 
-### The radio stations (1.4.1, 2026-11-22)
+### The radio stations (1.4.1, 2026-11-22 — history: since 2026-12-01 `R__02_Radios`, `radios.csv` with `station_id`)
 
 | File | Bytes | SHA-256 | Origin | Licence | Checks |
 | --- | ---: | --- | --- | --- | --- |
@@ -93,7 +118,7 @@ and `tajweed-docs/docs/data-sources/candidates-2026-11-27.md` §1.1 — each one
 ayahs of the attributes. 2026-12-01: 18 languages × 6,236 ayahs synced from production. Piccardo (Italian, 153) left
 out: his notes are merged into the ayah text in 916 ayahs on the Quran Foundation.
 
-### Reciters added on 2026-12-01 (migration 1.11.1)
+### Reciters added on 2026-12-01 (migration 1.11.1 — history: merged into the files above)
 
 | File | Bytes | SHA-256 | What |
 | --- | --- | --- | --- |
@@ -108,7 +133,7 @@ surah, its size and bitrate against mp3quran's timing, within 5%): al-Ajamy `ahm
 `mahmoud_ali_al_banna_32kbps` 0% against the mujawwad → their own recitations; Jibreel (mp3quran without timings) →
 its own. Left out: EveryAyah `warsh/warsh_Abdul_Basit_128kbps` — numbered by Warsh's ayah count, not Hafs's.
 
-### Reciters added on 2026-12-01, second time (migration 1.11.2)
+### Reciters added on 2026-12-01, second time (migration 1.11.2 — history: merged into the files above)
 
 | File | SHA-256 | What |
 | --- | --- | --- |
@@ -119,7 +144,7 @@ its own. Left out: EveryAyah `warsh/warsh_Abdul_Basit_128kbps` — numbered by W
 mp3quran's lists were again byte for byte those of 2026-11-22. EveryAyah `Mustafa_Ismail_48kbps` left out: 44 surahs
 without their first or last ayah file, and another recording than the mujawwad (1 of 71 sampled ayahs within 5%).
 
-### The recommended reciters, 2026-12-01 (migration 1.11.3)
+### The recommended reciters, 2026-12-01 (migration 1.11.3 — history: merged into the files above)
 
 | File | SHA-256 | What |
 | --- | --- | --- |
@@ -140,8 +165,9 @@ the ayahs).
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).
 2. The file is downloaded once (with the author's permission), never edited, and placed under `content/<owner>/`.
-3. Its SHA-256 is written here, in the import migration (as a constant it checks) and, through the import, in
-   `content_source`.
+3. Its SHA-256 is written here and, through the import, in `content_source`; for the Quran files also in the import
+   migration (as a constant it checks); for a catalogue file in `content/reviewed/catalogue.sha256`
+   (`./gradlew catalogueSums`).
 4. The import checks its counts before writing a row; a test compares what was stored with the file.
 
 ## The Quran Foundation — QCF V1 glyphs (mushaf 2), since 1.8.0

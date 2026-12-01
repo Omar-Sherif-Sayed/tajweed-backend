@@ -1,7 +1,7 @@
 package io.github.omarsherifsayed.tajweed.bundle;
 
-import db.migration.V1_1_1__ImportQuranText;
-import db.migration.V1_2_1__ImportQuranSearchText;
+import db.migration.V1_0_1__ImportQuranText;
+import db.migration.V1_0_2__ImportQuranSearchText;
 import java.io.IOException;
 import java.lang.reflect.Proxy;
 import java.nio.charset.StandardCharsets;
@@ -25,8 +25,8 @@ import org.sqlite.SQLiteConfig;
  * <ol>
  *   <li>creates the tables {@code content_source}, {@code surah}, {@code ayah} and {@code ayah_search_text} with the
  *       server's column names (SQLite types);</li>
- *   <li>runs the server's own import migrations on them — {@code V1_1_1__ImportQuranText} and
- *       {@code V1_2_1__ImportQuranSearchText} — so every checksum and count check of the server runs here too;</li>
+ *   <li>runs the server's own import migrations on them — {@code V1_0_1__ImportQuranText} and
+ *       {@code V1_0_2__ImportQuranSearchText} — so every checksum and count check of the server runs here too;</li>
  *   <li>checks the result: the counts, <b>every ayah's text and both search texts equal, character for character, to
  *       the Tanzil files</b>, and SQLite's own integrity check;</li>
  *   <li>records the schema version and the content version (the same fingerprint as {@code GET /v1/content-version},
@@ -78,8 +78,8 @@ public final class QuranBundleBuilder {
             connection.setAutoCommit(false);
             createTables(connection);
             Context context = context(connection);
-            new V1_1_1__ImportQuranText().migrate(context);
-            new V1_2_1__ImportQuranSearchText().migrate(context);
+            new V1_0_1__ImportQuranText().migrate(context);
+            new V1_0_2__ImportQuranSearchText().migrate(context);
             verify(connection);
             version = contentVersion(connection);
             try (Statement st = connection.createStatement()) {

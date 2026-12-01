@@ -5,9 +5,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import db.migration.support.ContentFiles;
 import io.github.omarsherifsayed.tajweed.TestcontainersConfiguration;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -53,7 +53,7 @@ class ReciterIntegrationTest {
         assertThat(count("select count(*) from recitation_surah s join recitation r on r.pk_id = s.recitation_id "
                 + "where r.mp3quran_moshaf_id = 112")).isEqualTo(114);
         assertThat(count("select count(*) from recitation where provider = 'MP3QURAN'")).isEqualTo(69);
-        assertThat(count("select count(*) from content_source")).isEqualTo(31);
+        assertThat(count("select count(*) from content_source")).isEqualTo(20);
         assertThat(count("select count(*) from recitation")).isEqualTo(95);
     }
 
@@ -126,11 +126,10 @@ class ReciterIntegrationTest {
     @DisplayName("Every stored timing of al-Minshawi's murattal, Al-Baqarah, equals mp3quran's file")
     void storesTimingsVerbatim() throws IOException {
         List<String> expected = new ArrayList<>();
-        try (InputStream in = getClass().getClassLoader().getResourceAsStream("content/mp3quran/timings/112/002.json")) {
-            assertThat(in).isNotNull();
-            for (JsonNode r : JsonMapper.builder().build().readTree(in.readAllBytes())) {
-                expected.add(r.get("ayah").asInt() + "|" + r.get("start_time").asInt() + "|" + r.get("end_time").asInt());
-            }
+        byte[] file = ContentFiles.unzip(ContentFiles.readUnverified("content/mp3quran/timings/112.zip")).get("002.json");
+        assertThat(file).isNotNull();
+        for (JsonNode r : JsonMapper.builder().build().readTree(file)) {
+            expected.add(r.get("ayah").asInt() + "|" + r.get("start_time").asInt() + "|" + r.get("end_time").asInt());
         }
         List<String> stored = jdbcTemplate.queryForList("select t.ayah_number || '|' || t.start_ms || '|' || t.end_ms "
                 + "from ayah_timing t join recitation r on r.pk_id = t.recitation_id "

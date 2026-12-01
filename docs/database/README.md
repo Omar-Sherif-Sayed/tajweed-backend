@@ -12,18 +12,28 @@ a simple edit of these migrations.
 
 ## Migrations
 
+**Squashed on 2026-12-01, before the first deployment** (the author's decision —
+`tajweed-docs/docs/plan/review-2026-12-01.md` §3): one SQL file per module, the same statements as before; the Quran
+imports versioned; the reciter and radio catalogues repeatable. The schema was compared object by object with the one
+the 20 earlier migrations made — identical (165 objects) — and every imported table row by row — identical, except the
+radio stations of the reciters added on 2026-12-01, now linked to them (the radio import had run before they existed).
+
 | Version | File | What |
 | --- | --- | --- |
-| 1.0.0 | `V1_0_0__baseline.sql` | the Flyway history starts (creates nothing) |
-| 1.1.0 | `V1_1_0__create_content_source_and_quran_tables.sql` | the three tables below |
-| 1.1.1 | `db/migration/V1_1_1__ImportQuranText.java` | imports the Quran text and metadata after verifying every file's SHA-256 and every count |
-| 1.2.0 | `V1_2_0__create_ayah_search_text_table.sql` | the table `ayah_search_text` |
-| 1.2.1 | `db/migration/V1_2_1__ImportQuranSearchText.java` | imports Tanzil «Simple» and «Simple (Clean)» after verifying both SHA-256 and that both have the 6,236 ayahs in the order of `ayah`; records the two files in `content_source` |
-| 1.3.0 | `V1_3_0__create_reciter_tables.sql` | the reciter module's tables, `audio_source_check` and `shedlock` |
-| 1.3.1 | `db/migration/V1_3_1__ImportRecitations.java` | imports the reciter catalogue and the timings after verifying every file's SHA-256, every choice of the selection against the sources, every audio file's check and every timing file's ayah count |
-| 1.7.0 | `V1_7_0__create_mushaf_line_table.sql` | the table `mushaf_line` (2026-11-26, approved by the author) |
-| 1.7.1 | `db/migration/V1_7_1__ImportMushafLines.java` | imports the printed page's lines after verifying the DigitalKhatt layout's SHA-256 and matching every line to the Tanzil words (the checks: `docs/data-sources/README.md`) |
-| 1.8.0 | `V1_8_0__create_qf_mushaf_word_table.sql` | the table `qf_mushaf_word` (2026-11-27, approved by the author); no migration fills it — the running backend does, through the Quran Foundation's Content Sync |
+| 1.0.0 | `V1_0_0__quran.sql` | `content_source`, `surah`, `ayah`, `ayah_search_text`, `mushaf_line`, `qf_mushaf_word` |
+| 1.0.1 | `db/migration/V1_0_1__ImportQuranText.java` | the Quran text and metadata, after every file's SHA-256 and every count |
+| 1.0.2 | `db/migration/V1_0_2__ImportQuranSearchText.java` | Tanzil «Simple» and «Simple (Clean)», after their SHA-256 and the order of the 6,236 ayahs |
+| 1.0.3 | `db/migration/V1_0_3__ImportMushafLines.java` | the printed lines, after the DigitalKhatt file's SHA-256 and every line matched to the Tanzil words |
+| 1.1.0 | `V1_1_0__reciter.sql` | the reciter module's tables, `audio_source_check` and `shedlock` |
+| 1.2.0 | `V1_2_0__radio.sql` | `radio_station`, `radio_stream`, `radio_stream_check` |
+| 1.3.0 | `V1_3_0__hadith.sql` | `content_sync` and HadeethEnc's tables — filled at run time |
+| 1.4.0 | `V1_4_0__tafsir_and_translation.sql` | the tafsirs and the translations of the meanings — filled at run time |
+| 1.5.0 | `V1_5_0__mosque.sql` | `osm_mosque_cell`, `osm_mosque` — filled at run time |
+| repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
+| repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
+
+Shared code — reading a file with its checksum, CSV, manifests, zips — is in `db.migration.support`, so no migration
+depends on another. A versioned migration, once applied, is never edited; a repeatable one is rerun by design.
 
 ## `content_source` — every file the content comes from (module `source`)
 
@@ -300,18 +310,18 @@ of theirs a text line of ours holding the same ayahs — the one difference allo
 next line (566 lines, as the King Fahd print sets them; never the next page). Index `ix_qf_mushaf_word_page`
 (mushaf_id, page, position).
 
-### Recitations added on 2026-12-01 (1.11.1, rows only)
+### Recitations added on 2026-12-01 (history — 1.11.1; now rows of `recitations.csv`)
 
 Recitations 39 – 51 and reciters 14 – 22, from `content/reviewed/recitations-2026-12-01.csv` — the same columns, the
 same checks as 1.3.1 (every audio file present, every timing file against the Tanzil count, EveryAyah fallbacks only
 when measured the same recording); a new reciter takes the next id with mp3quran's names.
 
-### Recitations added on 2026-12-01, second time (1.11.2, rows only)
+### Recitations added on 2026-12-01, second time (history — 1.11.2)
 
 Recitations 52 – 54 and reciters 23 – 24 (Ahmed Amer; Mustafa Ismail's murattal and mujawwad), from
 `content/reviewed/recitations-2026-12-01b.csv`, by the same code as 1.11.1.
 
-### The recommended reciters, 2026-12-01 (1.11.3, rows only)
+### The recommended reciters, 2026-12-01 (history — 1.11.3)
 
 Recitations 55 – 95 and reciters 25 – 48, from `content/reviewed/recitations-2026-12-01c.csv`, by the code of 1.11.1;
 riwayah 12 (al-Duri an al-Kisai) added for Alafasy's six surahs; four surahs' timings left out

@@ -1,0 +1,18 @@
+# The files of the reciter and radio catalogues, as they are recorded in content_source (and shown on the Sources page).
+# Read by the repeatable migrations R__01_Reciters and R__02_Radios; their checksums are in catalogue.sha256 — after any
+# change to a catalogue file, run ./gradlew catalogueSums. obtained_on = when the file was obtained or last reviewed.
+migration,code,path,obtained_on,licence,source_url,name
+RECITERS,MP3QURAN_CATALOGUE,content/mp3quran/reciters-ar.json,2026-11-22,mp3quran.net: «جميع الحقوق متاحة للجميع» (mp3quran.net/ar/privacy),https://www.mp3quran.net/api/v3/reciters?language=ar,mp3quran.net API v3 — reciters (Arabic)
+RECITERS,MP3QURAN_CATALOGUE_EN,content/mp3quran/reciters-en.json,2026-11-22,mp3quran.net: «جميع الحقوق متاحة للجميع» (mp3quran.net/ar/privacy),https://www.mp3quran.net/api/v3/reciters?language=eng,mp3quran.net API v3 — reciters (English)
+RECITERS,MP3QURAN_RIWAYAT,content/mp3quran/riwayat-ar.json,2026-11-22,mp3quran.net: «جميع الحقوق متاحة للجميع» (mp3quran.net/ar/privacy),https://www.mp3quran.net/api/v3/riwayat?language=ar,mp3quran.net API v3 — riwayat (Arabic)
+RECITERS,MP3QURAN_RIWAYAT_EN,content/mp3quran/riwayat-en.json,2026-11-22,mp3quran.net: «جميع الحقوق متاحة للجميع» (mp3quran.net/ar/privacy),https://www.mp3quran.net/api/v3/riwayat?language=eng,mp3quran.net API v3 — riwayat (English)
+RECITERS,MP3QURAN_TIMING_READS,content/mp3quran/ayat-timing-reads.json,2026-11-22,mp3quran.net: «جميع الحقوق متاحة للجميع» (mp3quran.net/ar/privacy),https://www.mp3quran.net/api/v3/ayat_timing/reads,mp3quran.net API v3 — recitations with ayah timings
+RECITERS,MP3QURAN_TIMINGS,content/mp3quran/timings/SHA256SUMS,2026-12-01,mp3quran.net: «جميع الحقوق متاحة للجميع» (mp3quran.net/ar/privacy),https://www.mp3quran.net/api/v3/ayat_timing,mp3quran.net API v3 — ayah timings (the manifest of the files; one zip per recitation)
+RECITERS,EVERYAYAH_LIST,content/everyayah/recitations.js,2026-11-22,No published terms; streaming only until EveryAyah answers (request #20971),https://everyayah.com/data/recitations.js,EveryAyah — recitations.js
+RECITERS,RECITATION_SELECTION,content/reviewed/recitations.csv,2026-12-01,MIT (this project),https://github.com/Omar-Sherif-Sayed/tajweed-backend,Recitations chosen with the author (tajweed-backend)
+RECITERS,TIMING_EXCLUSIONS,content/reviewed/timing-exclusions.csv,2026-12-01,MIT (this project),https://github.com/Omar-Sherif-Sayed/tajweed-backend,Reviewed mp3quran timings left out (tajweed-backend)
+RECITERS,AUDIO_CHECK,content/reviewed/audio-check.csv,2026-12-01,MIT (this project),https://github.com/Omar-Sherif-Sayed/tajweed-backend,Every audio file of the catalogue requested once (tajweed-backend)
+RADIOS,MP3QURAN_RADIOS,content/mp3quran/radios-ar.json,2026-11-22,mp3quran.net: «جميع الحقوق متاحة للجميع» (mp3quran.net/ar/privacy),https://www.mp3quran.net/api/v3/radios?language=ar,mp3quran.net API v3 — radios (Arabic)
+RADIOS,MP3QURAN_RADIOS_EN,content/mp3quran/radios-en.json,2026-11-22,mp3quran.net: «جميع الحقوق متاحة للجميع» (mp3quran.net/ar/privacy),https://www.mp3quran.net/api/v3/radios?language=eng,mp3quran.net API v3 — radios (English)
+RADIOS,RADIO_DECISIONS,content/reviewed/radios.csv,2026-12-01,MIT (this project),https://github.com/Omar-Sherif-Sayed/tajweed-backend,The radio channels kept or left out with reasons (tajweed-backend)
+RADIOS,RADIO_CHECK,content/reviewed/radio-check.csv,2026-11-22,MIT (this project),https://github.com/Omar-Sherif-Sayed/tajweed-backend,Every kept radio stream requested on 2026-11-22 (tajweed-backend)

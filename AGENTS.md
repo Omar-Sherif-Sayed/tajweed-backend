@@ -30,7 +30,9 @@
 > (`content/reviewed/recitations-2026-12-01.csv`, its audio check and 570 timing files) with the first import's
 > checks — 22 reciters, 51 recitations. 112 tests green. Then 1.11.2 (the same class, its own files —
 > `V1_11_1__AddReciters` takes them in a protected constructor): Ahmed Amer and Mustafa Ismail — 24 reciters,
-> 54 recitations. 113 tests green. Then 1.11.3 — the 24 reciters the author accepted (other riwayat listening
+> 54 recitations. 113 tests green. **Squashed the same day** (the author's decision): six schema files, three Quran
+> imports, the repeatable `R__01_Reciters` / `R__02_Radios`; schema and data compared with the earlier database —
+> identical; one shared test container; 115 tests green. Before the squash, 1.11.3 — the 24 reciters the author accepted (other riwayat listening
 > only, a missing riwayah added, four timing exclusions): 48 reciters, 95 recitations. 114 tests green.
 
 ## Read first
@@ -133,13 +135,15 @@ src/main/java/io/github/omarsherifsayed/tajweed/
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · client/QuranFoundationClient (OAuth2
                              client credentials, token cache) · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit
-src/main/java/db/migration/  Java migrations that import content: V1_1_1__ImportQuranText (checksums, counts, insert),
-                             V1_2_1__ImportQuranSearchText (the search text, same checks), V1_3_1__ImportRecitations
-                             (the reciter catalogue: every choice checked against the sources, every timing file
-                             against the Tanzil ayah count)
+src/main/java/db/migration/  Java migrations that import content: V1_0_1__ImportQuranText (checksums, counts, insert),
+                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines; the repeatable catalogues
+                             R__01_Reciters, R__02_Radios (every choice checked against the sources, every timing file
+                             against the Tanzil ayah count; only the difference written); support/ (ContentFiles,
+                             Catalogue — what they share)
 src/main/resources/
   application.properties     every setting, with its environment variable
-  db/migration/              V1_0_0__baseline.sql, V1_1_0__create_content_source_and_quran_tables.sql …
+  db/migration/              V1_0_0__quran.sql, V1_1_0__reciter.sql, V1_2_0__radio.sql, V1_3_0__hadith.sql,
+                             V1_4_0__tafsir_and_translation.sql, V1_5_0__mosque.sql (squashed 2026-12-01)
   content/                   source files, byte for byte (-text in .gitattributes): tanzil/quran-uthmani.txt,
                              tanzil/quran-data.xml, tanzil/quran-simple.txt, tanzil/quran-simple-clean.txt,
                              reviewed/hizb-quarter-corrections.csv; mp3quran/ (catalogue, riwayat, 1,482 timing
@@ -175,7 +179,10 @@ src/test/java/…              mirrors main; ArchitectureTest; ApplicationIntegr
   Dorar is **never** committed or stored beyond their terms (parent §5, §7.1, §8.14).
 - **Content import**: a Flyway **Java** migration in `db.migration` reads the files of `src/main/resources/content/`,
   verifies each SHA-256 against a constant, checks every count, and only then inserts — the text as written, never
-  edited (see `V1_1_1__ImportQuranText`). Content entities are `@Immutable`; the code never writes them. A reviewed
+  edited (see `V1_0_1__ImportQuranText`). **Catalogues that change (reciters, radios) are repeatable migrations**
+  (`R__…`, since 2026-12-01): their files' SHA-256 in `content/reviewed/catalogue.sha256` (`./gradlew catalogueSums`),
+  run again when it changes, writing only the difference; ids come from the files and are never reused. Adding a
+  reciter is rows in `recitations.csv` (with its checks), never a new migration. Content entities are `@Immutable`; the code never writes them. A reviewed
   correction is a data file with its evidence (`content/reviewed/`), never a hidden `if` in code.
 - **Search** (parent `AGENTS.md` §8.1): the displayed text is never tidied or searched; only the search text is,
   through `ArabicSearchNormalizer` alone — NFC; tatweel and the annotation signs U+06D6 – U+06ED removed;
@@ -207,7 +214,9 @@ src/test/java/…              mirrors main; ArchitectureTest; ApplicationIntegr
 - **Every Quran answer carries `textSource`** (Tanzil's name and link — its licence requires them to be shown).
 - **Logs**: identifiers and timings, never request bodies, secrets or IP addresses.
 - **Tests**: given / when / then; class Javadoc + `@DisplayName`; unit tests need no database or network; integration
-  tests are tagged `integration` and use `TestcontainersConfiguration` (PostgreSQL 18).
+  tests are tagged `integration` and use `TestcontainersConfiguration` — **one** PostgreSQL 18 for the whole run
+  (since 2026-12-01; every Spring context shares it, so the imports run once: ~4 minutes instead of ~9); a sync test
+  writes only its own tables.
 - **Architecture rules** (`ArchitectureTest`, every build): `general` never depends on `business`; controllers never
   touch repositories or entities; nothing outside `service.impl` uses an implementation; REST controllers live in
   `controller` and end in `Controller`; entities live in `entity`; mappers are `final`.

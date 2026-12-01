@@ -3,6 +3,7 @@ package db.migration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import db.migration.support.ContentFiles;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -19,18 +20,18 @@ class ImportQuranTextTest {
     @Test
     @DisplayName("The three source files in the application have their recorded checksums")
     void sourceFilesAreUnchanged() throws Exception {
-        assertThat(V1_1_1__ImportQuranText.read(V1_1_1__ImportQuranText.TEXT_FILE,
-                V1_1_1__ImportQuranText.TEXT_SHA256)).isNotEmpty();
-        assertThat(V1_1_1__ImportQuranText.read(V1_1_1__ImportQuranText.META_FILE,
-                V1_1_1__ImportQuranText.META_SHA256)).isNotEmpty();
-        assertThat(V1_1_1__ImportQuranText.read(V1_1_1__ImportQuranText.CORRECTIONS_FILE,
-                V1_1_1__ImportQuranText.CORRECTIONS_SHA256)).isNotEmpty();
+        assertThat(ContentFiles.read(V1_0_1__ImportQuranText.TEXT_FILE,
+                V1_0_1__ImportQuranText.TEXT_SHA256)).isNotEmpty();
+        assertThat(ContentFiles.read(V1_0_1__ImportQuranText.META_FILE,
+                V1_0_1__ImportQuranText.META_SHA256)).isNotEmpty();
+        assertThat(ContentFiles.read(V1_0_1__ImportQuranText.CORRECTIONS_FILE,
+                V1_0_1__ImportQuranText.CORRECTIONS_SHA256)).isNotEmpty();
     }
 
     @Test
     @DisplayName("A file whose checksum differs stops the import")
     void refusesAChangedFile() {
-        assertThatThrownBy(() -> V1_1_1__ImportQuranText.read(V1_1_1__ImportQuranText.TEXT_FILE, "0".repeat(64)))
+        assertThatThrownBy(() -> ContentFiles.read(V1_0_1__ImportQuranText.TEXT_FILE, "0".repeat(64)))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("checksum");
     }
@@ -38,7 +39,7 @@ class ImportQuranTextTest {
     @Test
     @DisplayName("Text lines are kept exactly as written; comments and empty lines are skipped")
     void parsesTheTextVerbatim() {
-        Map<Integer, Map<Integer, String>> ayahs = V1_1_1__ImportQuranText.parseText(
+        Map<Integer, Map<Integer, String>> ayahs = V1_0_1__ImportQuranText.parseText(
                 "1|1|نص  الآية | كما هو\n# a comment\n\n1|2|ثانية\n");
         assertThat(ayahs.get(1)).containsEntry(1, "نص  الآية | كما هو").containsEntry(2, "ثانية");
     }
@@ -48,13 +49,13 @@ class ImportQuranTextTest {
     void appliesOnlyMatchingCorrections() {
         List<int[]> quarters = new ArrayList<>(List.of(new int[] {15, 1}, new int[] {15, 50}));
         String ok = "quarter,tanzil_surah,tanzil_ayah,mushaf_surah,mushaf_ayah,evidence\n2,15,50,15,49,evidence\n";
-        assertThat(V1_1_1__ImportQuranText.applyCorrections(quarters, ok).get(1)).containsExactly(15, 49);
+        assertThat(V1_0_1__ImportQuranText.applyCorrections(quarters, ok).get(1)).containsExactly(15, 49);
 
         String wrong = "2,15,51,15,49,evidence\n";
-        assertThatThrownBy(() -> V1_1_1__ImportQuranText.applyCorrections(quarters, wrong))
+        assertThatThrownBy(() -> V1_0_1__ImportQuranText.applyCorrections(quarters, wrong))
                 .isInstanceOf(IllegalStateException.class);
         String noEvidence = "2,15,50,15,49,\n";
-        assertThatThrownBy(() -> V1_1_1__ImportQuranText.applyCorrections(quarters, noEvidence))
+        assertThatThrownBy(() -> V1_0_1__ImportQuranText.applyCorrections(quarters, noEvidence))
                 .isInstanceOf(IllegalStateException.class);
     }
 
@@ -64,6 +65,6 @@ class ImportQuranTextTest {
         String fatiha = "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
         String tin = "بِّسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ";
         assertThat(tin).isNotEqualTo(fatiha);
-        assertThat(V1_1_1__ImportQuranText.letters(tin)).isEqualTo(V1_1_1__ImportQuranText.letters(fatiha));
+        assertThat(V1_0_1__ImportQuranText.letters(tin)).isEqualTo(V1_0_1__ImportQuranText.letters(fatiha));
     }
 }

@@ -190,3 +190,35 @@ tasks.register('quranBundle', JavaExec) {
 tasks.named('check') {
     dependsOn tasks.named('quranBundle')
 }
+
+// The reviewed catalogue files (reciters, radios) and their checksums: R__01_Reciters and R__02_Radios refuse a file
+// that differs from content/reviewed/catalogue.sha256, and run again when it changes. After a reviewed change to a
+// catalogue file: ./gradlew catalogueSums, then commit the files and the manifest together.
+tasks.register('catalogueSums') {
+    description = 'Writes content/reviewed/catalogue.sha256: the SHA-256 of every file the catalogue migrations read.'
+    group = 'content'
+    doLast {
+        def root = file('src/main/resources')
+        def sources = 'content/reviewed/catalogue-sources.csv'
+        def paths = [sources]
+        def header = true
+        new File(root, sources).getText('UTF-8').split('\n').each { line ->
+            if (!line.isBlank() && !line.startsWith('#')) {
+                if (header) {
+                    header = false
+                } else {
+                    paths << line.split(',', -1)[2]
+                }
+            }
+        }
+        def lines = paths.sort().collect { p ->
+            def digest = java.security.MessageDigest.getInstance('SHA-256').digest(new File(root, p).bytes)
+            "${java.util.HexFormat.of().formatHex(digest)}  ${p}"
+        }
+        new File(root, 'content/reviewed/catalogue.sha256').setText(
+                '# The SHA-256 of every file the catalogue migrations read (R__01_Reciters, R__02_Radios).\n'
+                        + '# Written by ./gradlew catalogueSums after a reviewed change; a change here runs them again.\n'
+                        + lines.join('\n') + '\n', 'UTF-8')
+        println "catalogue.sha256: ${lines.size()} files"
+    }
+}

@@ -1,41 +1,104 @@
-# The recitations chosen with the author on 2026-11-22 (documentation repository, docs/plan/backend-plan.md §13),
-# in the order shown. provider MP3QURAN: key = mp3quran moshaf id; EVERYAYAH: key = its folders, best first.
+# Every recitation of the catalogue, in the order shown (the author's choices: 2026-11-22 — docs/plan/backend-plan.md
+# §13 of the documentation repository; 2026-12-01 — the reciters he asked for and the ones he accepted). Read by the
+# repeatable migration R__01_Reciters: change a row, add one or remove one, then run ./gradlew catalogueSums.
+# id and reciter_id never change and are never reused — visitors keep them in their settings.
+# provider MP3QURAN: key = mp3quran moshaf id; EVERYAYAH: key = its folders, best first.
 # everyayah_failover: EveryAyah folders of the same recording, tried after the mp3quran file (see evidence).
-id,reciter_mp3quran_id,provider,key,riwayah_id,style,name_ar,name_en,everyayah_failover,evidence
-1,112,MP3QURAN,112,1,MURATTAL,,,Minshawy_Murattal_128kbps,requested (AGENTS.md 7.3); EveryAyah Minshawy_Murattal_128kbps is the same recording: 99% of 112 sampled ayahs within 5% of mp3quran's timings (2026-11-22)
-2,112,MP3QURAN,113,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
-3,112,MP3QURAN,114,1,MUALLIM,,,,requested (AGENTS.md 7.3)
-4,112,MP3QURAN,10924,1,,,,,the 1967 recording - 110 surahs - included by the author 2026-11-22
-5,118,MP3QURAN,118,1,MURATTAL,,,Husary_128kbps;Husary_64kbps,requested (AGENTS.md 7.3); EveryAyah Husary_128kbps and _64kbps are the same recording: 100% and 98% of 113 sampled ayahs within 5% (2026-11-22)
-6,118,MP3QURAN,119,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
-7,118,MP3QURAN,120,2,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
-8,118,MP3QURAN,269,13,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
-9,118,MP3QURAN,270,5,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
-10,51,MP3QURAN,53,1,MURATTAL,,,Abdul_Basit_Murattal_192kbps;Abdul_Basit_Murattal_64kbps,requested (AGENTS.md 7.3); EveryAyah Abdul_Basit_Murattal 192 and 64 kbps are the same recording: 100% of 112 sampled ayahs within 5% (2026-11-22)
-11,51,MP3QURAN,51,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
-12,51,MP3QURAN,52,2,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
-13,106,MP3QURAN,106,1,MURATTAL,,,Mohammad_al_Tablaway_128kbps;Mohammad_al_Tablaway_64kbps,requested (AGENTS.md 7.3); EveryAyah Mohammad_al_Tablaway 128 and 64 kbps are the same recording: 100% of 114 sampled ayahs within 5% (2026-11-22)
-14,106,MP3QURAN,10912,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
-15,102,MP3QURAN,102,1,MURATTAL,,,,requested (AGENTS.md 7.3)
-16,102,MP3QURAN,133,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
-17,102,MP3QURAN,103,1,MUALLIM,,,,requested - 38 surahs - included by the author 2026-11-22
-18,92,MP3QURAN,92,1,MURATTAL,,,,requested (AGENTS.md 7.3)
-19,54,MP3QURAN,54,1,MURATTAL,,,,requested (AGENTS.md 7.3)
-20,31,MP3QURAN,31,1,MURATTAL,,,Saood_ash-Shuraym_128kbps;Saood_ash-Shuraym_64kbps,requested (AGENTS.md 7.3); EveryAyah Saood_ash-Shuraym 128 and 64 kbps are the same recording: 95% and 94% of 108 sampled ayahs within 5% (2026-11-22)
-21,138,MP3QURAN,138,13,MURATTAL,,,,requested - al-Duri an Abi Amr - listening only (R5)
-22,81,MP3QURAN,81,1,MURATTAL,,,,requested (AGENTS.md 7.3)
-23,30,MP3QURAN,30,1,MURATTAL,,,,requested (AGENTS.md 7.3)
-24,74,MP3QURAN,74,1,MURATTAL,,,,requested (AGENTS.md 7.3)
-25,74,MP3QURAN,75,5,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
-26,74,MP3QURAN,305,15,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
-27,21203,MP3QURAN,10925,1,MUALLIM,,,,requested for F4 and F6 (AGENTS.md 7.3)
-28,112,EVERYAYAH,Minshawy_Mujawwad_192kbps;Minshawy_Mujawwad_64kbps,1,MUJAWWAD,حفص عن عاصم - المصحف المجود (ملف لكل آية),Minshawy Mujawwad (EveryAyah - one file per ayah),,EveryAyah folder - mp3quran's mujawwad has no timings to compare: kept apart
-29,118,EVERYAYAH,Husary_128kbps_Mujawwad;Husary_Mujawwad_64kbps,1,MUJAWWAD,حفص عن عاصم - المصحف المجود (ملف لكل آية),Husary Mujawwad (EveryAyah - one file per ayah),,EveryAyah folder - another recording than mp3quran's mujawwad (51% of 114 sampled ayahs within 5%)
-30,118,EVERYAYAH,Husary_Muallim_128kbps,1,MUALLIM,حفص عن عاصم - المصحف المعلم (ملف لكل آية),Husary (Muallim) (EveryAyah - one file per ayah),,EveryAyah folder - al-Husary's muallim mushaf (F4) exists on EveryAyah only
-31,51,EVERYAYAH,Abdul_Basit_Mujawwad_128kbps,1,MUJAWWAD,حفص عن عاصم - المصحف المجود (ملف لكل آية),Abdul Basit Mujawwad (EveryAyah - one file per ayah),,EveryAyah folder - 88.5% of 113 sampled ayahs within 5% of mp3quran's mujawwad: below the 90% rule so kept apart
-32,102,EVERYAYAH,MaherAlMuaiqly128kbps;Maher_AlMuaiqly_64kbps,1,,حفص عن عاصم (ملف لكل آية),Maher Al Muaiqly (EveryAyah - one file per ayah),,EveryAyah folder - style not stated by EveryAyah; not the recording of mp3quran's mujawwad (27%)
-33,92,EVERYAYAH,Yasser_Ad-Dussary_128kbps,1,,حفص عن عاصم (ملف لكل آية),Yasser Ad-Dussary (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; another recording than mp3quran's (56%)
-34,54,EVERYAYAH,Abdurrahmaan_As-Sudais_192kbps;Abdurrahmaan_As-Sudais_64kbps,1,,حفص عن عاصم (ملف لكل آية),Abdurrahmaan As-Sudais (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; another recording than mp3quran's (39 - 43%)
-35,81,EVERYAYAH,Fares_Abbad_64kbps,1,,حفص عن عاصم (ملف لكل آية),Fares Abbad (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; another recording than mp3quran's (27%)
-36,30,EVERYAYAH,Ghamadi_40kbps,1,,حفص عن عاصم (ملف لكل آية),Ghamadi (EveryAyah - one file per ayah),,EveryAyah folder named only Ghamadi - 75% of 108 sampled ayahs within 5% of Saad al-Ghamdi's mp3quran timings (controls 15 - 23%): the same reciter
-37,21203,EVERYAYAH,Ayman_Sowaid_64kbps,1,,حفص عن عاصم (ملف لكل آية),Ayman Sowaid (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; mp3quran's muallim has no timings to compare: kept apart
+# Rows 1 – 37: 2026-11-22; 38: Ali al-Hudhaifi on EveryAyah (2026-11-22); 39 – 51, 52 – 54: the reciters the author
+# asked for (2026-12-01); 55 – 95: the reciters recommended and accepted (2026-12-01).
+id,reciter_id,reciter_mp3quran_id,provider,key,riwayah_id,style,name_ar,name_en,everyayah_failover,evidence
+1,1,112,MP3QURAN,112,1,MURATTAL,,,Minshawy_Murattal_128kbps,requested (AGENTS.md 7.3); EveryAyah Minshawy_Murattal_128kbps is the same recording: 99% of 112 sampled ayahs within 5% of mp3quran's timings (2026-11-22)
+2,1,112,MP3QURAN,113,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
+3,1,112,MP3QURAN,114,1,MUALLIM,,,,requested (AGENTS.md 7.3)
+4,1,112,MP3QURAN,10924,1,,,,,the 1967 recording - 110 surahs - included by the author 2026-11-22
+5,2,118,MP3QURAN,118,1,MURATTAL,,,Husary_128kbps;Husary_64kbps,requested (AGENTS.md 7.3); EveryAyah Husary_128kbps and _64kbps are the same recording: 100% and 98% of 113 sampled ayahs within 5% (2026-11-22)
+6,2,118,MP3QURAN,119,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
+7,2,118,MP3QURAN,120,2,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
+8,2,118,MP3QURAN,269,13,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
+9,2,118,MP3QURAN,270,5,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
+10,3,51,MP3QURAN,53,1,MURATTAL,,,Abdul_Basit_Murattal_192kbps;Abdul_Basit_Murattal_64kbps,requested (AGENTS.md 7.3); EveryAyah Abdul_Basit_Murattal 192 and 64 kbps are the same recording: 100% of 112 sampled ayahs within 5% (2026-11-22)
+11,3,51,MP3QURAN,51,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
+12,3,51,MP3QURAN,52,2,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
+13,4,106,MP3QURAN,106,1,MURATTAL,,,Mohammad_al_Tablaway_128kbps;Mohammad_al_Tablaway_64kbps,requested (AGENTS.md 7.3); EveryAyah Mohammad_al_Tablaway 128 and 64 kbps are the same recording: 100% of 114 sampled ayahs within 5% (2026-11-22)
+14,4,106,MP3QURAN,10912,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
+15,5,102,MP3QURAN,102,1,MURATTAL,,,,requested (AGENTS.md 7.3)
+16,5,102,MP3QURAN,133,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
+17,5,102,MP3QURAN,103,1,MUALLIM,,,,requested - 38 surahs - included by the author 2026-11-22
+18,6,92,MP3QURAN,92,1,MURATTAL,,,,requested (AGENTS.md 7.3)
+19,7,54,MP3QURAN,54,1,MURATTAL,,,,requested (AGENTS.md 7.3)
+20,8,31,MP3QURAN,31,1,MURATTAL,,,Saood_ash-Shuraym_128kbps;Saood_ash-Shuraym_64kbps,requested (AGENTS.md 7.3); EveryAyah Saood_ash-Shuraym 128 and 64 kbps are the same recording: 95% and 94% of 108 sampled ayahs within 5% (2026-11-22)
+21,9,138,MP3QURAN,138,13,MURATTAL,,,,requested - al-Duri an Abi Amr - listening only (R5)
+22,10,81,MP3QURAN,81,1,MURATTAL,,,,requested (AGENTS.md 7.3)
+23,11,30,MP3QURAN,30,1,MURATTAL,,,,requested (AGENTS.md 7.3)
+24,12,74,MP3QURAN,74,1,MURATTAL,,,,requested (AGENTS.md 7.3)
+25,12,74,MP3QURAN,75,5,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
+26,12,74,MP3QURAN,305,15,MURATTAL,,,,another riwayah of a requested reciter - listening only (the author 2026-11-22)
+27,13,21203,MP3QURAN,10925,1,MUALLIM,,,,requested for F4 and F6 (AGENTS.md 7.3)
+28,1,112,EVERYAYAH,Minshawy_Mujawwad_192kbps;Minshawy_Mujawwad_64kbps,1,MUJAWWAD,حفص عن عاصم - المصحف المجود (ملف لكل آية),Minshawy Mujawwad (EveryAyah - one file per ayah),,EveryAyah folder - mp3quran's mujawwad has no timings to compare: kept apart
+29,2,118,EVERYAYAH,Husary_128kbps_Mujawwad;Husary_Mujawwad_64kbps,1,MUJAWWAD,حفص عن عاصم - المصحف المجود (ملف لكل آية),Husary Mujawwad (EveryAyah - one file per ayah),,EveryAyah folder - another recording than mp3quran's mujawwad (51% of 114 sampled ayahs within 5%)
+30,2,118,EVERYAYAH,Husary_Muallim_128kbps,1,MUALLIM,حفص عن عاصم - المصحف المعلم (ملف لكل آية),Husary (Muallim) (EveryAyah - one file per ayah),,EveryAyah folder - al-Husary's muallim mushaf (F4) exists on EveryAyah only
+31,3,51,EVERYAYAH,Abdul_Basit_Mujawwad_128kbps,1,MUJAWWAD,حفص عن عاصم - المصحف المجود (ملف لكل آية),Abdul Basit Mujawwad (EveryAyah - one file per ayah),,EveryAyah folder - 88.5% of 113 sampled ayahs within 5% of mp3quran's mujawwad: below the 90% rule so kept apart
+32,5,102,EVERYAYAH,MaherAlMuaiqly128kbps;Maher_AlMuaiqly_64kbps,1,,حفص عن عاصم (ملف لكل آية),Maher Al Muaiqly (EveryAyah - one file per ayah),,EveryAyah folder - style not stated by EveryAyah; not the recording of mp3quran's mujawwad (27%)
+33,6,92,EVERYAYAH,Yasser_Ad-Dussary_128kbps,1,,حفص عن عاصم (ملف لكل آية),Yasser Ad-Dussary (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; another recording than mp3quran's (56%)
+34,7,54,EVERYAYAH,Abdurrahmaan_As-Sudais_192kbps;Abdurrahmaan_As-Sudais_64kbps,1,,حفص عن عاصم (ملف لكل آية),Abdurrahmaan As-Sudais (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; another recording than mp3quran's (39 - 43%)
+35,10,81,EVERYAYAH,Fares_Abbad_64kbps,1,,حفص عن عاصم (ملف لكل آية),Fares Abbad (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; another recording than mp3quran's (27%)
+36,11,30,EVERYAYAH,Ghamadi_40kbps,1,,حفص عن عاصم (ملف لكل آية),Ghamadi (EveryAyah - one file per ayah),,EveryAyah folder named only Ghamadi - 75% of 108 sampled ayahs within 5% of Saad al-Ghamdi's mp3quran timings (controls 15 - 23%): the same reciter
+37,13,21203,EVERYAYAH,Ayman_Sowaid_64kbps,1,,حفص عن عاصم (ملف لكل آية),Ayman Sowaid (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; mp3quran's muallim has no timings to compare: kept apart
+38,12,74,EVERYAYAH,Hudhaify_128kbps;Hudhaify_64kbps;Hudhaify_32kbps,1,,حفص عن عاصم (ملف لكل آية),Hudhaify (EveryAyah - one file per ayah),,EveryAyah folder named only Hudhaify - identified as Sheikh Ali al-Hudhaifi by the author (2026-11-22); not measurable against mp3quran (its timings fail the ayah count): kept apart
+39,14,111,MP3QURAN,111,1,MURATTAL,,,,requested by the author 2026-12-01
+40,15,254,MP3QURAN,254,1,MURATTAL,,,,requested by the author 2026-12-01
+41,16,121,MP3QURAN,121,1,MURATTAL,,,,requested by the author 2026-12-01
+42,16,121,MP3QURAN,122,1,MUJAWWAD,,,,requested by the author 2026-12-01
+43,17,277,MP3QURAN,277,1,MURATTAL,,,,requested by the author 2026-12-01
+44,18,61,MP3QURAN,61,1,MURATTAL,,,,requested by the author 2026-12-01 (عبد الله الخياط)
+45,19,12,MP3QURAN,12,1,MURATTAL,,,,requested by the author 2026-12-01
+46,20,5,MP3QURAN,5,1,MURATTAL,,,ahmed_ibn_ali_al_ajamy_128kbps;Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com,requested by the author 2026-12-01; EveryAyah ahmed_ibn_ali_al_ajamy_128kbps and Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com are the same recording: 94% and 91% of 114 sampled ayahs within 5% (2026-12-01)
+47,21,217,MP3QURAN,217,1,MURATTAL,,,,requested by the author 2026-12-01
+48,22,241,MP3QURAN,241,1,MURATTAL,,,,requested by the author 2026-12-01 - 31 surahs only: no complete recording of Sheikh Muhammad Rifaat exists (AGENTS.md 7.3); each surah listed
+49,14,111,EVERYAYAH,Muhammad_Jibreel_128kbps;Muhammad_Jibreel_64kbps,1,,حفص عن عاصم (ملف لكل آية),Muhammad Jibreel (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; mp3quran's murattal has no timings to compare: kept apart
+50,20,5,EVERYAYAH,Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net,1,,حفص عن عاصم - KetabAllah.Net (ملف لكل آية),Ahmed ibn Ali al-Ajamy - KetabAllah.Net (EveryAyah - one file per ayah),,EveryAyah folder - another recording than mp3quran's (59% of 114 sampled ayahs within 5%): kept apart
+51,16,121,EVERYAYAH,mahmoud_ali_al_banna_32kbps,1,,حفص عن عاصم (ملف لكل آية),Mahmoud Ali Al-Banna (EveryAyah - one file per ayah),,EveryAyah folder - style not stated; not the recording of mp3quran's mujawwad (0%); mp3quran's murattal has no timings to compare: kept apart
+52,23,203,MP3QURAN,203,1,MURATTAL,,,,requested by the author 2026-12-01 (أحمد محمد عامر)
+53,24,125,MP3QURAN,125,1,MURATTAL,,,,requested by the author 2026-12-01
+54,24,125,MP3QURAN,288,1,MUJAWWAD,,,,requested by the author 2026-12-01
+55,25,123,MP3QURAN,123,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+56,25,123,MP3QURAN,124,12,MURATTAL,,,,recommended 2026-12-01 - accepted by the author; al-Duri an al-Kisai: listening only - 6 surahs
+57,26,4,MP3QURAN,4,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+58,27,86,MP3QURAN,86,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+59,28,89,MP3QURAN,89,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+60,29,20,MP3QURAN,20,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+61,30,109,MP3QURAN,109,1,MURATTAL,,,Muhammad_Ayyoub_128kbps;Muhammad_Ayyoub_64kbps,recommended 2026-12-01 - accepted by the author; EveryAyah Muhammad_Ayyoub_128kbps is the same recording (92% of 114 sampled ayahs within 5%) and Muhammad_Ayyoub_64kbps the same as it (100%; 89% against mp3quran)
+62,30,109,MP3QURAN,320,1,,,,,recommended 2026-12-01 - accepted by the author; mp3quran names its style «تلاوة مميزة»
+63,31,76,MP3QURAN,76,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+64,32,43,MP3QURAN,43,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+65,33,62,MP3QURAN,62,1,MURATTAL,,,Abdullaah_3awwaad_Al-Juhaynee_128kbps,recommended 2026-12-01 - accepted by the author; EveryAyah Abdullaah_3awwaad_Al-Juhaynee_128kbps is the same recording (99% of 113 sampled ayahs within 5%)
+66,34,67,MP3QURAN,67,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+67,35,49,MP3QURAN,49,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+68,36,107,MP3QURAN,107,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+69,37,160,MP3QURAN,160,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+70,38,60,MP3QURAN,60,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+71,39,46,MP3QURAN,46,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+72,40,108,MP3QURAN,108,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+73,41,152,MP3QURAN,152,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+74,42,245,MP3QURAN,245,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+75,43,178,MP3QURAN,232,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+76,43,178,MP3QURAN,178,2,MURATTAL,,,,recommended 2026-12-01 - accepted by the author; Warsh an Nafi: listening only
+77,44,9,MP3QURAN,9,1,MURATTAL,,,Ahmed_Neana_128kbps,recommended 2026-12-01 - accepted by the author; EveryAyah Ahmed_Neana_128kbps is the same recording (99% of 114 sampled ayahs within 5%)
+78,45,287,MP3QURAN,302,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+79,46,64,MP3QURAN,258,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author
+80,46,64,MP3QURAN,65,7,MURATTAL,,,,recommended 2026-12-01 - accepted by the author; al-Susi an Abi Amr: listening only
+81,46,64,MP3QURAN,64,3,MURATTAL,,,,recommended 2026-12-01 - accepted by the author; Khalaf an Hamzah: listening only
+82,47,80,MP3QURAN,80,2,MURATTAL,,,,recommended 2026-12-01 - accepted by the author; Warsh an Nafi: listening only
+83,48,253,MP3QURAN,253,1,MURATTAL,,,,recommended 2026-12-01 - accepted by the author - 109 surahs: each surah listed
+84,25,123,EVERYAYAH,Alafasy_128kbps;Alafasy_64kbps,1,,حفص عن عاصم (ملف لكل آية),Mishary Alafasi (EveryAyah - one file per ayah),,EveryAyah folders - the same recording as each other (100%) but not mp3quran's (75%): kept apart
+85,26,4,EVERYAYAH,Abu_Bakr_Ash-Shaatree_128kbps;Abu_Bakr_Ash-Shaatree_64kbps,1,,حفص عن عاصم (ملف لكل آية),Abu Bakr Al Shatri (EveryAyah - one file per ayah),,EveryAyah folders - the same recording as each other (96%); 88% and 89% against mp3quran - under the 90% rule: kept apart
+86,28,89,EVERYAYAH,Hani_Rifai_192kbps;Hani_Rifai_64kbps,1,,حفص عن عاصم (ملف لكل آية),Hani Arrifai (EveryAyah - one file per ayah),,EveryAyah folders - the same recording as each other (98%); 88% and 89% against mp3quran - under the 90% rule: kept apart
+87,30,109,EVERYAYAH,Muhammad_Ayyoub_32kbps,1,,حفص عن عاصم - تسجيل آخر (ملف لكل آية),Mohammed Ayyub - another recording (EveryAyah - one file per ayah),,EveryAyah folder - another recording than mp3quran's (7%) and than the other two folders (8%): kept apart
+88,31,76,EVERYAYAH,Ali_Jaber_64kbps,1,,حفص عن عاصم (ملف لكل آية),Ali Jaber (EveryAyah - one file per ayah),,EveryAyah folder - 89% against mp3quran - under the 90% rule: kept apart
+89,32,43,EVERYAYAH,Salah_Al_Budair_128kbps,1,,حفص عن عاصم (ملف لكل آية),Salah Albudair (EveryAyah - one file per ayah),,EveryAyah folder - another recording than mp3quran's (20%): kept apart
+90,34,67,EVERYAYAH,Muhsin_Al_Qasim_192kbps,1,,حفص عن عاصم (ملف لكل آية),Abdulmohsen Al-Qasim (EveryAyah - one file per ayah),,EveryAyah folder - 79% against mp3quran - under the 90% rule: kept apart
+91,38,60,EVERYAYAH,Abdullah_Basfar_192kbps;Abdullah_Basfar_64kbps,1,,حفص عن عاصم (ملف لكل آية),Abdullah Basfer (EveryAyah - one file per ayah),,EveryAyah folders - the same recording as each other (98%) but not mp3quran's (4% and 6%): kept apart
+92,38,60,EVERYAYAH,Abdullah_Basfar_32kbps,1,,حفص عن عاصم - تسجيل آخر (ملف لكل آية),Abdullah Basfer - another recording (EveryAyah - one file per ayah),,EveryAyah folder - another recording than mp3quran's (10%) and than the other two folders (32%): kept apart
+93,39,46,EVERYAYAH,Salaah_AbdulRahman_Bukhatir_128kbps,1,,حفص عن عاصم (ملف لكل آية),Slaah Bukhatir (EveryAyah - one file per ayah),,EveryAyah folder - 74% against mp3quran - under the 90% rule: kept apart
+94,27,86,EVERYAYAH,Nasser_Alqatami_128kbps,1,,حفص عن عاصم (ملف لكل آية),Nasser Alqatami (EveryAyah - one file per ayah),,EveryAyah folder - another recording than mp3quran's (26%): kept apart
+95,41,152,EVERYAYAH,Yaser_Salamah_128kbps,1,,حفص عن عاصم (ملف لكل آية),Yasser Salamah (EveryAyah - one file per ayah),,EveryAyah folder - mp3quran's murattal has no timings to compare: kept apart
