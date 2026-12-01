@@ -306,6 +306,11 @@ Recitations 39 – 51 and reciters 14 – 22, from `content/reviewed/recitations
 same checks as 1.3.1 (every audio file present, every timing file against the Tanzil count, EveryAyah fallbacks only
 when measured the same recording); a new reciter takes the next id with mp3quran's names.
 
+### Recitations added on 2026-12-01, second time (1.11.2, rows only)
+
+Recitations 52 – 54 and reciters 23 – 24 (Ahmed Amer; Mustafa Ismail's murattal and mujawwad), from
+`content/reviewed/recitations-2026-12-01b.csv`, by the same code as 1.11.1.
+
 ## Nearby mosques — `osm_mosque_cell`, `osm_mosque` (module `mosque`, F46, since 1.9.0)
 
 Approved by the author on 2026-11-29 (the columns proposed in `tajweed-docs/docs/data-sources/candidates-2026-11-27.md`

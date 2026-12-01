@@ -108,6 +108,17 @@ surah, its size and bitrate against mp3quran's timing, within 5%): al-Ajamy `ahm
 `mahmoud_ali_al_banna_32kbps` 0% against the mujawwad → their own recitations; Jibreel (mp3quran without timings) →
 its own. Left out: EveryAyah `warsh/warsh_Abdul_Basit_128kbps` — numbered by Warsh's ayah count, not Hafs's.
 
+### Reciters added on 2026-12-01, second time (migration 1.11.2)
+
+| File | SHA-256 | What |
+| --- | --- | --- |
+| `content/reviewed/recitations-2026-12-01b.csv` | `682ffb590af9cad0b6682b39da4bc55394060c04a4bddd2469979d59c151de88` | Ahmed Amer (203), Mustafa Ismail (125, 288) — the author's answer «أحمد محمد عامر» |
+| `content/reviewed/audio-check-2026-12-01b.csv` | `7e50b295d5b2d33b9a42f9b724a7c67f5190dc5228411917b1ebc311c3982ee9` | HEAD of the 342 surah files (all `200 audio/mpeg`) and of EveryAyah `Mustafa_Ismail_48kbps` (87 of 228 missing) |
+| `content/mp3quran/timings/<203, 288>/<surah>.json`, `timings/SHA256SUMS-2026-12-01b` | `26d0ecaa2dd54c02c0f7f33d3753535bdfc5e3aa497b5e0d60b54cf7bd0bdc51` (manifest) | 228 files, 3,062,507 bytes — all 114 surahs of both pass |
+
+mp3quran's lists were again byte for byte those of 2026-11-22. EveryAyah `Mustafa_Ismail_48kbps` left out: 44 surahs
+without their first or last ayah file, and another recording than the mujawwad (1 of 71 sampled ayahs within 5%).
+
 ## How a new source file is added
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).

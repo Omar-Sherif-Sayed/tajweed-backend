@@ -43,18 +43,18 @@ class ReciterIntegrationTest {
     private MockMvc mockMvc;
 
     @Test
-    @DisplayName("22 reciters; every non-Hafs recitation is listening only; the incomplete ones list their surahs")
+    @DisplayName("24 reciters; every non-Hafs recitation is listening only; the incomplete ones list their surahs")
     void importsTheCatalogue() {
-        assertThat(count("select count(*) from reciter")).isEqualTo(22);
+        assertThat(count("select count(*) from reciter")).isEqualTo(24);
         assertThat(count("select count(*) from recitation r join riwayah w on w.pk_id = r.riwayah_id "
                 + "where not w.matches_displayed_text")).isEqualTo(7);
         assertThat(count("select surah_count from recitation where mp3quran_moshaf_id = 103")).isEqualTo(38);
         assertThat(count("select surah_count from recitation where mp3quran_moshaf_id = 10924")).isEqualTo(110);
         assertThat(count("select count(*) from recitation_surah s join recitation r on r.pk_id = s.recitation_id "
                 + "where r.mp3quran_moshaf_id = 112")).isEqualTo(114);
-        assertThat(count("select count(*) from recitation where provider = 'MP3QURAN'")).isEqualTo(37);
-        assertThat(count("select count(*) from content_source")).isEqualTo(24);
-        assertThat(count("select count(*) from recitation")).isEqualTo(51);
+        assertThat(count("select count(*) from recitation where provider = 'MP3QURAN'")).isEqualTo(40);
+        assertThat(count("select count(*) from content_source")).isEqualTo(27);
+        assertThat(count("select count(*) from recitation")).isEqualTo(54);
     }
 
     @Test
@@ -89,6 +89,19 @@ class ReciterIntegrationTest {
     }
 
     @Test
+    @DisplayName("2026-12-01, second message: Ahmed Amer and both moshafs of Mustafa Ismail, the timed ones timed")
+    void addsAhmedAmerAndMustafaIsmail() {
+        assertThat(count("select count(*) from reciter where mp3quran_id in (203, 125)")).isEqualTo(2);
+        assertThat(count("select count(*) from recitation where mp3quran_moshaf_id in (203, 125, 288) "
+                + "and surah_count = 114")).isEqualTo(3);
+        assertThat(count("select count(*) from ayah_timing t join recitation r on r.pk_id = t.recitation_id "
+                + "where r.mp3quran_moshaf_id in (203, 288) and t.ayah_number > 0")).isEqualTo(2 * 6236);
+        assertThat(count("select count(*) from recitation where mp3quran_moshaf_id = 125 and has_timings")).isZero();
+        assertThat(jdbcTemplate.queryForObject("select style from recitation where mp3quran_moshaf_id = 288", String.class))
+                .isEqualTo("MUJAWWAD");
+    }
+
+    @Test
     @DisplayName("Every stored timing of al-Minshawi's murattal, Al-Baqarah, equals mp3quran's file")
     void storesTimingsVerbatim() throws IOException {
         List<String> expected = new ArrayList<>();
@@ -117,7 +130,7 @@ class ReciterIntegrationTest {
                 .andExpect(jsonPath("$.data.recitations[?(@.riwayah.id == 2)].listeningOnly").value(true));
         mockMvc.perform(get("/v1/reciters"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.length()").value(22));
+                .andExpect(jsonPath("$.data.length()").value(24));
     }
 
     @Test

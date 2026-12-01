@@ -1,0 +1,11 @@
+# Reciters added on the author's second message of 2026-12-01 (documentation repository, AGENTS.md §7.3), with the
+# same columns as recitations.csv and the same rules as recitations-2026-12-01.csv. «أحمد محمد عامر» is mp3quran's
+# «أحمد عامر» (203 - the author's answer). Mustafa Ismail: both mp3quran moshafs; EveryAyah Mustafa_Ismail_48kbps left out
+# (44 surahs without their first or last ayah file; another recording than the mujawwad - 1 of 71 sampled ayahs within
+# 5%). Searched again and not found complete with a known owner or permission: Abu al-Aynayn Shuaishaa, Kamil Yusuf
+# al-Bahtimi, Hamdi al-Zamil, Abd al-Azim Zahir, Abd al-Fattah al-Shaashai - only scattered surahs and selections
+# uploaded by third parties (letter 14 asks the Egyptian Radio).
+id,reciter_mp3quran_id,provider,key,riwayah_id,style,name_ar,name_en,everyayah_failover,evidence
+52,203,MP3QURAN,203,1,MURATTAL,,,,requested by the author 2026-12-01 (أحمد محمد عامر)
+53,125,MP3QURAN,125,1,MURATTAL,,,,requested by the author 2026-12-01
+54,125,MP3QURAN,288,1,MUJAWWAD,,,,requested by the author 2026-12-01

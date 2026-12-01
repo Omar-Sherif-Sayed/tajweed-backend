@@ -45,15 +45,63 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
     /** Its SHA-256. */
     static final String TIMINGS_MANIFEST_SHA256 = "b5fc9cd7a26e3ff24df0a1d2f7ee887384ad5d8d3acd65c011f108410e0076d9";
 
-    /** When the files were obtained. */
-    private static final LocalDate OBTAINED = LocalDate.of(2026, 12, 1);
-
     /** Reads the catalogues. */
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
-    /** Creates the migration. */
+    /** The selection file read by this migration. */
+    private final String added;
+
+    /** Its SHA-256. */
+    private final String addedSha256;
+
+    /** The audio check of the selection. */
+    private final String audioCheck;
+
+    /** Its SHA-256. */
+    private final String audioCheckSha256;
+
+    /** The manifest of the timing files of the selection. */
+    private final String timingsManifest;
+
+    /** Its SHA-256. */
+    private final String timingsManifestSha256;
+
+    /** The end of the {@code content_source} codes, e.g. {@code 2026_12_01}. */
+    private final String code;
+
+    /** The date said in the {@code content_source} names, e.g. {@code 2026-12-01}. */
+    private final String label;
+
+    /** The timed moshafs, as said in the {@code content_source} name of the timings. */
+    private final String moshafs;
+
+    /** When the files were obtained. */
+    private final LocalDate obtained;
+
+    /** Creates the migration of 2026-12-01. */
     public V1_11_1__AddReciters() {
-        // no state
+        this(new String[] {ADDED, ADDED_SHA256, AUDIO_CHECK, AUDIO_CHECK_SHA256, TIMINGS_MANIFEST,
+            TIMINGS_MANIFEST_SHA256, "2026_12_01", "2026-12-01", "5, 12, 61, 122, 217"}, LocalDate.of(2026, 12, 1));
+    }
+
+    /**
+     * Creates a later addition of reciters that reads its own files with the same checks.
+     *
+     * @param files    the selection, its SHA-256, the audio check, its SHA-256, the timings manifest, its SHA-256, the
+     *                 end of the source codes, the date said in the source names, and the timed moshafs said there
+     * @param obtained when the files were obtained
+     */
+    protected V1_11_1__AddReciters(String[] files, LocalDate obtained) {
+        this.added = files[0];
+        this.addedSha256 = files[1];
+        this.audioCheck = files[2];
+        this.audioCheckSha256 = files[3];
+        this.timingsManifest = files[4];
+        this.timingsManifestSha256 = files[5];
+        this.code = files[6];
+        this.label = files[7];
+        this.moshafs = files[8];
+        this.obtained = obtained;
     }
 
     /**
@@ -74,11 +122,11 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
                 V1_3_1__ImportRecitations.TIMING_READS_SHA256));
         JsonNode everyAyah = JSON.readTree(V1_1_1__ImportQuranText.read(V1_3_1__ImportRecitations.EVERYAYAH,
                 V1_3_1__ImportRecitations.EVERYAYAH_SHA256));
-        List<String[]> rows = V1_3_1__ImportRecitations.csv(V1_3_1__ImportRecitations.text(ADDED, ADDED_SHA256), 10);
+        List<String[]> rows = V1_3_1__ImportRecitations.csv(V1_3_1__ImportRecitations.text(added, addedSha256), 10);
         Map<String, Boolean> audio = V1_3_1__ImportRecitations.audioCheck(
-                V1_3_1__ImportRecitations.text(AUDIO_CHECK, AUDIO_CHECK_SHA256));
+                V1_3_1__ImportRecitations.text(audioCheck, audioCheckSha256));
         Map<String, String> manifest = V1_3_1__ImportRecitations.manifest(
-                V1_3_1__ImportRecitations.text(TIMINGS_MANIFEST, TIMINGS_MANIFEST_SHA256));
+                V1_3_1__ImportRecitations.text(timingsManifest, timingsManifestSha256));
 
         Map<Integer, JsonNode> reciterAr = V1_3_1__ImportRecitations.byId(recitersAr.get("reciters"));
         Map<Integer, JsonNode> reciterEn = V1_3_1__ImportRecitations.byId(recitersEn.get("reciters"));
@@ -129,16 +177,16 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
      * @param connection the migration's connection
      * @throws SQLException if a row is refused
      */
-    private static void insertSources(Connection connection) throws SQLException {
+    private void insertSources(Connection connection) throws SQLException {
         String sql = "insert into content_source (code, name, resource_path, sha256, licence, source_url, obtained_on) "
                 + "values (?, ?, ?, ?, ?, ?, ?)";
         String[][] rows = {
-            {"RECITATIONS_2026_12_01", "Reciters added on 2026-12-01 (tajweed-backend)", ADDED, ADDED_SHA256,
+            {"RECITATIONS_" + code, "Reciters added on " + label + " (tajweed-backend)", added, addedSha256,
                 "MIT (this project)", "https://github.com/Omar-Sherif-Sayed/tajweed-backend"},
-            {"AUDIO_CHECK_2026_12_01", "Audio check of the reciters added on 2026-12-01", AUDIO_CHECK,
-                AUDIO_CHECK_SHA256, "MIT (this project)", "https://github.com/Omar-Sherif-Sayed/tajweed-backend"},
-            {"MP3QURAN_TIMINGS_2026_12_01", "mp3quran.net ayah timings of moshafs 5, 12, 61, 122, 217", TIMINGS_MANIFEST,
-                TIMINGS_MANIFEST_SHA256, "mp3quran.net: any material may be used (mp3quran.net/ar/privacy)",
+            {"AUDIO_CHECK_" + code, "Audio check of the reciters added on " + label, audioCheck,
+                audioCheckSha256, "MIT (this project)", "https://github.com/Omar-Sherif-Sayed/tajweed-backend"},
+            {"MP3QURAN_TIMINGS_" + code, "mp3quran.net ayah timings of moshafs " + moshafs, timingsManifest,
+                timingsManifestSha256, "mp3quran.net: any material may be used (mp3quran.net/ar/privacy)",
                 "https://www.mp3quran.net/api/v3/ayat_timing"},
         };
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
@@ -146,7 +194,7 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
                 for (int i = 0; i < 6; i++) {
                     ps.setString(i + 1, r[i]);
                 }
-                ps.setDate(7, Date.valueOf(OBTAINED));
+                ps.setDate(7, Date.valueOf(obtained));
                 ps.addBatch();
             }
             ps.executeBatch();
