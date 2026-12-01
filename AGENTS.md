@@ -30,7 +30,8 @@
 > (`content/reviewed/recitations-2026-12-01.csv`, its audio check and 570 timing files) with the first import's
 > checks — 22 reciters, 51 recitations. 112 tests green. Then 1.11.2 (the same class, its own files —
 > `V1_11_1__AddReciters` takes them in a protected constructor): Ahmed Amer and Mustafa Ismail — 24 reciters,
-> 54 recitations. 113 tests green.
+> 54 recitations. 113 tests green. Then 1.11.3 — the 24 reciters the author accepted (other riwayat listening
+> only, a missing riwayah added, four timing exclusions): 48 reciters, 95 recitations. 114 tests green.
 
 ## Read first
 

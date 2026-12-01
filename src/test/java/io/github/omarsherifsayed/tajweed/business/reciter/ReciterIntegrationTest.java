@@ -43,18 +43,18 @@ class ReciterIntegrationTest {
     private MockMvc mockMvc;
 
     @Test
-    @DisplayName("24 reciters; every non-Hafs recitation is listening only; the incomplete ones list their surahs")
+    @DisplayName("48 reciters; every non-Hafs recitation is listening only; the incomplete ones list their surahs")
     void importsTheCatalogue() {
-        assertThat(count("select count(*) from reciter")).isEqualTo(24);
+        assertThat(count("select count(*) from reciter")).isEqualTo(48);
         assertThat(count("select count(*) from recitation r join riwayah w on w.pk_id = r.riwayah_id "
-                + "where not w.matches_displayed_text")).isEqualTo(7);
+                + "where not w.matches_displayed_text")).isEqualTo(12);
         assertThat(count("select surah_count from recitation where mp3quran_moshaf_id = 103")).isEqualTo(38);
         assertThat(count("select surah_count from recitation where mp3quran_moshaf_id = 10924")).isEqualTo(110);
         assertThat(count("select count(*) from recitation_surah s join recitation r on r.pk_id = s.recitation_id "
                 + "where r.mp3quran_moshaf_id = 112")).isEqualTo(114);
-        assertThat(count("select count(*) from recitation where provider = 'MP3QURAN'")).isEqualTo(40);
-        assertThat(count("select count(*) from content_source")).isEqualTo(27);
-        assertThat(count("select count(*) from recitation")).isEqualTo(54);
+        assertThat(count("select count(*) from recitation where provider = 'MP3QURAN'")).isEqualTo(69);
+        assertThat(count("select count(*) from content_source")).isEqualTo(31);
+        assertThat(count("select count(*) from recitation")).isEqualTo(95);
     }
 
     @Test
@@ -102,6 +102,27 @@ class ReciterIntegrationTest {
     }
 
     @Test
+    @DisplayName("2026-12-01, the recommended reciters: other riwayat listening only, fallbacks, four surahs excluded")
+    void addsTheRecommendedReciters() {
+        assertThat(count("select count(*) from reciter where mp3quran_id in (123, 4, 86, 89, 20, 109, 76, 43, 62, 67, "
+                + "49, 107, 160, 60, 46, 108, 152, 245, 178, 9, 287, 64, 80, 253)")).isEqualTo(24);
+        assertThat(count("select count(*) from recitation where mp3quran_moshaf_id in (124, 178, 65, 64, 80) "
+                + "and riwayah_id <> 1 and not has_timings")).isEqualTo(5);
+        assertThat(count("select surah_count from recitation where mp3quran_moshaf_id = 253")).isEqualTo(109);
+        int ayyub = count("select pk_id from recitation where mp3quran_moshaf_id = 109");
+        assertThat(jdbcTemplate.queryForList("select url_template from audio_source where recitation_id = ? "
+                + "order by priority", String.class, ayyub)).containsExactly(
+                "https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/{surah}.mp3",
+                "https://everyayah.com/data/Muhammad_Ayyoub_128kbps/{surah}{ayah}.mp3",
+                "https://everyayah.com/data/Muhammad_Ayyoub_64kbps/{surah}{ayah}.mp3");
+        assertThat(count("select count(*) from ayah_timing t join recitation r on r.pk_id = t.recitation_id "
+                + "where r.mp3quran_moshaf_id in (123, 4, 86, 89, 20, 109, 76, 43, 62, 67, 49, 60, 46, 245, 232, 9, 258) "
+                + "and t.ayah_number > 0")).isEqualTo(17 * 6236 - 176 - 176 - 93 - 286);
+        assertThat(count("select count(*) from recitation where provider = 'EVERYAYAH' and pk_id between 84 and 95"))
+                .isEqualTo(12);
+    }
+
+    @Test
     @DisplayName("Every stored timing of al-Minshawi's murattal, Al-Baqarah, equals mp3quran's file")
     void storesTimingsVerbatim() throws IOException {
         List<String> expected = new ArrayList<>();
@@ -130,7 +151,7 @@ class ReciterIntegrationTest {
                 .andExpect(jsonPath("$.data.recitations[?(@.riwayah.id == 2)].listeningOnly").value(true));
         mockMvc.perform(get("/v1/reciters"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.length()").value(24));
+                .andExpect(jsonPath("$.data.length()").value(48));
     }
 
     @Test

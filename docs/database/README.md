@@ -311,6 +311,12 @@ when measured the same recording); a new reciter takes the next id with mp3quran
 Recitations 52 – 54 and reciters 23 – 24 (Ahmed Amer; Mustafa Ismail's murattal and mujawwad), from
 `content/reviewed/recitations-2026-12-01b.csv`, by the same code as 1.11.1.
 
+### The recommended reciters, 2026-12-01 (1.11.3, rows only)
+
+Recitations 55 – 95 and reciters 25 – 48, from `content/reviewed/recitations-2026-12-01c.csv`, by the code of 1.11.1;
+riwayah 12 (al-Duri an al-Kisai) added for Alafasy's six surahs; four surahs' timings left out
+(`timing-exclusions-2026-12-01c.csv`).
+
 ## Nearby mosques — `osm_mosque_cell`, `osm_mosque` (module `mosque`, F46, since 1.9.0)
 
 Approved by the author on 2026-11-29 (the columns proposed in `tajweed-docs/docs/data-sources/candidates-2026-11-27.md`

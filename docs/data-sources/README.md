@@ -119,6 +119,23 @@ its own. Left out: EveryAyah `warsh/warsh_Abdul_Basit_128kbps` — numbered by W
 mp3quran's lists were again byte for byte those of 2026-11-22. EveryAyah `Mustafa_Ismail_48kbps` left out: 44 surahs
 without their first or last ayah file, and another recording than the mujawwad (1 of 71 sampled ayahs within 5%).
 
+### The recommended reciters, 2026-12-01 (migration 1.11.3)
+
+| File | SHA-256 | What |
+| --- | --- | --- |
+| `content/reviewed/recitations-2026-12-01c.csv` | `3d795a6a969332e4e03f70e3b7da7c714b86ba45126fb2e6aae4f24c651a8d53` | 41 recitations of 24 reciters (29 mp3quran moshafs, 12 EveryAyah recitations) |
+| `content/reviewed/audio-check-2026-12-01c.csv` | `531cb2c96095cf7793b0538a605605cac79d107a23ad891d278df02e58439409` | HEAD of 7,753 files — every surah file of the 29 moshafs, the first and last ayah of every surah of 20 EveryAyah folders; all audio |
+| `content/mp3quran/timings/<17 moshafs>/<surah>.json`, `timings/SHA256SUMS-2026-12-01c` | `478a8a54a4bf6f47295bd945f262a984481152a83f9a17913e094e76f0214896` (manifest) | 1,938 files, 26,004,534 bytes |
+| `content/reviewed/timing-exclusions-2026-12-01c.csv` | `40d91884f52fc24cda3798c2653db2b7b6ada4e58b6db5be9be1ef11314ba11b` | the four failing surahs: 62/4, 67/4, 67/27 (ayahs missing), 60/2 (the times of ayah 149) |
+
+The same-recording test against mp3quran (≥ 90%): al-Juhani 99%, Naina 99%, Ayyub 128 kbps 92% → fallbacks (Ayyub
+64 kbps 100% the same as his 128 kbps folder → a fallback too); al-Shatri 88 – 89%, Hani al-Rifai 88 – 89%, Ali Jaber
+89%, al-Qasim 79%, Alafasy 74 – 75%, Bukhatir 74%, al-Qatami 26%, al-Budair 20%, Basfar 4 – 10%, Ayyub 32 kbps 7% →
+their own recitations, a reciter's folders grouped when the same as each other (≥ 95%; Basfar 32 kbps 32% against
+his other two — apart). Yasser Salamah: mp3quran has no timings to compare — apart. Left out:
+`warsh/warsh_ibrahim_aldosary_128kbps` (Warsh numbering), `MultiLanguage/Basfar_Walk_192kbps` (a translation between
+the ayahs).
+
 ## How a new source file is added
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).

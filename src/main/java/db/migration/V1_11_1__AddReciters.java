@@ -118,6 +118,8 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
                 V1_3_1__ImportRecitations.RECITERS_EN_SHA256));
         JsonNode riwayatAr = JSON.readTree(V1_1_1__ImportQuranText.read(V1_3_1__ImportRecitations.RIWAYAT_AR,
                 V1_3_1__ImportRecitations.RIWAYAT_AR_SHA256));
+        JsonNode riwayatEn = JSON.readTree(V1_1_1__ImportQuranText.read(V1_3_1__ImportRecitations.RIWAYAT_EN,
+                V1_3_1__ImportRecitations.RIWAYAT_EN_SHA256));
         JsonNode reads = JSON.readTree(V1_1_1__ImportQuranText.read(V1_3_1__ImportRecitations.TIMING_READS,
                 V1_3_1__ImportRecitations.TIMING_READS_SHA256));
         JsonNode everyAyah = JSON.readTree(V1_1_1__ImportQuranText.read(V1_3_1__ImportRecitations.EVERYAYAH,
@@ -131,6 +133,7 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
         Map<Integer, JsonNode> reciterAr = V1_3_1__ImportRecitations.byId(recitersAr.get("reciters"));
         Map<Integer, JsonNode> reciterEn = V1_3_1__ImportRecitations.byId(recitersEn.get("reciters"));
         Map<Integer, JsonNode> riwayahAr = V1_3_1__ImportRecitations.byId(riwayatAr.get("riwayat"));
+        Map<Integer, JsonNode> riwayahEn = V1_3_1__ImportRecitations.byId(riwayatEn.get("riwayat"));
         Set<Integer> timed = new HashSet<>();
         for (JsonNode r : reads) {
             timed.add(r.get("id").asInt());
@@ -159,16 +162,54 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
                     ? V1_3_1__ImportRecitations.fromMp3quran(row, reciterAr.get(mp3quranId), reciterEn.get(mp3quranId),
                             riwayahAr, audio, timed)
                     : V1_3_1__ImportRecitations.fromEveryAyah(row, folders, audio);
-            check(r.riwayahId == V1_3_1__ImportRecitations.HAFS, "every recitation added is Hafs (row " + row[0] + ")");
+            check(r.riwayahId == V1_3_1__ImportRecitations.HAFS || allowsOtherRiwayat(),
+                    "every recitation added is Hafs (row " + row[0] + ")");
             r.reciterId = reciterId;
             for (String folder : V1_3_1__ImportRecitations.split(row[8])) {
                 r.sources.add(V1_3_1__ImportRecitations.everyAyahSource(folder, folders, audio));
             }
             added.add(r);
         }
+        Set<Integer> newRiwayat = new HashSet<>();
+        for (V1_3_1__ImportRecitations.Recitation r : added) {
+            if (!exists(connection, "riwayah", r.riwayahId)) {
+                newRiwayat.add(r.riwayahId);
+            }
+        }
+        V1_3_1__ImportRecitations.insertRiwayat(connection, newRiwayat, riwayahAr, riwayahEn);
         V1_3_1__ImportRecitations.insertRecitations(connection, added,
-                V1_3_1__ImportRecitations.ayahCounts(connection), manifest, Set.of());
+                V1_3_1__ImportRecitations.ayahCounts(connection), manifest, exclusions());
         insertSources(connection);
+    }
+
+    /**
+     * Whether recitations of another riwayah than Hafs may be added — as listening only, with their riwayah said
+     * plainly and no timings (rule §6.7 of the documentation repository; the author's decision of 2026-11-22).
+     *
+     * @return {@code false} here: the selection of 1.11.1 is Hafs only
+     */
+    protected boolean allowsOtherRiwayat() {
+        return false;
+    }
+
+    /**
+     * The reviewed timing files that fail the checks and are left out, as {@code "read|surah"} or {@code "read|*"} —
+     * the form of {@code timing-exclusions.csv}.
+     *
+     * @return none here: every timing file of 1.11.1 passes
+     * @throws java.io.IOException if a subclass's exclusions file cannot be read
+     */
+    protected Set<String> exclusions() throws java.io.IOException {
+        return Set.of();
+    }
+
+    /**
+     * More reviewed files of a later addition to record in {@code content_source}.
+     *
+     * @return rows of code, name, resource path, SHA-256, licence and link; none here
+     */
+    protected String[][] extraSources() {
+        return new String[0][];
     }
 
     /**
@@ -189,8 +230,10 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
                 timingsManifestSha256, "mp3quran.net: any material may be used (mp3quran.net/ar/privacy)",
                 "https://www.mp3quran.net/api/v3/ayat_timing"},
         };
+        List<String[]> all = new ArrayList<>(List.of(rows));
+        all.addAll(List.of(extraSources()));
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            for (String[] r : rows) {
+            for (String[] r : all) {
                 for (int i = 0; i < 6; i++) {
                     ps.setString(i + 1, r[i]);
                 }
@@ -236,6 +279,24 @@ public class V1_11_1__AddReciters extends BaseJavaMigration {
             ps.setInt(1, mp3quranId);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? rs.getInt(1) : null;
+            }
+        }
+    }
+
+    /**
+     * Whether a row exists.
+     *
+     * @param connection the migration's connection
+     * @param table      {@code riwayah}
+     * @param id         its {@code pk_id}
+     * @return {@code true} when the row is there
+     * @throws SQLException if the query fails
+     */
+    private static boolean exists(Connection connection, String table, int id) throws SQLException {
+        try (PreparedStatement ps = connection.prepareStatement("select 1 from " + table + " where pk_id = ?")) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
             }
         }
     }

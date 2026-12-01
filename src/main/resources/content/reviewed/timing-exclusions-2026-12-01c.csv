@@ -1,0 +1,7 @@
+# mp3quran ayah timings of the recommended reciters (2026-12-01) left out, each with what is wrong (checked against the
+# Tanzil ayah count, the rule of timing-exclusions.csv). The surah still plays; only its ayah highlighting is left out.
+read,surah,reason
+62,4,166 ayah rows for 176 ayahs (ayah 166 167 168 169 170 171 172 173 174 175 176 missing)
+67,4,165 ayah rows for 176 ayahs (ayah 165 166 167 168 169 170 171 172 173 174 175 176 missing)
+67,27,82 ayah rows for 93 ayahs (ayah 82 83 84 85 86 87 88 89 90 91 92 93 missing)
+60,2,the times of ayah 149
