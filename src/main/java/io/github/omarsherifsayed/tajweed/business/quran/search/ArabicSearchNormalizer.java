@@ -27,6 +27,13 @@ public final class ArabicSearchNormalizer {
     /** The tatweel (kashida), a stretching sign — not a letter. */
     private static final char TATWEEL = 'ـ';
 
+    /**
+     * The superscript alef (U+0670), the small alef the mushaf writes in «الرَّحْمَٰنِ» — dropped in both modes
+     * (the author, 2026-12-01: P1-Q1 found «الرَّحْمَنِ» typed with everyday tashkeel matched nothing), so a word typed
+     * with its ordinary tashkeel finds the same ayahs as the word typed with the small alef.
+     */
+    private static final char SUPERSCRIPT_ALEF = 'ٰ';
+
     /** The first Quranic annotation sign (small high ligature sad with lam with alef maksura). */
     private static final char ANNOTATION_FIRST = 'ۖ';
 
@@ -63,7 +70,7 @@ public final class ArabicSearchNormalizer {
         boolean space = false;
         for (int i = 0; i < nfc.length(); i++) {
             char c = nfc.charAt(i);
-            if (c == TATWEEL || isAnnotation(c)) {
+            if (c == TATWEEL || c == SUPERSCRIPT_ALEF || isAnnotation(c)) {
                 continue;
             }
             if (!keepMarks && Character.getType(c) == Character.NON_SPACING_MARK) {

@@ -191,11 +191,14 @@ public final class SurahNameMatcher {
      * The Latin comparison key of a name.
      *
      * @param name a name or a query
-     * @return lower-case letters a – z, without doubled letters, a final «h» after a vowel, or a leading «surah»
+     * @return lower-case letters a – z, without doubled letters, a final «h» after a vowel, or a leading «surah»;
+     *         «ee» read as «i» and «oo» as «u» (the author, 2026-12-01: P1-Q1 found «Yasin» did not find Tanzil's
+     *         «Yaseen»), so the common English spellings meet: Yasin / Yaseen, An-Nur / An-Noor, Al-Muminun / Al-Muminoon
      */
     static String latinKey(String name) {
         String n = name.toLowerCase(Locale.ROOT).replaceFirst("^(surah|surat|sura)\\b", "");
         n = n.replaceAll("[^a-z]", "");
+        n = n.replace("ee", "i").replace("oo", "u");
         n = n.replaceAll("(.)\\1+", "$1");
         n = n.replaceFirst("([aeiou])h$", "$1");
         return n;

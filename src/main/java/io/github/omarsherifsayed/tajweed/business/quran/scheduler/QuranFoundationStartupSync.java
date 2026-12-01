@@ -1,6 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.quran.scheduler;
 
 import io.github.omarsherifsayed.tajweed.business.tafsir.scheduler.TafsirSync;
+import io.github.omarsherifsayed.tajweed.business.translation.scheduler.TranslationSync;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -26,6 +27,9 @@ public class QuranFoundationStartupSync {
     /** The tafsirs. */
     private final TafsirSync tafsirSync;
 
+    /** The translations of the meanings. */
+    private final TranslationSync translationSync;
+
     /**
      * Starts the due syncs in the background.
      */
@@ -37,6 +41,9 @@ public class QuranFoundationStartupSync {
             }
             if (tafsirSync.isDue()) {
                 tafsirSync.run();
+            }
+            if (translationSync.isDue()) {
+                translationSync.run();
             }
         });
         log.info("Quran Foundation syncs started in the background (sync-on-start)");

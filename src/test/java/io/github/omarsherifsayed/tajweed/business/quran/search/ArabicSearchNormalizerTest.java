@@ -26,6 +26,14 @@ class ArabicSearchNormalizerTest {
     }
 
     @Test
+    @DisplayName("The small alef is dropped in both modes, so everyday tashkeel finds the mushaf's spelling")
+    void dropsTheSmallAlef() {
+        assertThat(ArabicSearchNormalizer.normalize("الرَّحْمَٰنِ", true))
+                .isEqualTo(ArabicSearchNormalizer.normalize("الرَّحْمَنِ", true));
+        assertThat(ArabicSearchNormalizer.normalize("الرَّحْمَٰنِ", false)).isEqualTo("الرحمن");
+    }
+
+    @Test
     @DisplayName("Marks typed in another order compare equal (Unicode NFC)")
     void ordersMarks() {
         String shaddaThenFatha = "م" + "ّ" + "َ";

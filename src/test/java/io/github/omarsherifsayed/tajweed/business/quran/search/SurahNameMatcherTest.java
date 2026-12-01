@@ -32,6 +32,18 @@ class SurahNameMatcherTest {
     }
 
     @Test
+    @DisplayName("Common English spellings: ee and i, oo and u are one sound — Yasin, Ya-Sin, Yaseen; An-Nur, An-Noor")
+    void findsCommonSpellings() {
+        for (String q : new String[] {"Yasin", "Ya-Sin", "Yaseen", "Ya Seen", "surah yasin"}) {
+            assertThat(names.match(q)).as(q).startsWith(36);
+        }
+        for (String q : new String[] {"An-Nur", "An-Noor", "Nur"}) {
+            assertThat(names.match(q)).as(q).startsWith(24);
+        }
+        assertThat(names.match("Al-Muminun")).as("Al-Muminun").startsWith(23);
+    }
+
+    @Test
     @DisplayName("Exact names come before names that only begin with the query")
     void putsExactMatchesFirst() {
         assertThat(names.match("ق")).containsExactly(50);

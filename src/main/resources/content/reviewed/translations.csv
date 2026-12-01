@@ -1,0 +1,29 @@
+# The translations of the meanings the backend keeps through the Quran Foundation's Content Sync — one per interface
+# language. Chosen and checked by the agent on the author's request (2026-11-29: «راجع كويس كل شيء بتركيز»), approved
+# on 2026-12-01: reviewed by QuranEnc (its key below) and offered by the Quran Foundation, then compared on 20:5 and
+# 48:10 — tajweed-docs/docs/data-sources/candidates-2026-11-27.md §1.1. Arabic needs none; Malay and Korean failed
+# the check and have none (the Arabic with a note). Italian: the author allowed Piccardo (153), the only one the Quran
+# Foundation offers, until QuranEnc's (italian_rwwad) can be used (2026-12-01) — but the agent's check of the synced
+# text the same day found his commentary merged into the ayah's own text in 916 ayahs (from 1:7; e.g. 112:4 carries
+# the notes on the surah's merit and on «as-Samad»), with no reliable way to tell translation from note: left out
+# (AGENTS.md §6 — what cannot be verified is not shipped) until QuranEnc's Italian.
+# id = the Quran Foundation's resource id; translator and quranenc_key are shown with every text.
+id,language,sort_order,translator,quranenc_key
+20,en,1,Saheeh International,english_saheeh
+79,ru,2,Abu Adel,russian_aboadel
+83,es,3,Muhammad Isa García,spanish_garcia
+27,de,4,Frank Bubenheim and Nadeem Elyas,german_bubenheim
+779,fr,6,Rashid Maash,french_rashid
+54,ur,7,Muhammad Ibrahim Junagarhi,urdu_junagarhi
+122,hi,8,Azizul Haq al-Umari,hindi_omari
+134,id,9,Indonesian Ministry of Religious Affairs (King Fahd Complex edition),indonesian_complex
+218,ja,10,Saeed Sato,japanese_saeedsato
+109,zh,11,Muhammad Makin,chinese_makin
+124,tr,12,Ali Özek and others,turkish_shahin
+213,bn,13,Abu Bakr Muhammad Zakaria,bengali_zakaria
+135,fa,14,Rowwad Translation Center,persian_ih
+1001,sw,15,Rowwad Translation Center,swahili_rwwad
+115,ha,16,Abubakar Mahmoud Gumi,hausa_gummi
+103,pt,17,Helmi Nasr,portuguese_nasr
+919,ps,18,Rowwad Translation Center,pashto_rwwad
+868,uz,19,Rowwad Translation Center,uzbek_rwwad

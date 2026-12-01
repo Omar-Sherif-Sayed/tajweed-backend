@@ -22,7 +22,10 @@
 > application starts (a new database). **2026-11-29 (the author approved the tables): nearby mosques** — module
 > `mosque`, `osm_mosque_cell` / `osm_mosque` (1.9.0), `GET /v1/mosques?cell=` (OpenStreetMap by half-degree square,
 > asked once and kept 30 days); **surah name meanings** in the request's language from the Quran Foundation's chapters
-> (`nameMeaning`, kept in memory a day); the hadith list carries its Arabic `grade`. 109 tests green.
+> (`nameMeaning`, kept in memory a day); the hadith list carries its Arabic `grade`. 109 tests green. **2026-12-01 (the
+> author approved the tables): the translations of the meanings** — module `translation`, `translation` /
+> `translation_text` (1.10.0), `TranslationSync` (Content Sync, `content/reviewed/translations.csv`),
+> `GET /v1/surahs/{n}/translation` with the source; the search's small alef and Latin ee / oo. 111 tests green.
 
 ## Read first
 
@@ -114,6 +117,8 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*)
     radio/                   radio_station, radio_stream: GET /v1/radios, /v1/radios/{id} · scheduler/:
                              RadioStreamHealthChecker (a GET, first 4 KB, up to three tries), daily with ShedLock
+    translation/             §8.9: GET /v1/surahs/{n}/translation — one reviewed translation per language, kept by
+                             TranslationSync (Content Sync) from content/reviewed/translations.csv, served with its source
     mosque/                  F46: GET /v1/mosques?cell= — OpenStreetMap's mosques by half-degree square, asked of Overpass
                              once per square (client/OverpassClient, OsmProperties) and kept in osm_mosque_cell /
                              osm_mosque; MosqueCell (the squares); © OpenStreetMap contributors, ODbL

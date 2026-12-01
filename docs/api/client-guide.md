@@ -208,7 +208,21 @@ Rules:
 - **Credit on the screen**: `credit.name` («© OpenStreetMap contributors») linked to `credit.url`, and the ODbL. No map
   tiles come from OpenStreetMap's servers.
 
-## 11. What is not here yet
+## 11. Translations of the meanings (§8.9, since 2026-12-01)
+
+| Need | Call |
+| --- | --- |
+| A surah's translation in the interface language | `GET /v1/surahs/{n}/translation` (the language from `Accept-Language`) |
+
+- `source` names it: `name`, `translator`, `quranEncUrl` (its review on QuranEnc, or `null`), `provider` and
+  `providerUrl` (the Quran Foundation). **Show the source under every translation** — the author's rule: every text
+  with its source.
+- `source: null` and no ayahs: the language has no reviewed translation (Arabic; Italian, Korean and Malay for now) —
+  show the Arabic with a note (`AGENTS.md` §6.10).
+- `text` is as received: take out the footnote marks (`<sup foot_note=…>…</sup>`) for reading; never change a word. A
+  translation is never shown as the Quran: the Quran is the Arabic text.
+
+## 12. What is not here yet
 
 Prayer times and the Qibla are calculated on the device (no API); the default method of each country is in the
 documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Adhkar, duas, Dorar's encyclopedias, the

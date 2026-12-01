@@ -26,7 +26,7 @@ import tools.jackson.databind.json.JsonMapper;
 public class QuranFoundationClient {
 
     /** The scopes the tafsir sync needs. */
-    static final String SCOPES = "content.tafsirs.read content.sync.read content.quran.read";
+    static final String SCOPES = "content.tafsirs.read content.translations.read content.sync.read content.quran.read";
 
     /** Renew the token this long before it ends. */
     private static final long MARGIN_SECONDS = 30;

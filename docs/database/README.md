@@ -333,6 +333,29 @@ square the first time a client asks for it, and again after 30 days (`OSM_REFRES
 An element whose centre lies in a neighbouring square is left to that square, so every mosque is kept once. The
 editors' user names and ids, which Overpass returns with `meta`, are never written.
 
+## The translations of the meanings — `translation`, `translation_text` (module `translation`, §8.9, since 1.10.0)
+
+Approved by the author on 2026-12-01. Kept through the Quran Foundation's Content Sync — their only permitted way to
+keep a copy, synced at least every 7 days; never in a repository. The chosen translations and their sources:
+`src/main/resources/content/reviewed/translations.csv`.
+
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `translation.pk_id` | integer | the Quran Foundation's resource id |
+| `translation.provider` | varchar(20) in (`QURAN_FOUNDATION`) | where it is kept from |
+| `translation.name` | varchar(300) | its name, as the Quran Foundation gives it |
+| `translation.translator` | varchar(300) | the translator, from the reviewed list |
+| `translation.language` | varchar(8) | the interface language it serves |
+| `translation.sort_order` | smallint, unique | its place in the list |
+| `translation_text.translation_id` | integer → `translation` (on delete cascade) | the translation |
+| `translation_text.source_record_id` | integer; unique with `translation_id` | the Quran Foundation's row id |
+| `translation_text.ayah_id` | smallint → `ayah` (`ix_translation_text_ayah`) | the ayah |
+| `translation_text.text` | text | as received — its footnote marks (`<sup foot_note=…>`) included |
+| `synced_at`, `created_at`, `updated_at` | timestamptz | the sync, audit |
+
+A snapshot replaces a translation only when it holds every one of the 6,236 ayahs once; a translation no longer in the
+list is removed with its texts.
+
 ## Planned (not created yet)
 
 - The other modules of `AGENTS.md` §9 (adhkar, dua, library, the Lives, Dorar …), each written here first.

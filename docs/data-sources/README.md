@@ -86,6 +86,13 @@ surah's name — in 12 of our languages (ru, es, it, fr, ur, id, zh, tr, bn, ms;
 others, which is not used. Kept in memory for a day only — never in the database or a file (their terms: a copy kept
 longer than a week only through Content Sync).
 
+## The Quran Foundation — translations of the meanings, since 1.10.0
+
+Kept through Content Sync (`translations:<ids>`), like the tafsirs; the chosen list and why: `content/reviewed/translations.csv`
+and `tajweed-docs/docs/data-sources/candidates-2026-11-27.md` §1.1 — each one reviewed by QuranEnc and checked on the
+ayahs of the attributes. 2026-12-01: 18 languages × 6,236 ayahs synced from production. Piccardo (Italian, 153) left
+out: his notes are merged into the ayah text in 916 ayahs on the Quran Foundation.
+
 ## How a new source file is added
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).
