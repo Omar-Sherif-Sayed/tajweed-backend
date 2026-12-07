@@ -38,6 +38,11 @@
 > (113 Hafs, 36 other riwayat listening only; 16,986 audio files and 7,296 timing files checked, 6 surahs excluded);
 > `labelAfterRiwayah` accepts four labels written a little differently, `rawiAndQari` the riwayah «قراءة يعقوب الحضرمي
 > بروايتي رويس وروح» and a way (طريق) after the qari: 176 reciters, 244 recitations. 119 tests green.
+> **2026-12-07, later (the author: «ضيفها عادي», «ضيف كل الكتب», the tables approved)**: the incomplete moshafs (group C),
+> rows 245 – 322 — 78 recitations, 65 new reciters (3,910 audio files and 220 timing files checked, none excluded);
+> three moshafs held for the author (183 – 185): 241 reciters, 322 recitations. **sunnah.com's collections**: migration
+> 1.6.0 (nine `sunnah_*` tables, `content_sync` status `PAUSED`), `SunnahComSync` (every collection, every language the
+> API gives, 4 requests a second, 4,500 a day, refreshed after 25 days, resumes the next day), `/v1/hadith-collections`.
 
 ## Read first
 
@@ -136,6 +141,8 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              osm_mosque; MosqueCell (the squares); © OpenStreetMap contributors, ODbL
     hadith/                  HadeethEnc: GET /v1/hadith-categories, …/{id}/hadiths, /v1/hadiths/{id} · client/
                              (HTTP interface on RestClient) · scheduler/HadeethEncSync (one request a second, 30 days)
+                             sunnah.com: GET /v1/hadith-collections, …/{name}/books, …/books/{book}/hadiths ·
+                             client/SunnahComClient (X-API-Key) · scheduler/SunnahComSync (4 / s, 4,500 a day, 25 days)
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · client/QuranFoundationClient (OAuth2
                              client credentials, token cache) · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit
@@ -147,7 +154,8 @@ src/main/java/db/migration/  Java migrations that import content: V1_0_1__Import
 src/main/resources/
   application.properties     every setting, with its environment variable
   db/migration/              V1_0_0__quran.sql, V1_1_0__reciter.sql, V1_2_0__radio.sql, V1_3_0__hadith.sql,
-                             V1_4_0__tafsir_and_translation.sql, V1_5_0__mosque.sql (squashed 2026-12-01)
+                             V1_4_0__tafsir_and_translation.sql, V1_5_0__mosque.sql (squashed 2026-12-01),
+                             V1_6_0__sunnah_com.sql (2026-12-07)
   content/                   source files, byte for byte (-text in .gitattributes): tanzil/quran-uthmani.txt,
                              tanzil/quran-data.xml, tanzil/quran-simple.txt, tanzil/quran-simple-clean.txt,
                              reviewed/hizb-quarter-corrections.csv; mp3quran/ (catalogue, riwayat, 1,482 timing
@@ -252,6 +260,8 @@ Commit `docs/api/openapi.yaml` whenever `integrationTest` changes it — CI fail
 | `SERVER_FORWARDEDHEADERSSTRATEGY` | `native` behind a reverse proxy (the client's address for the rate limit) | `none` |
 | `SWAGGER_UI_ENABLED`, `API_DOCS_ENABLED` | the Swagger page and the OpenAPI document | `true` |
 | `HADEETHENC_SYNC_ENABLED`, `HADEETHENC_SYNC_CRON`, `HADEETHENC_SYNC_DELAY`, `HADEETHENC_REFRESH_AFTER`, `HADEETHENC_BASE_URL` | HadeethEnc's sync | `true`, `0 0 2 * * *`, `1s`, `30d`, their API |
+| `SUNNAH_API_KEY` | sunnah.com's key — never in a file; without it the sync does nothing | — |
+| `SUNNAH_SYNC_ENABLED` | sunnah.com's sync (hourly at :15; it stops at 4,500 requests a UTC day and goes on the next) | `true` |
 | `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` | the Quran Foundation's keys — never in a file (`docs/setup/quran-foundation-keys.md`) | —, —, `prelive` |
 | `QF_SYNC_ENABLED`, `QF_SYNC_CRON`, `QF_REFRESH_AFTER`, `QF_AUTH_URL`, `QF_API_URL` | the tafsir and mushaf syncs; the two addresses only for tests | `true`, `0 30 2 * * *`, `6d`, their environment's |
 | `QF_SYNC_ON_START` | run the due Quran Foundation syncs when the application starts (a new database; one instance only) | `false` |

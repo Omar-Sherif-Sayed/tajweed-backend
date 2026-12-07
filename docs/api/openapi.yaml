@@ -20,6 +20,8 @@ tags:
     \ translations."
 - name: App info
   description: "The application's name, author, API version and languages."
+- name: Hadith collections
+  description: "sunnah.com's collections: books, hadiths, grades, translations."
 - name: Tafsir
   description: "Tafsirs synced from the Quran Foundation: the list, and every tafsir\
     \ of an ayah."
@@ -1006,6 +1008,175 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoHadith"
+  /v1/hadith-collections:
+    get:
+      tags:
+      - Hadith collections
+      summary: "sunnah.com's hadith collections that have hadiths stored, in sunnah.com's\
+        \ order"
+      operationId: getCollections
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoHadithCollections"
+  /v1/hadith-collections/{name}/books:
+    get:
+      tags:
+      - Hadith collections
+      summary: The books of a hadith collection
+      operationId: getBooks
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoHadithBooks"
+  /v1/hadith-collections/{name}/books/{book}/hadiths:
+    get:
+      tags:
+      - Hadith collections
+      summary: "One page of the hadiths of a book, every text with its grades and\
+        \ its page on sunnah.com"
+      operationId: getHadiths
+      parameters:
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: book
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+          minimum: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 100
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoCollectionHadithPage"
   /v1/hadith-categories:
     get:
       tags:
@@ -1056,7 +1227,7 @@ paths:
       tags:
       - Hadith
       summary: One page of the hadiths of a category and its sub-categories
-      operationId: getHadiths
+      operationId: getHadiths_1
       parameters:
       - name: categoryId
         in: path
@@ -2113,6 +2284,170 @@ components:
         word:
           type: string
         meaning:
+          type: string
+    BaseResponseDtoHadithCollections:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoHadithCollections"
+    DtoHadithCollection:
+      type: object
+      description: A hadith collection of sunnah.com.
+      properties:
+        name:
+          type: string
+        titleAr:
+          type: string
+        titleEn:
+          type: string
+        shortIntroEn:
+          type: string
+        hasChapters:
+          type: boolean
+        hadithCount:
+          type: integer
+          format: int32
+        totalHadith:
+          type: integer
+          format: int32
+    DtoHadithCollections:
+      type: object
+      description: sunnah.com's hadith collections and their credit.
+      properties:
+        collections:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithCollection"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
+    BaseResponseDtoHadithBooks:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoHadithBooks"
+    DtoHadithBook:
+      type: object
+      description: A book of a hadith collection.
+      properties:
+        number:
+          type: string
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        hadithStartNumber:
+          type: integer
+          format: int32
+        hadithEndNumber:
+          type: integer
+          format: int32
+        hadithCount:
+          type: integer
+          format: int32
+    DtoHadithBooks:
+      type: object
+      description: The books of a hadith collection.
+      properties:
+        collection:
+          $ref: "#/components/schemas/DtoHadithCollection"
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithBook"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
+    BaseResponseDtoCollectionHadithPage:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoCollectionHadithPage"
+    DtoCollectionHadith:
+      type: object
+      description: A hadith of a collection.
+      properties:
+        number:
+          type: string
+        chapterKey:
+          type: string
+        texts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoCollectionHadithText"
+        sourceUrl:
+          type: string
+    DtoCollectionHadithPage:
+      type: object
+      description: One page of the hadiths of a book of a collection.
+      properties:
+        collection:
+          $ref: "#/components/schemas/DtoHadithCollection"
+        book:
+          $ref: "#/components/schemas/DtoHadithBook"
+        hadiths:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoCollectionHadith"
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        total:
+          type: integer
+          format: int32
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
+    DtoCollectionHadithText:
+      type: object
+      description: "A hadith in one language, with its grades."
+      properties:
+        language:
+          type: string
+        chapterNumber:
+          type: string
+        chapterTitle:
+          type: string
+        body:
+          type: string
+        grades:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithGrade"
+        urn:
+          type: integer
+          format: int32
+    DtoHadithGrade:
+      type: object
+      description: A grade of a hadith and who gave it.
+      properties:
+        gradedBy:
+          type: string
+        grade:
           type: string
     BaseResponseDtoHadithCategories:
       type: object

@@ -87,11 +87,24 @@ its own recitation (38), never a fallback (1.3.2, below). The script and its res
 | `content/reviewed/radios.csv` | 12,379 | `7354848d69fe696662d26928b6674307552a74dfdc0589ec47f8648117dfcd7c` | ours: a decision for every channel — 127 of one reciter, 6 of several kept; 44 left out with the reason (programmes and translations: not recitation, speakers and books to be checked, §6.10; the Saudi Quran radio: the broadcaster's own publication of the stream not verified, §8.4; two streams that answered 404) | MIT (this project) | every channel decided, no decision without a channel |
 | `content/reviewed/radio-check.csv` | 3,427 | `e7e10d30acc6fd0ba465d5b4860423f091bcf003b0a41a29f7d3f9bbaf3768d1` | ours: every kept stream requested on 2026-11-22 (first 8 KB read; up to four tries, the failing ones up to eight — mp3quran's server answers `500` at times) | MIT (this project) | every kept channel answered `200 audio/mpeg` |
 
+### The incomplete moshafs, 2026-12-07 (the author: «التلاوات اللي فيها سور ناقصة — ضيفها عادي»)
+
+Group C: **78 moshafs with fewer than 114 surahs**, rows 245 – 322 of `recitations.csv` (reciters 177 – 241), each with
+its surahs listed (`recitation_surah`, 3,901 rows) — the app says which surahs a recitation has. 15 are in other riwayat,
+listening only; riwayat 19 (هشام عن ابن عامر) and 20 (ابن جماز عن أبي جعفر) appear for the first time.
+
+| What | Result |
+| --- | --- |
+| Audio | HEAD of every surah file: **3,910 files, all `200` with audio** — merged into `audio-check.csv` |
+| Timings | mp3quran has timings for two of them: moshaf 135 (113 surahs) and 137 (107) — 220 files, all pass; `timings/135.zip`, `137.zip` |
+| Held | three moshafs of women reciters (mp3quran 183, 184, 185) — not added, waiting for the author's decision |
+
 ### Fetched at run time — never a file here
 
 | Source | What | How | Terms |
 | --- | --- | --- | --- |
 | HadeethEnc — `hadeethenc.com/api/v1` (no key) | the encyclopedia's categories, hadiths, grades, explanations, benefits, word meanings, references and published translations, in our languages that it publishes (21 of 22 — not Korean) | `HadeethEncSync`: one request a second; refreshed every 30 days; an incomplete answer refused; the SHA-256 of every answer stored | **written permission of 2026-11-22** (no unsuitable advertisements, no change of meaning, HadeethEnc.com credited); the author's decision the same day: database only, never in a repository |
+| sunnah.com — `api.sunnah.com/v1` (key `SUNNAH_API_KEY`) | every collection, its books, chapters and hadiths, in every language the API gives (Arabic, English and any other), with every grade and who gave it | `SunnahComSync`: 4 requests a second, at most 4,500 a UTC day (their limit 5 / s, 5,000 / day) — it pauses and goes on the next day; a book refreshed after 25 days; a hadith without text refused; the SHA-256 of every text | **their e-mail of 2026-12-07**: our own copy required, refreshed at least monthly; credited «Sunnah.com» with a link to each hadith (`sunnah.com/urn/{urn}`); database only, never in a repository |
 | Quran Foundation — Content API | the tafsirs of `content/reviewed/tafsirs.csv` (849 bytes, SHA-256 `7f58f30dc596cc833729739e014de83abb3e54f439eb0469a21a9d514e7ff521`: Ibn Kathir, al-Tabari, al-Qurtubi, al-Baghawi, al-Sa'di, al-Muyassar, al-Wasit) | `TafsirSync`: Content Sync (`/resources/sync`, snapshots), every 6 days; credentials only from the environment | their Developer Terms: Content Sync is the only permitted way to keep a copy, synced at least every 7 days; never in a public repository; «Quran data provided by Quran Foundation» |
 
 ## OpenStreetMap — nearby mosques (F46), since 1.9.0

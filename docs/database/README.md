@@ -29,6 +29,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.3.0 | `V1_3_0__hadith.sql` | `content_sync` and HadeethEnc's tables — filled at run time |
 | 1.4.0 | `V1_4_0__tafsir_and_translation.sql` | the tafsirs and the translations of the meanings — filled at run time |
 | 1.5.0 | `V1_5_0__mosque.sql` | `osm_mosque_cell`, `osm_mosque` — filled at run time |
+| 1.6.0 | `V1_6_0__sunnah_com.sql` | sunnah.com's nine tables; `content_sync` may be `PAUSED` — filled at run time (2026-12-07) |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
 
@@ -251,6 +252,30 @@ Changes from the proposal (`docs/plan/backend-plan.md` §14.2 of the documentati
 `words_meanings` are `text` holding the received JSON, not `jsonb` (they are only stored and passed on, never queried);
 `hadeethenc_hadith` has `listed_at` instead of `fetched_at` (each text has its own `fetched_at`);
 `content_sync.last_success_at` added (the schedule looks at the last success, not the last run).
+
+### sunnah.com (F13, since 1.6.0 — approved by the author 2026-12-07)
+
+Every table: `pk_id`, audit columns, named constraints, `ON DELETE CASCADE` to its parent. Texts exactly as received.
+
+- `sunnah_collection` — `name` (their key, unique) · `position` (their order) · `has_books` · `has_chapters` ·
+  `total_hadith` · `total_available_hadith` · `fetched_at`.
+- `sunnah_collection_text` — `collection_id` · `language` · `title` · `short_intro` · unique (collection, language).
+- `sunnah_book` — `collection_id` · `book_number` (text: some are not numbers) · `position` · `hadith_start_number` ·
+  `hadith_end_number` · `number_of_hadith` · `fetched_at` (a book refreshed after 25 days; a stopped run resumes at the
+  first book not fetched) · unique (collection, book_number).
+- `sunnah_book_text` — `book_id` · `language` · `name`.
+- `sunnah_chapter` — `book_id` · `chapter_key` · `position` · unique (book, chapter_key).
+- `sunnah_chapter_text` — `chapter_id` · `language` · `chapter_number` · `chapter_title` · `intro` · `ending`.
+- `sunnah_hadith` — `collection_id` · `book_id` · `chapter_id` (null when none; `SET NULL`) · `hadith_number` ·
+  `position` · `fetched_at` · **unique (book, hadith_number)**.
+- `sunnah_hadith_text` — `hadith_id` · `language` · `urn` (their id of the text; indexed, not unique) ·
+  `chapter_number` · `chapter_title` · `body` · `sha256` · unique (hadith, language).
+- `sunnah_hadith_grade` — `hadith_text_id` · `position` (the order received) · `graded_by` (may be empty) · `grade`.
+
+Changes from the proposal (`docs/plan/sunnah-com-plan.md` §3 of the documentation repository): the `position` columns
+(their order kept); a hadith is unique in its book, not its collection (Malik's Muwatta numbers every book from 1);
+`urn` not unique and `graded_by` nullable (as the API gives them). `content_sync.status` gains `PAUSED` (the day's limit
+reached; `sync_token` keeps `requests:<date>:<n>`).
 
 ### The tafsirs (F5, F26)
 

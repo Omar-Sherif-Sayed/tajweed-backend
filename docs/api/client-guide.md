@@ -171,6 +171,22 @@ Rules:
 - The phones keep what they have read for offline use (their permission covers it); the content is never written into
   a file of a repository.
 
+### 7.1 The collections — sunnah.com (F13, since 2026-12-07)
+
+| Need | Call |
+| --- | --- |
+| The collections that have hadiths (al-Bukhari, Muslim, …) | `GET /v1/hadith-collections` |
+| The books of a collection | `GET /v1/hadith-collections/{name}/books` |
+| The hadiths of a book, in order | `GET /v1/hadith-collections/{name}/books/{book}/hadiths?page=0&size=20` (size 1 – 100) |
+
+- A hadith carries `texts`: one per language as received (Arabic first, then English, then the others), each with its
+  chapter, `body` (HTML as received — shown as HTML, never edited) and `grades` (each with `gradedBy` — every one shown,
+  none chosen by us, F13).
+- **Credit on every screen**: `credit.name` and a link to `sourceUrl` (the hadith's page, `sunnah.com/urn/{urn}`).
+- A hadith number is unique only inside its book (some collections number every book from 1).
+- Unknown collection or book: `404` with `NOT_FOUND_HADITH_COLLECTION` / `NOT_FOUND_HADITH_BOOK`. Until the first sync
+  the list is empty.
+
 ## 8. Tafsir (F5, F26)
 
 | Need | Call |
@@ -227,4 +243,4 @@ Rules:
 Prayer times and the Qibla are calculated on the device (no API); the default method of each country is in the
 documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Adhkar, duas, Dorar's encyclopedias, the
 books and the Lives come with their phases. A client never calls mp3quran's, EveryAyah's, HadeethEnc's or the Quran
-Foundation's APIs itself — only the audio files and streams, through their addresses.
+Foundation's or sunnah.com's APIs itself — only the audio files and streams, through their addresses.

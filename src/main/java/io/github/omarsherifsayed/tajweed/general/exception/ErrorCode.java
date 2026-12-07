@@ -37,6 +37,12 @@ public enum ErrorCode {
     /** No hadith category has this id. */
     NOT_FOUND_HADITH_CATEGORY(HttpStatus.NOT_FOUND, "error.not_found_hadith_category"),
 
+    /** No hadith collection of sunnah.com has this name (or it has not been fetched yet). */
+    NOT_FOUND_HADITH_COLLECTION(HttpStatus.NOT_FOUND, "error.not_found_hadith_collection"),
+
+    /** The hadith collection has no book with this number. */
+    NOT_FOUND_HADITH_BOOK(HttpStatus.NOT_FOUND, "error.not_found_hadith_book"),
+
     /** No tafsir has this id. */
     NOT_FOUND_TAFSIR(HttpStatus.NOT_FOUND, "error.not_found_tafsir"),
 

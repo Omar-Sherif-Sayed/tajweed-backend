@@ -6,7 +6,8 @@
 # everyayah_failover: EveryAyah folders of the same recording, tried after the mp3quran file (see evidence).
 # Rows 1 – 37: 2026-11-22; 38: Ali al-Hudhaifi on EveryAyah (2026-11-22); 39 – 51, 52 – 54: the reciters the author
 # asked for (2026-12-01); 55 – 95: the reciters recommended and accepted (2026-12-01); 96 – 244: every other complete
-# moshaf of mp3quran, Hafs and the other riwayat (the author, 2026-12-07).
+# moshaf of mp3quran, Hafs and the other riwayat (the author, 2026-12-07); 245 – 322: mp3quran's incomplete moshafs,
+# each with the surahs it has (the author, 2026-12-07).
 id,reciter_id,reciter_mp3quran_id,provider,key,riwayah_id,style,name_ar,name_en,everyayah_failover,evidence
 1,1,112,MP3QURAN,112,1,MURATTAL,,,Minshawy_Murattal_128kbps,requested (AGENTS.md 7.3); EveryAyah Minshawy_Murattal_128kbps is the same recording: 99% of 112 sampled ayahs within 5% of mp3quran's timings (2026-11-22)
 2,1,112,MP3QURAN,113,1,MUJAWWAD,,,,requested (AGENTS.md 7.3)
@@ -252,3 +253,81 @@ id,reciter_id,reciter_mp3quran_id,provider,key,riwayah_id,style,name_ar,name_en,
 242,174,21204,MP3QURAN,10926,2,MURATTAL,,,,complete moshaf in another riwayah - listening only - added by the author 2026-12-07 (group B)
 243,175,91,MP3QURAN,91,8,MURATTAL,,,,complete moshaf in another riwayah - listening only - added by the author 2026-12-07 (group B)
 244,176,95,MP3QURAN,95,9,MURATTAL,,,,complete moshaf in another riwayah - listening only - added by the author 2026-12-07 (group B)
+245,164,27,MP3QURAN,261,1,MURATTAL,,,,incomplete moshaf of mp3quran - 5 surahs - added by the author 2026-12-07 (group C)
+246,96,50,MP3QURAN,169,1,MUALLIM,,,,incomplete moshaf of mp3quran - 91 surahs - added by the author 2026-12-07 (group C)
+247,110,243,MP3QURAN,286,1,MUALLIM,,,,incomplete moshaf of mp3quran - 38 surahs - added by the author 2026-12-07 (group C)
+248,54,265,MP3QURAN,311,3,MURATTAL,,,,incomplete moshaf of mp3quran - 6 surahs - added by the author 2026-12-07 (group C) - listening only
+249,54,265,MP3QURAN,309,7,MURATTAL,,,,incomplete moshaf of mp3quran - 19 surahs - added by the author 2026-12-07 (group C) - listening only
+250,54,265,MP3QURAN,310,12,MURATTAL,,,,incomplete moshaf of mp3quran - 13 surahs - added by the author 2026-12-07 (group C) - listening only
+251,54,265,MP3QURAN,308,16,MURATTAL,,,,incomplete moshaf of mp3quran - 33 surahs - added by the author 2026-12-07 (group C) - listening only
+252,54,265,MP3QURAN,312,19,MURATTAL,,,,incomplete moshaf of mp3quran - 27 surahs - added by the author 2026-12-07 (group C) - listening only
+253,54,265,MP3QURAN,313,20,MURATTAL,,,,incomplete moshaf of mp3quran - 11 surahs - added by the author 2026-12-07 (group C) - listening only
+254,56,278,MP3QURAN,290,9,MURATTAL,,,,incomplete moshaf of mp3quran - 64 surahs - added by the author 2026-12-07 (group C) - listening only
+255,92,44,MP3QURAN,45,5,MURATTAL,,,,incomplete moshaf of mp3quran - 7 surahs - added by the author 2026-12-07 (group C) - listening only
+256,167,272,MP3QURAN,272,12,MURATTAL,,,,incomplete moshaf of mp3quran - 38 surahs - added by the author 2026-12-07 (group C) - listening only
+257,144,129,MP3QURAN,195,15,MURATTAL,,,,incomplete moshaf of mp3quran - 77 surahs - added by the author 2026-12-07 (group C) - listening only
+258,177,205,MP3QURAN,205,1,MURATTAL,,,,incomplete moshaf of mp3quran - 110 surahs - added by the author 2026-12-07 (group C)
+259,178,7,MP3QURAN,7,1,MURATTAL,,,,incomplete moshaf of mp3quran - 30 surahs - added by the author 2026-12-07 (group C)
+260,179,137,MP3QURAN,137,1,MURATTAL,,,,incomplete moshaf of mp3quran - 107 surahs - added by the author 2026-12-07 (group C)
+261,180,153,MP3QURAN,153,1,MURATTAL,,,,incomplete moshaf of mp3quran - 4 surahs - added by the author 2026-12-07 (group C)
+262,181,154,MP3QURAN,154,1,MURATTAL,,,,incomplete moshaf of mp3quran - 7 surahs - added by the author 2026-12-07 (group C)
+263,182,2,MP3QURAN,2,1,MURATTAL,,,,incomplete moshaf of mp3quran - 107 surahs - added by the author 2026-12-07 (group C)
+264,183,204,MP3QURAN,204,1,MURATTAL,,,,incomplete moshaf of mp3quran - 50 surahs - added by the author 2026-12-07 (group C)
+265,184,21191,MP3QURAN,10911,1,MURATTAL,,,,incomplete moshaf of mp3quran - 113 surahs - added by the author 2026-12-07 (group C)
+266,185,11,MP3QURAN,11,1,MUALLIM,,,,incomplete moshaf of mp3quran - 57 surahs - added by the author 2026-12-07 (group C)
+267,186,15,MP3QURAN,15,1,MURATTAL,,,,incomplete moshaf of mp3quran - 113 surahs - added by the author 2026-12-07 (group C)
+268,187,21188,MP3QURAN,10910,1,MURATTAL,,,,incomplete moshaf of mp3quran - 71 surahs - added by the author 2026-12-07 (group C)
+269,188,194,MP3QURAN,194,1,MURATTAL,,,,incomplete moshaf of mp3quran - 8 surahs - added by the author 2026-12-07 (group C)
+270,189,162,MP3QURAN,162,1,MURATTAL,,,,incomplete moshaf of mp3quran - 59 surahs - added by the author 2026-12-07 (group C)
+271,190,19,MP3QURAN,19,1,MURATTAL,,,,incomplete moshaf of mp3quran - 88 surahs - added by the author 2026-12-07 (group C)
+272,191,247,MP3QURAN,247,1,MURATTAL,,,,incomplete moshaf of mp3quran - 64 surahs - added by the author 2026-12-07 (group C)
+273,192,218,MP3QURAN,218,1,MURATTAL,,,,incomplete moshaf of mp3quran - 73 surahs - added by the author 2026-12-07 (group C)
+274,193,226,MP3QURAN,226,1,MURATTAL,,,,incomplete moshaf of mp3quran - 102 surahs - added by the author 2026-12-07 (group C)
+275,194,23,MP3QURAN,23,1,MURATTAL,,,,incomplete moshaf of mp3quran - 25 surahs - added by the author 2026-12-07 (group C)
+276,195,227,MP3QURAN,227,1,MURATTAL,,,,incomplete moshaf of mp3quran - 65 surahs - added by the author 2026-12-07 (group C)
+277,196,28,MP3QURAN,28,1,MURATTAL,,,,incomplete moshaf of mp3quran - 7 surahs - added by the author 2026-12-07 (group C)
+278,197,34,MP3QURAN,34,1,MURATTAL,,,,incomplete moshaf of mp3quran - 28 surahs - added by the author 2026-12-07 (group C)
+279,198,35,MP3QURAN,35,1,MURATTAL,,,,incomplete moshaf of mp3quran - 53 surahs - added by the author 2026-12-07 (group C)
+280,199,240,MP3QURAN,240,1,MURATTAL,,,,incomplete moshaf of mp3quran - 75 surahs - added by the author 2026-12-07 (group C)
+281,200,187,MP3QURAN,187,1,MURATTAL,,,,incomplete moshaf of mp3quran - 4 surahs - added by the author 2026-12-07 (group C)
+282,201,37,MP3QURAN,37,1,MURATTAL,,,,incomplete moshaf of mp3quran - 65 surahs - added by the author 2026-12-07 (group C)
+283,202,41,MP3QURAN,41,1,MURATTAL,,,,incomplete moshaf of mp3quran - 32 surahs - added by the author 2026-12-07 (group C)
+284,203,246,MP3QURAN,246,1,MURATTAL,,,,incomplete moshaf of mp3quran - 49 surahs - added by the author 2026-12-07 (group C)
+285,204,135,MP3QURAN,135,1,MURATTAL,,,,incomplete moshaf of mp3quran - 113 surahs - added by the author 2026-12-07 (group C)
+286,205,263,MP3QURAN,263,1,MURATTAL,,,,incomplete moshaf of mp3quran - 72 surahs - added by the author 2026-12-07 (group C)
+287,206,188,MP3QURAN,188,1,MURATTAL,,,,incomplete moshaf of mp3quran - 13 surahs - added by the author 2026-12-07 (group C)
+288,207,57,MP3QURAN,57,1,MURATTAL,,,,incomplete moshaf of mp3quran - 69 surahs - added by the author 2026-12-07 (group C)
+289,208,306,MP3QURAN,318,1,MURATTAL,,,,incomplete moshaf of mp3quran - 11 surahs - added by the author 2026-12-07 (group C)
+290,209,29,MP3QURAN,281,1,MURATTAL,,,,incomplete moshaf of mp3quran - 79 surahs - added by the author 2026-12-07 (group C)
+291,210,189,MP3QURAN,189,1,MURATTAL,,,,incomplete moshaf of mp3quran - 4 surahs - added by the author 2026-12-07 (group C)
+292,211,228,MP3QURAN,228,1,MURATTAL,,,,incomplete moshaf of mp3quran - 49 surahs - added by the author 2026-12-07 (group C)
+293,212,68,MP3QURAN,68,1,MURATTAL,,,,incomplete moshaf of mp3quran - 4 surahs - added by the author 2026-12-07 (group C)
+294,213,303,MP3QURAN,315,1,MURATTAL,,,,incomplete moshaf of mp3quran - 7 surahs - added by the author 2026-12-07 (group C)
+295,214,216,MP3QURAN,216,1,MURATTAL,,,,incomplete moshaf of mp3quran - 76 surahs - added by the author 2026-12-07 (group C)
+296,215,73,MP3QURAN,73,1,MURATTAL,,,,incomplete moshaf of mp3quran - 14 surahs - added by the author 2026-12-07 (group C)
+297,216,82,MP3QURAN,82,1,MURATTAL,,,,incomplete moshaf of mp3quran - 8 surahs - added by the author 2026-12-07 (group C)
+298,217,83,MP3QURAN,83,1,MURATTAL,,,,incomplete moshaf of mp3quran - 77 surahs - added by the author 2026-12-07 (group C)
+299,218,84,MP3QURAN,84,1,MURATTAL,,,,incomplete moshaf of mp3quran - 49 surahs - added by the author 2026-12-07 (group C)
+300,219,85,MP3QURAN,85,1,MURATTAL,,,,incomplete moshaf of mp3quran - 84 surahs - added by the author 2026-12-07 (group C)
+301,220,100,MP3QURAN,100,1,MURATTAL,,,,incomplete moshaf of mp3quran - 113 surahs - added by the author 2026-12-07 (group C)
+302,221,105,MP3QURAN,105,1,MURATTAL,,,,incomplete moshaf of mp3quran - 63 surahs - added by the author 2026-12-07 (group C)
+303,222,190,MP3QURAN,190,1,MURATTAL,,,,incomplete moshaf of mp3quran - 3 surahs - added by the author 2026-12-07 (group C)
+304,223,150,MP3QURAN,150,1,MURATTAL,,,,incomplete moshaf of mp3quran - 110 surahs - added by the author 2026-12-07 (group C)
+305,224,191,MP3QURAN,191,1,MURATTAL,,,,incomplete moshaf of mp3quran - 5 surahs - added by the author 2026-12-07 (group C)
+306,225,192,MP3QURAN,192,1,MURATTAL,,,,incomplete moshaf of mp3quran - 4 surahs - added by the author 2026-12-07 (group C)
+307,226,21200,MP3QURAN,10921,1,MURATTAL,,,,incomplete moshaf of mp3quran - 24 surahs - added by the author 2026-12-07 (group C)
+308,227,128,MP3QURAN,128,1,MURATTAL,,,,incomplete moshaf of mp3quran - 8 surahs - added by the author 2026-12-07 (group C)
+309,228,166,MP3QURAN,166,1,MURATTAL,,,,incomplete moshaf of mp3quran - 67 surahs - added by the author 2026-12-07 (group C)
+310,229,289,MP3QURAN,304,1,MURATTAL,,,,incomplete moshaf of mp3quran - 51 surahs - added by the author 2026-12-07 (group C)
+311,230,231,MP3QURAN,231,1,MURATTAL,,,,incomplete moshaf of mp3quran - 91 surahs - added by the author 2026-12-07 (group C)
+312,231,255,MP3QURAN,255,1,MURATTAL,,,,incomplete moshaf of mp3quran - 101 surahs - added by the author 2026-12-07 (group C)
+313,232,167,MP3QURAN,167,1,MURATTAL,,,,incomplete moshaf of mp3quran - 9 surahs - added by the author 2026-12-07 (group C)
+314,233,209,MP3QURAN,209,1,MURATTAL,,,,incomplete moshaf of mp3quran - 2 surahs - added by the author 2026-12-07 (group C)
+315,234,90,MP3QURAN,90,1,MURATTAL,,,,incomplete moshaf of mp3quran - 58 surahs - added by the author 2026-12-07 (group C)
+316,235,94,MP3QURAN,94,1,MURATTAL,,,,incomplete moshaf of mp3quran - 87 surahs - added by the author 2026-12-07 (group C)
+317,236,207,MP3QURAN,207,1,MURATTAL,,,,incomplete moshaf of mp3quran - 26 surahs - added by the author 2026-12-07 (group C)
+318,237,26,MP3QURAN,26,2,MURATTAL,,,,incomplete moshaf of mp3quran - 50 surahs - added by the author 2026-12-07 (group C) - listening only
+319,238,307,MP3QURAN,319,2,MURATTAL,,,,incomplete moshaf of mp3quran - 16 surahs - added by the author 2026-12-07 (group C) - listening only
+320,239,104,MP3QURAN,104,18,MURATTAL,,,,incomplete moshaf of mp3quran - 111 surahs - added by the author 2026-12-07 (group C) - listening only
+321,240,305,MP3QURAN,317,2,MURATTAL,,,,incomplete moshaf of mp3quran - 113 surahs - added by the author 2026-12-07 (group C) - listening only
+322,241,264,MP3QURAN,264,2,MURATTAL,,,,incomplete moshaf of mp3quran - 65 surahs - added by the author 2026-12-07 (group C) - listening only

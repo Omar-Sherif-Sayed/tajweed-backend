@@ -29,6 +29,9 @@ public class ContentSync extends AbstractAuditingEntity {
     /** The last run stopped on an error; the stored content is kept. */
     public static final String FAILED = "FAILED";
 
+    /** The last run stopped at the provider's daily limit; the next day's run goes on from where it stopped. */
+    public static final String PAUSED = "PAUSED";
+
     /** The longest message kept. */
     private static final int MESSAGE_LENGTH = 500;
 
@@ -122,12 +125,38 @@ public class ContentSync extends AbstractAuditingEntity {
     }
 
     /**
+     * Records a run that stopped at the provider's daily limit; what it wrote is kept, and the next run goes on.
+     *
+     * @param written how many items it wrote
+     * @param token   the state to continue from (for sunnah.com: the day's request count)
+     * @param note    why it paused, in a few words
+     * @param at      when it paused
+     */
+    public void pause(int written, String token, String note, Instant at) {
+        status = PAUSED;
+        items = written;
+        syncToken = token;
+        lastFinishedAt = at;
+        message = note == null ? null : note.substring(0, Math.min(note.length(), MESSAGE_LENGTH));
+    }
+
+    /**
      * Records a note about a finished run (for example, chosen items the provider does not offer).
      *
      * @param note what to record, in a few words
      */
     public void note(String note) {
         message = note == null ? null : note.substring(0, Math.min(note.length(), MESSAGE_LENGTH));
+    }
+
+    /**
+     * Keeps a cursor or a count to continue from, whatever the outcome of the run (for sunnah.com: the day's request
+     * count, which a failed run must keep too).
+     *
+     * @param token the state to keep
+     */
+    public void remember(String token) {
+        syncToken = token;
     }
 
     /**

@@ -1,6 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.mapper;
 
 import io.github.omarsherifsayed.tajweed.business.hadith.entity.HadeethEncHadithText;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoWordMeaning;
 import io.github.omarsherifsayed.tajweed.business.source.schema.response.DtoCredit;
@@ -19,6 +20,10 @@ public final class HadithMapper {
     public static final DtoCredit HADEETHENC = new DtoCredit("موسوعة الأحاديث النبوية — HadeethEnc.com",
             "https://hadeethenc.com", "Used with HadeethEnc's written permission of 2026-11-22; not changed.");
 
+    /** sunnah.com's credit: their terms of 2026-12-07 (our own copy, refreshed monthly), every text unchanged. */
+    public static final DtoCredit SUNNAH_COM = new DtoCredit("Sunnah.com", "https://sunnah.com",
+            "Copied from sunnah.com's API under its terms of 2026-12-07; refreshed monthly; not changed.");
+
     /** Reads the stored arrays. */
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
@@ -26,6 +31,24 @@ public final class HadithMapper {
      * Not instantiated: static methods only.
      */
     private HadithMapper() {
+    }
+
+    /**
+     * The page of a hadith of a collection on sunnah.com: {@code https://sunnah.com/urn/{urn}} of its English text
+     * (else of any text), which sunnah.com opens for every collection; the collection's page when no text has one.
+     *
+     * @param collection the collection's name
+     * @param texts      the hadith's texts
+     * @return the address
+     */
+    public static String sunnahComUrl(String collection, List<DtoCollectionHadithText> texts) {
+        Integer urn = null;
+        for (DtoCollectionHadithText t : texts) {
+            if (t.urn() != null && (urn == null || "en".equals(t.language()))) {
+                urn = t.urn();
+            }
+        }
+        return urn != null ? "https://sunnah.com/urn/" + urn : "https://sunnah.com/" + collection;
     }
 
     /**

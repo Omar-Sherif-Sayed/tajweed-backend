@@ -1,0 +1,15 @@
+package io.github.omarsherifsayed.tajweed.business.hadith.schema.response;
+
+import io.github.omarsherifsayed.tajweed.business.source.schema.response.DtoCredit;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.List;
+
+/**
+ * The hadith collections stored, in sunnah.com's order, with the credit.
+ *
+ * @param collections the collections that have hadiths stored
+ * @param credit      sunnah.com, to be shown
+ */
+@Schema(description = "sunnah.com's hadith collections and their credit.")
+public record DtoHadithCollections(List<DtoHadithCollection> collections, DtoCredit credit) {
+}
