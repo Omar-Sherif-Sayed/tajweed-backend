@@ -34,6 +34,10 @@
 > imports, the repeatable `R__01_Reciters` / `R__02_Radios`; schema and data compared with the earlier database —
 > identical; one shared test container; 115 tests green. Before the squash, 1.11.3 — the 24 reciters the author accepted (other riwayat listening
 > only, a missing riwayah added, four timing exclusions): 48 reciters, 95 recitations. 114 tests green.
+> **2026-12-07 (the author: all the rest)**: every other complete mp3quran moshaf, rows 96 – 244 of `recitations.csv`
+> (113 Hafs, 36 other riwayat listening only; 16,986 audio files and 7,296 timing files checked, 6 surahs excluded);
+> `labelAfterRiwayah` accepts four labels written a little differently, `rawiAndQari` the riwayah «قراءة يعقوب الحضرمي
+> بروايتي رويس وروح» and a way (طريق) after the qari: 176 reciters, 244 recitations. 119 tests green.
 
 ## Read first
 

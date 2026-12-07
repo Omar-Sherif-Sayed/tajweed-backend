@@ -21,6 +21,33 @@ class ImportRecitationsTest {
         assertThat(R__01_Reciters.styleOf("المصحف المجود")).isEqualTo("MUJAWWAD");
         assertThat(R__01_Reciters.styleOf("المصحف المعلم")).isEqualTo("MUALLIM");
         assertThat(R__01_Reciters.styleOf("تسجيل عام 1387 هـ - 1967م")).isEmpty();
+        assertThat(R__01_Reciters.styleOf("بالتوسط - المصحف المجود")).isEqualTo("MUJAWWAD");
+        assertThat(R__01_Reciters.styleOf("التوسط- - مرتل")).isEqualTo("MURATTAL");
+        assertThat(R__01_Reciters.styleOf("تلاوة مميزة")).isEmpty();
+    }
+
+    @Test
+    @DisplayName("A label is read after its riwayah, also with «برواية» before it, two spaces or «-التوسط-» after it")
+    void readsTheLabelAfterTheRiwayah() {
+        assertThat(R__01_Reciters.labelAfterRiwayah("حفص عن عاصم - مرتل", "حفص عن عاصم")).isEqualTo("مرتل");
+        assertThat(R__01_Reciters.labelAfterRiwayah("برواية الدوري عن أبي عمرو - بالجمع- - المصحف المجود",
+                "الدوري عن أبي عمرو")).isEqualTo("بالجمع- - المصحف المجود");
+        assertThat(R__01_Reciters.labelAfterRiwayah("شعبة عن عاصم - المصحف المجود", "شعبة  عن عاصم"))
+                .isEqualTo("المصحف المجود");
+        assertThat(R__01_Reciters.labelAfterRiwayah("الدوري عن أبي عمرو -التوسط- - مرتل", "الدوري عن أبي عمرو"))
+                .isEqualTo("التوسط- - مرتل");
+        assertThat(R__01_Reciters.labelAfterRiwayah("ورش عن نافع - مرتل", "حفص عن عاصم")).isNull();
+    }
+
+    @Test
+    @DisplayName("The rawi and the qari: «rawi عن qari», a way after the qari left out, «قراءة qari بروايتي rawi»")
+    void readsTheRawiAndTheQari() {
+        assertThat(R__01_Reciters.rawiAndQari("ورش عن نافع")).containsExactly("ورش", "نافع");
+        assertThat(R__01_Reciters.rawiAndQari("شعبة  عن عاصم")).containsExactly("شعبة", "عاصم");
+        assertThat(R__01_Reciters.rawiAndQari("قالون عن نافع من طريق أبي نشيط")).containsExactly("قالون", "نافع");
+        assertThat(R__01_Reciters.rawiAndQari("قراءة يعقوب الحضرمي بروايتي رويس وروح"))
+                .containsExactly("رويس وروح", "يعقوب الحضرمي");
+        assertThat(R__01_Reciters.rawiAndQari("المصحف المعلم")).isNull();
     }
 
     @Test

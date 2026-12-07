@@ -161,6 +161,22 @@ his other two — apart). Yasser Salamah: mp3quran has no timings to compare —
 `warsh/warsh_ibrahim_aldosary_128kbps` (Warsh numbering), `MultiLanguage/Basfar_Walk_192kbps` (a translation between
 the ayahs).
 
+### Every other complete moshaf, 2026-12-07 (the author: «ممكن تضيفهم كلهم»)
+
+mp3quran's lists were again byte for byte those of 2026-11-22 (reciters, riwayat, timing reads — compared with the
+live API on 2026-12-07). Added: **every complete moshaf (114 surahs) of the 196 mp3quran reciters not yet in the app** —
+113 Hafs moshafs (group A) and 36 in other riwayat, listening only (group B), as listed in the documentation
+repository (`docs/data-sources/reciters-and-ibtihalat-2026-12-06.md`). Recitations 96 – 244, reciters 49 – 176.
+Moshafs with fewer surahs (group C, 81) are left out until the author decides.
+
+| What | Result |
+| --- | --- |
+| Audio | HEAD of every surah file: **16,986 files, all `200` with audio** — merged into `content/reviewed/audio-check.csv` |
+| Timings | mp3quran has timings for 64 of the Hafs moshafs: **7,296 files, 97.8 MB** fetched, zipped one per moshaf (`timings/<id>.zip`), each file's SHA-256 in `timings/SHA256SUMS` |
+| The timing rule | 7,290 surahs pass; **6 fail**, listed in `content/reviewed/timing-exclusions.csv`: moshaf 1 (surahs 19, 36, 93 — the times of one ayah), 77 (38, 56 — the same), 87 (27 — the file is empty) |
+| Labels | Four of Saber Abdel Hakam's moshafs (323, 324, 327, 328) write the riwayah a little differently («برواية …», two spaces, «-التوسط-»); `R__01_Reciters.labelAfterRiwayah` reads them as their riwayah, and the style is the label's last part (`styleOf`) — tested in `ImportRecitationsTest` |
+| Riwayat | Seven riwayat appear for the first time (6, 8, 9, 10, 11, 16, 18). Riwayah 9 is named «قراءة يعقوب الحضرمي بروايتي رويس وروح», and 8, 10 and 18 name a way after the qari; `rawiAndQari` reads the rawi and the qari of both forms (tested) |
+
 ## How a new source file is added
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).

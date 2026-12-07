@@ -20,6 +20,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.flywaydb.core.api.migration.BaseJavaMigration;
 import org.flywaydb.core.api.migration.Context;
 import tools.jackson.databind.JsonNode;
@@ -82,6 +84,12 @@ public class R__01_Reciters extends BaseJavaMigration {
 
     /** mp3quran's id of Hafs an Asim — the riwayah of the shipped Tanzil text. */
     static final int HAFS = 1;
+
+    /** «by the riwayah of», written before the riwayah in a few of mp3quran's labels. */
+    static final String RIWAYAH_PREFIX = "برواية ";
+
+    /** A riwayah named as a reading with both its narrators: «قراءة qari بروايتي rawi». */
+    private static final Pattern READING = Pattern.compile("^قراءة (.+) بروايتي (.+)$");
 
     /** The number of surahs. */
     private static final int SURAHS = 114;
@@ -230,9 +238,9 @@ public class R__01_Reciters extends BaseJavaMigration {
         r.nameEn = en.get("name").asString();
         r.riwayahId = ar.get("rewaya_id").asInt();
         ContentFiles.check(r.riwayahId == Integer.parseInt(row[5]), "the riwayah of moshaf " + moshafId);
-        String riwayahName = riwayat.get(r.riwayahId).get("name").asString();
-        ContentFiles.check(r.nameAr.startsWith(riwayahName + " - "), "moshaf " + moshafId + " is named after its riwayah");
-        r.style = styleOf(r.nameAr.substring(riwayahName.length() + 3));
+        String label = labelAfterRiwayah(r.nameAr, riwayat.get(r.riwayahId).get("name").asString());
+        ContentFiles.check(label != null, "moshaf " + moshafId + " is named after its riwayah");
+        r.style = styleOf(label);
         ContentFiles.check(r.style.equals(row[6]), "the style of moshaf " + moshafId + " is «" + r.style + "»");
         for (String s : ar.get("surah_list").asString().split(",")) {
             int surah = Integer.parseInt(s);
@@ -304,13 +312,34 @@ public class R__01_Reciters extends BaseJavaMigration {
     }
 
     /**
-     * The style a moshaf's label names after its riwayah.
+     * The part of a moshaf's label after the name of its riwayah — mp3quran names every moshaf «riwayah - …». A few
+     * labels write it a little differently (seen 2026-12-07 on Saber Abdel Hakam's moshafs): «برواية» before the
+     * riwayah, two spaces inside its name, or the way (طريق) written «-التوسط-» right after it. These are read as the
+     * same riwayah; any other label is refused.
+     *
+     * @param moshafName  mp3quran's label of the moshaf
+     * @param riwayahName mp3quran's name of the moshaf's riwayah
+     * @return the rest of the label, or {@code null} when the label does not begin with the riwayah
+     */
+    static String labelAfterRiwayah(String moshafName, String riwayahName) {
+        String label = moshafName.strip().replaceAll("\\s+", " ");
+        if (label.startsWith(RIWAYAH_PREFIX)) {
+            label = label.substring(RIWAYAH_PREFIX.length());
+        }
+        String riwayah = riwayahName.strip().replaceAll("\\s+", " ") + " -";
+        return label.startsWith(riwayah) ? label.substring(riwayah.length()).strip() : null;
+    }
+
+    /**
+     * The style a moshaf's label names after its riwayah: its last part, after any way (طريق) or note before it — e.g.
+     * «بالتوسط - المصحف المجود».
      *
      * @param label the part of mp3quran's label after «riwayah - »
      * @return {@code MURATTAL}, {@code MUJAWWAD}, {@code MUALLIM}, or empty when the label names no style
      */
     static String styleOf(String label) {
-        return switch (label) {
+        String[] parts = label.split(" - ");
+        return switch (parts[parts.length - 1].strip()) {
             case "مرتل" -> "MURATTAL";
             case "المصحف المجود" -> "MUJAWWAD";
             case "المصحف المعلم" -> "MUALLIM";
@@ -414,6 +443,27 @@ public class R__01_Reciters extends BaseJavaMigration {
     }
 
     /**
+     * The rawi and the qari named by mp3quran's name of a riwayah: «rawi عن qari» («ورش عن نافع»), with a way (طريق)
+     * after the qari left out («قالون عن نافع من طريق أبي نشيط» → قالون, نافع), or «قراءة qari بروايتي rawi» for a
+     * reading given with both its narrators («قراءة يعقوب الحضرمي بروايتي رويس وروح» → رويس وروح, يعقوب الحضرمي).
+     *
+     * @param nameAr mp3quran's Arabic name of the riwayah
+     * @return {rawi, qari}, or {@code null} when the name has neither form
+     */
+    static String[] rawiAndQari(String nameAr) {
+        String name = nameAr.strip().replaceAll("\\s+", " ");
+        Matcher reading = READING.matcher(name);
+        if (reading.matches()) {
+            return new String[] {reading.group(2).strip(), reading.group(1).strip()};
+        }
+        String[] parts = name.split(" عن ", 2);
+        if (parts.length != 2 || parts[0].isBlank() || parts[1].isBlank()) {
+            return null;
+        }
+        return new String[] {parts[0].strip(), parts[1].split(" من طريق ", 2)[0].strip()};
+    }
+
+    /**
      * Inserts or updates the riwayat the selection uses (a riwayah is never removed: a radio may name it).
      *
      * @param connection the migration's connection
@@ -435,8 +485,8 @@ public class R__01_Reciters extends BaseJavaMigration {
             for (int id : ids) {
                 ContentFiles.check(ar.containsKey(id) && en.containsKey(id), "mp3quran riwayah " + id);
                 String nameAr = ar.get(id).get("name").asString();
-                String[] parts = nameAr.split(" عن ", 2);
-                ContentFiles.check(parts.length == 2, "riwayah «" + nameAr + "» is named «rawi عن qari»");
+                String[] parts = rawiAndQari(nameAr);
+                ContentFiles.check(parts != null, "riwayah «" + nameAr + "» is named «rawi عن qari» or «قراءة qari بروايتي rawi»");
                 ContentFiles.check(id != HAFS || nameAr.equals("حفص عن عاصم"), "mp3quran's riwayah 1 is Hafs an Asim");
                 ps.setShort(1, (short) id);
                 ps.setString(2, nameAr);

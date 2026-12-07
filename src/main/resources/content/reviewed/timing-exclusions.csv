@@ -2,6 +2,7 @@
 # ayah count). surah * = the whole recitation (it fails in most surahs). The import refuses a failing surah that
 # is not listed here, a listed surah that passes, and a whole recitation listed that does not fail in most surahs.
 # The four of 2026-12-01 (moshafs 62, 67, 60) were checked the same way.
+# Those of 2026-12-07 (the complete moshafs added that day) were checked the same way.
 read,surah,reason
 31,9,128 ayah rows for 129 ayahs (ayah 129 missing)
 31,12,116 ayah rows for 111 ayahs (ayah 112 113 114 115 116 extra)
@@ -15,3 +16,9 @@ read,surah,reason
 67,4,165 ayah rows for 176 ayahs (ayah 165 166 167 168 169 170 171 172 173 174 175 176 missing)
 67,27,82 ayah rows for 93 ayahs (ayah 82 83 84 85 86 87 88 89 90 91 92 93 missing)
 60,2,the times of ayah 149
+1,19,the times of ayah 98
+1,36,the times of ayah 83
+1,93,the times of ayah 10
+77,38,the times of ayah 86
+77,56,the times of ayah 93
+87,27,0 ayah rows for 93 ayahs (the file is empty)
