@@ -529,13 +529,6 @@ public class SunnahComSync {
     }
 
     /**
-     * A whole-number field, or {@code null}.
-     *
-     * @param node  the object
-     * @param field the field
-     * @return its value
-     */
-    /**
      * Reads a yes / no field. sunnah.com writes them as the text {@code "yes"} or {@code "no"} (read on 2026-12-07);
      * a JSON boolean or {@code "true"} / {@code "false"} is read too.
      *
@@ -559,6 +552,13 @@ public class SunnahComSync {
         };
     }
 
+    /**
+     * A whole-number field, or {@code null}.
+     *
+     * @param node  the object
+     * @param field the field
+     * @return its value
+     */
     private static Integer number(JsonNode node, String field) {
         JsonNode v = node.get(field);
         if (v == null || v.isNull()) {
