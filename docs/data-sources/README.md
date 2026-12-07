@@ -190,6 +190,18 @@ Moshafs with fewer surahs (group C, 81) are left out until the author decides.
 | Labels | Four of Saber Abdel Hakam's moshafs (323, 324, 327, 328) write the riwayah a little differently («برواية …», two spaces, «-التوسط-»); `R__01_Reciters.labelAfterRiwayah` reads them as their riwayah, and the style is the label's last part (`styleOf`) — tested in `ImportRecitationsTest` |
 | Riwayat | Seven riwayat appear for the first time (6, 8, 9, 10, 11, 16, 18). Riwayah 9 is named «قراءة يعقوب الحضرمي بروايتي رويس وروح», and 8, 10 and 18 name a way after the qari; `rawiAndQari` reads the rawi and the qari of both forms (tested) |
 
+## «حصن المسلم» — the adhkar (F12) and their virtues (F29), since 1.7.0
+
+The author's decision of 2026-12-07 (`tajweed-docs/docs/permissions/answers/04-hisn-almuslim-printed-notice-2026-12-07.md`):
+no letter — the book's own notice lets anyone print and distribute it free of charge, without deletion, addition or
+change; two sources, the Sheikh's official site and sunnah.com, both named on every screen and on the Sources page; the
+book's own tashkeel, the fuller of the two.
+
+| File | Bytes | SHA-256 | Origin | Licence | Checks |
+| --- | ---: | --- | --- | --- | --- |
+| `content/hisn-almuslim/hisn-almuslim.json` | 245,964 | `9d9f336ca6450414b4a46e3c84b678ee4ae99b00c5a2e14764c3b74cb9c72901` | «حصن المسلم من أذكار الكتاب والسنة», Sa'id ibn Ali ibn Wahf al-Qahtani — the official PDF of `binwahaf.com/ar/book/854/` (161 pages, SHA-256 `50d53982…cbb9`, downloaded 2026-12-07 with the author's permission, kept privately, never committed). Its text layer cannot be copied, but its fonts keep the name of every glyph: the text was rebuilt from those names (2026-12-08), nothing typed; three misplaced marks corrected against the page images; dhikr 76's two brackets printed the other way restored as dhikrs 70 and 99 print them. Compared with sunnah.com's `hisn`: 260 of 268 equal letter for letter, the other 8 explained (`tajweed-docs/docs/plan/adhkar-hisn-plan.md` §2) | the book's notice: free to print and distribute, unchanged | 134 parts, 267 adhkar, 314 footnotes each tied to its mark, 27 Quran passages (shown from Tanzil, never from the book's letters), 52 virtues — all checked by `V1_7_1` |
+| `content/reviewed/hisn-repeat-counts.csv` | 921 | `c56d6509f365e3e9296c1b684b66eb575d408895165a90c5117d5750d7d1b83b` | Written in this project on 2026-12-08: the 22 adhkar with one count, each with the book's own words for it | MIT (this repository) | each count's words must be inside its dhikr's text |
+
 ## How a new source file is added
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).

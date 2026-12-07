@@ -43,6 +43,9 @@ public enum ErrorCode {
     /** The hadith collection has no book with this number. */
     NOT_FOUND_HADITH_BOOK(HttpStatus.NOT_FOUND, "error.not_found_hadith_book"),
 
+    /** Hisn al-Muslim has no part with this number (-1 the preface, 0 «فضل الذكر», 1 – 132 its chapters). */
+    NOT_FOUND_ADHKAR_CHAPTER(HttpStatus.NOT_FOUND, "error.not_found_adhkar_chapter"),
+
     /** No tafsir has this id. */
     NOT_FOUND_TAFSIR(HttpStatus.NOT_FOUND, "error.not_found_tafsir"),
 

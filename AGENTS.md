@@ -45,6 +45,11 @@
 > 1.6.0 (nine `sunnah_*` tables, `content_sync` status `PAUSED`), `SunnahComSync` (every collection, every language the
 > API gives, 4 requests a second, 4,500 a day, refreshed after 25 days, resumes the next day), `/v1/hadith-collections`. sunnah.com writes `hasBooks` / `hasChapters` as «yes» / «no» — read by `SunnahComSync.flag`
 > (found with the real key, 2026-12-07).
+> **2026-12-08 (the author: «Approved, build it»): the adhkar — «حصن المسلم»** (F12, F29): migration 1.7.0 (five
+> `hisn_*` tables) and `V1_7_1__ImportHisnAlMuslim` (the book's text rebuilt from the official PDF's glyph names,
+> `content/hisn-almuslim/hisn-almuslim.json`, and the reviewed counts, after their SHA-256 and every count); module
+> `adhkar` — `/v1/adhkar/chapters`, `/v1/adhkar/chapters/{number}`, `/v1/adhkar/virtues`; the Quran inside the book
+> always from Tanzil (`hisn_quran_passage`), never from the book's letters. 47 integration tests green.
 
 ## Read first
 
@@ -145,11 +150,13 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (HTTP interface on RestClient) · scheduler/HadeethEncSync (one request a second, 30 days)
                              sunnah.com: GET /v1/hadith-collections, …/{name}/books, …/books/{book}/hadiths ·
                              client/SunnahComClient (X-API-Key) · scheduler/SunnahComSync (4 / s, 4,500 a day, 25 days)
+    adhkar/                  F12, F29: GET /v1/adhkar/chapters, …/chapters/{number}, /v1/adhkar/virtues — «حصن المسلم»
+                             (JdbcTemplate; the Quran passages from ayah.text_uthmani; sunnah.com's link and English)
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · client/QuranFoundationClient (OAuth2
                              client credentials, token cache) · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit
 src/main/java/db/migration/  Java migrations that import content: V1_0_1__ImportQuranText (checksums, counts, insert),
-                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines; the repeatable catalogues
+                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines, V1_7_1__ImportHisnAlMuslim; the repeatable catalogues
                              R__01_Reciters, R__02_Radios (every choice checked against the sources, every timing file
                              against the Tanzil ayah count; only the difference written); support/ (ContentFiles,
                              Catalogue — what they share)
@@ -157,12 +164,13 @@ src/main/resources/
   application.properties     every setting, with its environment variable
   db/migration/              V1_0_0__quran.sql, V1_1_0__reciter.sql, V1_2_0__radio.sql, V1_3_0__hadith.sql,
                              V1_4_0__tafsir_and_translation.sql, V1_5_0__mosque.sql (squashed 2026-12-01),
-                             V1_6_0__sunnah_com.sql (2026-12-07)
+                             V1_6_0__sunnah_com.sql (2026-12-07), V1_7_0__adhkar.sql (2026-12-08)
   content/                   source files, byte for byte (-text in .gitattributes): tanzil/quran-uthmani.txt,
                              tanzil/quran-data.xml, tanzil/quran-simple.txt, tanzil/quran-simple-clean.txt,
                              reviewed/hizb-quarter-corrections.csv; mp3quran/ (catalogue, riwayat, 1,482 timing
                              files + SHA256SUMS), everyayah/recitations.js, reviewed/recitations.csv,
-                             timing-exclusions.csv, audio-check.csv — docs/data-sources/README.md
+                             timing-exclusions.csv, audio-check.csv; hisn-almuslim/hisn-almuslim.json,
+                             reviewed/hisn-repeat-counts.csv — docs/data-sources/README.md
   i18n/                      messages.properties (Arabic, default) + messages_<code>.properties × 21
 src/bundle/java/…            the phones' Quran bundle (QuranBundleBuilder): a build tool with its own source set,
                              so its SQLite driver never enters the application — ./gradlew quranBundle
@@ -239,7 +247,8 @@ src/test/java/…              mirrors main; ArchitectureTest; ApplicationIntegr
 
 On this machine the environment needs two adjustments before Gradle (checked 2026-11-21): `JAVA_HOME` must point to
 JDK 25 (`C:\Program Files\Java\jdk-25.0.5.1`), and a short temporary folder avoids a Gradle daemon failure with the
-long default `%TEMP%`:
+long default `%TEMP%`. ⚠ 2026-12-08: when Gradle fails with «Unable to establish loopback connection», Java cannot
+make its AF_UNIX pipe under the user's `%TEMP%` — `JAVA_TOOL_OPTIONS="-Djdk.net.unixdomain.tmpdir=C:/tmp"` fixes it:
 
 ```bash
 mkdir -p /c/gtmp

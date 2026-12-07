@@ -12,6 +12,9 @@ servers:
 - url: http://localhost
   description: Generated server url
 tags:
+- name: Adhkar
+  description: "Hisn al-Muslim: chapters, adhkar with footnotes, counts and sources,\
+    \ virtues."
 - name: Quran
   description: "Surahs, ayahs, pages and juz of the Madinah mushaf — text verbatim\
     \ from Tanzil."
@@ -1380,6 +1383,149 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoAppInfo"
+  /v1/adhkar/virtues:
+    get:
+      tags:
+      - Adhkar
+      summary: "The virtues stated by Hisn al-Muslim, in order"
+      operationId: getVirtues
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoAdhkarVirtues"
+  /v1/adhkar/chapters:
+    get:
+      tags:
+      - Adhkar
+      summary: "The parts of Hisn al-Muslim: -1 the preface, 0 «فضل الذكر», 1 – 132\
+        \ its chapters"
+      operationId: getChapters
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoAdhkarChapters"
+  /v1/adhkar/chapters/{number}:
+    get:
+      tags:
+      - Adhkar
+      summary: "One part of Hisn al-Muslim with its adhkar, footnotes, Quran passages,\
+        \ counts and sources"
+      operationId: getChapter
+      parameters:
+      - name: number
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoAdhkarChapter"
 components:
   schemas:
     BaseResponseDtoTafsirs:
@@ -2601,4 +2747,226 @@ components:
         name:
           type: string
         link:
+          type: string
+    BaseResponseDtoAdhkarVirtues:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoAdhkarVirtues"
+    DtoAdhkarAyah:
+      type: object
+      description: "An ayah, or the quoted part of it, from the Tanzil text."
+      properties:
+        number:
+          type: integer
+          format: int32
+        text:
+          type: string
+        fromStart:
+          type: boolean
+        toEnd:
+          type: boolean
+    DtoAdhkarFootnote:
+      type: object
+      description: "A footnote of the book, by its mark."
+      properties:
+        mark:
+          type: string
+        text:
+          type: string
+    DtoAdhkarQuran:
+      type: object
+      description: "A Quran passage of the book, from the Tanzil text."
+      properties:
+        occurrence:
+          type: integer
+          format: int32
+        surah:
+          type: integer
+          format: int32
+        surahName:
+          type: string
+        ayahFrom:
+          type: integer
+          format: int32
+        ayahTo:
+          type: integer
+          format: int32
+        ayahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarAyah"
+    DtoAdhkarSource:
+      type: object
+      description: The book of the adhkar and its sources.
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+        bookUrl:
+          type: string
+        sunnahComUrl:
+          type: string
+        notice:
+          type: string
+    DtoAdhkarText:
+      type: object
+      description: A text of the book with its footnotes and Quran passages.
+      properties:
+        text:
+          type: string
+        footnotes:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarFootnote"
+        quran:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarQuran"
+    DtoAdhkarVirtue:
+      type: object
+      description: A virtue stated by Hisn al-Muslim.
+      properties:
+        position:
+          type: integer
+          format: int32
+        kind:
+          type: string
+        chapter:
+          type: integer
+          format: int32
+        chapterTitle:
+          type: string
+        item:
+          type: integer
+          format: int32
+        body:
+          $ref: "#/components/schemas/DtoAdhkarText"
+    DtoAdhkarVirtues:
+      type: object
+      description: The virtues stated by Hisn al-Muslim.
+      properties:
+        virtues:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarVirtue"
+        source:
+          $ref: "#/components/schemas/DtoAdhkarSource"
+    BaseResponseDtoAdhkarChapters:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoAdhkarChapters"
+    DtoAdhkarChapterSummary:
+      type: object
+      description: A part of Hisn al-Muslim in its list.
+      properties:
+        number:
+          type: integer
+          format: int32
+        title:
+          type: string
+        page:
+          type: integer
+          format: int32
+        itemCount:
+          type: integer
+          format: int32
+    DtoAdhkarChapters:
+      type: object
+      description: The parts of Hisn al-Muslim.
+      properties:
+        chapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarChapterSummary"
+        source:
+          $ref: "#/components/schemas/DtoAdhkarSource"
+    BaseResponseDtoAdhkarChapter:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoAdhkarChapter"
+    DtoAdhkarChapter:
+      type: object
+      description: One part of Hisn al-Muslim with its adhkar.
+      properties:
+        number:
+          type: integer
+          format: int32
+        title:
+          type: string
+        page:
+          type: integer
+          format: int32
+        intro:
+          $ref: "#/components/schemas/DtoAdhkarText"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDhikr"
+        previous:
+          type: integer
+          format: int32
+        next:
+          type: integer
+          format: int32
+        source:
+          $ref: "#/components/schemas/DtoAdhkarSource"
+    DtoDhikr:
+      type: object
+      description: One dhikr of Hisn al-Muslim.
+      properties:
+        number:
+          type: integer
+          format: int32
+        numberInChapter:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        body:
+          $ref: "#/components/schemas/DtoAdhkarText"
+        repeatCount:
+          type: integer
+          format: int32
+        repeatText:
+          type: string
+        sunnah:
+          $ref: "#/components/schemas/DtoDhikrSunnah"
+    DtoDhikrSunnah:
+      type: object
+      description: The dhikr on sunnah.com.
+      properties:
+        number:
+          type: string
+        url:
+          type: string
+        english:
           type: string

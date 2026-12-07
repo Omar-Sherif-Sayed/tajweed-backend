@@ -30,6 +30,8 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.4.0 | `V1_4_0__tafsir_and_translation.sql` | the tafsirs and the translations of the meanings — filled at run time |
 | 1.5.0 | `V1_5_0__mosque.sql` | `osm_mosque_cell`, `osm_mosque` — filled at run time |
 | 1.6.0 | `V1_6_0__sunnah_com.sql` | sunnah.com's nine tables; `content_sync` may be `PAUSED` — filled at run time (2026-12-07) |
+| 1.7.0 | `V1_7_0__adhkar.sql` | «حصن المسلم»: `hisn_chapter`, `hisn_item`, `hisn_footnote`, `hisn_quran_passage`, `hisn_virtue` (2026-12-08) |
+| 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
 
@@ -408,6 +410,44 @@ keep a copy, synced at least every 7 days; never in a repository. The chosen tra
 A snapshot replaces a translation only when it holds every one of the 6,236 ayahs once; a translation no longer in the
 list is removed with its texts.
 
+## The adhkar — «حصن المسلم» (module `adhkar`, F12 and F29, since 1.7.0)
+
+Approved by the author on 2026-12-08 (`tajweed-docs/docs/plan/adhkar-hisn-plan.md` §3; the Quran passages' columns as
+he approved them the same day). The book «حصن المسلم من أذكار الكتاب والسنة» by Sa'id ibn Ali ibn Wahf al-Qahtani, as
+printed in the official PDF of his site (`binwahaf.com/ar/book/854/`): the text rebuilt from the names of the glyphs of
+its fonts, nothing typed (`docs/data-sources/README.md`). The book's notice allows it to be printed and distributed free
+of charge, without deletion, addition or change. The import, `V1_7_1__ImportHisnAlMuslim`, checks before writing a
+row: both files' SHA-256; the counts (134 parts, 267 adhkar, 314 footnotes, 27 Quran passages, 52 virtues, 22 counts);
+the order of the parts and the adhkar; every footnote mark present once, in the text of its footnote's owner; every
+Quran passage inside its owner's ﴿ ﴾ and inside its surah; every count's words inside its dhikr.
+
+| Table · column | Type | Meaning |
+| --- | --- | --- |
+| `hisn_chapter.pk_id` | smallint, −1 – 132 | the book's part: −1 its preface, 0 «فضل الذكر», 1 – 132 its chapters |
+| `hisn_chapter.title` | text | as printed |
+| `hisn_chapter.page` | smallint | its page in the author's PDF |
+| `hisn_chapter.text` | text, null | the part's own text before its adhkar (the preface, «فضل الذكر», a chapter's opening) |
+| `hisn_item.pk_id` | smallint, 1 – 267 | the dhikr's number in the book |
+| `hisn_item.chapter_id` | → `hisn_chapter` | its chapter |
+| `hisn_item.number_in_chapter` | smallint, null | its number inside the chapter when the book numbers it; unique with the chapter |
+| `hisn_item.page` | smallint | its page |
+| `hisn_item.text` | text | as printed; the footnote marks as `⟦page:marker⟧`, the Quran between ﴿ ﴾ |
+| `hisn_item.repeat_count`, `repeat_text` | smallint > 1, text | the count and its words in the book (`content/reviewed/hisn-repeat-counts.csv`); both null when the dhikr has no single count |
+| `hisn_item.sunnah_hadith_number` | varchar(20) | its number in sunnah.com's `hisn` collection |
+| `hisn_footnote.chapter_id` / `item_id` | → (exactly one) | the part or the dhikr whose text carries the mark |
+| `hisn_footnote.page`, `marker` | smallint; unique together | where the footnote is printed and its number on that page |
+| `hisn_footnote.text` | text | the takhrij or note, as printed |
+| `hisn_quran_passage.chapter_id` / `item_id` | → (exactly one) | its owner |
+| `hisn_quran_passage.occurrence` | smallint | the n-th ﴿ ﴾ of the owner's text; unique with the owner |
+| `hisn_quran_passage.surah_id`, `ayah_from`, `ayah_to` | → `surah`, smallint | the ayahs |
+| `hisn_quran_passage.word_from`, `word_to` | smallint, null | when the book quotes part of an ayah: the first word of `ayah_from` and the last of `ayah_to`, counting the pieces of Tanzil's text that hold a letter; null = the whole ayah |
+| `hisn_virtue.position` | smallint, unique | its order on the virtues page |
+| `hisn_virtue.kind` | `FADL_AL_DHIKR` · `CHAPTER` · `FOOTNOTE` · `ITEM` | a piece of «فضل الذكر» (the text before that footnote's mark), a dhikr of a «فضل» chapter, a footnote, a dhikr |
+| `hisn_virtue.item_id` / `footnote_id` | → (exactly one) | what it points at — the text is never repeated |
+
+Every table has the audit columns. The Quran is never shown from the book's letters: the API gives the ayahs of every
+passage from `ayah.text_uthmani` (Tanzil), cut at `word_from` / `word_to`.
+
 ## Planned (not created yet)
 
-- The other modules of `AGENTS.md` §9 (adhkar, dua, library, the Lives, Dorar …), each written here first.
+- The other modules of `AGENTS.md` §9 (dua, library, the Lives, Dorar …), each written here first.

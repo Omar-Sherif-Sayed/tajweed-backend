@@ -238,9 +238,29 @@ Rules:
 - `text` is as received: take out the footnote marks (`<sup foot_note=…>…</sup>`) for reading; never change a word. A
   translation is never shown as the Quran: the Quran is the Arabic text.
 
-## 12. What is not here yet
+## 12. The adhkar — «حصن المسلم» (F12, F29, since 2026-12-08)
+
+| Need | Call |
+| --- | --- |
+| The book's parts in order (−1 the preface, 0 «فضل الذكر», 1 – 132 its chapters) with their number of adhkar | `GET /v1/adhkar/chapters` |
+| One part: its own text, its adhkar, the previous and next part | `GET /v1/adhkar/chapters/{number}` |
+| The virtues the book states (F29), in order | `GET /v1/adhkar/virtues` |
+
+- A text (`intro`, a dhikr's `body`, a virtue's `body`) is `text` + `footnotes` + `quran`. In `text`, a footnote mark is
+  written `⟦page:marker⟧` — show it as the number of that footnote in `footnotes` (its order there is the order of the
+  marks); the n-th `﴿…﴾` is the passage of `quran` whose `occurrence` is n. **Never show the letters between ﴿ ﴾**:
+  show the passage's `ayahs` (Tanzil's text, cut at the quoted words; `toEnd` says the ayah's end — and its number —
+  is included) inside ﴿ ﴾ in the Quran font.
+- A dhikr: `number` (the book's), `numberInChapter`, `page` (in the author's PDF, `source.bookUrl`), `repeatCount` and
+  `repeatText` (the book's own words for it — both `null` when it has no single count: count once), and `sunnah`
+  (`url` — its page on sunnah.com — and `english`, sunnah.com's English when synced, else `null`).
+- **Both sources on every screen** (the author, 2026-12-07): `source.title`, `source.author`, a link to `source.bookUrl`
+  (the Sheikh's site) and to `source.sunnahComUrl`, and `source.notice`.
+- Unknown part: `404` with `NOT_FOUND_ADHKAR_CHAPTER`.
+
+## 13. What is not here yet
 
 Prayer times and the Qibla are calculated on the device (no API); the default method of each country is in the
-documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Adhkar, duas, Dorar's encyclopedias, the
-books and the Lives come with their phases. A client never calls mp3quran's, EveryAyah's, HadeethEnc's or the Quran
+documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Duas, Dorar's encyclopedias, the books and the
+Lives come with their phases. A client never calls mp3quran's, EveryAyah's, HadeethEnc's or the Quran
 Foundation's or sunnah.com's APIs itself — only the audio files and streams, through their addresses.
