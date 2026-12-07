@@ -40,9 +40,11 @@
 > بروايتي رويس وروح» and a way (طريق) after the qari: 176 reciters, 244 recitations. 119 tests green.
 > **2026-12-07, later (the author: «ضيفها عادي», «ضيف كل الكتب», the tables approved)**: the incomplete moshafs (group C),
 > rows 245 – 322 — 78 recitations, 65 new reciters (3,910 audio files and 220 timing files checked, none excluded);
-> three moshafs held for the author (183 – 185): 241 reciters, 322 recitations. **sunnah.com's collections**: migration
+> then the three moshafs held for the author (mp3quran 183 – 185, women reciters) added on his yes, rows 323 – 325:
+> 244 reciters, 325 recitations. **sunnah.com's collections**: migration
 > 1.6.0 (nine `sunnah_*` tables, `content_sync` status `PAUSED`), `SunnahComSync` (every collection, every language the
-> API gives, 4 requests a second, 4,500 a day, refreshed after 25 days, resumes the next day), `/v1/hadith-collections`.
+> API gives, 4 requests a second, 4,500 a day, refreshed after 25 days, resumes the next day), `/v1/hadith-collections`. sunnah.com writes `hasBooks` / `hasChapters` as «yes» / «no» — read by `SunnahComSync.flag`
+> (found with the real key, 2026-12-07).
 
 ## Read first
 

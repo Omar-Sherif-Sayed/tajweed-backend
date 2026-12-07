@@ -1,5 +1,5 @@
 # Every audio file of the catalogue requested once with HEAD (2026-11-22 for rows 1 – 38, 2026-12-01 for rows 39 – 95,
-# 2026-12-07 for rows 96 – 322; mp3quran: every surah file; EveryAyah: the first and the last ayah of every surah).
+# 2026-12-07 for rows 96 – 325; mp3quran: every surah file; EveryAyah: the first and the last ayah of every surah).
 # status 200 with an audio content type = present.
 provider,key,surah,ayah,status,bytes,content_type
 EVERYAYAH,Abdul_Basit_Mujawwad_128kbps,1,1,200,101152,audio/mpeg
@@ -20890,6 +20890,15 @@ MP3QURAN,182,111,0,200,845352,audio/mpeg
 MP3QURAN,182,112,0,200,481730,audio/mpeg
 MP3QURAN,182,113,0,200,693006,audio/mpeg
 MP3QURAN,182,114,0,200,989544,audio/mpeg
+MP3QURAN,183,3,0,200,8509880,audio/mpeg
+MP3QURAN,183,8,0,200,9141218,audio/mpeg
+MP3QURAN,183,33,0,200,8621636,audio/mpeg
+MP3QURAN,183,35,0,200,11407607,audio/mpeg
+MP3QURAN,184,36,0,200,58450630,audio/mpeg
+MP3QURAN,185,3,0,200,10664519,audio/mpeg
+MP3QURAN,185,14,0,200,12326679,audio/mpeg
+MP3QURAN,185,21,0,200,11295444,audio/mpeg
+MP3QURAN,185,22,0,200,12160296,audio/mpeg
 MP3QURAN,187,17,0,200,7646688,audio/mpeg
 MP3QURAN,187,23,0,200,9125795,audio/mpeg
 MP3QURAN,187,56,0,200,7072068,audio/mpeg

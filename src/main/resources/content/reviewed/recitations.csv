@@ -6,7 +6,7 @@
 # everyayah_failover: EveryAyah folders of the same recording, tried after the mp3quran file (see evidence).
 # Rows 1 – 37: 2026-11-22; 38: Ali al-Hudhaifi on EveryAyah (2026-11-22); 39 – 51, 52 – 54: the reciters the author
 # asked for (2026-12-01); 55 – 95: the reciters recommended and accepted (2026-12-01); 96 – 244: every other complete
-# moshaf of mp3quran, Hafs and the other riwayat (the author, 2026-12-07); 245 – 322: mp3quran's incomplete moshafs,
+# moshaf of mp3quran, Hafs and the other riwayat (the author, 2026-12-07); 245 – 325: mp3quran's incomplete moshafs,
 # each with the surahs it has (the author, 2026-12-07).
 id,reciter_id,reciter_mp3quran_id,provider,key,riwayah_id,style,name_ar,name_en,everyayah_failover,evidence
 1,1,112,MP3QURAN,112,1,MURATTAL,,,Minshawy_Murattal_128kbps,requested (AGENTS.md 7.3); EveryAyah Minshawy_Murattal_128kbps is the same recording: 99% of 112 sampled ayahs within 5% of mp3quran's timings (2026-11-22)
@@ -331,3 +331,6 @@ id,reciter_id,reciter_mp3quran_id,provider,key,riwayah_id,style,name_ar,name_en,
 320,239,104,MP3QURAN,104,18,MURATTAL,,,,incomplete moshaf of mp3quran - 111 surahs - added by the author 2026-12-07 (group C) - listening only
 321,240,305,MP3QURAN,317,2,MURATTAL,,,,incomplete moshaf of mp3quran - 113 surahs - added by the author 2026-12-07 (group C) - listening only
 322,241,264,MP3QURAN,264,2,MURATTAL,,,,incomplete moshaf of mp3quran - 65 surahs - added by the author 2026-12-07 (group C) - listening only
+323,242,183,MP3QURAN,183,1,MURATTAL,,,,incomplete moshaf of mp3quran - 4 surahs - added by the author 2026-12-07 (group C)
+324,243,184,MP3QURAN,184,1,MURATTAL,,,,incomplete moshaf of mp3quran - 1 surahs - added by the author 2026-12-07 (group C)
+325,244,185,MP3QURAN,185,1,MURATTAL,,,,incomplete moshaf of mp3quran - 4 surahs - added by the author 2026-12-07 (group C)

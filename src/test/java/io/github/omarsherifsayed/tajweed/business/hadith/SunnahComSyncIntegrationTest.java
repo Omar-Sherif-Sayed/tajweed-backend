@@ -97,6 +97,8 @@ class SunnahComSyncIntegrationTest {
         assertThat(written).isEqualTo(3);
         assertThat(REQUESTS.get()).isEqualTo(8);
         assertThat(count("select count(*) from sunnah_collection")).isEqualTo(2);
+        assertThat(jdbcTemplate.queryForList("select name || ':' || has_books || ':' || has_chapters from sunnah_collection "
+                + "order by position", String.class)).containsExactly("testa:true:true", "testb:false:false");
         assertThat(count("select count(*) from sunnah_collection_text")).isEqualTo(4);
         assertThat(count("select count(*) from sunnah_book")).isEqualTo(2);
         assertThat(count("select count(*) from sunnah_chapter")).isEqualTo(1);
@@ -184,11 +186,11 @@ class SunnahComSyncIntegrationTest {
     private static HttpServer start() {
         String p = "?limit=100&page=";
         Map<String, String> answers = Map.ofEntries(
-                Map.entry("/collections" + p + "1", page("[{\"name\":\"testa\",\"hasBooks\":true,\"hasChapters\":true,"
+                Map.entry("/collections" + p + "1", page("[{\"name\":\"testa\",\"hasBooks\":\"yes\",\"hasChapters\":\"yes\","
                         + "\"collection\":[{\"lang\":\"en\",\"title\":\"TEST ONLY — collection\",\"shortIntro\":\"x\"},"
                         + "{\"lang\":\"ar\",\"title\":\"TEST ONLY — مصنف\",\"shortIntro\":\"\"}],\"totalHadith\":3,"
                         + "\"totalAvailableHadith\":3}]", 2)),
-                Map.entry("/collections" + p + "2", page("[{\"name\":\"testb\",\"hasBooks\":false,\"hasChapters\":false,"
+                Map.entry("/collections" + p + "2", page("[{\"name\":\"testb\",\"hasBooks\":\"no\",\"hasChapters\":\"no\","
                         + "\"collection\":[{\"lang\":\"en\",\"title\":\"TEST ONLY — b\"},{\"lang\":\"ar\",\"title\":\"ب\"}],"
                         + "\"totalHadith\":0,\"totalAvailableHadith\":0}]", null)),
                 Map.entry("/collections/testa/books" + p + "1", page("[{\"bookNumber\":\"1\",\"book\":[{\"lang\":\"en\","

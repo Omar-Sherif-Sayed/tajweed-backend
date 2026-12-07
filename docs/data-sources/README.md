@@ -89,15 +89,15 @@ its own recitation (38), never a fallback (1.3.2, below). The script and its res
 
 ### The incomplete moshafs, 2026-12-07 (the author: «التلاوات اللي فيها سور ناقصة — ضيفها عادي»)
 
-Group C: **78 moshafs with fewer than 114 surahs**, rows 245 – 322 of `recitations.csv` (reciters 177 – 241), each with
-its surahs listed (`recitation_surah`, 3,901 rows) — the app says which surahs a recitation has. 15 are in other riwayat,
+Group C: **all 81 moshafs with fewer than 114 surahs**, rows 245 – 325 of `recitations.csv` (reciters 177 – 244), each with
+its surahs listed (`recitation_surah`, 3,910 rows) — the app says which surahs a recitation has. 15 are in other riwayat,
 listening only; riwayat 19 (هشام عن ابن عامر) and 20 (ابن جماز عن أبي جعفر) appear for the first time.
 
 | What | Result |
 | --- | --- |
-| Audio | HEAD of every surah file: **3,910 files, all `200` with audio** — merged into `audio-check.csv` |
+| Audio | HEAD of every surah file: **3,910 files, all `200` with audio** — merged into `audio-check.csv` (3,901 for rows 245 – 322, then 9 for 323 – 325) |
 | Timings | mp3quran has timings for two of them: moshaf 135 (113 surahs) and 137 (107) — 220 files, all pass; `timings/135.zip`, `137.zip` |
-| Held | three moshafs of women reciters (mp3quran 183, 184, 185) — not added, waiting for the author's decision |
+| Held, then added | three moshafs of women reciters (mp3quran 183, 184, 185 — 4, 1 and 4 surahs, 9 files checked) — held for the author's decision, added on his yes the same day (rows 323 – 325) |
 
 ### Fetched at run time — never a file here
 

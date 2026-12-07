@@ -190,7 +190,7 @@ public class SunnahComSync {
                     + "position = excluded.position, has_books = excluded.has_books, has_chapters = excluded.has_chapters, "
                     + "total_hadith = excluded.total_hadith, total_available_hadith = excluded.total_available_hadith, "
                     + "updated_at = now() returning pk_id", Integer.class, name, position++,
-                    c.path("hasBooks").asBoolean(true), c.path("hasChapters").asBoolean(false), number(c, "totalHadith"),
+                    flag(c, "hasBooks", true), flag(c, "hasChapters", false), number(c, "totalHadith"),
                     number(c, "totalAvailableHadith"));
             for (JsonNode t : c.path("collection")) {
                 String language = language(t);
@@ -535,6 +535,30 @@ public class SunnahComSync {
      * @param field the field
      * @return its value
      */
+    /**
+     * Reads a yes / no field. sunnah.com writes them as the text {@code "yes"} or {@code "no"} (read on 2026-12-07);
+     * a JSON boolean or {@code "true"} / {@code "false"} is read too.
+     *
+     * @param node         the object
+     * @param field        the field's name
+     * @param defaultValue the value when the field is missing or unreadable
+     * @return the field's value
+     */
+    static boolean flag(JsonNode node, String field, boolean defaultValue) {
+        JsonNode v = node.get(field);
+        if (v == null || v.isNull()) {
+            return defaultValue;
+        }
+        if (v.isBoolean()) {
+            return v.asBoolean();
+        }
+        return switch (v.asString().strip().toLowerCase(java.util.Locale.ROOT)) {
+            case "yes", "true", "1" -> true;
+            case "no", "false", "0" -> false;
+            default -> defaultValue;
+        };
+    }
+
     private static Integer number(JsonNode node, String field) {
         JsonNode v = node.get(field);
         if (v == null || v.isNull()) {
