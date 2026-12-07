@@ -262,7 +262,7 @@ Commit `docs/api/openapi.yaml` whenever `integrationTest` changes it — CI fail
 | `SERVER_FORWARDEDHEADERSSTRATEGY` | `native` behind a reverse proxy (the client's address for the rate limit) | `none` |
 | `SWAGGER_UI_ENABLED`, `API_DOCS_ENABLED` | the Swagger page and the OpenAPI document | `true` |
 | `HADEETHENC_SYNC_ENABLED`, `HADEETHENC_SYNC_CRON`, `HADEETHENC_SYNC_DELAY`, `HADEETHENC_REFRESH_AFTER`, `HADEETHENC_BASE_URL` | HadeethEnc's sync | `true`, `0 0 2 * * *`, `1s`, `30d`, their API |
-| `SUNNAH_API_KEY` | sunnah.com's key — never in a file; without it the sync does nothing | — |
+| `SUNNAH_API_KEY` | sunnah.com's key — never in a file; without it the sync does nothing. ⚠ A Windows user variable is seen only by programs started after it was set: close IntelliJ completely (File → Exit) and open it again (2026-12-07) | — |
 | `SUNNAH_SYNC_ENABLED` | sunnah.com's sync (hourly at :15; it stops at 4,500 requests a UTC day and goes on the next) | `true` |
 | `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` | the Quran Foundation's keys — never in a file (`docs/setup/quran-foundation-keys.md`) | —, —, `prelive` |
 | `QF_SYNC_ENABLED`, `QF_SYNC_CRON`, `QF_REFRESH_AFTER`, `QF_AUTH_URL`, `QF_API_URL` | the tafsir and mushaf syncs; the two addresses only for tests | `true`, `0 30 2 * * *`, `6d`, their environment's |
