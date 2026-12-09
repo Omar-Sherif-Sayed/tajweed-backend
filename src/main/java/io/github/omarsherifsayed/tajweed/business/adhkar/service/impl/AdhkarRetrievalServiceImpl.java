@@ -13,6 +13,7 @@ import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhk
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoDhikr;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoDhikrSunnah;
 import io.github.omarsherifsayed.tajweed.business.adhkar.service.AdhkarRetrievalService;
+import io.github.omarsherifsayed.tajweed.business.quran.search.QuranWording;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
@@ -31,7 +32,8 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Reads the tables of V1_7_0. Nothing of the book is changed: its texts are given as stored, the footnote marks and the
  * ﴿ ﴾ left in place; a Quran passage's words are cut from the Tanzil text of the {@code ayah} table by the word
- * numbers the import checked.
+ * numbers the import checked. Each text says whether it holds words of the Quran outside ﴿ ﴾ ({@link QuranWording}),
+ * so that a client never hides their tashkeel.
  */
 @Service
 @RequiredArgsConstructor
@@ -71,6 +73,9 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
 
     /** The database. */
     private final JdbcTemplate jdbc;
+
+    /** The runs of Quran words, built on first use from the search text (content that changes only by migration). */
+    private volatile QuranWording wording;
 
     /**
      * {@inheritDoc}
@@ -153,7 +158,7 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
                 Map<String, Object> owner = items.get(f.item());
                 int chapter = ((Number) owner.get("chapter_id")).intValue();
                 list.add(new DtoAdhkarVirtue(position, kind, chapter, titles.get(chapter), f.item(),
-                        new DtoAdhkarText(f.text(), List.of(), List.of())));
+                        new DtoAdhkarText(f.text(), List.of(), List.of(), wording().holds(f.text()))));
             } else {
                 int item = itemId.intValue();
                 Map<String, Object> i = items.get(item);
@@ -247,7 +252,24 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
                         p.ayahTo(), ayahs(p)));
             }
         }
-        return new DtoAdhkarText(text, notes, quran);
+        QuranWording w = wording();
+        boolean quranWording = w.holds(text) || notes.stream().anyMatch(n -> w.holds(n.text()));
+        return new DtoAdhkarText(text, notes, quran, quranWording);
+    }
+
+    /**
+     * The runs of Quran words, read once from {@code ayah_search_text} («Simple (Clean)», 6,236 ayahs).
+     *
+     * @return the runs
+     */
+    private QuranWording wording() {
+        QuranWording w = wording;
+        if (w == null) {
+            w = new QuranWording(jdbc.queryForList(
+                    "select text_simple_clean from ayah_search_text order by ayah_id", String.class));
+            wording = w;
+        }
+        return w;
     }
 
     /**

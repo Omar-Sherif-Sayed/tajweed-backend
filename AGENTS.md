@@ -50,6 +50,10 @@
 > `content/hisn-almuslim/hisn-almuslim.json`, and the reviewed counts, after their SHA-256 and every count); module
 > `adhkar` — `/v1/adhkar/chapters`, `/v1/adhkar/chapters/{number}`, `/v1/adhkar/virtues`; the Quran inside the book
 > always from Tanzil (`hisn_quran_passage`), never from the book's letters. 47 integration tests green.
+> **2026-12-09 (the author: «لو في شيء مش متأكد فيه تشكل أو لا سيبه بالتشكيل»):** every `DtoAdhkarText` says
+> `quranWording` — whether the text or a footnote holds four words in a row of one ayah outside ﴿ ﴾, ( ), { }
+> (`quran/search/QuranWording`, built once from `ayah_search_text`'s «Simple (Clean)»); a client never hides the
+> tashkeel of such a text. 62 of the 267 adhkar, the same as an independent scan (`QuranWordingTest`). No schema change.
 
 ## Read first
 

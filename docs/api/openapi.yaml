@@ -2832,6 +2832,8 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DtoAdhkarQuran"
+        quranWording:
+          type: boolean
     DtoAdhkarVirtue:
       type: object
       description: A virtue stated by Hisn al-Muslim.

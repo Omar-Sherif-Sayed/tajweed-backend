@@ -131,6 +131,15 @@ class AdhkarIntegrationTest {
     }
 
     @Test
+    @DisplayName("A dhikr said in the Quran's words keeps its tashkeel: the dua of Dhu al-Nun yes, waking's first no")
+    void quranWording() throws Exception {
+        // when / then — 124 is 21:87's words without ﴿ ﴾; 1 holds no four Quran words in a row
+        assertThat(dhikr(124).get("body").get("quranWording").asBoolean()).isTrue();
+        assertThat(dhikr(128).get("body").get("quranWording").asBoolean()).isTrue();
+        assertThat(dhikr(1).get("body").get("quranWording").asBoolean()).isFalse();
+    }
+
+    @Test
     @DisplayName("A count is the book's own: «مائة مرَّةٍ» is 100; sunnah.com's page until the sync fetched it")
     void countsAndSunnah() throws Exception {
         // when
