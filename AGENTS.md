@@ -54,6 +54,14 @@
 > `quranWording` — whether the text or a footnote holds four words in a row of one ayah outside ﴿ ﴾, ( ), { }
 > (`quran/search/QuranWording`, built once from `ayah_search_text`'s «Simple (Clean)»); a client never hides the
 > tashkeel of such a text. 62 of the 267 adhkar, the same as an independent scan (`QuranWordingTest`). No schema change.
+> **2026-12-18 (the author: «لو موجودة في مكانين … أعرض الاثنين ومع كل واحده هاتعرض المصدر بتاعها», the columns
+> approved): the translations from two sources** — migration 1.8.0 (`translation`: `source_key`, `quranenc_key`,
+> `source_version`, `source_updated_at`, `checked_at`, provider `QURANENC`; `translation_text.footnotes`);
+> `QuranEncTranslationSync` (QuranEnc's API, as IslamHouse asked on 2026-12-15: the list of versions daily, a whole
+> translation fetched only when new or changed, 6,236 ayahs checked; `QURANENC_SYNC_ON_START=true` before every
+> release); the reviewed list gains `provider,source_key,name` and 20 QuranEnc rows (Italian and Korean new);
+> `GET /v1/surahs/{n}/translations` replaces `/translation` — every translation of the language, each with its source,
+> version and footnotes. The Quran Foundation's sync now removes only its own rows.
 
 ## Read first
 
@@ -145,8 +153,9 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*)
     radio/                   radio_station, radio_stream: GET /v1/radios, /v1/radios/{id} · scheduler/:
                              RadioStreamHealthChecker (a GET, first 4 KB, up to three tries), daily with ShedLock
-    translation/             §8.9: GET /v1/surahs/{n}/translation — one reviewed translation per language, kept by
-                             TranslationSync (Content Sync) from content/reviewed/translations.csv, served with its source
+    translation/             §8.9: GET /v1/surahs/{n}/translations — every kept translation of the language, each with its
+                             source: TranslationSync (the Quran Foundation's Content Sync) and QuranEncTranslationSync
+                             (client/QuranEncClient, QuranEncProperties) from content/reviewed/translations.csv
     mosque/                  F46: GET /v1/mosques?cell= — OpenStreetMap's mosques by half-degree square, asked of Overpass
                              once per square (client/OverpassClient, OsmProperties) and kept in osm_mosque_cell /
                              osm_mosque; MosqueCell (the squares); © OpenStreetMap contributors, ODbL

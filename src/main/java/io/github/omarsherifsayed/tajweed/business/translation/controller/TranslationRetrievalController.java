@@ -1,6 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.translation.controller;
 
-import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoSurahTranslation;
+import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoSurahTranslations;
 import io.github.omarsherifsayed.tajweed.business.translation.service.TranslationRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
@@ -17,7 +17,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** A surah's translation of the meanings in the request's language (Accept-Language), with its source. */
+/**
+ * A surah's translations of the meanings in the request's language (Accept-Language) — from QuranEnc and the Quran
+ * Foundation, each with its own source.
+ */
 @Tag(name = "Translations")
 @RestController
 @RequestMapping("/v1/surahs")
@@ -31,20 +34,20 @@ public class TranslationRetrievalController {
     private final MessageService messages;
 
     /**
-     * A surah's translation.
+     * A surah's translations.
      *
      * @param surahNumber the surah, 1 to 114
-     * @param locale      the request's language — it chooses the translation
-     * @return {@code 200} with the translation and its source, or without a source when the language has none
+     * @param locale      the request's language — it chooses the translations
+     * @return {@code 200} with every kept translation and its source, none when the language has none
      */
-    @Operation(summary = "A surah's translation of the meanings in the request's language, with its source")
-    @GetMapping(value = "/{surahNumber}/translation", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<BaseResponse<DtoSurahTranslation>> getSurahTranslation(@PathVariable int surahNumber,
-                                                                                  Locale locale) {
+    @Operation(summary = "A surah's translations of the meanings in the request's language, each with its source")
+    @GetMapping(value = "/{surahNumber}/translations", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoSurahTranslations>> getSurahTranslations(@PathVariable int surahNumber,
+                                                                                    Locale locale) {
         return ResponseEntity.ok()
                 .cacheControl(HttpCaching.CONTENT)
                 .varyBy(HttpHeaders.ACCEPT_LANGUAGE)
                 .body(BaseResponse.ok(messages.get(locale, "response.success"),
-                        translationRetrievalService.getSurahTranslation(surahNumber, locale)));
+                        translationRetrievalService.getSurahTranslations(surahNumber, locale)));
     }
 }

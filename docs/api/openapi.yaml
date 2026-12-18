@@ -195,13 +195,13 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseListDtoSurah"
-  /v1/surahs/{surahNumber}/translation:
+  /v1/surahs/{surahNumber}/translations:
     get:
       tags:
       - Translations
-      summary: "A surah's translation of the meanings in the request's language, with\
-        \ its source"
-      operationId: getSurahTranslation
+      summary: "A surah's translations of the meanings in the request's language,\
+        \ each with its source"
+      operationId: getSurahTranslations
       parameters:
       - name: surahNumber
         in: path
@@ -246,7 +246,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BaseResponseDtoSurahTranslation"
+                $ref: "#/components/schemas/BaseResponseDtoSurahTranslations"
   /v1/surahs/{surahNumber}/ayahs:
     get:
       tags:
@@ -1664,7 +1664,7 @@ components:
           format: int32
         nameMeaning:
           type: string
-    BaseResponseDtoSurahTranslation:
+    BaseResponseDtoSurahTranslations:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
         \ request's language, data."
@@ -1676,24 +1676,35 @@ components:
         message:
           type: string
         data:
-          $ref: "#/components/schemas/DtoSurahTranslation"
+          $ref: "#/components/schemas/DtoSurahTranslations"
     DtoAyahTranslation:
       type: object
-      description: "An ayah's translation, as received (footnote marks included)."
+      description: "An ayah's translation, as received (footnote marks included),\
+        \ with its footnotes if any."
       properties:
         ayahNumber:
           type: integer
           format: int32
         text:
           type: string
-    DtoSurahTranslation:
+        footnotes:
+          type: string
+    DtoSurahTranslations:
       type: object
-      description: "A surah's translation of the meanings in the request's language,\
+      description: "Every kept translation of a surah in the request's language, each\
         \ with its source."
       properties:
         surahNumber:
           type: integer
           format: int32
+        translations:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTranslation"
+    DtoTranslation:
+      type: object
+      description: "One translation of a surah, with its source."
+      properties:
         source:
           $ref: "#/components/schemas/DtoTranslationSource"
         ayahs:
@@ -1702,23 +1713,30 @@ components:
             $ref: "#/components/schemas/DtoAyahTranslation"
     DtoTranslationSource:
       type: object
-      description: "A translation's source: its name, translator, QuranEnc page and\
-        \ provider."
+      description: "A translation's source: who it is kept from, its name, translator,\
+        \ version and QuranEnc page."
       properties:
         id:
           type: integer
           format: int32
+        provider:
+          type: string
+        providerName:
+          type: string
+        providerUrl:
+          type: string
         name:
           type: string
         translator:
           type: string
         language:
           type: string
+        version:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
         quranEncUrl:
-          type: string
-        provider:
-          type: string
-        providerUrl:
           type: string
     BaseResponseDtoSurahAyahs:
       type: object

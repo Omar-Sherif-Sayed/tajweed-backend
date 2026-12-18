@@ -82,24 +82,28 @@ class TranslationSyncIntegrationTest {
     void keepsAndServes() throws Exception {
         // given
         database = jdbcTemplate;
+        jdbcTemplate.update("delete from translation where provider = 'QURANENC'"); // the database is shared
 
         // when
         int written = sync.run();
 
         // then
         assertThat(written).isEqualTo(6236);
-        mockMvc.perform(get("/v1/surahs/1/translation").header("Accept-Language", "en"))
+        mockMvc.perform(get("/v1/surahs/1/translations").header("Accept-Language", "en"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.source.translator").value("Saheeh International"))
-                .andExpect(jsonPath("$.data.source.name").value("Saheeh International"))
-                .andExpect(jsonPath("$.data.source.quranEncUrl").value("https://quranenc.com/en/browse/english_saheeh"))
-                .andExpect(jsonPath("$.data.source.provider").value("Quran Foundation"))
-                .andExpect(jsonPath("$.data.ayahs.length()").value(7))
-                .andExpect(jsonPath("$.data.ayahs[0].text").value("EN 1:1<sup foot_note=1>1</sup>"));
-        mockMvc.perform(get("/v1/surahs/1/translation").header("Accept-Language", "ms"))
+                .andExpect(jsonPath("$.data.translations.length()").value(1))
+                .andExpect(jsonPath("$.data.translations[0].source.translator").value("Saheeh International"))
+                .andExpect(jsonPath("$.data.translations[0].source.name").value("Saheeh International"))
+                .andExpect(jsonPath("$.data.translations[0].source.quranEncUrl")
+                        .value("https://quranenc.com/en/browse/english_saheeh"))
+                .andExpect(jsonPath("$.data.translations[0].source.provider").value("QURAN_FOUNDATION"))
+                .andExpect(jsonPath("$.data.translations[0].source.providerName").value("Quran Foundation"))
+                .andExpect(jsonPath("$.data.translations[0].ayahs.length()").value(7))
+                .andExpect(jsonPath("$.data.translations[0].ayahs[0].text").value("EN 1:1<sup foot_note=1>1</sup>"))
+                .andExpect(jsonPath("$.data.translations[0].ayahs[0].footnotes").isEmpty());
+        mockMvc.perform(get("/v1/surahs/1/translations").header("Accept-Language", "ms"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.source").isEmpty())
-                .andExpect(jsonPath("$.data.ayahs.length()").value(0));
+                .andExpect(jsonPath("$.data.translations.length()").value(0));
 
         // when: the next sync brings a snapshot without its last ayah
         sync.run();

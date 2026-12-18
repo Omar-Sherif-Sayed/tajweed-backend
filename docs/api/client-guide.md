@@ -228,15 +228,19 @@ Rules:
 
 | Need | Call |
 | --- | --- |
-| A surah's translation in the interface language | `GET /v1/surahs/{n}/translation` (the language from `Accept-Language`) |
+| A surah's translations in the interface language | `GET /v1/surahs/{n}/translations` (the language from `Accept-Language`) |
 
-- `source` names it: `name`, `translator`, `quranEncUrl` (its review on QuranEnc, or `null`), `provider` and
-  `providerUrl` (the Quran Foundation). **Show the source under every translation** — the author's rule: every text
-  with its source.
-- `source: null` and no ayahs: the language has no reviewed translation (Arabic; Italian, Korean and Malay for now) —
-  show the Arabic with a note (`AGENTS.md` §6.10).
-- `text` is as received: take out the footnote marks (`<sup foot_note=…>…</sup>`) for reading; never change a word. A
-  translation is never shown as the Quran: the Quran is the Arabic text.
+- `translations` holds one item per source — QuranEnc (`provider: QURANENC`) and the Quran Foundation
+  (`QURAN_FOUNDATION`). **Show them as tabs side by side**, neither presented as first (the author, 2026-12-18), and
+  remember the visitor's tab on the device.
+- Each `source` names it: `providerName` («QuranEnc.com» / «Quran Foundation») and `providerUrl`, `name`,
+  `translator`, `version` and `updatedAt` (QuranEnc; `null` when not listed), `quranEncUrl`. **Credit under every
+  translation** — for QuranEnc in their words: «المصدر: QuranEnc.com» with the name and the version.
+- No items: the language has none (Arabic; Malay for now) — show the Arabic with a note (`AGENTS.md` §6.10).
+- `text` is as received; empty when the source has no translation for that ayah (Korean 20:5) — say so, never fill it
+  from the other source. The Quran Foundation's footnote marks (`<sup foot_note=…>…</sup>`) are taken out for reading;
+  QuranEnc's `[4]` marks stay, and `footnotes` holds its notes — **folded behind a button** (the author, 2026-12-18).
+  Never change a word. A translation is never shown as the Quran: the Quran is the Arabic text.
 
 ## 12. The adhkar — «حصن المسلم» (F12, F29, since 2026-12-08)
 

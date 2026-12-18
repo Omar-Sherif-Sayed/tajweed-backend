@@ -5,32 +5,34 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 /**
- * A chosen translation, as {@value #FILE} lists it — the agent's choice on the author's request (2026-11-29), approved
- * on 2026-12-01: reviewed by QuranEnc where it can be, offered by the Quran Foundation, and checked on 20:5 and 48:10
- * (tajweed-docs {@code docs/data-sources/candidates-2026-11-27.md} §1.1).
+ * A chosen translation, as {@value #FILE} lists it — from one of two sources, each shown with its own source (the
+ * author, 2026-12-18): the Quran Foundation (the agent's choice on the author's request, 2026-11-29, approved on
+ * 2026-12-01 — tajweed-docs {@code docs/data-sources/candidates-2026-11-27.md} §1.1) and QuranEnc (IslamHouse's answer
+ * of 2026-12-15 — tajweed-docs {@code docs/plan/translations-quranenc-plan.md}).
  *
- * @param id          the Quran Foundation's resource id
+ * @param id          our id: the Quran Foundation's resource id for its rows, from 5001 for QuranEnc's
+ * @param provider    {@value #QURAN_FOUNDATION} or {@value #QURANENC}
+ * @param sourceKey   the source's own id: the Quran Foundation's resource id, or QuranEnc's key
  * @param language    the interface language it serves
- * @param sortOrder   its place in the list
- * @param translator  the translator, as shown with every text
- * @param quranEncKey its key on QuranEnc, where QuranEnc reviews it, or {@code null}
+ * @param sortOrder   its place in a fixed order
+ * @param name        its name, used until the source gives one
+ * @param translator  the translator, used until the source gives one
+ * @param quranEncKey its key on QuranEnc (for a Quran Foundation row: the QuranEnc page that reviewed it), or
+ *                    {@code null}
  */
-public record TranslationChoice(int id, String language, int sortOrder, String translator, String quranEncKey) {
+public record TranslationChoice(int id, String provider, String sourceKey, String language, int sortOrder, String name,
+                                String translator, String quranEncKey) {
 
     /** The list. */
     public static final String FILE = "content/reviewed/translations.csv";
 
-    /**
-     * Its page on QuranEnc.
-     *
-     * @return the address, or {@code null} when QuranEnc does not review it
-     */
-    public String quranEncUrl() {
-        return quranEncKey == null ? null : "https://quranenc.com/en/browse/" + quranEncKey;
-    }
+    /** The provider value of a translation kept through the Quran Foundation's Content Sync. */
+    public static final String QURAN_FOUNDATION = "QURAN_FOUNDATION";
+
+    /** The provider value of a translation kept from QuranEnc's API. */
+    public static final String QURANENC = "QURANENC";
 
     /**
      * Every chosen translation, in the file's order.
@@ -53,8 +55,12 @@ public record TranslationChoice(int id, String language, int sortOrder, String t
                     continue;
                 }
                 String[] p = line.strip().split(",", -1);
-                list.add(new TranslationChoice(Integer.parseInt(p[0].strip()), p[1].strip(),
-                        Integer.parseInt(p[2].strip()), p[3].strip(), p[4].isBlank() ? null : p[4].strip()));
+                if (p.length != 8) {
+                    throw new IllegalStateException(FILE + ": 8 columns expected in «" + line.strip() + "»");
+                }
+                list.add(new TranslationChoice(Integer.parseInt(p[0].strip()), p[1].strip(), p[2].strip(),
+                        p[3].strip(), Integer.parseInt(p[4].strip()), p[5].strip(), p[6].strip(),
+                        p[7].isBlank() ? null : p[7].strip()));
             }
         } catch (IOException e) {
             throw new IllegalStateException("cannot read " + FILE, e);
@@ -63,12 +69,12 @@ public record TranslationChoice(int id, String language, int sortOrder, String t
     }
 
     /**
-     * The translation chosen for a language.
+     * The chosen translations of one provider, in the file's order.
      *
-     * @param language the interface language
-     * @return its translation, when one was chosen
+     * @param provider {@value #QURAN_FOUNDATION} or {@value #QURANENC}
+     * @return the list
      */
-    public static Optional<TranslationChoice> forLanguage(String language) {
-        return all().stream().filter(c -> c.language().equals(language)).findFirst();
+    public static List<TranslationChoice> of(String provider) {
+        return all().stream().filter(c -> c.provider().equals(provider)).toList();
     }
 }

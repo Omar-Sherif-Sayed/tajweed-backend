@@ -31,6 +31,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.5.0 | `V1_5_0__mosque.sql` | `osm_mosque_cell`, `osm_mosque` — filled at run time |
 | 1.6.0 | `V1_6_0__sunnah_com.sql` | sunnah.com's nine tables; `content_sync` may be `PAUSED` — filled at run time (2026-12-07) |
 | 1.7.0 | `V1_7_0__adhkar.sql` | «حصن المسلم»: `hisn_chapter`, `hisn_item`, `hisn_footnote`, `hisn_quran_passage`, `hisn_virtue` (2026-12-08) |
+| 1.8.0 | `V1_8_0__translation_sources.sql` | the translations from two sources: `translation`'s source columns, `translation_text.footnotes` (2026-12-18) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -387,28 +388,36 @@ square the first time a client asks for it, and again after 30 days (`OSM_REFRES
 An element whose centre lies in a neighbouring square is left to that square, so every mosque is kept once. The
 editors' user names and ids, which Overpass returns with `meta`, are never written.
 
-## The translations of the meanings — `translation`, `translation_text` (module `translation`, §8.9, since 1.10.0)
+## The translations of the meanings — `translation`, `translation_text` (module `translation`, §8.9, since 1.4.0)
 
-Approved by the author on 2026-12-01. Kept through the Quran Foundation's Content Sync — their only permitted way to
-keep a copy, synced at least every 7 days; never in a repository. The chosen translations and their sources:
-`src/main/resources/content/reviewed/translations.csv`.
+Approved by the author on 2026-12-01; two sources since 1.8.0 (the author, 2026-12-18: a translation on both is shown
+from both, each with its source). The Quran Foundation's rows are kept through its Content Sync — their only permitted
+way to keep a copy, synced at least every 7 days; QuranEnc's from its API, as IslamHouse asked on 2026-12-15. Neither
+is ever in a repository. The chosen translations: `src/main/resources/content/reviewed/translations.csv`.
 
 | Column | Type | Meaning |
 | --- | --- | --- |
-| `translation.pk_id` | integer | the Quran Foundation's resource id |
-| `translation.provider` | varchar(20) in (`QURAN_FOUNDATION`) | where it is kept from |
-| `translation.name` | varchar(300) | its name, as the Quran Foundation gives it |
-| `translation.translator` | varchar(300) | the translator, from the reviewed list |
+| `translation.pk_id` | integer | ours: the Quran Foundation's resource id for its rows, from 5001 for QuranEnc's |
+| `translation.provider` | varchar(20) in (`QURAN_FOUNDATION`, `QURANENC`) | where it is kept from |
+| `translation.source_key` | varchar(60); unique with `provider` | the source's own id: the resource id, or QuranEnc's key (`english_saheeh`) |
+| `translation.quranenc_key` | varchar(60), null | its QuranEnc page; for a Quran Foundation row, the page that reviewed it |
+| `translation.source_version` | varchar(20), null | QuranEnc's `version`; null for the Quran Foundation and for a key QuranEnc's list omits |
+| `translation.source_updated_at` | timestamptz, null | QuranEnc's `last_update` |
+| `translation.checked_at` | timestamptz, null | when the QuranEnc sync last compared it with its source |
+| `translation.name` | varchar(300) | its name, as the source gives it (the reviewed list's until then) |
+| `translation.translator` | varchar(300) | the translator: QuranEnc's description, or the reviewed list's |
 | `translation.language` | varchar(8) | the interface language it serves |
 | `translation.sort_order` | smallint, unique | its place in the list |
 | `translation_text.translation_id` | integer → `translation` (on delete cascade) | the translation |
 | `translation_text.source_record_id` | integer; unique with `translation_id` | the Quran Foundation's row id |
 | `translation_text.ayah_id` | smallint → `ayah` (`ix_translation_text_ayah`) | the ayah |
-| `translation_text.text` | text | as received — its footnote marks (`<sup foot_note=…>`) included |
+| `translation_text.text` | text | as received — its footnote marks included (`<sup foot_note=…>`, or QuranEnc's `[4]`); empty when the source has none |
+| `translation_text.footnotes` | text, null | QuranEnc's footnotes, as received |
 | `synced_at`, `created_at`, `updated_at` | timestamptz | the sync, audit |
 
-A snapshot replaces a translation only when it holds every one of the 6,236 ayahs once; a translation no longer in the
-list is removed with its texts.
+A snapshot (or QuranEnc's 114 surahs) replaces a translation only when it holds every one of the 6,236 ayahs once; a
+translation no longer in the list is removed with its texts, each sync removing only its own provider's rows. QuranEnc's
+translation is fetched again only when its listed version changes, or every 30 days when the list omits its key.
 
 ## The adhkar — «حصن المسلم» (module `adhkar`, F12 and F29, since 1.7.0)
 

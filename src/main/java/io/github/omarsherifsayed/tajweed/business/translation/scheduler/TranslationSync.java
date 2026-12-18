@@ -109,7 +109,7 @@ public class TranslationSync {
         int[] written = {0};
         try {
             Map<Integer, TranslationChoice> chosen = new LinkedHashMap<>();
-            for (TranslationChoice c : TranslationChoice.all()) {
+            for (TranslationChoice c : TranslationChoice.of(TranslationChoice.QURAN_FOUNDATION)) {
                 chosen.put(c.id(), c);
             }
             List<Integer> missing = new ArrayList<>(chosen.keySet());
@@ -147,7 +147,8 @@ public class TranslationSync {
 
     /**
      * The translations' names, for the chosen ones the environment offers; a chosen one it does not offer is skipped,
-     * and a kept one no longer chosen is removed with its texts.
+     * and a kept one of the Quran Foundation no longer chosen is removed with its texts (QuranEnc's rows are left to
+     * {@link QuranEncTranslationSync}).
      *
      * @param chosen resource id → choice
      * @return the chosen translations it offers, in the same order
@@ -158,7 +159,8 @@ public class TranslationSync {
             offered.put(n.path("id").asInt(), n);
         }
         String ids = String.join(",", chosen.keySet().stream().map(String::valueOf).toList());
-        int removed = jdbc.update("delete from translation where pk_id not in (" + ids + ")");
+        int removed = jdbc.update("delete from translation where provider = ? and pk_id not in (" + ids + ")",
+                TranslationChoice.QURAN_FOUNDATION);
         if (removed > 0) {
             log.info("Translation sync: {} translation(s) no longer chosen removed with their texts", removed);
         }
@@ -169,11 +171,13 @@ public class TranslationSync {
                 continue;
             }
             kept.put(c.id(), c);
-            jdbc.update("insert into translation (pk_id, provider, name, translator, language, sort_order) "
-                    + "values (?, 'QURAN_FOUNDATION', ?, ?, ?, ?) on conflict (pk_id) do update set name = excluded.name, "
+            jdbc.update("insert into translation (pk_id, provider, source_key, quranenc_key, name, translator, "
+                    + "language, sort_order) values (?, ?, ?, ?, ?, ?, ?, ?) on conflict (pk_id) do update set "
+                    + "source_key = excluded.source_key, quranenc_key = excluded.quranenc_key, name = excluded.name, "
                     + "translator = excluded.translator, language = excluded.language, "
                     + "sort_order = excluded.sort_order, updated_at = now()",
-                    c.id(), n.path("name").asString(c.translator()), c.translator(), c.language(), c.sortOrder());
+                    c.id(), TranslationChoice.QURAN_FOUNDATION, c.sourceKey(), c.quranEncKey(),
+                    n.path("name").asString(c.name()), c.translator(), c.language(), c.sortOrder());
         }
         return kept;
     }

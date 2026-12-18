@@ -2,31 +2,38 @@ package io.github.omarsherifsayed.tajweed.business.translation.service.impl;
 
 import io.github.omarsherifsayed.tajweed.business.translation.scheduler.TranslationChoice;
 import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoAyahTranslation;
-import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoSurahTranslation;
+import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoSurahTranslations;
+import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoTranslation;
 import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoTranslationSource;
 import io.github.omarsherifsayed.tajweed.business.translation.service.TranslationRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
+import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
-import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Reads the kept translations; the source comes from the reviewed list and the kept name. */
+/** Reads the kept translations of a language, each with the source it was kept from. */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class TranslationRetrievalServiceImpl implements TranslationRetrievalService {
 
-    /** The provider of every translation kept. */
-    static final String PROVIDER = "Quran Foundation";
+    /** The Quran Foundation, as credited. */
+    static final String QURAN_FOUNDATION = "Quran Foundation";
 
-    /** The provider's site. */
-    static final String PROVIDER_URL = "https://quran.foundation/";
+    /** The Quran Foundation's site. */
+    static final String QURAN_FOUNDATION_URL = "https://quran.foundation/";
+
+    /** QuranEnc, as credited — their words of 2026-12-15: «المصدر: QuranEnc.com». */
+    static final String QURANENC = "QuranEnc.com";
+
+    /** QuranEnc's site. */
+    static final String QURANENC_URL = "https://quranenc.com/";
 
     /** The database. */
     private final JdbcTemplate jdbc;
@@ -36,31 +43,36 @@ public class TranslationRetrievalServiceImpl implements TranslationRetrievalServ
      *
      * @param surahNumber the surah
      * @param locale      the request's language
-     * @return the translation
+     * @return the translations
      */
     @Override
-    public DtoSurahTranslation getSurahTranslation(int surahNumber, Locale locale) {
+    public DtoSurahTranslations getSurahTranslations(int surahNumber, Locale locale) {
         if (surahNumber < 1 || surahNumber > 114) {
             throw new BaseException(ErrorCode.NOT_FOUND_PATH);
         }
-        Optional<TranslationChoice> choice = TranslationChoice.forLanguage(locale.getLanguage());
-        if (choice.isEmpty()) {
-            return new DtoSurahTranslation(surahNumber, null, List.of());
+        List<DtoTranslationSource> sources = jdbc.query("select pk_id, provider, name, translator, language, "
+                + "source_version, source_updated_at, quranenc_key from translation where language = ? "
+                + "order by sort_order", (rs, i) -> {
+                    boolean quranEnc = TranslationChoice.QURANENC.equals(rs.getString(2));
+                    Timestamp updated = rs.getTimestamp(7);
+                    String key = rs.getString(8);
+                    return new DtoTranslationSource(rs.getInt(1), rs.getString(2),
+                            quranEnc ? QURANENC : QURAN_FOUNDATION, quranEnc ? QURANENC_URL : QURAN_FOUNDATION_URL,
+                            rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6),
+                            updated == null ? null : updated.toInstant(),
+                            key == null ? null : "https://quranenc.com/en/browse/" + key);
+                }, locale.getLanguage());
+        List<DtoTranslation> translations = new ArrayList<>();
+        for (DtoTranslationSource source : sources) {
+            List<DtoAyahTranslation> ayahs = jdbc.query("select a.number_in_surah, t.text, t.footnotes "
+                    + "from translation_text t join ayah a on a.pk_id = t.ayah_id where t.translation_id = ? "
+                    + "and a.surah_id = ? order by a.number_in_surah",
+                    (rs, i) -> new DtoAyahTranslation(rs.getInt(1), rs.getString(2), rs.getString(3)),
+                    source.id(), surahNumber);
+            if (!ayahs.isEmpty()) {
+                translations.add(new DtoTranslation(source, ayahs));
+            }
         }
-        TranslationChoice c = choice.get();
-        List<Map<String, Object>> kept = jdbc.queryForList("select name from translation where pk_id = ?", c.id());
-        if (kept.isEmpty()) {
-            return new DtoSurahTranslation(surahNumber, null, List.of());
-        }
-        List<DtoAyahTranslation> ayahs = jdbc.query("select a.number_in_surah, t.text from translation_text t "
-                + "join ayah a on a.pk_id = t.ayah_id where t.translation_id = ? and a.surah_id = ? "
-                + "order by a.number_in_surah", (rs, i) -> new DtoAyahTranslation(rs.getInt(1), rs.getString(2)),
-                c.id(), surahNumber);
-        if (ayahs.isEmpty()) {
-            return new DtoSurahTranslation(surahNumber, null, List.of());
-        }
-        DtoTranslationSource source = new DtoTranslationSource(c.id(), (String) kept.getFirst().get("name"),
-                c.translator(), c.language(), c.quranEncUrl(), PROVIDER, PROVIDER_URL);
-        return new DtoSurahTranslation(surahNumber, source, ayahs);
+        return new DtoSurahTranslations(surahNumber, translations);
     }
 }

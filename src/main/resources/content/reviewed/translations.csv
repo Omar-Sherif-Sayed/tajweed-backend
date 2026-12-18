@@ -1,29 +1,56 @@
-# The translations of the meanings the backend keeps through the Quran Foundation's Content Sync — one per interface
-# language. Chosen and checked by the agent on the author's request (2026-11-29: «راجع كويس كل شيء بتركيز»), approved
-# on 2026-12-01: reviewed by QuranEnc (its key below) and offered by the Quran Foundation, then compared on 20:5 and
-# 48:10 — tajweed-docs/docs/data-sources/candidates-2026-11-27.md §1.1. Arabic needs none; Malay and Korean failed
-# the check and have none (the Arabic with a note). Italian: the author allowed Piccardo (153), the only one the Quran
-# Foundation offers, until QuranEnc's (italian_rwwad) can be used (2026-12-01) — but the agent's check of the synced
-# text the same day found his commentary merged into the ayah's own text in 916 ayahs (from 1:7; e.g. 112:4 carries
-# the notes on the surah's merit and on «as-Samad»), with no reliable way to tell translation from note: left out
-# (AGENTS.md §6 — what cannot be verified is not shipped) until QuranEnc's Italian.
-# id = the Quran Foundation's resource id; translator and quranenc_key are shown with every text.
-id,language,sort_order,translator,quranenc_key
-20,en,1,Saheeh International,english_saheeh
-79,ru,2,Abu Adel,russian_aboadel
-83,es,3,Muhammad Isa García,spanish_garcia
-27,de,4,Frank Bubenheim and Nadeem Elyas,german_bubenheim
-779,fr,6,Rashid Maash,french_rashid
-54,ur,7,Muhammad Ibrahim Junagarhi,urdu_junagarhi
-122,hi,8,Azizul Haq al-Umari,hindi_omari
-134,id,9,Indonesian Ministry of Religious Affairs (King Fahd Complex edition),indonesian_complex
-218,ja,10,Saeed Sato,japanese_saeedsato
-109,zh,11,Muhammad Makin,chinese_makin
-124,tr,12,Ali Özek and others,turkish_shahin
-213,bn,13,Abu Bakr Muhammad Zakaria,bengali_zakaria
-135,fa,14,Rowwad Translation Center,persian_ih
-1001,sw,15,Rowwad Translation Center,swahili_rwwad
-115,ha,16,Abubakar Mahmoud Gumi,hausa_gummi
-103,pt,17,Helmi Nasr,portuguese_nasr
-919,ps,18,Rowwad Translation Center,pashto_rwwad
-868,uz,19,Rowwad Translation Center,uzbek_rwwad
+# The translations of the meanings the backend keeps — from two sources, each shown with its own source (the author,
+# 2026-12-18: «لو موجودة في مكانين … أعرض الاثنين ومع كل واحده هاتعرض المصدر بتاعها»; tajweed-docs
+# docs/plan/translations-quranenc-plan.md).
+#
+# QURAN_FOUNDATION — through its Content Sync. Chosen and checked by the agent on the author's request (2026-11-29),
+# approved on 2026-12-01: reviewed by QuranEnc (its key below) and offered by the Quran Foundation, then compared on
+# 20:5 and 48:10 — tajweed-docs/docs/data-sources/candidates-2026-11-27.md §1.1. id = the Quran Foundation's resource
+# id. Italian: Piccardo (153), the only one it offers, has his commentary merged into the text of 916 ayahs — left out.
+#
+# QURANENC — from QuranEnc's API (https://quranenc.com/api/v1), as IslamHouse asked on 2026-12-15 (tajweed-docs
+# docs/permissions/answers/18-islamhouse-2026-12-15.md): the same translations, plus Italian and Korean (Rowwad), which
+# passed the check (Korean's 20:5 is empty at the source and is shown so). id = ours, from 5001. Their name and
+# translator below are used only when QuranEnc's list does not give them (four keys are not in it); otherwise the
+# list's title and description are kept, as received.
+#
+# Arabic needs none; Malay has none (Basmeih's 48:10 failed the check — the Arabic with a note).
+# sort_order only keeps the rows in a fixed order: the web shows a language's sources as tabs side by side.
+id,provider,source_key,language,sort_order,name,translator,quranenc_key
+20,QURAN_FOUNDATION,20,en,1,Saheeh International,Saheeh International,english_saheeh
+79,QURAN_FOUNDATION,79,ru,2,Abu Adel,Abu Adel,russian_aboadel
+83,QURAN_FOUNDATION,83,es,3,Muhammad Isa García,Muhammad Isa García,spanish_garcia
+27,QURAN_FOUNDATION,27,de,4,Frank Bubenheim and Nadeem Elyas,Frank Bubenheim and Nadeem Elyas,german_bubenheim
+779,QURAN_FOUNDATION,779,fr,6,Rashid Maash,Rashid Maash,french_rashid
+54,QURAN_FOUNDATION,54,ur,7,Muhammad Ibrahim Junagarhi,Muhammad Ibrahim Junagarhi,urdu_junagarhi
+122,QURAN_FOUNDATION,122,hi,8,Azizul Haq al-Umari,Azizul Haq al-Umari,hindi_omari
+134,QURAN_FOUNDATION,134,id,9,Indonesian Ministry of Religious Affairs,Indonesian Ministry of Religious Affairs (King Fahd Complex edition),indonesian_complex
+218,QURAN_FOUNDATION,218,ja,10,Saeed Sato,Saeed Sato,japanese_saeedsato
+109,QURAN_FOUNDATION,109,zh,11,Muhammad Makin,Muhammad Makin,chinese_makin
+124,QURAN_FOUNDATION,124,tr,12,Ali Özek and others,Ali Özek and others,turkish_shahin
+213,QURAN_FOUNDATION,213,bn,13,Abu Bakr Muhammad Zakaria,Abu Bakr Muhammad Zakaria,bengali_zakaria
+135,QURAN_FOUNDATION,135,fa,14,Rowwad Translation Center,Rowwad Translation Center,persian_ih
+1001,QURAN_FOUNDATION,1001,sw,15,Rowwad Translation Center,Rowwad Translation Center,swahili_rwwad
+115,QURAN_FOUNDATION,115,ha,16,Abubakar Mahmoud Gumi,Abubakar Mahmoud Gumi,hausa_gummi
+103,QURAN_FOUNDATION,103,pt,17,Helmi Nasr,Helmi Nasr,portuguese_nasr
+919,QURAN_FOUNDATION,919,ps,18,Rowwad Translation Center,Rowwad Translation Center,pashto_rwwad
+868,QURAN_FOUNDATION,868,uz,19,Rowwad Translation Center,Rowwad Translation Center,uzbek_rwwad
+5001,QURANENC,english_saheeh,en,101,English Translation - Noor International Center,Noor International Center,english_saheeh
+5002,QURANENC,russian_aboadel,ru,102,Russian Translation - Abu Adel,Abu Adel,russian_aboadel
+5003,QURANENC,spanish_garcia,es,103,Spanish Translation - Isa Garcia,Muhammad Isa Garcia,spanish_garcia
+5004,QURANENC,german_bubenheim,de,104,German Translation - Frank Bubenheim,Frank Bubenheim and Nadim Elias,german_bubenheim
+5005,QURANENC,italian_rwwad,it,105,Italian Translation - Rowwad Translation Center,Rowwad Translation Center,italian_rwwad
+5006,QURANENC,french_rashid,fr,106,French Translation - Rachid Maach,Rashid Ma'ash,french_rashid
+5007,QURANENC,urdu_junagarhi,ur,107,Urdu Translation - Muhammad Junagarhi,Muhammad Ibrahim Junagarhi,urdu_junagarhi
+5008,QURANENC,hindi_omari,hi,108,Hindi Translation - Azizul Haq Al-Omari,Azizul Haq Al-Omari,hindi_omari
+5009,QURANENC,korean_rwwad,ko,109,Korean Translation - Rowwad Translation Center,Rowwad Translation Center,korean_rwwad
+5010,QURANENC,indonesian_complex,id,110,Indonesian Translation - The Complex,Indonesian Ministry of Religious Affairs,indonesian_complex
+5011,QURANENC,japanese_saeedsato,ja,111,Japanese Translation - Saeed Sato,Saeed Sato,japanese_saeedsato
+5012,QURANENC,chinese_makin,zh,112,Chinese Translation - Muhammad Makeen,Muhammad Makeen,chinese_makin
+5013,QURANENC,turkish_shahin,tr,113,Turkish Translation - Dr. Ali Ozek and others,Ali Ozek and others,turkish_shahin
+5014,QURANENC,bengali_zakaria,bn,114,Bengali Translation - Abu Bakr Zakaria,Abu Bakr Zakaria,bengali_zakaria
+5015,QURANENC,persian_ih,fa,115,Persian Translation - Rowwad Translation Center,Rowwad Translation Center,persian_ih
+5016,QURANENC,swahili_rwwad,sw,116,Swahili Translation - Rowad Translation Center,Islamic Content Service Association in Languages,swahili_rwwad
+5017,QURANENC,hausa_gummi,ha,117,Hausa Translation - Abu Bakr Jumi,Abu Bakr Mahmoud Jumi,hausa_gummi
+5018,QURANENC,portuguese_nasr,pt,118,Portuguese Translation - Helmi Nasr,Helmi Nasr,portuguese_nasr
+5019,QURANENC,pashto_rwwad,ps,119,Pashto Translation - Rowwad Translation Center,Rowwad Translation Center,pashto_rwwad
+5020,QURANENC,uzbek_rwwad,uz,120,Uzbek Translation - Rowwad Translation Center,Rowwad Translation Center,uzbek_rwwad
