@@ -303,6 +303,10 @@ Commit `docs/api/openapi.yaml` whenever `integrationTest` changes it — CI fail
   with a deletion); the radio check (audio bytes yes; HTML, empty, `500`, closed port no).
 - Data checked: 177 mp3quran channels decided; every kept stream answered `200 audio/mpeg` on 2026-11-22 (two that
   answered `404` after eight tries left out).
+- **2026-12-19, the Quran Foundation syncs recover by themselves**: when the API refuses a stored token (`410
+  resync_required`, `422` token or cursor / filter mismatch) the page glyphs, tafsirs and translations start again from
+  a bootstrap (`QuranFoundationException.asksForBootstrap()`); covered by `TafsirSyncIntegrationTest`; 82 unit and 49
+  integration tests passed.
 - **2026-11-26, `./gradlew liveTest` with the author's pre-live keys**: token obtained; Content Sync bootstrap and
   snapshot in the shape the sync reads; **pre-live offers only the tafsirs 159, 169, 170, 381, 804, 926 — none of our
   seven Arabic ones** (they are in the public Quran.com list, so expected in production). The sync now skips a chosen

@@ -33,7 +33,9 @@ import org.springframework.test.web.servlet.MockMvc;
  * service and Content Sync — with placeholder texts marked «TEST ONLY», never their content. It proves: the token is
  * asked with HTTP Basic and sent as {@code x-auth-token} with {@code x-client-id}; a bootstrap follows
  * {@code next_page_url}, replaces a tafsir from its snapshot and applies a row change; a text covering a range answers
- * for every ayah of the range; the next run continues from the stored {@code sync_token} and applies a deletion.
+ * for every ayah of the range; the next run continues from the stored {@code sync_token} and applies a deletion; and
+ * when Content Sync refuses a token with {@code 410} — its general type outside, {@code resync_required} inside, as it
+ * answered on 2026-12-16 — the run drops the token and starts again from a bootstrap instead of failing.
  */
 @Tag("integration")
 @SpringBootTest
@@ -85,7 +87,7 @@ class TafsirSyncIntegrationTest {
     }
 
     @Test
-    @DisplayName("Bootstrap, snapshot, row change, range lookup; then the next run continues from the token")
+    @DisplayName("Bootstrap, snapshot, row change, range lookup; the next run continues; a refused token bootstraps")
     void syncsAndServes() throws Exception {
         assertThat(sync.isDue()).isTrue();
         int written = sync.run();
@@ -119,6 +121,15 @@ class TafsirSyncIntegrationTest {
                 String.class)).isEqualTo("token-2");
         assertThat(count("select count(*) from tafsir_text where source_record_id = 9003")).isZero();
         assertThat(sync.isDue()).isFalse();
+
+        sync.run();
+
+        assertThat(jdbcTemplate.queryForObject("select status from content_sync where code = 'QF_TAFSIRS'",
+                String.class)).isEqualTo("OK");
+        assertThat(jdbcTemplate.queryForObject("select sync_token from content_sync where code = 'QF_TAFSIRS'",
+                String.class)).isEqualTo("token-1");
+        mockMvc.perform(get("/v1/surahs/2/ayahs/1/tafsirs"))
+                .andExpect(jsonPath("$.data.tafsirs[0].text").value("TEST ONLY row update"));
     }
 
     /**
@@ -193,6 +204,10 @@ class TafsirSyncIntegrationTest {
             write(e, 200, "{\"sync\":{\"has_more\":false,\"next_sync_token\":\"token-2\",\"mutations\":[{\"sequence\":3,"
                     + "\"type\":\"ROW_DELETE\",\"resource_group\":\"tafsirs\",\"resource_id\":14,\"record_key\":\"9003\","
                     + "\"data\":null}]}}");
+        } else if (path.endsWith("/resources/sync") && query.contains("sync_token=token-2")) {
+            write(e, 410, "{\"message\":\"The sync token is invalid or incompatible. Bootstrap again.\","
+                    + "\"type\":\"service_error\",\"success\":false,\"error\":{\"code\":\"resync_required\","
+                    + "\"message\":\"The sync token is invalid or incompatible. Bootstrap again.\"}}");
         } else if (path.endsWith("/resources/snapshots/tafsirs/14")) {
             write(e, 200, "{\"resource_group\":\"tafsirs\",\"resource_id\":14,\"resource_content_id\":14,"
                     + "\"schema_version\":1,\"sync_sequence\":1,\"records\":["

@@ -49,10 +49,6 @@ public class TafsirSync {
     /** The chosen tafsirs. */
     static final String CHOICE = "content/reviewed/tafsirs.csv";
 
-    /** The API's error types after which the sync starts again from a bootstrap. */
-    private static final List<String> RESTART = List.of("resync_required", "token_filter_mismatch",
-            "cursor_filter_mismatch");
-
     /** The Quran Foundation's API. */
     private final QuranFoundationClient client;
 
@@ -137,7 +133,7 @@ public class TafsirSync {
             try {
                 token = syncChanges(chosen, state.getSyncToken(), written);
             } catch (QuranFoundationException e) {
-                if (!RESTART.contains(e.getType())) {
+                if (!e.asksForBootstrap()) {
                     throw e;
                 }
                 log.info("Content Sync asked to start again ({}): bootstrap", e.getType());

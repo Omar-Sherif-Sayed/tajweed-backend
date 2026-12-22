@@ -82,8 +82,15 @@ public class QuranFoundationClient {
             String detail = "";
             try {
                 JsonNode error = json.readTree(response.body());
-                type = error.path("type").asString(error.path("error").asString(""));
-                detail = error.path("message").asString(error.path("error_description").asString(""));
+                // Content Sync gives its own code inside {"error": {"code", "message"}} beside the general "type"
+                // (read 2026-12-19: a 410 says "service_error" outside and "resync_required" inside); the OAuth
+                // service gives "error" as a plain word. The most precise one is kept.
+                JsonNode inner = error.path("error");
+                type = inner.isObject() && !inner.path("code").asString("").isBlank()
+                        ? inner.path("code").asString()
+                        : error.path("type").asString(inner.isString() ? inner.asString() : "");
+                detail = error.path("message").asString(inner.isObject()
+                        ? inner.path("message").asString("") : error.path("error_description").asString(""));
             } catch (RuntimeException ignored) {
                 // not JSON — the status says enough
             }

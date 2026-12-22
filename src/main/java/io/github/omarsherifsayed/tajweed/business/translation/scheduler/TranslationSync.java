@@ -32,10 +32,6 @@ public class TranslationSync {
     /** The code of this sync in {@code content_sync}. */
     public static final String CODE = "QF_TRANSLATIONS";
 
-    /** The API's error types after which the sync starts again from a bootstrap. */
-    private static final List<String> RESTART = List.of("resync_required", "token_filter_mismatch",
-            "cursor_filter_mismatch");
-
     /** The ayahs of the Quran: a snapshot must hold them all. */
     private static final int AYAHS = 6236;
 
@@ -125,7 +121,7 @@ public class TranslationSync {
             try {
                 token = syncChanges(chosen, state.getSyncToken(), written);
             } catch (QuranFoundationException e) {
-                if (!RESTART.contains(e.getType())) {
+                if (!e.asksForBootstrap()) {
                     throw e;
                 }
                 log.info("Content Sync asked to start again ({}): bootstrap", e.getType());

@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.tafsir.client;
 
+import java.util.List;
 import lombok.Getter;
 
 /**
@@ -7,6 +8,13 @@ import lombok.Getter;
  */
 @Getter
 public class QuranFoundationException extends RuntimeException {
+
+    /**
+     * Content Sync's codes after which a sync starts again from a bootstrap (api-docs.quran.foundation, «Full copies
+     * and recovery», read 2026-12-19): the token is invalid or too old, or it or the cursor belongs to another filter.
+     */
+    private static final List<String> BOOTSTRAP_AGAIN = List.of("resync_required", "token_filter_mismatch",
+            "cursor_filter_mismatch");
 
     /** The HTTP status, or 0 when no answer came. */
     private final int status;
@@ -26,5 +34,15 @@ public class QuranFoundationException extends RuntimeException {
         super("Quran Foundation answered " + status + " " + type + " for " + where);
         this.status = status;
         this.type = type;
+    }
+
+    /**
+     * Whether Content Sync asks for a new bootstrap: one of its recovery codes, or {@code 410}, which it answers only
+     * for {@code resync_required} — so that a change in how it names the error cannot stop the sync again.
+     *
+     * @return {@code true} when the stored token must be dropped and the sync started again from a bootstrap
+     */
+    public boolean asksForBootstrap() {
+        return status == 410 || BOOTSTRAP_AGAIN.contains(type);
     }
 }

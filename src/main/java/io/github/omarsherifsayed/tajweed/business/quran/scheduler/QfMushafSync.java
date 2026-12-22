@@ -44,10 +44,6 @@ public class QfMushafSync {
     /** The Quran Foundation's id of the mushaf: QCF V1, «King Fahd Complex Mushaf 1405 hijri print». */
     public static final short MUSHAF_ID = 2;
 
-    /** The API's error types after which the sync starts again from a bootstrap. */
-    private static final List<String> RESTART = List.of("resync_required", "token_filter_mismatch",
-            "cursor_filter_mismatch");
-
     /** The SQL that stores one glyph. */
     private static final String UPSERT = "insert into qf_mushaf_word (mushaf_id, qf_word_id, ayah_id, position, "
             + "char_type, page, line, glyph, synced_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?) "
@@ -128,7 +124,7 @@ public class QfMushafSync {
             try {
                 token = syncChanges(state.getSyncToken(), written);
             } catch (QuranFoundationException e) {
-                if (!RESTART.contains(e.getType())) {
+                if (!e.asksForBootstrap()) {
                     throw e;
                 }
                 log.info("Content Sync asked to start again ({}): bootstrap", e.getType());
