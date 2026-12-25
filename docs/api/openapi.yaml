@@ -3244,7 +3244,8 @@ components:
     DtoDictionarySearch:
       type: object
       description: "The entries that answer the search: by root, then by title, then\
-        \ inside the text."
+        \ inside the text, where the entries of the root the word may come from are\
+        \ first."
       properties:
         total:
           type: integer

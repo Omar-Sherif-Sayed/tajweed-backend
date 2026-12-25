@@ -66,6 +66,23 @@ class DictionaryWordsTest {
         assertThat(DictionaryWords.roots("طلب العلم")).isEmpty();
     }
 
+    @ParameterizedTest
+    @CsvSource({"الغَفَّار,غفر", "استغفار,غفر", "مؤمن,أمن", "مسؤول,سأل", "قائل,قول", "تقوى,وقي", "صفة,وصف", "شديد,شدد", "أيام,يوم",
+            "اضطراب,ضرب", "ازدحام,زحم", "زلزال,زلزل", "ٱلرحمن,رحم"})
+    @DisplayName("The root a word comes from is among the roots looked for in the results")
+    void givesLikelyRoots(String typed, String root) {
+        assertThat(DictionaryWords.likelyRoots(typed)).contains(root).doesNotHaveDuplicates();
+    }
+
+    @Test
+    @DisplayName("A letter that is never added stays in every likely root; a sentence and a very long word have none")
+    void limitsLikelyRoots() {
+        assertThat(DictionaryWords.likelyRoots("غفار")).allMatch(r -> r.contains("غ") && r.contains("ف") && r.contains("ر"));
+        assertThat(DictionaryWords.likelyRoots("طلب العلم")).isEmpty();
+        assertThat(DictionaryWords.likelyRoots("سألتمونيهاسألتمونيها")).isEmpty();
+        assertThat(DictionaryWords.likelyRoots("abc")).isEmpty();
+    }
+
     @Test
     @DisplayName("The index holds the title under its sign and the words with their positions")
     void buildsTheIndex() {

@@ -51,12 +51,12 @@ class DictionaryIntegrationTest {
     private static final String FIRST = """
             [{"id":"aaa-1","root":"كتب","root_alt":"كبت","head":"كتب","text":"نص تجريبي أول عن الْكِتَابِ وطلب الورق","vol":1,"page":5,"chapter":"باب الباء"},
              {"id":"aaa-7","root":"هرث","head":"هرث","text":"","vol":1,"page":6,"chapter":"باب الباء"},
-             {"id":"aaa-3","root":null,"head":"باب الكتاب","text":"مقدمة تجريبية فيها طلب العلم والكتاب","vol":1,"page":7,"chapter":"باب التاء","section":true}]""";
+             {"id":"aaa-3","root":null,"head":"باب الكتاب","text":"مقدمة تجريبية فيها طلب العلم والكتاب في مقالة","vol":1,"page":7,"chapter":"باب التاء","section":true}]""";
 
     /** The second book's file. */
     private static final String SECOND = """
             [{"id":"bbb-1","root":"كتب","root_inferred":true,"head":"الكُتَّابُ","text":"نص تجريبي ثان","vol":2,"page":1,"chapter":"باب"},
-             {"id":"bbb-2","root":"قول","head":"القول","text":"علم بلا طلب","vol":2,"page":2,"chapter":"باب"}]""";
+             {"id":"bbb-2","root":"قول","head":"القول","text":"علم بلا طلب، مقالة","vol":2,"page":2,"chapter":"باب"}]""";
 
     /** The files the stand-in answers, by path. */
     private static final Map<String, String> FILES = new ConcurrentHashMap<>();
@@ -179,6 +179,11 @@ class DictionaryIntegrationTest {
                 .andExpect(jsonPath("$.data.results.length()").value(1));
         mockMvc.perform(get("/v1/dictionaries/search").param("q", "قال"))
                 .andExpect(jsonPath("$.data.results[0].head").value("القول"));
+
+        // and: inside the texts, an entry of the root the word comes from stands before the books' order
+        mockMvc.perform(get("/v1/dictionaries/search").param("q", "المقالة"))
+                .andExpect(jsonPath("$.data.results[*].match", contains("TEXT", "TEXT")))
+                .andExpect(jsonPath("$.data.results[*].dictionary", contains("bbb", "aaa")));
 
         // and: nothing to search for
         mockMvc.perform(get("/v1/dictionaries/search").param("q", "abc '1"))

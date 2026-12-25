@@ -12,7 +12,8 @@ import java.util.List;
  * @param counts  the results of every book, chosen or not, in the order of the books
  * @param results the page's results
  */
-@Schema(description = "The entries that answer the search: by root, then by title, then inside the text.")
+@Schema(description = "The entries that answer the search: by root, then by title, then inside the text, "
+        + "where the entries of the root the word may come from are first.")
 public record DtoDictionarySearch(int total, int page, int size, List<DtoDictionaryCount> counts,
                                   List<DtoDictionaryHit> results) {
 }

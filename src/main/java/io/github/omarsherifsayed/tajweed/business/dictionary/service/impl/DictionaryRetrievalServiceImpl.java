@@ -50,6 +50,20 @@ public class DictionaryRetrievalServiceImpl implements DictionaryRetrievalServic
     private static final String ROOTS = "(select string_agg(r.root, ',' order by r.root) from dictionary_entry_root r "
             + "where r.entry_id = e.pk_id)";
 
+    /** How many of the roots a word may come from stand before the other places in the texts. */
+    private static final int RAISED_ROOTS = 3;
+
+    /**
+     * Follows {@code found}: of the entries with the word in their text, those of the roots it may come from
+     * ({@link DictionaryWords#likelyRoots}). The root whose entries have it most is first.
+     */
+    private static final String LIKELY = ", likely as (select r.root, row_number() over (order by count(*) desc, "
+            + "sum((select cardinality(w.positions) from unnest(e.search_vector) w where w.lexeme = ?)) desc, r.root) as rank "
+            + "from found f join dictionary_entry_root r on r.entry_id = f.id join dictionary_entry e on e.pk_id = f.id "
+            + "where f.place = 2 and r.root = any(string_to_array(?, ',')) group by r.root), "
+            + "raised as (select r.entry_id as id, min(k.rank) as rank from likely k "
+            + "join dictionary_entry_root r on r.root = k.root where k.rank <= ? group by r.entry_id) ";
+
     /** An entry to go to. */
     private static final String LINK = "select d.code, e.source_number, e.head from dictionary_entry e "
             + "join dictionary d on d.pk_id = e.dictionary_id ";
@@ -111,12 +125,14 @@ public class DictionaryRetrievalServiceImpl implements DictionaryRetrievalServic
                 + "order by d.position", (rs, n) -> new DtoDictionaryCount(rs.getString(1), rs.getInt(2)), args.toArray());
         int total = counts.stream().filter(c -> dictionaries.isEmpty() || dictionaries.contains(c.dictionary()))
                 .mapToInt(DtoDictionaryCount::count).sum();
-        args.addAll(List.of(dictionaries.isEmpty(), String.join(",", dictionaries), size, (long) page * size));
-        List<DtoDictionaryHit> results = jdbc.query(found + "select d.code, e.source_number, e.head, " + ROOTS
+        args.addAll(List.of(forms.getFirst(), String.join(",", DictionaryWords.likelyRoots(q)), RAISED_ROOTS,
+                dictionaries.isEmpty(), String.join(",", dictionaries), size, (long) page * size));
+        List<DtoDictionaryHit> results = jdbc.query(found + LIKELY + "select d.code, e.source_number, e.head, " + ROOTS
                 + ", e.root_inferred, e.volume, e.page, f.place, e.text from found f "
                 + "join dictionary_entry e on e.pk_id = f.id join dictionary d on d.pk_id = e.dictionary_id "
+                + "left join raised a on a.id = f.id and f.place = 2 "
                 + "where ? or d.code = any(string_to_array(?, ',')) "
-                + "order by f.place, d.position, e.position limit ? offset ?", (rs, n) -> hit(rs, forms), args.toArray());
+                + "order by f.place, a.rank nulls last, d.position, e.position limit ? offset ?", (rs, n) -> hit(rs, forms), args.toArray());
         return new DtoDictionarySearch(total, page, size, counts, results);
     }
 

@@ -45,6 +45,21 @@ public final class DictionaryWords {
     /** The letters of a word that is a root written short («مد»). */
     private static final int SHORT_ROOT = 2;
 
+    /** The most letters of a root looked for inside a word. */
+    private static final int LONGEST_ROOT = 4;
+
+    /** The longest word whose root is looked for inside it. */
+    private static final int LONGEST_WORD = 12;
+
+    /** The letters that are added to a root to make a word («سألتمونيها»), as they are searched. */
+    private static final String ADDED = "سأالتمونيه";
+
+    /** The letters after which the added ت is written ط («اضطراب»). */
+    private static final String BEFORE_ADDED_TA = "صضطظ";
+
+    /** The letters that stand for one another in a root and its words. */
+    private static final List<String> WEAK = List.of("أ", "و", "ي");
+
     /**
      * Not instantiated: static methods only.
      */
@@ -180,17 +195,46 @@ public final class DictionaryWords {
         }
         Set<String> roots = new LinkedHashSet<>();
         String form = forms.getFirst();
-        StringBuilder typed = new StringBuilder();
-        for (char c : text.toCharArray()) {
-            if (isLetter(c)) {
-                typed.append("ءؤئإآٱأ".indexOf(c) >= 0 ? 'أ' : fold(c));
-            }
-        }
-        addRoot(roots, typed.toString());
+        addRoot(roots, typedLetters(text));
         addRoot(roots, form.replace('ء', 'أ'));
-        for (String to : List.of("أ", "و", "ي")) {
+        for (String to : WEAK) {
             if (form.indexOf('ا') >= 0) {
                 addRoot(roots, form.replace("ا", to));
+            }
+        }
+        return List.copyOf(roots);
+    }
+
+    /**
+     * The roots a single typed word may come from, for the order of the results only: what is left of it without the
+     * letters that are added to roots («غفار» → «غفر»), a weak letter put back («قائل» → «قول», «صفة» → «وصف»), a letter
+     * doubled («شديد» → «شدد»). Most of them are not its root: one counts only when an entry of that root has the word in
+     * its text.
+     *
+     * @param text what was typed
+     * @return the possible roots, none when more than one word was typed
+     */
+    public static List<String> likelyRoots(String text) {
+        List<String> forms = forms(text);
+        if (forms.size() != 1 || forms.getFirst().length() > LONGEST_WORD) {
+            return List.of();
+        }
+        String typed = typedLetters(text);
+        Set<String> kept = new LinkedHashSet<>();
+        keep(typed.substring(typed.length() - forms.getFirst().length()), 0, "", kept);
+        Set<String> roots = new LinkedHashSet<>();
+        for (String letters : kept) {
+            for (String root : weakForms(letters)) {
+                if (root.length() > SHORT_ROOT) {
+                    roots.add(root);
+                } else {
+                    addRoot(roots, root);
+                    for (String weak : List.of("و", "ي")) {
+                        roots.add(root + weak);
+                        roots.add(root.charAt(0) + weak + root.charAt(1));
+                    }
+                    roots.add("و" + root);
+                }
             }
         }
         return List.copyOf(roots);
@@ -226,6 +270,63 @@ public final class DictionaryWords {
             }
         }
         return found;
+    }
+
+    /**
+     * The letters of what was typed as the books' root lists write them: every hamza «أ», the others as searched.
+     *
+     * @param text what was typed
+     * @return its letters
+     */
+    private static String typedLetters(String text) {
+        StringBuilder typed = new StringBuilder();
+        for (char c : text.toCharArray()) {
+            if (isLetter(c)) {
+                typed.append("ءؤئإآٱأ".indexOf(c) >= 0 ? 'أ' : fold(c));
+            }
+        }
+        return typed.toString();
+    }
+
+    /**
+     * Collects the letters that may be left of a word when added letters are taken out, two to four of them.
+     *
+     * @param word  the word
+     * @param at    the letter to keep or to take out
+     * @param left  the letters kept before it
+     * @param found the collection
+     */
+    private static void keep(String word, int at, String left, Set<String> found) {
+        if (at == word.length()) {
+            if (left.length() >= SHORT_ROOT) {
+                found.add(left);
+            }
+            return;
+        }
+        char c = word.charAt(at);
+        if (left.length() < LONGEST_ROOT) {
+            keep(word, at + 1, left + c, found);
+        }
+        boolean changed = at > 0 && (c == 'ط' && BEFORE_ADDED_TA.indexOf(word.charAt(at - 1)) >= 0
+                || c == 'د' && word.charAt(at - 1) == 'ز');
+        if (changed || ADDED.indexOf(c) >= 0) {
+            keep(word, at + 1, left, found);
+        }
+    }
+
+    /**
+     * The same letters with each alef, hamza, و and ي as every one of أ, و, ي.
+     *
+     * @param letters the letters
+     * @return every way to write them
+     */
+    private static List<String> weakForms(String letters) {
+        List<String> forms = List.of("");
+        for (String letter : letters.split("")) {
+            List<String> ways = "ا".equals(letter) || WEAK.contains(letter) ? WEAK : List.of(letter);
+            forms = forms.stream().flatMap(f -> ways.stream().map(w -> f + w)).toList();
+        }
+        return forms;
     }
 
     /**

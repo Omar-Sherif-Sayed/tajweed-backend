@@ -67,7 +67,8 @@
 > the sound; `WaveformQueue` reads one file at a time. `GET /v1/recitations/{id}/surahs/{n}/waveform`: `READY`, `COMPUTING` (202) or `UNAVAILABLE`.
 > **2026-12-25 (the tables approved the same day): the Arabic dictionary (F52)** — module `dictionary`, `dictionary` / `dictionary_entry` /
 > `dictionary_entry_root` (1.10.0): eight books, 42,572 entries, read once from khizanat-almaajim's files at one commit
-> (`content/reviewed/dictionaries.json`: names, counts, SHA-256, **never a text**) with `DICTIONARY_IMPORT_ON_START=true`. ⚠ The rights of the
+> (`content/reviewed/dictionaries.json`: names, counts, SHA-256, **never a text**) with `DICTIONARY_IMPORT_ON_START=true`. Inside the texts, entries of
+> the root a word may come from are first (`DictionaryWords.likelyRoots`: «غفار» → «غفر»), only where such an entry has the word. ⚠ The rights of the
 > modern editions' tashkeel are settled before the public release (`tajweed-docs/docs/plan/dictionary-plan.md`).
 
 ## Read first
@@ -134,6 +135,7 @@ build.gradle                 dependencies (why each one: comments), test tasks, 
 config/checkstyle/           checkstyle.xml (main: Javadoc everywhere) · checkstyle-test.xml (tests)
 compose.yaml                 local PostgreSQL 18 — started by bootRun itself
 tools/                       backup-db.ps1, restore-db.ps1: the local database's copy (docs/setup/database-backup.md)
+                             · run-backend.ps1: runs or restarts the backend without an IDE
 Dockerfile                   build on JDK 25, run on JRE 25 as a non-root user
 .github/workflows/ci.yml     build + unit tests + Javadoc checks · integration tests · OpenAPI contract check
 docs/                        README.md (index) · api/openapi.yaml (generated) · database/ (every table and column)
@@ -285,6 +287,11 @@ export JAVA_HOME="C:\Program Files\Java\jdk-25.0.5.1" TEMP='C:\gtmp' TMP='C:\gtm
 ./gradlew integrationTest          # PostgreSQL 18 in Docker; also rewrites docs/api/openapi.yaml
 ./gradlew bootRun                  # local run; starts compose.yaml's PostgreSQL by itself (Docker Desktop running)
 ```
+
+**The agent runs and restarts the author's backend (the author, 2026-12-25)**; he no longer does it from IntelliJ, and is often away from the
+computer. `tools/run-backend.ps1` builds, stops the running copy of this backend only, and runs the new one from its own copy of the jar; a build
+that fails leaves the running one. Started as a background task of the session, with the two settings above and
+`JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:/tmp`; afterwards `GET /v1/dictionaries` answers 200. After a restart of the computer it is started again.
 
 Commit `docs/api/openapi.yaml` whenever `integrationTest` changes it — CI fails when the committed file is out of date.
 

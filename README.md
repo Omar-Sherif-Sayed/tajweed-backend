@@ -71,6 +71,8 @@ the documentation repository's `docs/plan/backend-plan.md`.
 4. Try it: open <http://localhost:8080/v1/app-info>, or with a language:
    `curl -H "Accept-Language: en" http://localhost:8080/v1/app-info`.
 5. The documentation page: <http://localhost:8080/swagger-ui.html>.
+   On Windows, `powershell -ExecutionPolicy Bypass -File tools\run-backend.ps1` runs it, or restarts it with the code as it
+   is now, without an IDE.
 6. Stop with `Ctrl+C`; `docker compose stop` stops the local database (its data stays in a Docker volume).
    To copy it out of Docker or put it back: [`docs/setup/database-backup.md`](docs/setup/database-backup.md).
 
