@@ -12,21 +12,22 @@ import org.junit.jupiter.api.Test;
 class DictionaryManifestTest {
 
     @Test
-    @DisplayName("Eight books, 42,572 entries with a text, every file with its checksum")
+    @DisplayName("Fifty-three books, 256,051 entries with a text, every file with its checksum")
     void lists() {
         // when
         DictionaryManifest manifest = DictionaryManifest.read();
 
         // then
         assertThat(manifest.source().commit()).matches("[0-9a-f]{40}");
-        assertThat(manifest.dictionaries()).hasSize(8).allSatisfy(b -> {
+        assertThat(manifest.dictionaries()).hasSize(53).allSatisfy(b -> {
             assertThat(b.code()).matches("[a-z]+");
+            assertThat(b.category()).isNotNull();
             assertThat(b.files()).isNotEmpty().allSatisfy(f -> {
                 assertThat(f.path()).startsWith("data/" + b.code() + "/");
                 assertThat(f.sha256()).matches("[0-9a-f]{64}");
             });
         });
         assertThat(manifest.dictionaries().stream().mapToInt(DictionaryManifest.Book::entryCount).sum())
-                .isEqualTo(42_572);
+                .isEqualTo(256_051);
     }
 }

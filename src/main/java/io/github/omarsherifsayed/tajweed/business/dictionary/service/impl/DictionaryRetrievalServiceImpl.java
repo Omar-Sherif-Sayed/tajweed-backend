@@ -10,6 +10,7 @@ import io.github.omarsherifsayed.tajweed.business.dictionary.schema.response.Dto
 import io.github.omarsherifsayed.tajweed.business.dictionary.schema.response.DtoDictionaryRoots;
 import io.github.omarsherifsayed.tajweed.business.dictionary.schema.response.DtoDictionarySearch;
 import io.github.omarsherifsayed.tajweed.business.dictionary.schema.response.DtoTextRange;
+import io.github.omarsherifsayed.tajweed.business.dictionary.enums.DictionaryCategory;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryImport;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryManifest;
 import io.github.omarsherifsayed.tajweed.business.dictionary.search.DictionaryWords;
@@ -28,7 +29,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Reads the tables of V1_10_0. A search asks the root list and the index of the words ({@link DictionaryWords}); each
+ * Reads the tables of V1_10_0 and V1_11_0. A search asks the root list and the index of the words ({@link DictionaryWords}); each
  * entry counts once, at its best place. The texts are never changed: a snippet is cut between two words, and the places
  * found are given beside it.
  */
@@ -55,14 +56,26 @@ public class DictionaryRetrievalServiceImpl implements DictionaryRetrievalServic
 
     /**
      * Follows {@code found}: of the entries with the word in their text, those of the roots it may come from
-     * ({@link DictionaryWords#likelyRoots}). The root whose entries have it most is first.
+     * ({@link DictionaryWords#likelyRoots}). The root with the most such entries is first, and
+     * of two with as many, the one whose entries have it more often. Then the page itself, chosen by its order alone, so
+     * that the texts of the other entries are not read; of the titles, one that is the word alone is before a longer one.
      */
-    private static final String LIKELY = ", likely as (select r.root, row_number() over (order by count(*) desc, "
-            + "sum((select cardinality(w.positions) from unnest(e.search_vector) w where w.lexeme = ?)) desc, r.root) as rank "
-            + "from found f join dictionary_entry_root r on r.entry_id = f.id join dictionary_entry e on e.pk_id = f.id "
-            + "where f.place = 2 and r.root = any(string_to_array(?, ',')) group by r.root), "
+    private static final String LIKELY = ", rooted as materialized (select entry_id, root from dictionary_entry_root "
+            + "where root = any(string_to_array(?, ','))), "
+            + "counted as (select r.root, count(*) as entries, array_agg(f.id) as ids from rooted r "
+            + "join found f on f.id = r.entry_id where f.place = 2 group by r.root), "
+            + "tied as (select c.*, count(*) over (partition by entries) > 1 as tie from counted c), "
+            + "likely as (select root, row_number() over (order by entries desc, case when tie then (select sum((select "
+            + "cardinality(w.positions) from unnest(e.search_vector) w where w.lexeme = ?)) from dictionary_entry e "
+            + "where e.pk_id = any(ids)) end desc, root) as rank from tied), "
             + "raised as (select r.entry_id as id, min(k.rank) as rank from likely k "
-            + "join dictionary_entry_root r on r.root = k.root where k.rank <= ? group by r.entry_id) ";
+            + "join dictionary_entry_root r on r.root = k.root where k.rank <= ? group by r.entry_id), "
+            + "shown as (select f.id, f.place, case when f.place = 1 then (select position(' ' in trim(t.head)) > 0 "
+            + "from dictionary_entry t where t.pk_id = f.id) end as longer, a.rank, d.code, d.position as book, e.position "
+            + "from found f "
+            + "join dictionary_entry e on e.pk_id = f.id join dictionary d on d.pk_id = e.dictionary_id "
+            + "left join raised a on a.id = f.id and f.place = 2 where ? or d.code = any(string_to_array(?, ',')) "
+            + "order by f.place, longer, a.rank nulls last, d.position, e.position limit ? offset ?) ";
 
     /** An entry to go to. */
     private static final String LINK = "select d.code, e.source_number, e.head from dictionary_entry e "
@@ -125,14 +138,12 @@ public class DictionaryRetrievalServiceImpl implements DictionaryRetrievalServic
                 + "order by d.position", (rs, n) -> new DtoDictionaryCount(rs.getString(1), rs.getInt(2)), args.toArray());
         int total = counts.stream().filter(c -> dictionaries.isEmpty() || dictionaries.contains(c.dictionary()))
                 .mapToInt(DtoDictionaryCount::count).sum();
-        args.addAll(List.of(forms.getFirst(), String.join(",", DictionaryWords.likelyRoots(q)), RAISED_ROOTS,
+        args.addAll(List.of(String.join(",", DictionaryWords.likelyRoots(q)), forms.getFirst(), RAISED_ROOTS,
                 dictionaries.isEmpty(), String.join(",", dictionaries), size, (long) page * size));
-        List<DtoDictionaryHit> results = jdbc.query(found + LIKELY + "select d.code, e.source_number, e.head, " + ROOTS
-                + ", e.root_inferred, e.volume, e.page, f.place, e.text from found f "
-                + "join dictionary_entry e on e.pk_id = f.id join dictionary d on d.pk_id = e.dictionary_id "
-                + "left join raised a on a.id = f.id and f.place = 2 "
-                + "where ? or d.code = any(string_to_array(?, ',')) "
-                + "order by f.place, a.rank nulls last, d.position, e.position limit ? offset ?", (rs, n) -> hit(rs, forms), args.toArray());
+        List<DtoDictionaryHit> results = jdbc.query(found + LIKELY + "select p.code, e.source_number, e.head, " + ROOTS
+                + ", e.root_inferred, e.volume, e.page, p.place, e.text from shown p "
+                + "join dictionary_entry e on e.pk_id = p.id "
+                + "order by p.place, p.longer, p.rank nulls last, p.book, p.position", (rs, n) -> hit(rs, forms), args.toArray());
         return new DtoDictionarySearch(total, page, size, counts, results);
     }
 
@@ -159,7 +170,7 @@ public class DictionaryRetrievalServiceImpl implements DictionaryRetrievalServic
                     List<DictionaryWords.Word> words = q == null ? List.of() : DictionaryWords.of(text);
                     return new DtoDictionaryEntry(dictionary(rs), number, rs.getString("head"),
                             roots(rs.getString("roots")), rs.getBoolean("root_inferred"), rs.getBoolean("is_section"),
-                            rs.getInt("volume"), rs.getInt("page"), rs.getString("chapter"), text,
+                            rs.getInt("volume"), rs.getObject("page", Integer.class), rs.getString("chapter"), text,
                             marks(words, q == null ? List.of() : DictionaryWords.forms(q), 0, text.length()),
                             neighbour(dictionary, position - 1), neighbour(dictionary, position + 1), sameRoot);
                 }, dictionary, number).stream().findFirst()
@@ -209,7 +220,7 @@ public class DictionaryRetrievalServiceImpl implements DictionaryRetrievalServic
         int start = first == 0 ? 0 : words.get(first).start();
         int end = last >= words.size() - 1 ? text.length() : words.get(last).end();
         return new DtoDictionaryHit(rs.getString(1), rs.getInt(2), rs.getString(3), roots(rs.getString(4)),
-                rs.getBoolean(5), rs.getInt(6), rs.getInt(7), match, text.substring(start, end),
+                rs.getBoolean(5), rs.getInt(6), rs.getObject(7, Integer.class), match, text.substring(start, end),
                 marks(words, forms, start, end), start > 0, end < text.length());
     }
 
@@ -259,7 +270,8 @@ public class DictionaryRetrievalServiceImpl implements DictionaryRetrievalServic
      * @throws SQLException if the row cannot be read
      */
     private static DtoDictionary dictionary(ResultSet rs) throws SQLException {
-        return new DtoDictionary(rs.getString("code"), rs.getString("title"), rs.getString("author"),
+        return new DtoDictionary(rs.getString("code"),
+                DictionaryCategory.valueOf(rs.getString("category")), rs.getString("title"), rs.getString("author"),
                 rs.getInt("death_year_hijri"), rs.getString("edition"), rs.getString("publisher"),
                 rs.getString("source_url"), rs.getInt("entry_count"));
     }

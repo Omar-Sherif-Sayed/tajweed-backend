@@ -13,7 +13,7 @@ import java.util.List;
  * @param rootInferred whether its root was worked out and is not written in the book
  * @param section      whether it is a chapter's introduction and not a word
  * @param volume       the volume
- * @param page         the page
+ * @param page         the page, or {@code null} where the source does not give it
  * @param chapter      the chapter
  * @param text         its text, as the book has it
  * @param marks        the places of the search it was opened from, if any
@@ -23,7 +23,7 @@ import java.util.List;
  */
 @Schema(description = "One entry of a book, whole, with its neighbours and the entries of the same root.")
 public record DtoDictionaryEntry(DtoDictionary dictionary, int number, String head, List<String> roots,
-                                 boolean rootInferred, boolean section, int volume, int page, String chapter,
+                                 boolean rootInferred, boolean section, int volume, Integer page, String chapter,
                                  String text, List<DtoTextRange> marks, DtoDictionaryLink previous,
                                  DtoDictionaryLink next, List<DtoDictionaryLink> sameRoot) {
 }

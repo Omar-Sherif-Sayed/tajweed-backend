@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.sun.net.httpserver.HttpServer;
 import io.github.omarsherifsayed.tajweed.TestcontainersConfiguration;
+import io.github.omarsherifsayed.tajweed.business.dictionary.enums.DictionaryCategory;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryImport;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryManifest;
 import java.io.IOException;
@@ -53,10 +54,10 @@ class DictionaryIntegrationTest {
              {"id":"aaa-7","root":"هرث","head":"هرث","text":"","vol":1,"page":6,"chapter":"باب الباء"},
              {"id":"aaa-3","root":null,"head":"باب الكتاب","text":"مقدمة تجريبية فيها طلب العلم والكتاب في مقالة","vol":1,"page":7,"chapter":"باب التاء","section":true}]""";
 
-    /** The second book's file. */
+    /** The second book's file: its second entry has no title and no page. */
     private static final String SECOND = """
             [{"id":"bbb-1","root":"كتب","root_inferred":true,"head":"الكُتَّابُ","text":"نص تجريبي ثان","vol":2,"page":1,"chapter":"باب"},
-             {"id":"bbb-2","root":"قول","head":"القول","text":"علم بلا طلب، مقالة","vol":2,"page":2,"chapter":"باب"}]""";
+             {"id":"bbb-2","root":"قول","head":"","text":"القول علم بلا طلب، مقالة","vol":2,"chapter":"باب"}]""";
 
     /** The files the stand-in answers, by path. */
     private static final Map<String, String> FILES = new ConcurrentHashMap<>();
@@ -178,7 +179,8 @@ class DictionaryIntegrationTest {
         mockMvc.perform(get("/v1/dictionaries/search").param("q", "الكتاب").param("page", "1").param("size", "2"))
                 .andExpect(jsonPath("$.data.results.length()").value(1));
         mockMvc.perform(get("/v1/dictionaries/search").param("q", "قال"))
-                .andExpect(jsonPath("$.data.results[0].head").value("القول"));
+                .andExpect(jsonPath("$.data.results[0].head").value("القول"))
+                .andExpect(jsonPath("$.data.results[0].page").value(nullValue()));
 
         // and: inside the texts, an entry of the root the word comes from stands before the books' order
         mockMvc.perform(get("/v1/dictionaries/search").param("q", "المقالة"))
@@ -200,6 +202,7 @@ class DictionaryIntegrationTest {
         mockMvc.perform(get("/v1/dictionaries"))
                 .andExpect(jsonPath("$.data.dictionaries[*].code", contains("aaa", "bbb")))
                 .andExpect(jsonPath("$.data.dictionaries[0].entryCount").value(2))
+                .andExpect(jsonPath("$.data.dictionaries[0].category").value("GHARIB"))
                 .andExpect(jsonPath("$.data.credit.terms").value("CC BY 4.0"));
         mockMvc.perform(get("/v1/dictionaries/aaa/entries/1").param("q", "الورق"))
                 .andExpect(jsonPath("$.data.text").value("نص تجريبي أول عن الْكِتَابِ وطلب الورق"))
@@ -256,7 +259,7 @@ class DictionaryIntegrationTest {
         try {
             String sha = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                     .digest(file.getBytes(StandardCharsets.UTF_8)));
-            return new DictionaryManifest.Book(code, "كتاب " + code, "TEST ONLY", 1, null, null, "https://example.com",
+            return new DictionaryManifest.Book(code, DictionaryCategory.GHARIB, "كتاب " + code, "TEST ONLY", 1, null, null, "https://example.com",
                     kept, List.of(new DictionaryManifest.BookFile("data/" + code + "/01.json", entries, sha)));
         } catch (java.security.NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);

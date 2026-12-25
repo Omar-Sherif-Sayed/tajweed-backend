@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.dictionary.scheduler;
 
+import io.github.omarsherifsayed.tajweed.business.dictionary.enums.DictionaryCategory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
@@ -34,17 +35,18 @@ public record DictionaryManifest(String about, Source source, List<Book> diction
      * One book.
      *
      * @param code           its code, which is also its folder
+     * @param category       its kind
      * @param title          its title
      * @param author         its author
      * @param deathYearHijri the year its author died
      * @param edition        the printed edition, or {@code null}
-     * @param publisher      that edition's publisher
+     * @param publisher      that edition's publisher, or {@code null}
      * @param sourceUrl      the page of the edition the project copied from
      * @param entryCount     its entries, without those whose text is empty in the source
      * @param files          its files, in the book's order
      */
-    public record Book(String code, String title, String author, int deathYearHijri, String edition, String publisher,
-                       String sourceUrl, int entryCount, List<BookFile> files) {
+    public record Book(String code, DictionaryCategory category, String title, String author, int deathYearHijri,
+                       String edition, String publisher, String sourceUrl, int entryCount, List<BookFile> files) {
     }
 
     /**

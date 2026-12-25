@@ -16,6 +16,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -35,6 +36,9 @@ public class SurahAudioReader {
     /** The most of ffmpeg's error text that is kept for the log. */
     private static final int ERROR_CHARS = 500;
 
+    /** How much of a file is passed to ffmpeg at a time. */
+    private static final int BUFFER = 64 * 1024;
+
     /** The settings. */
     private final WaveformProperties properties;
 
@@ -51,7 +55,9 @@ public class SurahAudioReader {
      */
     public SurahAudioReader(WaveformProperties properties) {
         this.properties = properties;
+        // HTTP/1.1: a connection for each file, so that files read together do not wait for one another.
         this.http = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
                 .followRedirects(HttpClient.Redirect.NORMAL)
                 .connectTimeout(Duration.ofSeconds(20))
                 .build();
@@ -115,7 +121,7 @@ public class SurahAudioReader {
      *
      * @param file the MP3 file, as it arrives
      * @return the measured loudness
-     * @throws IOException          if the file breaks off, ffmpeg fails, or the time limit passes
+     * @throws IOException          if the file breaks off or stops arriving, ffmpeg fails, or the time limit passes
      * @throws InterruptedException if the application is stopping
      */
     private LoudnessMeter decode(InputStream file) throws IOException, InterruptedException {
@@ -124,14 +130,18 @@ public class SurahAudioReader {
                 "-ac", "1", "-ar", String.valueOf(LoudnessMeter.SAMPLE_RATE), "-f", "s16le", "pipe:1")).start();
         CompletableFuture<Void> limit = CompletableFuture.runAsync(ffmpeg::destroyForcibly,
                 CompletableFuture.delayedExecutor(properties.timeout().toMillis(), TimeUnit.MILLISECONDS));
+        AtomicLong arrived = new AtomicLong(System.nanoTime());
+        BESIDE.execute(() -> watch(ffmpeg, arrived));
         try {
             CompletableFuture<String> errors = CompletableFuture.supplyAsync(() -> errorsOf(ffmpeg), BESIDE);
-            CompletableFuture<Void> feeding = CompletableFuture.runAsync(() -> feed(file, ffmpeg), BESIDE);
+            CompletableFuture<Void> feeding = CompletableFuture.runAsync(() -> feed(file, ffmpeg, arrived), BESIDE);
             LoudnessMeter meter = new LoudnessMeter();
             meter.read(ffmpeg.getInputStream());
             int exit = ffmpeg.waitFor();
             if (exit != 0) {
-                throw new IOException("ffmpeg ended with " + exit + ": " + errors.join());
+                boolean stalled = System.nanoTime() - arrived.get() > properties.stall().toNanos();
+                throw new IOException(stalled ? "the sound stopped arriving"
+                        : "ffmpeg ended with " + exit + ": " + errors.join());
             }
             feeding.join();
             return meter;
@@ -146,16 +156,41 @@ public class SurahAudioReader {
     /**
      * Copies the file into ffmpeg.
      *
-     * @param file   the file, as it arrives
-     * @param ffmpeg the program
+     * @param file    the file, as it arrives
+     * @param ffmpeg  the program
+     * @param arrived set to the time whenever a part arrives
      */
-    private static void feed(InputStream file, Process ffmpeg) {
+    private static void feed(InputStream file, Process ffmpeg, AtomicLong arrived) {
         try (OutputStream in = ffmpeg.getOutputStream()) {
-            file.transferTo(in);
+            byte[] part = new byte[BUFFER];
+            for (int n = file.read(part); n >= 0; n = file.read(part)) {
+                arrived.set(System.nanoTime());
+                in.write(part, 0, n);
+            }
         } catch (IOException e) {
             // Half a file must not be taken for a whole one.
             ffmpeg.destroyForcibly();
             throw new CompletionException(e);
+        }
+    }
+
+    /**
+     * Ends ffmpeg when the file has stopped arriving: a connection that hangs would otherwise hold its place until the
+     * whole time limit.
+     *
+     * @param ffmpeg  the program
+     * @param arrived when a part last arrived
+     */
+    private void watch(Process ffmpeg, AtomicLong arrived) {
+        long stall = properties.stall().toNanos();
+        try {
+            while (!ffmpeg.waitFor(Math.max(1, stall / 4), TimeUnit.NANOSECONDS)) {
+                if (System.nanoTime() - arrived.get() > stall) {
+                    ffmpeg.destroyForcibly();
+                }
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 

@@ -111,11 +111,11 @@ listening only; riwayat 19 (هشام عن ابن عامر) and 20 (ابن جما
 
 | | |
 | --- | --- |
-| What | Eight classical dictionaries, 42,572 entries: لسان العرب، القاموس المحيط، الصحاح، مقاييس اللغة، المصباح المنير، مختار الصحاح، المفردات في غريب القرآن، النهاية في غريب الحديث |
-| From | <https://github.com/samt-qa/khizanat-almaajim> 1.1.0, commit `16bd03902e58a724b9d9d57f884a2461a4441ed7`; the 25 files and their SHA-256 in `content/reviewed/dictionaries.json` (ours, no text in it) |
+| What | 53 classical dictionaries, 256,051 entries (eight books, 42,572 entries, until 1.11.0): 21 of the language, 18 of the rare words of the Quran and the hadith, 8 of terms, 5 of topics, 1 colloquial. Their names: `tajweed-docs/docs/plan/dictionary-plan.md` §1 |
+| From | <https://github.com/samt-qa/khizanat-almaajim> 1.1.0, commit `16bd03902e58a724b9d9d57f884a2461a4441ed7`; the 112 files and their SHA-256 in `content/reviewed/dictionaries.json` (ours, no text in it) |
 | Licence | The project's structure CC BY 4.0. ⚠ The project states that the tashkeel and page numbers of a modern edition belong to its editor or publisher: **to settle before the public release** |
 | Kept | In the database only — never a file in a repository, nor a copy of the database online |
-| Checked | 2026-12-25: every file's SHA-256 and every book's count at each import; all 42,572 stored texts equal to the files; the books compared with OpenITI's copies (`tajweed-docs/docs/plan/dictionary-plan.md` §1.1). One entry has no text in the source (لسان العرب 1193, هرث) and is left out |
+| Checked | 2026-12-25: every file's SHA-256 and every book's count at each import; all 256,051 stored texts equal to the files; 49 books compared with another copy (`tajweed-docs/docs/plan/dictionary-plan.md` §1.1, §1.2). 73 entries have no text in the source and are left out |
 
 ## OpenStreetMap — nearby mosques (F46), since 1.9.0
 

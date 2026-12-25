@@ -12,7 +12,7 @@ import java.util.List;
  * @param roots        its roots
  * @param rootInferred whether its root was worked out and is not written in the book
  * @param volume       the volume
- * @param page         the page
+ * @param page         the page, or {@code null} where the source does not give it
  * @param match        where the search was found
  * @param snippet      a part of its text, unchanged, around the first place found
  * @param marks        the places of the search in the snippet
@@ -21,7 +21,7 @@ import java.util.List;
  */
 @Schema(description = "An entry that answers the search, with a part of its text around the first place found.")
 public record DtoDictionaryHit(String dictionary, int number, String head, List<String> roots, boolean rootInferred,
-                               int volume, int page, Match match, String snippet, List<DtoTextRange> marks,
+                               int volume, Integer page, Match match, String snippet, List<DtoTextRange> marks,
                                boolean cutBefore, boolean cutAfter) {
 
     /**

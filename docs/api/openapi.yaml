@@ -3078,11 +3078,19 @@ components:
           $ref: "#/components/schemas/DtoCredit"
     DtoDictionary:
       type: object
-      description: "A book of the dictionary: title, author, edition and the number\
-        \ of its entries."
+      description: "A book of the dictionary: kind, title, author, edition and the\
+        \ number of its entries."
       properties:
         code:
           type: string
+        category:
+          type: string
+          enum:
+          - LANGUAGE
+          - GHARIB
+          - TERMS
+          - TOPICS
+          - COLLOQUIAL
         title:
           type: string
         author:

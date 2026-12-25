@@ -40,7 +40,7 @@ class SurahAudioReaderTest {
 
     /**
      * Makes the file and serves it whole at {@code /whole.mp3} and cut short at {@code /broken.mp3}; {@code /page.mp3} is
-     * not sound.
+     * not sound, and {@code /hanging.mp3} stops half way without closing.
      *
      * @param folder where the file is made
      * @throws Exception if it cannot be made
@@ -71,6 +71,11 @@ class SurahAudioReaderTest {
             e.getResponseBody().write(file, 0, file.length / 2);
             e.getResponseBody().flush();
             e.close();
+        });
+        server.createContext("/hanging.mp3", e -> {
+            e.sendResponseHeaders(200, file.length);
+            e.getResponseBody().write(file, 0, file.length / 2);
+            e.getResponseBody().flush();
         });
         server.createContext("/page.mp3", e -> {
             byte[] page = "<html>not sound</html>".getBytes();
@@ -118,6 +123,15 @@ class SurahAudioReaderTest {
     }
 
     @Test
+    @DisplayName("A file that stops arriving is given up soon, long before the time limit")
+    void givesUpAHangingFile() {
+        long started = System.nanoTime();
+        assertThatThrownBy(() -> READER.read(base + "/hanging.mp3", null, null))
+                .isInstanceOf(IOException.class).hasMessageContaining("stopped arriving");
+        assertThat(Duration.ofNanos(System.nanoTime() - started)).isLessThan(Duration.ofSeconds(10));
+    }
+
+    @Test
     @DisplayName("Without ffmpeg the reader says so")
     void knowsWhenFfmpegIsMissing() {
         assertThat(new SurahAudioReader(properties("no-such-program-here")).isAvailable()).isFalse();
@@ -130,6 +144,7 @@ class SurahAudioReaderTest {
      * @return the settings
      */
     private static WaveformProperties properties(String ffmpeg) {
-        return new WaveformProperties(true, ffmpeg, Duration.ofSeconds(30), Duration.ofHours(1), Duration.ofDays(30), 5);
+        return new WaveformProperties(true, ffmpeg, Duration.ofSeconds(30), Duration.ofSeconds(1),
+                Duration.ofHours(1), Duration.ofDays(30), 5, 1);
     }
 }

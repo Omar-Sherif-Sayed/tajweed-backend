@@ -61,16 +61,16 @@ public class DictionaryImport {
      * One entry, checked and ready to be written.
      *
      * @param number       its number in the source
-     * @param head         its title
+     * @param head         its title; the first word of its text where the source gives none
      * @param text         its text, unchanged
      * @param volume       the volume
-     * @param page         the page
+     * @param page         the page, or {@code null} where the source does not give it
      * @param chapter      the chapter
      * @param section      whether it is a chapter's introduction and not a word
      * @param rootInferred whether its root was worked out by the project and not written in the book
      * @param roots        its roots
      */
-    private record Entry(int number, String head, String text, int volume, int page, String chapter, boolean section,
+    private record Entry(int number, String head, String text, int volume, Integer page, String chapter, boolean section,
                          boolean rootInferred, Set<String> roots) {
     }
 
@@ -128,9 +128,9 @@ public class DictionaryImport {
         List<Entry> entries = read(book, commit);
         transaction.executeWithoutResult(status -> {
             jdbc.update("delete from dictionary where code = ?", book.code());
-            Integer id = jdbc.queryForObject("insert into dictionary (code, title, author, death_year_hijri, edition, "
-                    + "publisher, source_url, entry_count, position) values (?, ?, ?, ?, ?, ?, ?, ?, ?) returning pk_id",
-                    Integer.class, book.code(), book.title(), book.author(), book.deathYearHijri(), book.edition(),
+            Integer id = jdbc.queryForObject("insert into dictionary (code, category, title, author, death_year_hijri, edition, "
+                    + "publisher, source_url, entry_count, position) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) returning pk_id",
+                    Integer.class, book.code(), book.category().name(), book.title(), book.author(), book.deathYearHijri(), book.edition(),
                     book.publisher(), book.sourceUrl(), book.entryCount(), position);
             List<Object[]> rows = new ArrayList<>(entries.size());
             List<Object[]> roots = new ArrayList<>();
@@ -155,8 +155,9 @@ public class DictionaryImport {
     }
 
     /**
-     * Reads the files of a book and checks each one: its SHA-256, its count, a number, a title and a page for every
-     * entry, and no number twice. An entry whose text is empty in the source is left out.
+     * Reads the files of a book and checks each one: its SHA-256, its count, a number and a volume for every entry, and
+     * no number twice. An entry whose text is empty in the source is left out; one without a title takes the first word of
+     * its text.
      *
      * @param book   the book
      * @param commit the commit its files are read at
@@ -181,8 +182,10 @@ public class DictionaryImport {
                     continue;
                 }
                 String head = n.path("head").asString("");
-                check(!head.isBlank() && n.path("vol").isInt() && n.path("page").isInt(), "the entry " + id);
-                entries.add(new Entry(number, head, text, n.path("vol").asInt(), n.path("page").asInt(),
+                JsonNode page = n.path("page");
+                check(n.path("vol").isInt() && (page.isInt() || page.isMissingNode() || page.isNull()), "the entry " + id);
+                entries.add(new Entry(number, head.isBlank() ? text.strip().split("\\s+", 2)[0] : head, text,
+                        n.path("vol").asInt(), page.isInt() ? page.asInt() : null,
                         n.path("chapter").asString(""), n.path("section").asBoolean(false),
                         n.path("root_inferred").asBoolean(false), roots(n)));
             }

@@ -10,6 +10,7 @@
   "dictionaries": [
     {
       "code": "lisan",
+      "category": "LANGUAGE",
       "title": "لسان العرب",
       "author": "ابن منظور",
       "deathYearHijri": 711,
@@ -82,6 +83,7 @@
     },
     {
       "code": "qamus",
+      "category": "LANGUAGE",
       "title": "القاموس المحيط",
       "author": "مجد الدين الفيروزآبادي",
       "deathYearHijri": 817,
@@ -109,6 +111,7 @@
     },
     {
       "code": "sihah",
+      "category": "LANGUAGE",
       "title": "الصحاح تاج اللغة وصحاح العربية",
       "author": "إسماعيل بن حماد الجوهري",
       "deathYearHijri": 393,
@@ -131,6 +134,7 @@
     },
     {
       "code": "maqayis",
+      "category": "LANGUAGE",
       "title": "معجم مقاييس اللغة",
       "author": "أحمد بن فارس",
       "deathYearHijri": 395,
@@ -153,6 +157,7 @@
     },
     {
       "code": "misbah",
+      "category": "LANGUAGE",
       "title": "المصباح المنير في غريب الشرح الكبير",
       "author": "أحمد بن محمد الفيومي",
       "deathYearHijri": 770,
@@ -175,6 +180,7 @@
     },
     {
       "code": "mukhtar",
+      "category": "LANGUAGE",
       "title": "مختار الصحاح",
       "author": "زين الدين الرازي",
       "deathYearHijri": 666,
@@ -192,6 +198,7 @@
     },
     {
       "code": "mufradat",
+      "category": "GHARIB",
       "title": "المفردات في غريب القرآن",
       "author": "الراغب الأصفهاني",
       "deathYearHijri": 502,
@@ -209,6 +216,7 @@
     },
     {
       "code": "nihaya",
+      "category": "GHARIB",
       "title": "النهاية في غريب الحديث والأثر",
       "author": "مجد الدين ابن الأثير",
       "deathYearHijri": 606,
@@ -226,6 +234,1026 @@
           "path": "data/nihaya/02.json",
           "entries": 2156,
           "sha256": "f77c285e9f928dd8ddf6b7e11cb6099c0ac85ebf737a97be4ef685fd1a2d07f0"
+        }
+      ]
+    },
+    {
+      "code": "ayn",
+      "category": "LANGUAGE",
+      "title": "كتاب العين",
+      "author": "الخليل بن أحمد الفراهيدي",
+      "deathYearHijri": 170,
+      "edition": null,
+      "publisher": "دار ومكتبة الهلال",
+      "sourceUrl": "https://shamela.ws/book/1682",
+      "entryCount": 5864,
+      "files": [
+        {
+          "path": "data/ayn/01.json",
+          "entries": 5048,
+          "sha256": "6f764c1b8e6c6a1b3438b796fa6f9acc446cf65d7e8dd01d0d7ef7b339d0fb4f"
+        },
+        {
+          "path": "data/ayn/02.json",
+          "entries": 821,
+          "sha256": "930182f3e74feada5b99eb3306b81b8d20ce22a57da1051b8e292ace95d3e911"
+        }
+      ]
+    },
+    {
+      "code": "jim",
+      "category": "LANGUAGE",
+      "title": "الجيم",
+      "author": "أبو عمرو الشيباني",
+      "deathYearHijri": 206,
+      "edition": "١٣٩٤ هـ - ١٩٧٤ م",
+      "publisher": "الهيئة العامة لشئون المطابع الأميرية، القاهرة",
+      "sourceUrl": "https://shamela.ws/book/7302",
+      "entryCount": 9800,
+      "files": [
+        {
+          "path": "data/jim/01.json",
+          "entries": 9800,
+          "sha256": "42e1b2c238e23eb970d8b6b3fc595f17607dd02e4e30056239da849e9d6348f1"
+        }
+      ]
+    },
+    {
+      "code": "jamhara",
+      "category": "LANGUAGE",
+      "title": "جمهرة اللغة",
+      "author": "ابن دريد الأزدي",
+      "deathYearHijri": 321,
+      "edition": "الأولى، 1987م",
+      "publisher": "دار العلم للملايين - بيروت",
+      "sourceUrl": "https://shamela.ws/book/7032",
+      "entryCount": 5168,
+      "files": [
+        {
+          "path": "data/jamhara/01.json",
+          "entries": 4266,
+          "sha256": "6a0f240694e88445a3cf59aab521bd3873748a149c2de2e58f2c3382d35a3571"
+        },
+        {
+          "path": "data/jamhara/02.json",
+          "entries": 902,
+          "sha256": "cd2b24def198508b41bb5cfd99f7384d410586cec0a7dff94967fc3ca5578372"
+        }
+      ]
+    },
+    {
+      "code": "diwan",
+      "category": "LANGUAGE",
+      "title": "معجم ديوان الأدب",
+      "author": "أبو إبراهيم الفارابي",
+      "deathYearHijri": 350,
+      "edition": "١٤٢٤ هـ - ٢٠٠٣ م",
+      "publisher": null,
+      "sourceUrl": "https://shamela.ws/book/9263",
+      "entryCount": 24038,
+      "files": [
+        {
+          "path": "data/diwan/01.json",
+          "entries": 11348,
+          "sha256": "4b6dd63c752672b3d3098e18fb5f697974b8e9ef191d337a41bd78f94d4ede74"
+        },
+        {
+          "path": "data/diwan/02.json",
+          "entries": 11180,
+          "sha256": "f3d4390fa8732a8a583c7d0ae6c51970a5305eb82d36755bfaf2cc549924ad44"
+        },
+        {
+          "path": "data/diwan/03.json",
+          "entries": 1522,
+          "sha256": "7b7ee081d95e88cc82c6ba73a5823095f1877fdc28f2a45b82277b08b39756d2"
+        }
+      ]
+    },
+    {
+      "code": "bari",
+      "category": "LANGUAGE",
+      "title": "البارع في اللغة",
+      "author": "أبو علي القالي",
+      "deathYearHijri": 356,
+      "edition": "الأولى، ١٩٧٥ م",
+      "publisher": "مكتبة النهضة بغداد - دار الحضارة العربية بيروت",
+      "sourceUrl": "https://shamela.ws/book/14320",
+      "entryCount": 746,
+      "files": [
+        {
+          "path": "data/bari/01.json",
+          "entries": 746,
+          "sha256": "db2a394fc11b52b3865762824752d3ba4e08e3b56467ebe04e5f78f364cfe976"
+        }
+      ]
+    },
+    {
+      "code": "tahdhib",
+      "category": "LANGUAGE",
+      "title": "تهذيب اللغة",
+      "author": "أبو منصور الأزهري",
+      "deathYearHijri": 370,
+      "edition": "الأولى، 2001م",
+      "publisher": "دار إحياء التراث العربي - بيروت",
+      "sourceUrl": "https://shamela.ws/book/7031",
+      "entryCount": 7331,
+      "files": [
+        {
+          "path": "data/tahdhib/01.json",
+          "entries": 1418,
+          "sha256": "2f29f1a50725c4d855033d112da090b05957d0aefe0c148c404ce8d4457c7634"
+        },
+        {
+          "path": "data/tahdhib/02.json",
+          "entries": 1683,
+          "sha256": "c0d9cf8cb6b0434eb3ccb2114c6b51391f8c74e8d288cc8ea7b63794c211147c"
+        },
+        {
+          "path": "data/tahdhib/03.json",
+          "entries": 1761,
+          "sha256": "ecc8f4d41f0c26b9b8212211e4583e64f5b19dea35474fdccf65302c65494481"
+        },
+        {
+          "path": "data/tahdhib/04.json",
+          "entries": 1637,
+          "sha256": "a4af9fb3751ed6b38be41ae6ceb76eec4c9ec25e935c3a7160abbe75a3226d7d"
+        },
+        {
+          "path": "data/tahdhib/05.json",
+          "entries": 832,
+          "sha256": "7b1fb52de2dfbc799ddea2fa01d26a894561d3b79d30461f868fc399ad0bdabc"
+        }
+      ]
+    },
+    {
+      "code": "muhit",
+      "category": "LANGUAGE",
+      "title": "المحيط في اللغة",
+      "author": "الصاحب بن عباد",
+      "deathYearHijri": 385,
+      "edition": "الأولى، 1414 هـ - 1994 م",
+      "publisher": "عالم الكتب، بيروت",
+      "sourceUrl": "https://shamela.ws/book/83",
+      "entryCount": 5919,
+      "files": [
+        {
+          "path": "data/muhit/01.json",
+          "entries": 3747,
+          "sha256": "b92d9de81d6eef9abb73e3b7289be380dba7c6e6e26225bc67462680658090d5"
+        },
+        {
+          "path": "data/muhit/02.json",
+          "entries": 2172,
+          "sha256": "5dbe6b742ba0b974249c1016b53639f9441dd18fe2f17b1d63239fa979d5df3c"
+        }
+      ]
+    },
+    {
+      "code": "mujmal",
+      "category": "LANGUAGE",
+      "title": "مجمل اللغة",
+      "author": "أحمد بن فارس",
+      "deathYearHijri": 395,
+      "edition": null,
+      "publisher": null,
+      "sourceUrl": "https://shamela.ws/book/9252",
+      "entryCount": 5253,
+      "files": [
+        {
+          "path": "data/mujmal/01.json",
+          "entries": 5253,
+          "sha256": "28ea81238eb0779b53b1a234da98aa7d5543b1aa2f24e5d6775826f905921fe2"
+        }
+      ]
+    },
+    {
+      "code": "muhkam",
+      "category": "LANGUAGE",
+      "title": "المحكم والمحيط الأعظم",
+      "author": "ابن سيده",
+      "deathYearHijri": 458,
+      "edition": "الأولى، 1421 هـ - 2000 م",
+      "publisher": "دار الكتب العلمية - بيروت",
+      "sourceUrl": "https://shamela.ws/book/9757",
+      "entryCount": 6699,
+      "files": [
+        {
+          "path": "data/muhkam/01.json",
+          "entries": 1433,
+          "sha256": "3b373ea1adc6d951bb75d5ea22c1e6c95950770d39ab452eb1d74e6593f99c95"
+        },
+        {
+          "path": "data/muhkam/02.json",
+          "entries": 2190,
+          "sha256": "cba07f75a434562491079585d40b311d2d778a5b32148d7805cca3a86704096f"
+        },
+        {
+          "path": "data/muhkam/03.json",
+          "entries": 2089,
+          "sha256": "c3b247f1e13675ba7a0614be1ab4929a282dd310d70cb78abb3fcd7ad09aa9a5"
+        },
+        {
+          "path": "data/muhkam/04.json",
+          "entries": 987,
+          "sha256": "956142d22011fab243a1bc5f84903b78263ade81580c5ed4f8d3e48c40f0e3be"
+        }
+      ]
+    },
+    {
+      "code": "afal",
+      "category": "LANGUAGE",
+      "title": "كتاب الأفعال",
+      "author": "ابن القطاع الصقلي",
+      "deathYearHijri": 515,
+      "edition": "الأولى ١٤٠٣هـ -١٩٨٣م",
+      "publisher": "عالم الكتب",
+      "sourceUrl": "https://shamela.ws/book/12050",
+      "entryCount": 6070,
+      "files": [
+        {
+          "path": "data/afal/01.json",
+          "entries": 6070,
+          "sha256": "4408b5ecc39b4f5dbe584698359e800e0a6d98f0dbc35a3b4e35203443e5f344"
+        }
+      ]
+    },
+    {
+      "code": "asas",
+      "category": "LANGUAGE",
+      "title": "أساس البلاغة",
+      "author": "جار الله الزمخشري",
+      "deathYearHijri": 538,
+      "edition": "الأولى، 1419 هـ - 1998 م",
+      "publisher": "دار الكتب العلمية، بيروت - لبنان",
+      "sourceUrl": "https://shamela.ws/book/21568",
+      "entryCount": 3738,
+      "files": [
+        {
+          "path": "data/asas/01.json",
+          "entries": 3738,
+          "sha256": "4c7e66eef3f1e31cf609aebf634460496a28c133c0cf2674d681f489d4b6d4da"
+        }
+      ]
+    },
+    {
+      "code": "shams",
+      "category": "LANGUAGE",
+      "title": "شمس العلوم ودواء كلام العرب من الكلوم",
+      "author": "نشوان الحميري",
+      "deathYearHijri": 573,
+      "edition": "الأولى، 1420 هـ - 1999 م",
+      "publisher": "دار الفكر المعاصر (بيروت - لبنان)، دار الفكر (دمشق - سورية)",
+      "sourceUrl": "https://shamela.ws/book/23358",
+      "entryCount": 30297,
+      "files": [
+        {
+          "path": "data/shams/01.json",
+          "entries": 9549,
+          "sha256": "ce6041a1b83b3c0029ce8bb053a42e4759ced2fbb42ab81b6d46f708ad540109"
+        },
+        {
+          "path": "data/shams/02.json",
+          "entries": 9670,
+          "sha256": "dcf6786c09488ef524a0144153abbb10b899ff85f1b855368aaa9b7624f25770"
+        },
+        {
+          "path": "data/shams/03.json",
+          "entries": 10544,
+          "sha256": "908e2a1b79b285c3b2b4e1d61e5e66c9885ca1166daefb9b42600bbbc62d51e2"
+        },
+        {
+          "path": "data/shams/04.json",
+          "entries": 539,
+          "sha256": "ff06fb8c95d72e9188bd56ee4da23483264985470ff8ba3439adb3868212eff3"
+        }
+      ]
+    },
+    {
+      "code": "takmila",
+      "category": "LANGUAGE",
+      "title": "التكملة والذيل والصلة لكتاب تاج اللغة وصحاح العربية",
+      "author": "رضي الدين الصغاني",
+      "deathYearHijri": 650,
+      "edition": null,
+      "publisher": "مطبعة دار الكتب، القاهرة - مصر",
+      "sourceUrl": "https://shamela.ws/book/18254",
+      "entryCount": 8828,
+      "files": [
+        {
+          "path": "data/takmila/01.json",
+          "entries": 3811,
+          "sha256": "68048d00053b6b3e17d81d9a43d3c65e81769714550296bc08ce0c4130be671d"
+        },
+        {
+          "path": "data/takmila/02.json",
+          "entries": 3952,
+          "sha256": "cb6fdc058ca4f1684fc1701bd561b182ebcd4deb7d872164f1ec19d69b2031e2"
+        },
+        {
+          "path": "data/takmila/03.json",
+          "entries": 1066,
+          "sha256": "5c8295788d4b956a4a1847c8ad110b6808d452f8743290916799d4f90d872112"
+        }
+      ]
+    },
+    {
+      "code": "ubab",
+      "category": "LANGUAGE",
+      "title": "العباب الزاخر واللباب الفاخر",
+      "author": "رضي الدين الصغاني",
+      "deathYearHijri": 650,
+      "edition": null,
+      "publisher": null,
+      "sourceUrl": "https://shamela.ws/book/761",
+      "entryCount": 1580,
+      "files": [
+        {
+          "path": "data/ubab/01.json",
+          "entries": 1580,
+          "sha256": "af09b41ff474c2ecb0dee90dd0c44957dc0cfc4f3b7eac27355922ce041894c1"
+        }
+      ]
+    },
+    {
+      "code": "taj",
+      "category": "LANGUAGE",
+      "title": "تاج العروس من جواهر القاموس",
+      "author": "مرتضى الزبيدي",
+      "deathYearHijri": 1205,
+      "edition": null,
+      "publisher": null,
+      "sourceUrl": "https://shamela.ws/book/7030",
+      "entryCount": 11959,
+      "files": [
+        {
+          "path": "data/taj/01.json",
+          "entries": 708,
+          "sha256": "c199fe97944acf3ecae1e78190a26d1424f97fcf1437aeae086216aec3f73e79"
+        },
+        {
+          "path": "data/taj/02.json",
+          "entries": 949,
+          "sha256": "8ffa7f3a1ababb28c7c0503c2e4744b5e7d86100850accaa55958b35385e01d0"
+        },
+        {
+          "path": "data/taj/03.json",
+          "entries": 1151,
+          "sha256": "88dccaa1dd2061103d3381b3f20aa5942d52fb088a32b0ab00baed39906c0635"
+        },
+        {
+          "path": "data/taj/04.json",
+          "entries": 654,
+          "sha256": "ae8fcd972a1e9435b014a5de62f736bff8d16d79105115b091bb391dab42a7b8"
+        },
+        {
+          "path": "data/taj/05.json",
+          "entries": 509,
+          "sha256": "3b097ea4965d4ac29bca12c22c1f2186096e278ed2eb5b04a56fa3670252f706"
+        },
+        {
+          "path": "data/taj/06.json",
+          "entries": 965,
+          "sha256": "75c4ee98f3e0820029ef2ccd6fc252cf7e2e55e518da3da1b2945c966087da00"
+        },
+        {
+          "path": "data/taj/07.json",
+          "entries": 942,
+          "sha256": "c8029ee70fa89d1219174aadaf0ea07f1f141f3956f938ea75af4ac79bd281f7"
+        },
+        {
+          "path": "data/taj/08.json",
+          "entries": 770,
+          "sha256": "ba214fc96d1c8e01abe1f226658fd2ecf63c25cd4bd86e2fc4a4487bdf0dd715"
+        },
+        {
+          "path": "data/taj/09.json",
+          "entries": 712,
+          "sha256": "6d4862219eb4cf42d3649b338beae8b9f44502364fde9c9d1c7f9a9faa7197ff"
+        },
+        {
+          "path": "data/taj/10.json",
+          "entries": 852,
+          "sha256": "c60dc24f02a13e0094678613474bb053cceb7de7519194925f9040b4aef62232"
+        },
+        {
+          "path": "data/taj/11.json",
+          "entries": 809,
+          "sha256": "5feb48877a497bbb14146f5a5bf5a54add080812c845055643dbed34253ecb53"
+        },
+        {
+          "path": "data/taj/12.json",
+          "entries": 800,
+          "sha256": "a77f8185521fde4e4a8d57bb23ea5e92bb2672c8a338a6af13109776678165f3"
+        },
+        {
+          "path": "data/taj/13.json",
+          "entries": 931,
+          "sha256": "18e3b716c2222b75522a1c00566dfcf3ea9ff883e38af48a810b135e5a910c91"
+        },
+        {
+          "path": "data/taj/14.json",
+          "entries": 864,
+          "sha256": "0f76ff0dd942b9f3ae85bf70a7a7ec220b611405e87ad58cba5e8d51d49eb71b"
+        },
+        {
+          "path": "data/taj/15.json",
+          "entries": 353,
+          "sha256": "c2948af2870b00153b5e40ed559c533d718536aac5a3657d243a956d9822098c"
+        }
+      ]
+    },
+    {
+      "code": "abuubayd",
+      "category": "GHARIB",
+      "title": "غريب الحديث لأبي عبيد",
+      "author": "أبو عبيد القاسم بن سلام",
+      "deathYearHijri": 224,
+      "edition": "الأولى، ١٣٨٤ هـ - ١٩٦٤ م",
+      "publisher": "مطبعة دائرة المعارف العثمانية، حيدر آباد- الدكن",
+      "sourceUrl": "https://shamela.ws/book/1309",
+      "entryCount": 1626,
+      "files": [
+        {
+          "path": "data/abuubayd/01.json",
+          "entries": 1626,
+          "sha256": "d264f8ce6de6040891b4cd001589428d053d6cfa327c8f0cac185c487923f353"
+        }
+      ]
+    },
+    {
+      "code": "hadithqutayba",
+      "category": "GHARIB",
+      "title": "غريب الحديث لابن قتيبة",
+      "author": "ابن قتيبة",
+      "deathYearHijri": 276,
+      "edition": "الأولى، ١٣٩٧",
+      "publisher": "مطبعة العاني - بغداد",
+      "sourceUrl": "https://shamela.ws/book/7012",
+      "entryCount": 1695,
+      "files": [
+        {
+          "path": "data/hadithqutayba/01.json",
+          "entries": 1695,
+          "sha256": "39f1fc8d2a5a3e10e1d3cd935dabb64634a7db611d8b329a4c3db8060264007d"
+        }
+      ]
+    },
+    {
+      "code": "qutayba",
+      "category": "GHARIB",
+      "title": "غريب القرآن",
+      "author": "ابن قتيبة",
+      "deathYearHijri": 276,
+      "edition": null,
+      "publisher": "دار الكتب العلمية (لعلها مصورة عن الطبعة المصرية)",
+      "sourceUrl": "https://shamela.ws/book/3259",
+      "entryCount": 3653,
+      "files": [
+        {
+          "path": "data/qutayba/01.json",
+          "entries": 3653,
+          "sha256": "ac983a45a1cfa709fd20c8c7dd814a787eee41d8dabe0803a85d89ebaa939db0"
+        }
+      ]
+    },
+    {
+      "code": "harbi",
+      "category": "GHARIB",
+      "title": "غريب الحديث للحربي",
+      "author": "إبراهيم الحربي",
+      "deathYearHijri": 285,
+      "edition": "الأولى، ١٤٠٥",
+      "publisher": "جامعة أم القرى - مكة المكرمة",
+      "sourceUrl": "https://shamela.ws/book/13133",
+      "entryCount": 384,
+      "files": [
+        {
+          "path": "data/harbi/01.json",
+          "entries": 384,
+          "sha256": "b327e0c3b2efcd6a02e6d482fed2e395b194d00d564cf45cdcf43400686513fb"
+        }
+      ]
+    },
+    {
+      "code": "sijistani",
+      "category": "GHARIB",
+      "title": "غريب القرآن المسمى بنزهة القلوب",
+      "author": "أبو بكر السجستاني",
+      "deathYearHijri": 330,
+      "edition": "الأولى، ١٤١٦ هـ - ١٩٩٥ م",
+      "publisher": "دار قتيبة - سوريا",
+      "sourceUrl": "https://shamela.ws/book/22910",
+      "entryCount": 2184,
+      "files": [
+        {
+          "path": "data/sijistani/01.json",
+          "entries": 2184,
+          "sha256": "89910698dd9cc287b7a9c455002816359939c00beb4fca97f8b436f8d40f64f8"
+        }
+      ]
+    },
+    {
+      "code": "khattabi",
+      "category": "GHARIB",
+      "title": "غريب الحديث للخطابي",
+      "author": "أبو سليمان الخطابي",
+      "deathYearHijri": 388,
+      "edition": "١٤٠٢ هـ - ١٩٨٢ م",
+      "publisher": "دار الفكر - دمشق",
+      "sourceUrl": "https://shamela.ws/book/12042",
+      "entryCount": 1773,
+      "files": [
+        {
+          "path": "data/khattabi/01.json",
+          "entries": 1773,
+          "sha256": "2157512ff6f1c716e0b5a784beef2e1f3b4bbccbd24e9d2583e1d0f33ea00f08"
+        }
+      ]
+    },
+    {
+      "code": "gharibayn",
+      "category": "GHARIB",
+      "title": "الغريبين في القرآن والحديث",
+      "author": "أبو عبيد الهروي",
+      "deathYearHijri": 401,
+      "edition": "الأولى، 1419 هـ - 1999 م",
+      "publisher": "مكتبة نزار مصطفى الباز - المملكة العربية السعودية",
+      "sourceUrl": "https://shamela.ws/book/16782",
+      "entryCount": 2964,
+      "files": [
+        {
+          "path": "data/gharibayn/01.json",
+          "entries": 2964,
+          "sha256": "6579241a88c7135a943461c6a5da054ad2e65dd8468c7e073453afb36bd2bb49"
+        }
+      ]
+    },
+    {
+      "code": "majma",
+      "category": "GHARIB",
+      "title": "مجمع الغرائب ومنبع الرغائب",
+      "author": "عبد الغافر الفارسي",
+      "deathYearHijri": 529,
+      "edition": "الأولى، ١٤٤٣ هـ - ٢٠٢٢ م",
+      "publisher": "دار لطائف للنشر والتوزيع - الكويت",
+      "sourceUrl": "https://shamela.ws/book/30176",
+      "entryCount": 3132,
+      "files": [
+        {
+          "path": "data/majma/01.json",
+          "entries": 2465,
+          "sha256": "2e884f4edc32563ce0f5749dccfc58858ac1cbed1e034972f9a1a2bf38180b5c"
+        },
+        {
+          "path": "data/majma/02.json",
+          "entries": 667,
+          "sha256": "b0888cc3dbd70ee7a5fbfb16e9533e2dcf92183434001e2fa4e0e7af4f11d96c"
+        }
+      ]
+    },
+    {
+      "code": "faiq",
+      "category": "GHARIB",
+      "title": "الفائق في غريب الحديث والأثر",
+      "author": "جار الله الزمخشري",
+      "deathYearHijri": 538,
+      "edition": "الثانية",
+      "publisher": "دار المعرفة - لبنان",
+      "sourceUrl": "https://shamela.ws/book/7015",
+      "entryCount": 3867,
+      "files": [
+        {
+          "path": "data/faiq/01.json",
+          "entries": 3868,
+          "sha256": "c8d42b3e9ccf52ad60fdc07edc4f898a52aa257d4ba893a1040babfbab1b7292"
+        }
+      ]
+    },
+    {
+      "code": "mashariq",
+      "category": "GHARIB",
+      "title": "مشارق الأنوار على صحاح الآثار",
+      "author": "القاضي عياض",
+      "deathYearHijri": 544,
+      "edition": "الأولى، 1437 هـ - 2016 م",
+      "publisher": "دار الكمال المتحدة",
+      "sourceUrl": "https://shamela.ws/book/10005",
+      "entryCount": 3805,
+      "files": [
+        {
+          "path": "data/mashariq/01.json",
+          "entries": 2309,
+          "sha256": "9d2269f28701181bc5f5376eeafea663eeac10a0933411ee629dcbcc5ca3b1fc"
+        },
+        {
+          "path": "data/mashariq/02.json",
+          "entries": 1496,
+          "sha256": "384f47abcd4116da868234df869965186988f292c5773b4ebdea03e50d6602c7"
+        }
+      ]
+    },
+    {
+      "code": "mughith",
+      "category": "GHARIB",
+      "title": "المجموع المغيث في غريبي القرآن والحديث",
+      "author": "أبو موسى المديني",
+      "deathYearHijri": 581,
+      "edition": "الأولى",
+      "publisher": null,
+      "sourceUrl": "https://shamela.ws/book/17124",
+      "entryCount": 2555,
+      "files": [
+        {
+          "path": "data/mughith/01.json",
+          "entries": 2555,
+          "sha256": "7b74cf8c9d8339b9c6b1d392ad261b7abd4211bfec2d65f846919965c9e2745c"
+        }
+      ]
+    },
+    {
+      "code": "ibnjawzi",
+      "category": "GHARIB",
+      "title": "غريب الحديث لابن الجوزي",
+      "author": "ابن الجوزي",
+      "deathYearHijri": 597,
+      "edition": "الأولى، ١٤٠٥ - ١٩٨٥",
+      "publisher": "دار الكتب العلمية - بيروت - لبنان",
+      "sourceUrl": "https://shamela.ws/book/2911",
+      "entryCount": 6337,
+      "files": [
+        {
+          "path": "data/ibnjawzi/01.json",
+          "entries": 6337,
+          "sha256": "be7ce1ae926c49efc7ee9bfc1756b2560f241b8beda8e9f9aac2028e2f27d5a4"
+        }
+      ]
+    },
+    {
+      "code": "tuhfa",
+      "category": "GHARIB",
+      "title": "تحفة الأريب بما في القرآن من الغريب",
+      "author": "أبو حيان الأندلسي",
+      "deathYearHijri": 745,
+      "edition": "الأولى، 1403هـ - 1983م",
+      "publisher": "المكتب الإسلامي",
+      "sourceUrl": "https://shamela.ws/book/13304",
+      "entryCount": 1136,
+      "files": [
+        {
+          "path": "data/tuhfa/01.json",
+          "entries": 1137,
+          "sha256": "d631318a3a9ee7f03ff2de76e7af8c062e1e8734f81170ecb2dd66bbb8777398"
+        }
+      ]
+    },
+    {
+      "code": "umda",
+      "category": "GHARIB",
+      "title": "عمدة الحفاظ في تفسير أشرف الألفاظ",
+      "author": "السمين الحلبي",
+      "deathYearHijri": 756,
+      "edition": "الأولى، 1417 هـ - 1996 م",
+      "publisher": "دار الكتب العلمية",
+      "sourceUrl": "https://shamela.ws/book/17829",
+      "entryCount": 1711,
+      "files": [
+        {
+          "path": "data/umda/01.json",
+          "entries": 1712,
+          "sha256": "00ac662351b9e7badd9116706fbab470c3e14ea7b15661f10528c5798a01acd6"
+        }
+      ]
+    },
+    {
+      "code": "basair",
+      "category": "GHARIB",
+      "title": "بصائر ذوي التمييز في لطائف الكتاب العزيز",
+      "author": "مجد الدين الفيروزآبادي",
+      "deathYearHijri": 817,
+      "edition": null,
+      "publisher": "المجلس الأعلى للشئون الإسلامية - لجنة إحياء التراث الإسلامي، القاهرة",
+      "sourceUrl": "https://shamela.ws/book/9856",
+      "entryCount": 1047,
+      "files": [
+        {
+          "path": "data/basair/01.json",
+          "entries": 1007,
+          "sha256": "1c92832b768bf5e316acadf92a5257b4bd5799d34e8f2bb5afc74ff4963ddd27"
+        },
+        {
+          "path": "data/basair/02.json",
+          "entries": 40,
+          "sha256": "872991b64f04e45aad4448c2dd1966b7057d31f0d3834206d8468d752f1fb037"
+        }
+      ]
+    },
+    {
+      "code": "bihar",
+      "category": "GHARIB",
+      "title": "مجمع بحار الأنوار في غرائب التنزيل ولطائف الأخبار",
+      "author": "محمد طاهر الفتني",
+      "deathYearHijri": 986,
+      "edition": "الثالثة، 1387 هـ - 1967م",
+      "publisher": "مطبعة مجلس دائرة المعارف العثمانية",
+      "sourceUrl": "https://shamela.ws/book/13631",
+      "entryCount": 6003,
+      "files": [
+        {
+          "path": "data/bihar/01.json",
+          "entries": 2539,
+          "sha256": "c65d985ba0e420003dd4896d50a6f06862d753a9e7608dd73ce36ccee9b72fe6"
+        },
+        {
+          "path": "data/bihar/02.json",
+          "entries": 2615,
+          "sha256": "a48e74838d6028a32a3fd015596f7278eab91caf59a6141af0efdb08301cd13c"
+        },
+        {
+          "path": "data/bihar/03.json",
+          "entries": 849,
+          "sha256": "4e11ed1acfeb0a0ddaf6be206d47c92aea6b3fa9fcb22fbf690f6dcf14921d4c"
+        }
+      ]
+    },
+    {
+      "code": "talaba",
+      "category": "TERMS",
+      "title": "طلبة الطلبة",
+      "author": "أبو حفص النسفي",
+      "deathYearHijri": 537,
+      "edition": "بدون طبعة",
+      "publisher": "المطبعة العامرة، مكتبة المثنى ببغداد",
+      "sourceUrl": "https://shamela.ws/book/6039",
+      "entryCount": 1702,
+      "files": [
+        {
+          "path": "data/talaba/01.json",
+          "entries": 1702,
+          "sha256": "3748c60bed46e9ad17ae75b4ca25deb6e4af3ee87e69483f41f8332979d713cd"
+        }
+      ]
+    },
+    {
+      "code": "mughrib",
+      "category": "TERMS",
+      "title": "المغرب في ترتيب المعرب",
+      "author": "ناصر الدين المطرزي",
+      "deathYearHijri": 610,
+      "edition": "دون تاريخ",
+      "publisher": "دار الكتاب العربي - بيروت",
+      "sourceUrl": "https://shamela.ws/book/8459",
+      "entryCount": 2353,
+      "files": [
+        {
+          "path": "data/mughrib/01.json",
+          "entries": 2353,
+          "sha256": "6028f1e48c12efc7c05dc4b99c4498d1c87045d10e9557c97b119df62048ec06"
+        }
+      ]
+    },
+    {
+      "code": "mutli",
+      "category": "TERMS",
+      "title": "المطلع على ألفاظ المقنع",
+      "author": "شمس الدين البعلي",
+      "deathYearHijri": 709,
+      "edition": "الطبعة الأولى ١٤٢٣ هـ - ٢٠٠٣ م",
+      "publisher": "مكتبة السوادي للتوزيع",
+      "sourceUrl": "https://shamela.ws/book/11809",
+      "entryCount": 2579,
+      "files": [
+        {
+          "path": "data/mutli/01.json",
+          "entries": 2579,
+          "sha256": "6f2eb1be7ae03d393424436f05988ae69733cd838be464c19138608b85bd642d"
+        }
+      ]
+    },
+    {
+      "code": "tarifat",
+      "category": "TERMS",
+      "title": "التعريفات",
+      "author": "الشريف الجرجاني",
+      "deathYearHijri": 816,
+      "edition": "الأولى 1403هـ -1983م",
+      "publisher": "دار الكتب العلمية بيروت -لبنان",
+      "sourceUrl": "https://shamela.ws/book/7312",
+      "entryCount": 2077,
+      "files": [
+        {
+          "path": "data/tarifat/01.json",
+          "entries": 2083,
+          "sha256": "c282894bcffffa7178a0c7505591ccfe34753827611790802cb6e0fa6f3291b2"
+        }
+      ]
+    },
+    {
+      "code": "tawqif",
+      "category": "TERMS",
+      "title": "التوقيف على مهمات التعاريف",
+      "author": "عبد الرؤوف المناوي",
+      "deathYearHijri": 1031,
+      "edition": "الأولى، 1410 هـ - 1990 م",
+      "publisher": "عالم الكتب، القاهرة - مصر",
+      "sourceUrl": "https://shamela.ws/book/10640",
+      "entryCount": 2943,
+      "files": [
+        {
+          "path": "data/tawqif/01.json",
+          "entries": 2943,
+          "sha256": "6ca9772f712394947557ba603b93be3b57d433188dcb55d91423b22e49948b2b"
+        }
+      ]
+    },
+    {
+      "code": "kulliyyat",
+      "category": "TERMS",
+      "title": "الكليات",
+      "author": "أبو البقاء الكفوي",
+      "deathYearHijri": 1094,
+      "edition": null,
+      "publisher": "مؤسسة الرسالة - بيروت",
+      "sourceUrl": "https://shamela.ws/book/7037",
+      "entryCount": 2084,
+      "files": [
+        {
+          "path": "data/kulliyyat/01.json",
+          "entries": 1912,
+          "sha256": "36dfad063c04bf0a15b1fcfd6bb5b482168fdafe86bb57aa32b34ea1b0ec2ff5"
+        },
+        {
+          "path": "data/kulliyyat/02.json",
+          "entries": 172,
+          "sha256": "31fb3f0a72e01661c6b9498ac2fd0b268a8fdfb320437602c0bd365ceef79f8c"
+        }
+      ]
+    },
+    {
+      "code": "kashshaf",
+      "category": "TERMS",
+      "title": "كشاف اصطلاحات الفنون والعلوم",
+      "author": "محمد علي التهانوي",
+      "deathYearHijri": 1158,
+      "edition": "الأولى - ١٩٩٦ م.",
+      "publisher": "مكتبة لبنان ناشرون - بيروت",
+      "sourceUrl": "https://shamela.ws/book/2573",
+      "entryCount": 3216,
+      "files": [
+        {
+          "path": "data/kashshaf/01.json",
+          "entries": 1743,
+          "sha256": "73787768af470366024febd13061f0c72f5459214e8a9b80f1b9fb9cadbed8c7"
+        },
+        {
+          "path": "data/kashshaf/02.json",
+          "entries": 1473,
+          "sha256": "bc8d923b5c405cdaad6456d6943c18cbb23203e817bb83c1672ec782257ab5c6"
+        }
+      ]
+    },
+    {
+      "code": "dustur",
+      "category": "TERMS",
+      "title": "دستور العلماء",
+      "author": "عبد النبي الأحمد نكري",
+      "deathYearHijri": 1173,
+      "edition": "الأولى، ١٤٢١ هـ - ٢٠٠٠ م",
+      "publisher": "دار الكتب العلمية، بيروت - لبنان",
+      "sourceUrl": "https://shamela.ws/book/7038",
+      "entryCount": 2823,
+      "files": [
+        {
+          "path": "data/dustur/01.json",
+          "entries": 2542,
+          "sha256": "6b60c8e5875947c4c09cc43eb04fce7cff81a52b28fd5b34c8772468d2eb0e11"
+        },
+        {
+          "path": "data/dustur/02.json",
+          "entries": 281,
+          "sha256": "cfa7c3174da004317f7833cd4f10cf3a735f911cf1579f689e7b02bcd603bb90"
+        }
+      ]
+    },
+    {
+      "code": "musannaf",
+      "category": "TOPICS",
+      "title": "الغريب المصنف",
+      "author": "أبو عبيد القاسم بن سلام",
+      "deathYearHijri": 224,
+      "edition": "(١٤٠٨ - ١٤١٦ هـ) = (١٩٨٩ هـ - ١٩٩٦ م)",
+      "publisher": "(بيت الحكمة، دار سحنون) (تونس)",
+      "sourceUrl": "https://shamela.ws/book/1750",
+      "entryCount": 7198,
+      "files": [
+        {
+          "path": "data/musannaf/01.json",
+          "entries": 7198,
+          "sha256": "aeb4a5b8689f548f2fc651c34311ba989beb995b9dd95094abd27f03f40f92dd"
+        }
+      ]
+    },
+    {
+      "code": "addad",
+      "category": "TOPICS",
+      "title": "الأضداد",
+      "author": "أبو بكر ابن الأنباري",
+      "deathYearHijri": 328,
+      "edition": "١٤٠٧ هـ - ١٩٨٧ م",
+      "publisher": "المكتبة العصرية، بيروت - لبنان",
+      "sourceUrl": "https://shamela.ws/book/17077",
+      "entryCount": 356,
+      "files": [
+        {
+          "path": "data/addad/01.json",
+          "entries": 356,
+          "sha256": "6eb2fb77f230627b452cd90d48c528130a813b07acb69ae1855cf4d895d11a3e"
+        }
+      ]
+    },
+    {
+      "code": "furuq",
+      "category": "TOPICS",
+      "title": "الفروق اللغوية",
+      "author": "أبو هلال العسكري",
+      "deathYearHijri": 395,
+      "edition": null,
+      "publisher": "دار العلم والثقافة للنشر والتوزيع، القاهرة - مصر",
+      "sourceUrl": "https://shamela.ws/book/10414",
+      "entryCount": 945,
+      "files": [
+        {
+          "path": "data/furuq/01.json",
+          "entries": 945,
+          "sha256": "af387aadfe2c042d525d8e30e9c93e0691151c4eb382162cd2f7aab2ebba5fe5"
+        }
+      ]
+    },
+    {
+      "code": "fiqh",
+      "category": "TOPICS",
+      "title": "فقه اللغة وسر العربية",
+      "author": "أبو منصور الثعالبي",
+      "deathYearHijri": 429,
+      "edition": "الطبعة الأولى ١٤٢٢هـ - ٢٠٠٢م",
+      "publisher": "إحياء التراث العربي",
+      "sourceUrl": "https://shamela.ws/book/11235",
+      "entryCount": 2218,
+      "files": [
+        {
+          "path": "data/fiqh/01.json",
+          "entries": 2218,
+          "sha256": "7e0e0c3c0bc6fff3b1c7625609bd227dfaef81e2c07564d87fa2cbd946b2d7e6"
+        }
+      ]
+    },
+    {
+      "code": "mukhassas",
+      "category": "TOPICS",
+      "title": "المخصص",
+      "author": "ابن سيده",
+      "deathYearHijri": 458,
+      "edition": "الأولى، 1417هـ 1996م",
+      "publisher": "دار إحياء التراث العربي - بيروت",
+      "sourceUrl": "https://shamela.ws/book/3590",
+      "entryCount": 1942,
+      "files": [
+        {
+          "path": "data/mukhassas/01.json",
+          "entries": 662,
+          "sha256": "92f78ec0d87e4d2d78fdfbbadc2d66a3cbcb063fa302a17f2b44df4d136be1e9"
+        },
+        {
+          "path": "data/mukhassas/02.json",
+          "entries": 784,
+          "sha256": "835d4e0f7464a9a56879a2dee61b9232a413142a99b85f51be2c4013251a78c5"
+        },
+        {
+          "path": "data/mukhassas/03.json",
+          "entries": 507,
+          "sha256": "01272c91ccbe51d38bf6b40d022151587f31e7578a361a489adb88140e90b165"
+        },
+        {
+          "path": "data/mukhassas/04.json",
+          "entries": 16,
+          "sha256": "b0d43fcd27986f116d8ec9dc4f297577956a97346b00ee2d9b8f46f1571d52e1"
+        }
+      ]
+    },
+    {
+      "code": "taymur",
+      "category": "COLLOQUIAL",
+      "title": "معجم تيمور الكبير في الألفاظ العامية",
+      "author": "أحمد تيمور باشا",
+      "deathYearHijri": 1348,
+      "edition": "الثانية، 1422 هـ - 2002 م",
+      "publisher": "دار الكتب والوثائق القومية بالقاهرة - مصر",
+      "sourceUrl": "https://shamela.ws/book/150964",
+      "entryCount": 3881,
+      "files": [
+        {
+          "path": "data/taymur/01.json",
+          "entries": 3884,
+          "sha256": "31c35ecf3c5c764949c7f182decfc8b974617b45b4acf6cab959a071fe347f99"
         }
       ]
     }

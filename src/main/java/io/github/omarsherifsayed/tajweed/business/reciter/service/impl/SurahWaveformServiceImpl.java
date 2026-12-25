@@ -41,7 +41,7 @@ public class SurahWaveformServiceImpl implements SurahWaveformService {
     /** Reads what is kept. */
     private final AudioWaveformRepository audioWaveformRepository;
 
-    /** Reads the files, one at a time. */
+    /** Reads the files. */
     private final WaveformQueue queue;
 
     /** When a file is compared again. */

@@ -22,7 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 /**
- * Reads the surah files that visitors play, <b>one at a time</b>, so that neither mp3quran nor this server is burdened. A
+ * Reads the surah files that visitors play, <b>one at a time</b> unless the settings say otherwise, so that neither mp3quran nor this server is burdened. A
  * surah waits in the queue once however many ask for it; one that failed is left alone for a while.
  */
 @Slf4j
@@ -41,7 +41,7 @@ public class WaveformQueue {
     /** The time. */
     private final Clock clock;
 
-    /** The one thread that reads, and the files that wait. */
+    /** The thread that reads (or a few), and the files that wait. */
     private final ThreadPoolExecutor worker;
 
     /** The surahs waiting or being read. */
@@ -60,7 +60,7 @@ public class WaveformQueue {
     }
 
     /**
-     * Creates the queue; its thread starts with the first file.
+     * Creates the queue; its threads start with the first files.
      *
      * @param reader     reads a file's loudness
      * @param repository keeps it
@@ -73,9 +73,9 @@ public class WaveformQueue {
         this.repository = repository;
         this.properties = properties;
         this.clock = clock;
-        this.worker = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
+        this.worker = new ThreadPoolExecutor(properties.parallel(), properties.parallel(), 0, TimeUnit.SECONDS,
                 new ArrayBlockingQueue<>(properties.queueCapacity()),
-                Thread.ofPlatform().name("waveform").daemon().factory());
+                Thread.ofPlatform().name("waveform-", 1).daemon().factory());
     }
 
     /**

@@ -64,9 +64,9 @@
 > version and footnotes. The Quran Foundation's sync now removes only its own rows.
 > **2026-12-25 (the table approved on 2026-12-11): the seek bar's loudness** — `audio_waveform` (1.9.0), filled only for the surahs that are
 > played: `SurahAudioReader` passes mp3quran's file to **ffmpeg** (a separate program) as it arrives and keeps one byte per tenth of a second, never
-> the sound; `WaveformQueue` reads one file at a time. `GET /v1/recitations/{id}/surahs/{n}/waveform`: `READY`, `COMPUTING` (202) or `UNAVAILABLE`.
+> the sound; `WaveformQueue` reads one file at a time (`WAVEFORM_PARALLEL`). `GET /v1/recitations/{id}/surahs/{n}/waveform`: `READY`, `COMPUTING` (202) or `UNAVAILABLE`.
 > **2026-12-25 (the tables approved the same day): the Arabic dictionary (F52)** — module `dictionary`, `dictionary` / `dictionary_entry` /
-> `dictionary_entry_root` (1.10.0): eight books, 42,572 entries, read once from khizanat-almaajim's files at one commit
+> `dictionary_entry_root` (1.10.0, 1.11.0): 53 books in five kinds (`DictionaryCategory`), 256,051 entries, read once from khizanat-almaajim's files at one commit
 > (`content/reviewed/dictionaries.json`: names, counts, SHA-256, **never a text**) with `DICTIONARY_IMPORT_ON_START=true`. Inside the texts, entries of
 > the root a word may come from are first (`DictionaryWords.likelyRoots`: «غفار» → «غفر»), only where such an entry has the word. ⚠ The rights of the
 > modern editions' tashkeel are settled before the public release (`tajweed-docs/docs/plan/dictionary-plan.md`).
@@ -303,7 +303,7 @@ Commit `docs/api/openapi.yaml` whenever `integrationTest` changes it — CI fail
 | `CORS_ORIGINS` | the web application's origins, comma-separated | `http://localhost:4200,http://localhost:4201,http://localhost:24201` (the web on this computer) |
 | `RATE_LIMIT_PER_MINUTE` | requests per client per minute on `/v1/**` | `120` |
 | `AUDIO_HEALTH_ENABLED`, `AUDIO_HEALTH_CRON`, `AUDIO_HEALTH_TIMEOUT` | the daily `HEAD` check of every audio source (ShedLock: one instance) | `true`, `0 30 3 * * *` (UTC), `20s` |
-| `FFMPEG_PATH`, `WAVEFORM_ENABLED`, `WAVEFORM_TIMEOUT`, `WAVEFORM_RETRY_AFTER`, `WAVEFORM_RECHECK_AFTER`, `WAVEFORM_QUEUE_CAPACITY` | the seek bar's loudness: the ffmpeg program, on or off, the limit for one file, how long a failed one is left alone, when a kept one is compared again, how many may wait. ⚠ After installing ffmpeg, close IntelliJ completely and open it again | `ffmpeg` (on the `PATH`), `true`, `15m`, `1h`, `30d`, `50` |
+| `FFMPEG_PATH`, `WAVEFORM_ENABLED`, `WAVEFORM_TIMEOUT`, `WAVEFORM_STALL`, `WAVEFORM_RETRY_AFTER`, `WAVEFORM_RECHECK_AFTER`, `WAVEFORM_QUEUE_CAPACITY`, `WAVEFORM_PARALLEL` | the seek bar's loudness: the ffmpeg program, on or off, the limit for one file, how long its sound may stop arriving, how long a failed one is left alone, when a kept one is compared again, how many may wait, how many are read at the same time. ⚠ After installing ffmpeg, close IntelliJ completely and open it again | `ffmpeg` (on the `PATH`), `true`, `15m`, `60s`, `1h`, `30d`, `50`, `1` |
 | `SERVER_FORWARDEDHEADERSSTRATEGY` | `native` behind a reverse proxy (the client's address for the rate limit) | `none` |
 | `SWAGGER_UI_ENABLED`, `API_DOCS_ENABLED` | the Swagger page and the OpenAPI document | `true` |
 | `HADEETHENC_SYNC_ENABLED`, `HADEETHENC_SYNC_CRON`, `HADEETHENC_SYNC_DELAY`, `HADEETHENC_REFRESH_AFTER`, `HADEETHENC_BASE_URL` | HadeethEnc's sync | `true`, `0 0 2 * * *`, `1s`, `30d`, their API |
