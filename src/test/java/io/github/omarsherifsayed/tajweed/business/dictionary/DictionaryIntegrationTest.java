@@ -13,6 +13,8 @@ import io.github.omarsherifsayed.tajweed.TestcontainersConfiguration;
 import io.github.omarsherifsayed.tajweed.business.dictionary.enums.DictionaryCategory;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryImport;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryManifest;
+import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.WordRootImport;
+import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.WordRootManifest;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -59,6 +61,38 @@ class DictionaryIntegrationTest {
             [{"id":"bbb-1","root":"كتب","root_inferred":true,"head":"الكُتَّابُ","text":"نص تجريبي ثان","vol":2,"page":1,"chapter":"باب"},
              {"id":"bbb-2","root":"قول","head":"","text":"القول علم بلا طلب، مقالة","vol":2,"chapter":"باب"}]""";
 
+    /** A third book, whose code is the one opened first for a word of the Quran. */
+    private static final String THIRD = """
+            [{"id":"mufradat-5","root":"قول","head":"قول","text":"نص تجريبي ثالث","vol":1,"page":9,"chapter":"باب"}]""";
+
+    /**
+     * Three ayahs in the form of the corpus's file, written for this test: one plain, one with a word that is two in our
+     * text and with a pause mark, and one that has the basmala before it.
+     */
+    private static final String CORPUS = """
+            (1:1:1:1)\tbisomi\tN\tSTEM|POS:N|ROOT:smw
+            (1:1:2:1)\t{ll~ahi\tN\tSTEM|POS:N|ROOT:Alh
+            (1:1:3:1)\t{lr~aHoma`ni\tN\tSTEM|POS:N|ROOT:rHm
+            (1:1:4:1)\t{lr~aHiymi\tN\tSTEM|POS:N|ROOT:rHm
+            (2:181:1:1)\tfama[n\tN\tSTEM|POS:N
+            (2:181:2:1)\tbad~alahu,\tN\tSTEM|POS:N|ROOT:bdl
+            (2:181:3:1)\tbaEodamaA\tN\tSTEM|POS:N|ROOT:bEd
+            (2:181:4:1)\tsamiEahu,\tN\tSTEM|POS:N|ROOT:smE
+            (2:181:5:1)\tfa<in~amaA^\tN\tSTEM|POS:N
+            (2:181:6:1)\t<ivomuhu,\tN\tSTEM|POS:N|ROOT:Avm
+            (2:181:7:1)\tEalaY\tN\tSTEM|POS:N
+            (2:181:8:1)\t{l~a*iyna\tN\tSTEM|POS:N
+            (2:181:9:1)\tyubad~iluwnahu,^\tN\tSTEM|POS:N|ROOT:bdl
+            (2:181:10:1)\t<in~a\tN\tSTEM|POS:N
+            (2:181:11:1)\t{ll~aha\tN\tSTEM|POS:N|ROOT:Alh
+            (2:181:12:1)\tsamiyEN\tN\tSTEM|POS:N|ROOT:smE
+            (2:181:13:1)\tEaliymN\tN\tSTEM|POS:N|ROOT:Elm
+            (112:1:1:1)\tqulo\tN\tSTEM|POS:N|ROOT:qwl
+            (112:1:2:1)\thuwa\tN\tSTEM|POS:N
+            (112:1:3:1)\t{ll~ahu\tN\tSTEM|POS:N|ROOT:Alh
+            (112:1:4:1)\t>aHadN\tN\tSTEM|POS:N|ROOT:AHd
+            """;
+
     /** The files the stand-in answers, by path. */
     private static final Map<String, String> FILES = new ConcurrentHashMap<>();
 
@@ -71,6 +105,10 @@ class DictionaryIntegrationTest {
     /** The import. */
     @Autowired
     private DictionaryImport dictionaryImport;
+
+    /** The import of the roots of the Quran's words. */
+    @Autowired
+    private WordRootImport wordRootImport;
 
     /** The database. */
     @Autowired
@@ -88,6 +126,7 @@ class DictionaryIntegrationTest {
     @DynamicPropertySource
     static void properties(DynamicPropertyRegistry registry) {
         registry.add("tajweed.dictionary.base-url", () -> "http://127.0.0.1:" + SERVER.getAddress().getPort());
+        registry.add("tajweed.word-roots.url", () -> "http://127.0.0.1:" + SERVER.getAddress().getPort() + "/corpus");
     }
 
     /** Stops the stand-in. */
@@ -100,7 +139,10 @@ class DictionaryIntegrationTest {
     @BeforeEach
     void empty() {
         jdbcTemplate.update("delete from dictionary");
-        jdbcTemplate.update("delete from content_sync where code = 'DICTIONARIES'");
+        jdbcTemplate.update("delete from ayah_word_root");
+        jdbcTemplate.update("delete from content_sync where code in ('DICTIONARIES', 'WORD_ROOTS')");
+        FILES.put("/c1/data/mufradat/01.json", THIRD);
+        FILES.put("/corpus", CORPUS);
         FILES.put("/c1/data/aaa/01.json", FIRST);
         FILES.put("/c1/data/bbb/01.json", SECOND);
         REQUESTS.set(0);
@@ -226,6 +268,95 @@ class DictionaryIntegrationTest {
         mockMvc.perform(get("/v1/dictionaries/roots").param("letter", "x")).andExpect(status().isBadRequest());
     }
 
+    @Test
+    @DisplayName("The roots stand at the places of our words; the ayahs are not touched; another word stops the import")
+    void importsRoots() {
+        // given
+        String ayahs = jdbcTemplate.queryForObject("select md5(string_agg(text_uthmani, '|' order by pk_id)) from ayah",
+                String.class);
+
+        // when
+        int written = wordRootImport.run(roots(CORPUS));
+
+        // then: the word after the joined one and the pause mark, and the first word after the basmala
+        assertThat(written).isEqualTo(15);
+        assertThat(places(2, 181)).containsExactly("1بدل", "2بعد", "4سمع", "6أثم", "9بدل", "12أله", "13سمع", "14علم");
+        assertThat(places(112, 1)).containsExactly("4قول", "6أله", "7أحد");
+        assertThat(wordRootImport.run(roots(CORPUS))).isZero();
+        assertThat(REQUESTS).hasValue(1);
+
+        // and: a word that is not ours is refused, and the rows stay
+        String wrong = CORPUS.replace("bisomi", "biqomi");
+        FILES.put("/corpus", wrong);
+        assertThat(wordRootImport.run(roots(wrong))).isZero();
+        assertThat(jdbcTemplate.queryForObject("select status from content_sync where code = 'WORD_ROOTS'", String.class))
+                .isEqualTo("FAILED");
+        assertThat(jdbcTemplate.queryForObject("select count(*) from ayah_word_root", Integer.class)).isEqualTo(15);
+        assertThat(jdbcTemplate.queryForObject("select md5(string_agg(text_uthmani, '|' order by pk_id)) from ayah",
+                String.class)).isEqualTo(ayahs);
+    }
+
+    @Test
+    @DisplayName("A word of an ayah opens المفردات first, and an entry lists the ayahs of its root")
+    void linksTheQuran() throws Exception {
+        // given: the books, not yet the roots
+        dictionaryImport.run(new DictionaryManifest("test", manifest("c1").source(),
+                List.of(book("bbb", 2, 2, SECOND), book("mufradat", 1, 1, THIRD))));
+        mockMvc.perform(get("/v1/surahs/112/ayahs/1/roots"))
+                .andExpect(jsonPath("$.data.words.length()").value(0))
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"));
+
+        // when
+        wordRootImport.run(roots(CORPUS));
+
+        // then: only the word whose root is in the dictionary
+        mockMvc.perform(get("/v1/surahs/112/ayahs/1/roots"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "max-age=3600, public"))
+                .andExpect(jsonPath("$.data.words.length()").value(1))
+                .andExpect(jsonPath("$.data.words[0].word").value(4))
+                .andExpect(jsonPath("$.data.words[0].root").value("قول"))
+                .andExpect(jsonPath("$.data.words[0].first.dictionary").value("mufradat"))
+                .andExpect(jsonPath("$.data.credit.url").value("https://corpus.quran.com"));
+        mockMvc.perform(get("/v1/dictionaries/bbb/entries/2/ayahs"))
+                .andExpect(jsonPath("$.data.total").value(1))
+                .andExpect(jsonPath("$.data.words").value(1))
+                .andExpect(jsonPath("$.data.ayahs[0].ayah.surahNumber").value(112))
+                .andExpect(jsonPath("$.data.ayahs[0].matchedWords", contains(4)));
+        mockMvc.perform(get("/v1/dictionaries/bbb/entries/2/ayahs").param("page", "1"))
+                .andExpect(jsonPath("$.data.total").value(1))
+                .andExpect(jsonPath("$.data.ayahs.length()").value(0));
+        mockMvc.perform(get("/v1/dictionaries/bbb/entries/1/ayahs")).andExpect(jsonPath("$.data.total").value(0));
+
+        // and: what does not exist
+        mockMvc.perform(get("/v1/dictionaries/bbb/entries/99/ayahs")).andExpect(status().isNotFound());
+        mockMvc.perform(get("/v1/surahs/112/ayahs/5/roots")).andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND_AYAH"));
+    }
+
+    /**
+     * The places and roots of an ayah.
+     *
+     * @param surah the surah
+     * @param ayah  the ayah
+     * @return each place with its root after it, in order
+     */
+    private List<String> places(int surah, int ayah) {
+        return jdbcTemplate.queryForList("select r.word || r.root from ayah_word_root r join ayah a on a.pk_id = r.ayah_id "
+                + "where a.surah_id = ? and a.number_in_surah = ? order by r.word", String.class, surah, ayah);
+    }
+
+    /**
+     * The description of a test file of roots.
+     *
+     * @param file the file
+     * @return its checksum and the counts of {@link #CORPUS}
+     */
+    private static WordRootManifest roots(String file) {
+        return new WordRootManifest("test", "test", "1", "https://example.com", "test", sha256(file), 3, 21, 15, 10,
+                List.of(new WordRootManifest.Joined(2, 181, 3)));
+    }
+
     /**
      * The import's last state.
      *
@@ -256,11 +387,21 @@ class DictionaryIntegrationTest {
      * @return the book
      */
     private static DictionaryManifest.Book book(String code, int kept, int entries, String file) {
+        return new DictionaryManifest.Book(code, DictionaryCategory.GHARIB, "كتاب " + code, "TEST ONLY", 1, null, null,
+                "https://example.com", kept,
+                List.of(new DictionaryManifest.BookFile("data/" + code + "/01.json", entries, sha256(file))));
+    }
+
+    /**
+     * A file's checksum.
+     *
+     * @param file the file
+     * @return its SHA-256
+     */
+    private static String sha256(String file) {
         try {
-            String sha = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                     .digest(file.getBytes(StandardCharsets.UTF_8)));
-            return new DictionaryManifest.Book(code, DictionaryCategory.GHARIB, "كتاب " + code, "TEST ONLY", 1, null, null, "https://example.com",
-                    kept, List.of(new DictionaryManifest.BookFile("data/" + code + "/01.json", entries, sha)));
         } catch (java.security.NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }

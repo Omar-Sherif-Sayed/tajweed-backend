@@ -35,6 +35,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.9.0 | `V1_9_0__audio_waveform.sql` | `audio_waveform` — filled at run time (2026-12-25) |
 | 1.10.0 | `V1_10_0__dictionary.sql` | `dictionary`, `dictionary_entry`, `dictionary_entry_root` — filled at run time (2026-12-25) |
 | 1.11.0 | `V1_11_0__dictionary_more_books.sql` | the kind of a dictionary, longer titles and chapters, an entry without a page, `ix_dictionary_entry_place` (2026-12-25) |
+| 1.12.0 | `V1_12_0__ayah_word_root.sql` | `ayah_word_root` — filled at run time (2026-12-26) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -375,6 +376,19 @@ Approved by the author on 2026-12-25, with the changes of 1.11.0 (`tajweed-docs/
 
 The state of the import is the row `DICTIONARIES` of `content_sync`, with the source's commit and the version of the word rules: when either changes,
 the next start with the switch on writes the books again.
+
+## The roots of the Quran's words — `ayah_word_root` (module `dictionary`, F52, since 1.12.0)
+
+Approved by the author on 2026-12-26 (`tajweed-docs/docs/plan/ayah-word-dictionary-plan.md` §4). No migration writes the rows: `WordRootImport` reads the
+Quranic Arabic Corpus 0.4 once, by a switch that is off by default. 49,968 rows, 1,642 roots. The text of the ayahs is not touched.
+
+| Column | What |
+| --- | --- |
+| `ayah_id` | → `ayah` |
+| `word` | The word's place, from 0, among the parts of `ayah.text_uthmani` between single spaces, as in `mushaf_line`: the basmala before a surah and the pause marks count |
+| `root` | Its root (index). The three columns are the key: one word, 20:94, has two roots |
+
+The state of the import is the row `WORD_ROOTS` of `content_sync`.
 
 ## Nearby mosques — `osm_mosque_cell`, `osm_mosque` (module `mosque`, F46, since 1.9.0)
 

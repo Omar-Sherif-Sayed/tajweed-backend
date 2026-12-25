@@ -215,7 +215,7 @@ public class DictionaryImport {
      * @param bytes the file
      * @return its SHA-256 in lower-case hex
      */
-    private static String sha256(byte[] bytes) {
+    static String sha256(byte[] bytes) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
         } catch (NoSuchAlgorithmException e) {
@@ -229,7 +229,7 @@ public class DictionaryImport {
      * @param condition what must be true
      * @param what      what was checked
      */
-    private static void check(boolean condition, String what) {
+    static void check(boolean condition, String what) {
         if (!condition) {
             throw new IllegalStateException("check failed: " + what);
         }

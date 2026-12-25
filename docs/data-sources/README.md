@@ -117,6 +117,16 @@ listening only; riwayat 19 (هشام عن ابن عامر) and 20 (ابن جما
 | Kept | In the database only — never a file in a repository, nor a copy of the database online |
 | Checked | 2026-12-25: every file's SHA-256 and every book's count at each import; all 256,051 stored texts equal to the files; 49 books compared with another copy (`tajweed-docs/docs/plan/dictionary-plan.md` §1.1, §1.2). 73 entries have no text in the source and are left out |
 
+## Quranic Arabic Corpus — the roots of the Quran's words (F52), since 1.12.0
+
+| | |
+| --- | --- |
+| What | The root of each word of the Quran that has one: 49,968 of them, 1,642 roots. Nothing else of the corpus is kept |
+| From | <https://corpus.quran.com>, version 0.4: `quranic-corpus-morphology-0.4.txt`, 6,309,503 bytes, SHA-256 `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46`. Its page asks for an e-mail address, so the file is read from a public copy at one commit (`WORD_ROOTS_URL`); three public copies were the same, byte for byte |
+| Licence | GNU General Public License, Copyright (C) 2011 Kais Dukes, with its own terms: the file may be copied but **not changed**; it may be used in any website or application that names it clearly with a link to <http://corpus.quran.com>. ☐ A question to its author before the public release |
+| Kept | The file nowhere; the roots in the database only |
+| Checked | 2026-12-26: the letters of all 77,429 words beside ours, no difference (in 2:181, 8:6, 13:37 and 37:130 it joins two words that our text separates); the rows in the database equal to the file. ⚠ The corpus gives its own accuracy as 99%; no reviewer has read the roots |
+
 ## OpenStreetMap — nearby mosques (F46), since 1.9.0
 
 | | |

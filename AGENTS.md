@@ -70,6 +70,11 @@
 > (`content/reviewed/dictionaries.json`: names, counts, SHA-256, **never a text**) with `DICTIONARY_IMPORT_ON_START=true`. Inside the texts, entries of
 > the root a word may come from are first (`DictionaryWords.likelyRoots`: «غفار» → «غفر»), only where such an entry has the word. ⚠ The rights of the
 > modern editions' tashkeel are settled before the public release (`tajweed-docs/docs/plan/dictionary-plan.md`).
+> **2026-12-26 (the table approved the same day): from a word of an ayah to the dictionary** — `ayah_word_root` (1.12.0), positions only: the Quran's text is
+> not touched. `WordRootImport` reads the Quranic Arabic Corpus 0.4, **unchanged** (its terms), with `WORD_ROOTS_IMPORT_ON_START=true`: the SHA-256, the
+> letters of every word beside ours, and the counts of `content/reviewed/word-roots.json` must agree, or nothing is kept. The file never enters a
+> repository. `GET /v1/surahs/{s}/ayahs/{a}/roots` (المفردات first) and `GET /v1/dictionaries/{book}/entries/{number}/ayahs`. ⚠ A root may be wrong (99% by
+> the corpus's own words): a client says so, with the name and the link of the corpus.
 
 ## Read first
 
@@ -167,6 +172,7 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              client/DictionaryFileClient · scheduler/: DictionaryManifest, DictionaryImport (each file's SHA-256,
                              each book's count, then the book's rows in one transaction), DictionaryStartupImport (off by default)
                              · search/DictionaryWords — the one place that tidies a word, for the kept words and for the typed ones
+                             · the words' roots: WordRootRetrievalController, scheduler/WordRootImport, search/CorpusWords (its alphabet)
                              (marks, hamza, ة/ه, ى/ي, «ال»); the title's words carry «^» in search_vector
     radio/                   radio_station, radio_stream: GET /v1/radios, /v1/radios/{id} · scheduler/:
                              RadioStreamHealthChecker (a GET, first 4 KB, up to three tries), daily with ShedLock

@@ -426,6 +426,68 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoAyahTafsirs"
+  /v1/surahs/{surahNumber}/ayahs/{ayahNumber}/roots:
+    get:
+      tags:
+      - Dictionary
+      summary: "The words of an ayah whose root is in the dictionary, each with the\
+        \ entry to open"
+      operationId: getAyahRoots
+      parameters:
+      - name: surahNumber
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 114
+          minimum: 1
+      - name: ayahNumber
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 286
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoAyahRoots"
   /v1/reciters:
     get:
       tags:
@@ -1467,6 +1529,81 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoDictionaryEntry"
+  /v1/dictionaries/{dictionary}/entries/{number}/ayahs:
+    get:
+      tags:
+      - Dictionary
+      summary: "The ayahs that have a word of an entry's roots, in the order of the\
+        \ mushaf"
+      operationId: getEntryAyahs
+      parameters:
+      - name: dictionary
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: number
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+          maximum: 5000
+          minimum: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+          maximum: 50
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoEntryAyahs"
   /v1/dictionaries/search:
     get:
       tags:
@@ -2145,6 +2282,53 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoAyah"
+    BaseResponseDtoAyahRoots:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoAyahRoots"
+    DtoAyahRoots:
+      type: object
+      description: "The words of an ayah whose root is in the dictionary, and the\
+        \ source of the roots."
+      properties:
+        words:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoWordRoot"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
+    DtoDictionaryLink:
+      type: object
+      description: "An entry to go to: its book, number and title."
+      properties:
+        dictionary:
+          type: string
+        number:
+          type: integer
+          format: int32
+        head:
+          type: string
+    DtoWordRoot:
+      type: object
+      description: "A word of an ayah, its root, and the entry of the dictionary to\
+        \ open."
+      properties:
+        word:
+          type: integer
+          format: int32
+        root:
+          type: string
+        first:
+          $ref: "#/components/schemas/DtoDictionaryLink"
     BaseResponseListDtoReciter:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -3162,17 +3346,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DtoDictionaryLink"
-    DtoDictionaryLink:
-      type: object
-      description: "An entry to go to: its book, number and title."
-      properties:
-        dictionary:
-          type: string
-        number:
-          type: integer
-          format: int32
-        head:
-          type: string
     DtoTextRange:
       type: object
       description: "A place in a text to be highlighted: start (included) and end\
@@ -3184,6 +3357,44 @@ components:
         end:
           type: integer
           format: int32
+    BaseResponseDtoEntryAyahs:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoEntryAyahs"
+    DtoEntryAyahs:
+      type: object
+      description: "The ayahs that have a word of an entry's roots, with the words\
+        \ to highlight."
+      properties:
+        total:
+          type: integer
+          format: int32
+        words:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        ayahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoSearchHit"
+        textSource:
+          $ref: "#/components/schemas/DtoContentSource"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
     BaseResponseDtoDictionarySearch:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

@@ -1,0 +1,18 @@
+{
+  "about": "The file the roots of the Quran's words are read from (F52). No line of it is kept in this repository: its address, checksum and counts only. Three public copies were compared on 2026-12-26 and are the same byte for byte.",
+  "name": "Quranic Arabic Corpus",
+  "version": "0.4",
+  "url": "https://corpus.quran.com",
+  "licence": "GNU General Public License — Copyright (C) 2011 Kais Dukes",
+  "sha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46",
+  "ayahs": 6236,
+  "words": 77429,
+  "wordRoots": 49968,
+  "roots": 1642,
+  "joined": [
+    { "surah": 2, "ayah": 181, "word": 3 },
+    { "surah": 8, "ayah": 6, "word": 4 },
+    { "surah": 13, "ayah": 37, "word": 8 },
+    { "surah": 37, "ayah": 130, "word": 3 }
+  ]
+}
