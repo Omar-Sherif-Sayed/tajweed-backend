@@ -571,6 +571,66 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoRecitation"
+  /v1/recitations/{recitationId}/surahs/{surahNumber}/waveform:
+    get:
+      tags:
+      - Reciters
+      summary: "The loudness of one surah's file, one value per tenth of a second\
+        \ (202 while it is computed)"
+      operationId: getWaveform
+      parameters:
+      - name: recitationId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: surahNumber
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 114
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoSurahWaveform"
   /v1/recitations/{recitationId}/surahs/{surahNumber}/timings:
     get:
       tags:
@@ -1994,6 +2054,39 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DtoContentSource"
+    BaseResponseDtoSurahWaveform:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoSurahWaveform"
+    DtoSurahWaveform:
+      type: object
+      description: The loudness of a surah file; the values are present only when
+        the status is READY.
+      properties:
+        status:
+          type: string
+          enum:
+          - READY
+          - COMPUTING
+          - UNAVAILABLE
+        durationMs:
+          type: integer
+          format: int32
+        stepMs:
+          type: integer
+          format: int32
+        peaks:
+          type: string
+          format: byte
     BaseResponseDtoSurahTimings:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

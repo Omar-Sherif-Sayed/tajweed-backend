@@ -32,6 +32,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.6.0 | `V1_6_0__sunnah_com.sql` | sunnah.com's nine tables; `content_sync` may be `PAUSED` — filled at run time (2026-12-07) |
 | 1.7.0 | `V1_7_0__adhkar.sql` | «حصن المسلم»: `hisn_chapter`, `hisn_item`, `hisn_footnote`, `hisn_quran_passage`, `hisn_virtue` (2026-12-08) |
 | 1.8.0 | `V1_8_0__translation_sources.sql` | the translations from two sources: `translation`'s source columns, `translation_text.footnotes` (2026-12-18) |
+| 1.9.0 | `V1_9_0__audio_waveform.sql` | `audio_waveform` — filled at run time (2026-12-25) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -174,6 +175,10 @@ ayah of the Tanzil count and the times go forward; the ones that do not are list
 - `audio_source_check` — `audio_source_id` (primary key, → `audio_source`) · `status` (`OK` / `FAILING`) ·
   `consecutive_failures` · `last_checked_at` · `last_ok_at` · audit. Written by the daily health check
   (`AudioSourceHealthChecker`): one `HEAD` of the source's first file; `FAILING` after three failures in a row.
+- `audio_waveform` (1.9.0; approved 2026-12-11) — the loudness of one surah file, for the seek bar: `pk_id` identity · `recitation_id`, `surah_id`
+  (`uk_audio_waveform_recitation_surah`) · `source_url`, `source_length`, `source_etag` (the file it was read from) · `duration_ms` · `step_ms` (100) ·
+  `peaks` bytea (one byte a step, the loudest sample, 0 – 255) · `computed_at` · audit (`updated_at` = last compared with its source). Written by
+  `WaveformQueue` for the surahs that are played; the sound is never kept.
 - `shedlock` — ShedLock's own table, in its documented layout (`name`, `lock_until`, `locked_at`, `locked_by`), so
   that a scheduled job runs on one instance only. The one table without `pk_id` and audit columns: its layout is the
   library's.

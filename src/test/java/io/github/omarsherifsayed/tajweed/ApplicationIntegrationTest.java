@@ -44,12 +44,12 @@ class ApplicationIntegrationTest {
     private JdbcTemplate jdbcTemplate;
 
     @Test
-    @DisplayName("Flyway applied the thirteen versioned migrations and the two repeatable catalogues, in that order")
+    @DisplayName("Flyway applied the fourteen versioned migrations and the two repeatable catalogues, in that order")
     void appliesTheMigrations() {
         assertThat(jdbcTemplate.queryForList("select version from flyway_schema_history where version is not null "
                 + "and success order by installed_rank", String.class)).containsExactly(
                 "1.0.0", "1.0.1", "1.0.2", "1.0.3", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0",
-                "1.7.1", "1.8.0");
+                "1.7.1", "1.8.0", "1.9.0");
         assertThat(jdbcTemplate.queryForList("select description from flyway_schema_history where version is null "
                 + "and success order by installed_rank", String.class)).containsExactly("01 Reciters", "02 Radios");
     }

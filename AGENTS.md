@@ -62,6 +62,9 @@
 > release); the reviewed list gains `provider,source_key,name` and 20 QuranEnc rows (Italian and Korean new);
 > `GET /v1/surahs/{n}/translations` replaces `/translation` — every translation of the language, each with its source,
 > version and footnotes. The Quran Foundation's sync now removes only its own rows.
+> **2026-12-25 (the table approved on 2026-12-11): the seek bar's loudness** — `audio_waveform` (1.9.0), filled only for the surahs that are
+> played: `SurahAudioReader` passes mp3quran's file to **ffmpeg** (a separate program) as it arrives and keeps one byte per tenth of a second, never
+> the sound; `WaveformQueue` reads one file at a time. `GET /v1/recitations/{id}/surahs/{n}/waveform`: `READY`, `COMPUTING` (202) or `UNAVAILABLE`.
 
 ## Read first
 
@@ -151,6 +154,8 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              GET /v1/reciters, /v1/reciters/{id}, /v1/recitations/{id}, …/surahs/{n}/timings
                              · scheduler/: AudioSourceHealthChecker (one HEAD per source), AudioSourceHealthScheduler
                              (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*)
+                             · …/surahs/{n}/waveform — audio_waveform: client/ (SurahAudioReader: HTTP + ffmpeg, LoudnessMeter,
+                             WaveformProperties: tajweed.waveform.*), service/impl/WaveformQueue (one file at a time)
     radio/                   radio_station, radio_stream: GET /v1/radios, /v1/radios/{id} · scheduler/:
                              RadioStreamHealthChecker (a GET, first 4 KB, up to three tries), daily with ShedLock
     translation/             §8.9: GET /v1/surahs/{n}/translations — every kept translation of the language, each with its
@@ -281,6 +286,7 @@ Commit `docs/api/openapi.yaml` whenever `integrationTest` changes it — CI fail
 | `CORS_ORIGINS` | the web application's origins, comma-separated | `http://localhost:4200,http://localhost:4201,http://localhost:24201` (the web on this computer) |
 | `RATE_LIMIT_PER_MINUTE` | requests per client per minute on `/v1/**` | `120` |
 | `AUDIO_HEALTH_ENABLED`, `AUDIO_HEALTH_CRON`, `AUDIO_HEALTH_TIMEOUT` | the daily `HEAD` check of every audio source (ShedLock: one instance) | `true`, `0 30 3 * * *` (UTC), `20s` |
+| `FFMPEG_PATH`, `WAVEFORM_ENABLED`, `WAVEFORM_TIMEOUT`, `WAVEFORM_RETRY_AFTER`, `WAVEFORM_RECHECK_AFTER`, `WAVEFORM_QUEUE_CAPACITY` | the seek bar's loudness: the ffmpeg program, on or off, the limit for one file, how long a failed one is left alone, when a kept one is compared again, how many may wait. ⚠ After installing ffmpeg, close IntelliJ completely and open it again | `ffmpeg` (on the `PATH`), `true`, `15m`, `1h`, `30d`, `50` |
 | `SERVER_FORWARDEDHEADERSSTRATEGY` | `native` behind a reverse proxy (the client's address for the rate limit) | `none` |
 | `SWAGGER_UI_ENABLED`, `API_DOCS_ENABLED` | the Swagger page and the OpenAPI document | `true` |
 | `HADEETHENC_SYNC_ENABLED`, `HADEETHENC_SYNC_CRON`, `HADEETHENC_SYNC_DELAY`, `HADEETHENC_REFRESH_AFTER`, `HADEETHENC_BASE_URL` | HadeethEnc's sync | `true`, `0 0 2 * * *`, `1s`, `30d`, their API |

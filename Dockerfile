@@ -16,6 +16,8 @@ RUN ./gradlew --no-daemon bootJar -x test \
     && java -Djarmode=tools -jar app.jar extract --layers --launcher --destination extracted
 
 FROM eclipse-temurin:25-jre
+# ffmpeg reads a surah file's loudness for the seek bar (a separate program; without it the bar is plain).
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 RUN useradd --system --uid 10001 tajweed
 WORKDIR /app
 COPY --from=build /workspace/extracted/dependencies/ ./

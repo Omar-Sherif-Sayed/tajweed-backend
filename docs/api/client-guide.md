@@ -112,6 +112,7 @@ Rules:
 | The reciter picker | `GET /v1/reciters` — each reciter with his recitations, Hafs first |
 | What a player needs | `GET /v1/recitations/{id}` — `surahs`, `sources` in order, `credits` |
 | Following the ayahs in a surah file | `GET /v1/recitations/{id}/surahs/{n}/timings` |
+| The wave of the seek bar | `GET /v1/recitations/{id}/surahs/{n}/waveform` |
 
 Rules:
 
@@ -136,6 +137,9 @@ Rules:
 6. **Downloads (F28)**: allowed only where `downloadAllowed` is true — today **no source** (waiting for the owners'
    written permission). Otherwise streaming only, and the screen says so.
 7. **Credits**: show `credits` (mp3quran, and EveryAyah when one of its folders is a source) on the player.
+8. **The seek bar** (`SURAH_FILE` only): `data.status` is `READY` (`peaks`: base64, one unsigned byte per `stepMs`), `COMPUTING` (`202`: ask again after
+   2 s, 3 s, 5 s … up to 30 s) or `UNAVAILABLE`. Until `READY` draw a plain bar, **never a wave that is not the recording's own**. One segment per ayah from
+   the timings; the bar runs in the page's direction.
 
 ## 6. Radio (F7)
 

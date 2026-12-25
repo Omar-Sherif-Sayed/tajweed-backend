@@ -21,6 +21,7 @@ The whole product — its rules, decisions, design and plan — is described in 
 | `GET /v1/reciters` · `GET /v1/reciters/{id}` | the reciters, each with his recitations: the riwayah said plainly (its name, rawi and qari; *listening only* when it is not Hafs, the riwayah of the displayed text), the style, how many surahs, whether ayah timings exist |
 | `GET /v1/recitations/{id}` | one recitation: the surahs it holds, its audio sources in the order a player tries them (with their daily health check), its credits |
 | `GET /v1/recitations/{id}/surahs/{surah}/timings` | when each ayah starts and ends in the surah file (mp3quran's timings, checked against the Tanzil ayah count) |
+| `GET /v1/recitations/{id}/surahs/{surah}/waveform` | how loud the surah file is, ten values a second, for a seek bar; the file is read once, when it is first asked for (`202` meanwhile), and only its loudness is kept |
 | `GET /v1/radios` · `GET /v1/radios/{id}` | Quran radio stations — recitation only: 127 channels of one reciter and 6 of several, from mp3quran; the riwayah where the channel names it; streams with their daily health check |
 | `GET /v1/surahs/{n}/translations` | a surah's translations of the meanings in the request's language — from QuranEnc's API (20 languages) and the Quran Foundation's Content Sync (18), each with its source, version and footnotes |
 | `GET /v1/mosques?cell=60:62` | the mosques of a half-degree square from OpenStreetMap (© OpenStreetMap contributors, ODbL) — the client asks for the squares around the visitor, so the server never learns the place |
@@ -61,7 +62,7 @@ the documentation repository's `docs/plan/backend-plan.md`.
 
 ## Run it on your computer — step by step
 
-1. Install **JDK 25** and **Docker Desktop**, and start Docker Desktop.
+1. Install **JDK 25** and **Docker Desktop**, and start Docker Desktop. Optional: **ffmpeg**, for the wave of the seek bar.
 2. Get the code: `git clone git@github.com:Omar-Sherif-Sayed/tajweed-backend.git` and open the folder.
 3. Start the application: `./gradlew bootRun` (on Windows `gradlew.bat bootRun`). The first time, Gradle downloads
    itself and the libraries. Spring Boot then starts a local PostgreSQL 18 in Docker (from `compose.yaml`), creates
@@ -95,6 +96,7 @@ variables. The settings:
 | `CORS_ORIGINS` | the web application's addresses, comma-separated | `http://localhost:4200,http://localhost:4201,http://localhost:24201` (the web on this computer) |
 | `RATE_LIMIT_PER_MINUTE` | requests one client may send each minute | `120` |
 | `AUDIO_HEALTH_ENABLED`, `AUDIO_HEALTH_CRON`, `AUDIO_HEALTH_TIMEOUT` | the daily check of the audio sources: on or off, when (Spring cron, UTC), how long one request may take | `true`, `0 30 3 * * *`, `20s` |
+| `FFMPEG_PATH`, `WAVEFORM_ENABLED`, `WAVEFORM_TIMEOUT`, `WAVEFORM_RETRY_AFTER`, `WAVEFORM_RECHECK_AFTER`, `WAVEFORM_QUEUE_CAPACITY` | the seek bar's loudness: the ffmpeg program (without it the bar is plain), on or off, the time limit of a file, the pause after a failure, the age at which a file is compared again, how many may wait | `ffmpeg`, `true`, `15m`, `1h`, `30d`, `50` |
 | `HADEETHENC_SYNC_ENABLED`, `HADEETHENC_SYNC_CRON`, `HADEETHENC_SYNC_DELAY`, `HADEETHENC_REFRESH_AFTER` | HadeethEnc's sync: on or off, the daily look, the pause between requests, the refresh age | `true`, `0 0 2 * * *`, `1s`, `30d` |
 | `QF_CLIENT_ID`, `QF_CLIENT_SECRET`, `QF_ENV` | the Quran Foundation's keys (never in a file) and `prelive` / `production`; without the keys the tafsirs stay empty | —, —, `prelive` |
 | `QF_SYNC_ENABLED`, `QF_SYNC_CRON`, `QF_REFRESH_AFTER` | the tafsir and mushaf syncs: on or off, the daily look, the refresh age (their limit is 7 days) | `true`, `0 30 2 * * *`, `6d` |
