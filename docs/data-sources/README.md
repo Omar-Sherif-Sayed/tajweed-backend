@@ -107,6 +107,16 @@ listening only; riwayat 19 (هشام عن ابن عامر) and 20 (ابن جما
 | sunnah.com — `api.sunnah.com/v1` (key `SUNNAH_API_KEY`) | every collection, its books, chapters and hadiths, in every language the API gives (Arabic, English and any other), with every grade and who gave it | `SunnahComSync`: 4 requests a second, at most 4,500 a UTC day (their limit 5 / s, 5,000 / day) — it pauses and goes on the next day; a book refreshed after 25 days; a hadith without text refused; the SHA-256 of every text | **their e-mail of 2026-12-07**: our own copy required, refreshed at least monthly; credited «Sunnah.com» with a link to each hadith (`sunnah.com/urn/{urn}`); database only, never in a repository |
 | Quran Foundation — Content API | the tafsirs of `content/reviewed/tafsirs.csv` (849 bytes, SHA-256 `7f58f30dc596cc833729739e014de83abb3e54f439eb0469a21a9d514e7ff521`: Ibn Kathir, al-Tabari, al-Qurtubi, al-Baghawi, al-Sa'di, al-Muyassar, al-Wasit) | `TafsirSync`: Content Sync (`/resources/sync`, snapshots), every 6 days; credentials only from the environment | their Developer Terms: Content Sync is the only permitted way to keep a copy, synced at least every 7 days; never in a public repository; «Quran data provided by Quran Foundation» |
 
+## khizanat-almaajim — the Arabic dictionary (F52), since 1.10.0
+
+| | |
+| --- | --- |
+| What | Eight classical dictionaries, 42,572 entries: لسان العرب، القاموس المحيط، الصحاح، مقاييس اللغة، المصباح المنير، مختار الصحاح، المفردات في غريب القرآن، النهاية في غريب الحديث |
+| From | <https://github.com/samt-qa/khizanat-almaajim> 1.1.0, commit `16bd03902e58a724b9d9d57f884a2461a4441ed7`; the 25 files and their SHA-256 in `content/reviewed/dictionaries.json` (ours, no text in it) |
+| Licence | The project's structure CC BY 4.0. ⚠ The project states that the tashkeel and page numbers of a modern edition belong to its editor or publisher: **to settle before the public release** |
+| Kept | In the database only — never a file in a repository, nor a copy of the database online |
+| Checked | 2026-12-25: every file's SHA-256 and every book's count at each import; all 42,572 stored texts equal to the files; the books compared with OpenITI's copies (`tajweed-docs/docs/plan/dictionary-plan.md` §1.1). One entry has no text in the source (لسان العرب 1193, هرث) and is left out |
+
 ## OpenStreetMap — nearby mosques (F46), since 1.9.0
 
 | | |

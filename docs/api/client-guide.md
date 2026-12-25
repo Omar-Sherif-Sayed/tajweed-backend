@@ -105,6 +105,19 @@ Rules:
 - The phones search offline in the bundle's `ayah_search_text` with the **same tidying rules** (`AGENTS.md` §8.1
   rule 3), and must pass the same ten reference queries: `src/test/resources/search/reference-queries.csv`.
 
+## 4.1 The Arabic dictionary (F52)
+
+| Need | Call |
+| --- | --- |
+| The books | `GET /v1/dictionaries` — an empty list means the books are not loaded on this server: say so |
+| The one search box | `GET /v1/dictionaries/search?q=&dictionaries=lisan,nihaya&page=&size=` — `counts` by book, `results` in order: `ROOT`, `HEAD`, `TEXT` (the words together), `WORDS` (apart) |
+| Browsing | `GET /v1/dictionaries/roots?letter=ك` — the roots, each with the first entry to open |
+| An entry | `GET /v1/dictionaries/{book}/entries/{number}?q=` — the whole text, `sameRoot`, `previous`, `next` |
+
+- `marks` are character positions in `snippet` or `text`: a display layer, the text itself is never changed (§6.3).
+- When `rootInferred` is true the screen says the root is not written in the book. An ayah inside an entry is shown as the book has it, never as the mushaf.
+- The books are Arabic in every interface language (`lang="ar"`, right to left).
+
 ## 5. Recitation (F3, F4) and resilient playback (F11)
 
 | Need | Call |

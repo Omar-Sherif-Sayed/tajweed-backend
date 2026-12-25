@@ -49,6 +49,9 @@ public enum ErrorCode {
     /** No tafsir has this id. */
     NOT_FOUND_TAFSIR(HttpStatus.NOT_FOUND, "error.not_found_tafsir"),
 
+    /** No book of the dictionary has this entry. */
+    NOT_FOUND_DICTIONARY_ENTRY(HttpStatus.NOT_FOUND, "error.not_found_dictionary_entry"),
+
     /** The request is malformed: a missing or invalid parameter, a body that cannot be read. */
     INVALID_REQUEST(HttpStatus.BAD_REQUEST, "error.invalid_request"),
 

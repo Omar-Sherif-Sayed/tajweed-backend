@@ -65,6 +65,10 @@
 > **2026-12-25 (the table approved on 2026-12-11): the seek bar's loudness** — `audio_waveform` (1.9.0), filled only for the surahs that are
 > played: `SurahAudioReader` passes mp3quran's file to **ffmpeg** (a separate program) as it arrives and keeps one byte per tenth of a second, never
 > the sound; `WaveformQueue` reads one file at a time. `GET /v1/recitations/{id}/surahs/{n}/waveform`: `READY`, `COMPUTING` (202) or `UNAVAILABLE`.
+> **2026-12-25 (the tables approved the same day): the Arabic dictionary (F52)** — module `dictionary`, `dictionary` / `dictionary_entry` /
+> `dictionary_entry_root` (1.10.0): eight books, 42,572 entries, read once from khizanat-almaajim's files at one commit
+> (`content/reviewed/dictionaries.json`: names, counts, SHA-256, **never a text**) with `DICTIONARY_IMPORT_ON_START=true`. ⚠ The rights of the
+> modern editions' tashkeel are settled before the public release (`tajweed-docs/docs/plan/dictionary-plan.md`).
 
 ## Read first
 
@@ -157,6 +161,11 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*)
                              · …/surahs/{n}/waveform — audio_waveform: client/ (SurahAudioReader: HTTP + ffmpeg, LoudnessMeter,
                              WaveformProperties: tajweed.waveform.*), service/impl/WaveformQueue (one file at a time)
+    dictionary/              F52: GET /v1/dictionaries, /search?q=, /roots?letter=, /{book}/entries/{number} (JdbcTemplate) ·
+                             client/DictionaryFileClient · scheduler/: DictionaryManifest, DictionaryImport (each file's SHA-256,
+                             each book's count, then the book's rows in one transaction), DictionaryStartupImport (off by default)
+                             · search/DictionaryWords — the one place that tidies a word, for the kept words and for the typed ones
+                             (marks, hamza, ة/ه, ى/ي, «ال»); the title's words carry «^» in search_vector
     radio/                   radio_station, radio_stream: GET /v1/radios, /v1/radios/{id} · scheduler/:
                              RadioStreamHealthChecker (a GET, first 4 KB, up to three tries), daily with ShedLock
     translation/             §8.9: GET /v1/surahs/{n}/translations — every kept translation of the language, each with its

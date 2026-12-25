@@ -1,0 +1,233 @@
+{
+  "about": "The books of the Arabic dictionary (F52) and the checksum of every file the import reads. No text of a book is here. entryCount leaves out the entries whose text is empty in the source.",
+  "source": {
+    "name": "خزانة المعاجم (khizanat-almaajim) by samt-qa",
+    "url": "https://github.com/samt-qa/khizanat-almaajim",
+    "licence": "CC BY 4.0",
+    "version": "1.1.0",
+    "commit": "16bd03902e58a724b9d9d57f884a2461a4441ed7"
+  },
+  "dictionaries": [
+    {
+      "code": "lisan",
+      "title": "لسان العرب",
+      "author": "ابن منظور",
+      "deathYearHijri": 711,
+      "edition": "الثالثة - 1414 هـ",
+      "publisher": "دار صادر - بيروت",
+      "sourceUrl": "https://shamela.ws/book/1687",
+      "entryCount": 9371,
+      "files": [
+        {
+          "path": "data/lisan/01.json",
+          "entries": 756,
+          "sha256": "f077536afa4b34c764940ff3d07d79b5b6e0477551c04a0a1ed6aa0be9d33959"
+        },
+        {
+          "path": "data/lisan/02.json",
+          "entries": 1154,
+          "sha256": "d97205f91e60e04da65266c3337a02e7dc61f141e24811d13399e693a989062f"
+        },
+        {
+          "path": "data/lisan/03.json",
+          "entries": 802,
+          "sha256": "d7d8170519054a4d0f20e38a3bf1bf42c08482c0c1a52c958b33396dc525bb80"
+        },
+        {
+          "path": "data/lisan/04.json",
+          "entries": 507,
+          "sha256": "f29976f495015454901f3d38d42e4650f2529e5971e54e3e2b51455f8a4b9002"
+        },
+        {
+          "path": "data/lisan/05.json",
+          "entries": 1104,
+          "sha256": "539b2e68cee53a3b2cb928afc14602c16f3fc54b81d9f7796ddd9e5d676d7f10"
+        },
+        {
+          "path": "data/lisan/06.json",
+          "entries": 902,
+          "sha256": "d96dc14c173f97a870855f451580c3785dfaeb1bfcbcee6412c355edba5c364f"
+        },
+        {
+          "path": "data/lisan/07.json",
+          "entries": 883,
+          "sha256": "196ce5b31565ad7f0e49d39811cdd895a5396f8945a2fb067e5707d56f57a161"
+        },
+        {
+          "path": "data/lisan/08.json",
+          "entries": 772,
+          "sha256": "e03159b0714a7aab22d992250575a08f67e510a44e996ff22bd06da6b01f2605"
+        },
+        {
+          "path": "data/lisan/09.json",
+          "entries": 755,
+          "sha256": "f2dbe67ccf505298c14b6ddaca71f7a0354c0ea9c1aebd072f61b70b82e15f8e"
+        },
+        {
+          "path": "data/lisan/10.json",
+          "entries": 784,
+          "sha256": "66b4c76c3a960def8742d3d766370752ef59dbe8200229ab6baff3309ada6134"
+        },
+        {
+          "path": "data/lisan/11.json",
+          "entries": 588,
+          "sha256": "5d96c4ed676fdea241852356edeadb9d2c53bc8cf851ed1be2c2305c220c8ca3"
+        },
+        {
+          "path": "data/lisan/12.json",
+          "entries": 365,
+          "sha256": "37420f50c7fe1d9b559b3b3ba343ee99e9e5f42c05d9eb46ea0e5e90a819cf6d"
+        }
+      ]
+    },
+    {
+      "code": "qamus",
+      "title": "القاموس المحيط",
+      "author": "مجد الدين الفيروزآبادي",
+      "deathYearHijri": 817,
+      "edition": "الثامنة، 1426 هـ - 2005 م",
+      "publisher": "مؤسسة الرسالة للطباعة والنشر والتوزيع، بيروت - لبنان",
+      "sourceUrl": "https://shamela.ws/book/7283",
+      "entryCount": 10372,
+      "files": [
+        {
+          "path": "data/qamus/01.json",
+          "entries": 4107,
+          "sha256": "492f02e3ad3f0f4a02bbf87b471b1a8d0bd577ba31d6f84cf577faeea6213394"
+        },
+        {
+          "path": "data/qamus/02.json",
+          "entries": 3777,
+          "sha256": "7b3ead76fdc277ef7df448022cbd717ea440a42ff8ddb40860754b84a13f0a4e"
+        },
+        {
+          "path": "data/qamus/03.json",
+          "entries": 2488,
+          "sha256": "55c031d21c08fa47fd08e0a23da69887aa712e07d4a3f853ffea50ec2c7378ee"
+        }
+      ]
+    },
+    {
+      "code": "sihah",
+      "title": "الصحاح تاج اللغة وصحاح العربية",
+      "author": "إسماعيل بن حماد الجوهري",
+      "deathYearHijri": 393,
+      "edition": "الرابعة 1407 هـ - 1987 م",
+      "publisher": "دار العلم للملايين - بيروت",
+      "sourceUrl": "https://shamela.ws/book/23235",
+      "entryCount": 5655,
+      "files": [
+        {
+          "path": "data/sihah/01.json",
+          "entries": 3708,
+          "sha256": "a25d5882155630656e28837bfb6928950ec85bb3b99110b2edc41ed241fd3e8b"
+        },
+        {
+          "path": "data/sihah/02.json",
+          "entries": 1947,
+          "sha256": "d040045b8275bfb1abbd8603bf2b516635d25ae0f6929ebee79e841a49360f14"
+        }
+      ]
+    },
+    {
+      "code": "maqayis",
+      "title": "معجم مقاييس اللغة",
+      "author": "أحمد بن فارس",
+      "deathYearHijri": 395,
+      "edition": "الثانية، (1389 - 1392 هـ) (1969 - 1972 م)",
+      "publisher": "شركه مكتبة ومطبعة مصطفى البابي الحلبي وأولاده بمصر",
+      "sourceUrl": "https://shamela.ws/book/21710",
+      "entryCount": 4792,
+      "files": [
+        {
+          "path": "data/maqayis/01.json",
+          "entries": 3459,
+          "sha256": "332ab1936510c9d2d21f9a724fc2b26407a1d58c8a6ce0c968c2d35a7b7dd313"
+        },
+        {
+          "path": "data/maqayis/02.json",
+          "entries": 1333,
+          "sha256": "57e0655fa30c5661d40d2676960192d00ddcfcd5b7c1f7d56859ce07f5b5eb4c"
+        }
+      ]
+    },
+    {
+      "code": "misbah",
+      "title": "المصباح المنير في غريب الشرح الكبير",
+      "author": "أحمد بن محمد الفيومي",
+      "deathYearHijri": 770,
+      "edition": null,
+      "publisher": "المكتبة العلمية - بيروت",
+      "sourceUrl": "https://shamela.ws/book/12145",
+      "entryCount": 2978,
+      "files": [
+        {
+          "path": "data/misbah/01.json",
+          "entries": 2976,
+          "sha256": "d14a4dece12fcfce4542e415233b0be3bd883038515043460bd719b17f2c09a3"
+        },
+        {
+          "path": "data/misbah/02.json",
+          "entries": 2,
+          "sha256": "47a9a4117105114be7e00339afad6f214864b0cc5994fa4a0d88e10b3bcbc4ac"
+        }
+      ]
+    },
+    {
+      "code": "mukhtar",
+      "title": "مختار الصحاح",
+      "author": "زين الدين الرازي",
+      "deathYearHijri": 666,
+      "edition": "الخامسة، 1420هـ / 1999م",
+      "publisher": "المكتبة العصرية - الدار النموذجية، بيروت - صيدا",
+      "sourceUrl": "https://shamela.ws/book/23193",
+      "entryCount": 3486,
+      "files": [
+        {
+          "path": "data/mukhtar/01.json",
+          "entries": 3486,
+          "sha256": "e8ff28b6d8c80f688d8c9aff759532d47503f651ac3b73b29f479d34cc740665"
+        }
+      ]
+    },
+    {
+      "code": "mufradat",
+      "title": "المفردات في غريب القرآن",
+      "author": "الراغب الأصفهاني",
+      "deathYearHijri": 502,
+      "edition": "الأولى - 1412 هـ",
+      "publisher": "دار القلم، الدار الشامية - دمشق بيروت",
+      "sourceUrl": "https://shamela.ws/book/23636",
+      "entryCount": 1624,
+      "files": [
+        {
+          "path": "data/mufradat/01.json",
+          "entries": 1624,
+          "sha256": "f5bf53353c9e8a8f037c9d2732c34879379bebe2ea5fe6309e85214aa6fa1e88"
+        }
+      ]
+    },
+    {
+      "code": "nihaya",
+      "title": "النهاية في غريب الحديث والأثر",
+      "author": "مجد الدين ابن الأثير",
+      "deathYearHijri": 606,
+      "edition": null,
+      "publisher": "المكتبة العلمية - بيروت، 1399هـ - 1979م",
+      "sourceUrl": "https://shamela.ws/book/23691",
+      "entryCount": 4294,
+      "files": [
+        {
+          "path": "data/nihaya/01.json",
+          "entries": 2138,
+          "sha256": "2c776fb89d7bdb2c736203441e3dde176522807e1ec71f6b6eb550ce3072296b"
+        },
+        {
+          "path": "data/nihaya/02.json",
+          "entries": 2156,
+          "sha256": "f77c285e9f928dd8ddf6b7e11cb6099c0ac85ebf737a97be4ef685fd1a2d07f0"
+        }
+      ]
+    }
+  ]
+}

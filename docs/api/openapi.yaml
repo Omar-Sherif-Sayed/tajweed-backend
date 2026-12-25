@@ -36,6 +36,9 @@ tags:
     \ ayah timings."
 - name: Content
   description: The content's version and its sources.
+- name: Dictionary
+  description: "Classical Arabic dictionaries: search by root, word or sentence; the\
+    \ texts as the books have them, with volume and page."
 paths:
   /v1/tafsirs:
     get:
@@ -1353,6 +1356,259 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoHadithPage"
+  /v1/dictionaries:
+    get:
+      tags:
+      - Dictionary
+      summary: "The books of the dictionary, and the project their files come from"
+      operationId: getDictionaries
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoDictionaries"
+  /v1/dictionaries/{dictionary}/entries/{number}:
+    get:
+      tags:
+      - Dictionary
+      summary: "One entry of a book, whole, with its neighbours and the entries of\
+        \ the same root"
+      operationId: getEntry
+      parameters:
+      - name: dictionary
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: number
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: q
+        in: query
+        description: "The search the entry was opened from: its places are given in\
+          \ «marks»"
+        required: false
+        schema:
+          type: string
+          maxLength: 200
+          minLength: 0
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoDictionaryEntry"
+  /v1/dictionaries/search:
+    get:
+      tags:
+      - Dictionary
+      summary: "Search the dictionary: a root, a word or a sentence, with or without\
+        \ tashkeel"
+      operationId: search_1
+      parameters:
+      - name: q
+        in: query
+        description: "A root, a word or a sentence, with or without tashkeel"
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+          minLength: 0
+      - name: dictionaries
+        in: query
+        description: "The codes of the chosen books, separated by commas; none for\
+          \ all"
+        required: false
+        schema:
+          type: array
+          default: []
+          items:
+            type: string
+          maxItems: 60
+          minItems: 0
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+          maximum: 5000
+          minimum: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 50
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoDictionarySearch"
+  /v1/dictionaries/roots:
+    get:
+      tags:
+      - Dictionary
+      summary: "The roots that begin with a letter, each with its first entry"
+      operationId: getRoots
+      parameters:
+      - name: letter
+        in: query
+        required: true
+        schema:
+          type: string
+          pattern: "[أبتثجحخدذرزسشصضطظعغفقكلمنهوي]"
+      - name: dictionary
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 30
+          minLength: 0
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoDictionaryRoots"
   /v1/content-version:
     get:
       tags:
@@ -2796,6 +3052,251 @@ components:
           type: string
         grade:
           type: string
+    BaseResponseDtoDictionaries:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoDictionaries"
+    DtoDictionaries:
+      type: object
+      description: "The books of the dictionary, and the project their files come\
+        \ from."
+      properties:
+        dictionaries:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDictionary"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
+    DtoDictionary:
+      type: object
+      description: "A book of the dictionary: title, author, edition and the number\
+        \ of its entries."
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        deathYearHijri:
+          type: integer
+          format: int32
+        edition:
+          type: string
+        publisher:
+          type: string
+        sourceUrl:
+          type: string
+        entryCount:
+          type: integer
+          format: int32
+    BaseResponseDtoDictionaryEntry:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoDictionaryEntry"
+    DtoDictionaryEntry:
+      type: object
+      description: "One entry of a book, whole, with its neighbours and the entries\
+        \ of the same root."
+      properties:
+        dictionary:
+          $ref: "#/components/schemas/DtoDictionary"
+        number:
+          type: integer
+          format: int32
+        head:
+          type: string
+        roots:
+          type: array
+          items:
+            type: string
+        rootInferred:
+          type: boolean
+        section:
+          type: boolean
+        volume:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        chapter:
+          type: string
+        text:
+          type: string
+        marks:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTextRange"
+        previous:
+          $ref: "#/components/schemas/DtoDictionaryLink"
+        next:
+          $ref: "#/components/schemas/DtoDictionaryLink"
+        sameRoot:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDictionaryLink"
+    DtoDictionaryLink:
+      type: object
+      description: "An entry to go to: its book, number and title."
+      properties:
+        dictionary:
+          type: string
+        number:
+          type: integer
+          format: int32
+        head:
+          type: string
+    DtoTextRange:
+      type: object
+      description: "A place in a text to be highlighted: start (included) and end\
+        \ (not included), in UTF-16 units."
+      properties:
+        start:
+          type: integer
+          format: int32
+        end:
+          type: integer
+          format: int32
+    BaseResponseDtoDictionarySearch:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoDictionarySearch"
+    DtoDictionaryCount:
+      type: object
+      description: How many results a book has.
+      properties:
+        dictionary:
+          type: string
+        count:
+          type: integer
+          format: int32
+    DtoDictionaryHit:
+      type: object
+      description: "An entry that answers the search, with a part of its text around\
+        \ the first place found."
+      properties:
+        dictionary:
+          type: string
+        number:
+          type: integer
+          format: int32
+        head:
+          type: string
+        roots:
+          type: array
+          items:
+            type: string
+        rootInferred:
+          type: boolean
+        volume:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        match:
+          type: string
+          description: "ROOT: the entry's root; HEAD: its title; TEXT: the words one\
+            \ after another in its text; WORDS: all the words, apart."
+          enum:
+          - ROOT
+          - HEAD
+          - TEXT
+          - WORDS
+        snippet:
+          type: string
+        marks:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTextRange"
+        cutBefore:
+          type: boolean
+        cutAfter:
+          type: boolean
+    DtoDictionarySearch:
+      type: object
+      description: "The entries that answer the search: by root, then by title, then\
+        \ inside the text."
+      properties:
+        total:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        counts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDictionaryCount"
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDictionaryHit"
+    BaseResponseDtoDictionaryRoots:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoDictionaryRoots"
+    DtoDictionaryRoot:
+      type: object
+      description: "A root, in how many books it is, and its first entry."
+      properties:
+        root:
+          type: string
+        dictionaries:
+          type: integer
+          format: int32
+        first:
+          $ref: "#/components/schemas/DtoDictionaryLink"
+    DtoDictionaryRoots:
+      type: object
+      description: "The roots that begin with a letter, in alphabetical order."
+      properties:
+        letter:
+          type: string
+        roots:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDictionaryRoot"
     BaseResponseDtoContentVersion:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
