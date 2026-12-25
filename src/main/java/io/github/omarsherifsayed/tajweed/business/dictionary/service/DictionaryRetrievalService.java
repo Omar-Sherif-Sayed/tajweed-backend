@@ -12,6 +12,13 @@ import java.util.List;
 public interface DictionaryRetrievalService {
 
     /**
+     * Whether every book has been read: before that, or while they are read again, an answer may change at any moment.
+     *
+     * @return {@code true} when the last import ended well
+     */
+    boolean isLoaded();
+
+    /**
      * The books.
      *
      * @return the books and the project their files come from

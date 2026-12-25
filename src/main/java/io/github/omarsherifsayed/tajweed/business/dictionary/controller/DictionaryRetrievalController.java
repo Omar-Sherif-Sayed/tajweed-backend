@@ -19,6 +19,7 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -32,7 +33,8 @@ import org.springframework.web.bind.annotation.RestController;
  * {@code /v1/dictionaries} — the Arabic dictionary (F52): its books, one search, one entry whole, the roots by letter.
  *
  * <p>An unknown entry or book answers {@code 404 NOT_FOUND_DICTIONARY_ENTRY}; a search without an Arabic letter,
- * {@code 400 INVALID_REQUEST}. The books are read into a running database, so an answer is kept an hour and not a day.
+ * {@code 400 INVALID_REQUEST}. The books are read into a running database, so an answer is kept an hour and not a day,
+ * and not at all until every book is there: «no books yet» must not stay in a browser after they arrive.
  */
 @Tag(name = "Dictionary", description = "Classical Arabic dictionaries: search by root, word or sentence; the texts "
         + "as the books have them, with volume and page.")
@@ -117,7 +119,7 @@ public class DictionaryRetrievalController {
     }
 
     /**
-     * A successful answer, kept an hour.
+     * A successful answer, kept an hour once the books are all there.
      *
      * @param locale the request's language
      * @param data   the answer's data
@@ -126,7 +128,7 @@ public class DictionaryRetrievalController {
      */
     private <T> ResponseEntity<BaseResponse<T>> ok(Locale locale, T data) {
         return ResponseEntity.ok()
-                .cacheControl(HttpCaching.CHECKED_DAILY)
+                .cacheControl(service.isLoaded() ? HttpCaching.CHECKED_DAILY : CacheControl.noStore())
                 .varyBy(HttpHeaders.ACCEPT_LANGUAGE)
                 .body(BaseResponse.ok(messages.get(locale, "response.success"), data));
     }

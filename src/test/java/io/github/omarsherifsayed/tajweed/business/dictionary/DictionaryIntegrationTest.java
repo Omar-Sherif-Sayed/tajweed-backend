@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -29,6 +30,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpHeaders;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
@@ -125,6 +127,23 @@ class DictionaryIntegrationTest {
         assertThat(dictionaryImport.run(manifest("c2"))).isZero();
         assertThat(importStatus()).isEqualTo("FAILED");
         assertThat(jdbcTemplate.queryForObject("select count(*) from dictionary_entry", Integer.class)).isEqualTo(4);
+    }
+
+    @Test
+    @DisplayName("An answer is kept in the browser only when every book is there")
+    void keepsOnlyWhatIsWhole() throws Exception {
+        // then: no books yet
+        mockMvc.perform(get("/v1/dictionaries"))
+                .andExpect(jsonPath("$.data.dictionaries.length()").value(0))
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"));
+
+        // when
+        dictionaryImport.run(manifest("c1"));
+
+        // then
+        mockMvc.perform(get("/v1/dictionaries"))
+                .andExpect(jsonPath("$.data.dictionaries.length()").value(2))
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "max-age=3600, public"));
     }
 
     @Test

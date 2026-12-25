@@ -10,6 +10,7 @@ import io.github.omarsherifsayed.tajweed.business.dictionary.schema.response.Dto
 import io.github.omarsherifsayed.tajweed.business.dictionary.schema.response.DtoDictionaryRoots;
 import io.github.omarsherifsayed.tajweed.business.dictionary.schema.response.DtoDictionarySearch;
 import io.github.omarsherifsayed.tajweed.business.dictionary.schema.response.DtoTextRange;
+import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryImport;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryManifest;
 import io.github.omarsherifsayed.tajweed.business.dictionary.search.DictionaryWords;
 import io.github.omarsherifsayed.tajweed.business.dictionary.service.DictionaryRetrievalService;
@@ -55,6 +56,17 @@ public class DictionaryRetrievalServiceImpl implements DictionaryRetrievalServic
 
     /** The database. */
     private final JdbcTemplate jdbc;
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return {@code true} when the last import ended well
+     */
+    @Override
+    public boolean isLoaded() {
+        return Boolean.TRUE.equals(jdbc.queryForObject("select exists (select 1 from content_sync where code = ? "
+                + "and status = 'OK')", Boolean.class, DictionaryImport.CODE));
+    }
 
     /**
      * {@inheritDoc}
