@@ -129,6 +129,7 @@ still no WireMock and no new library.
 build.gradle                 dependencies (why each one: comments), test tasks, Javadoc checks, JaCoCo
 config/checkstyle/           checkstyle.xml (main: Javadoc everywhere) · checkstyle-test.xml (tests)
 compose.yaml                 local PostgreSQL 18 — started by bootRun itself
+tools/                       backup-db.ps1, restore-db.ps1: the local database's copy (docs/setup/database-backup.md)
 Dockerfile                   build on JDK 25, run on JRE 25 as a non-root user
 .github/workflows/ci.yml     build + unit tests + Javadoc checks · integration tests · OpenAPI contract check
 docs/                        README.md (index) · api/openapi.yaml (generated) · database/ (every table and column)

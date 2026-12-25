@@ -71,6 +71,7 @@ the documentation repository's `docs/plan/backend-plan.md`.
    `curl -H "Accept-Language: en" http://localhost:8080/v1/app-info`.
 5. The documentation page: <http://localhost:8080/swagger-ui.html>.
 6. Stop with `Ctrl+C`; `docker compose stop` stops the local database (its data stays in a Docker volume).
+   To copy it out of Docker or put it back: [`docs/setup/database-backup.md`](docs/setup/database-backup.md).
 
 On the author's Windows machine two settings are needed first — see `AGENTS.md`, "Build, test, run".
 
