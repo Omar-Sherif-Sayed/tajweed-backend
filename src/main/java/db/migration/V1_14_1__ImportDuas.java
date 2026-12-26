@@ -44,7 +44,7 @@ public class V1_14_1__ImportDuas extends BaseJavaMigration {
             new Book("content/duas/dua-kitab-sunnah.json",
                     "fd06dd4a4813905dca94434429edb245b5563c4736209073f49d4ee489a8f9e3", 6, 215, 165, 53, 1),
             new Book("content/duas/ruqyah-kitab-sunnah.json",
-                    "708c266d68dbd77719fe3abc7da1ac1f5ca15c83a7913895658d53b9199869f0", 19, 170, 133, 29, 2));
+                    "9b91c503ddbd41eecfd57074f033ceb167c2c56c78ad544fcec14db6957f22c4", 19, 170, 133, 29, 2));
 
     /** A footnote mark in a text: ⟦page:position⟧. */
     private static final Pattern MARK = Pattern.compile("⟦(\\d+):(\\d+)⟧");

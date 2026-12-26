@@ -244,7 +244,7 @@ pages and the official PDFs are kept privately, never committed.
 | File | Bytes | SHA-256 | Origin | Licence | Checks |
 | --- | ---: | --- | --- | --- | --- |
 | `content/duas/dua-kitab-sunnah.json` | 151,756 | `fd06dd4a4813905dca94434429edb245b5563c4736209073f49d4ee489a8f9e3` | «الدعاء من الكتاب والسنة», 21st edition, 1430H — [shamela.ws/book/30900](https://shamela.ws/book/30900) | the author's notice | 6 chapters, 215 items, 165 footnotes, 53 Quran passages, 1 count (`V1_14_1`). Duas 49 – 149 compared letter for letter with the official PDF of `binwahaf.com`; the references of 7 – 48 compared with it by eye |
-| `content/duas/ruqyah-kitab-sunnah.json` | 143,250 | `708c266d68dbd77719fe3abc7da1ac1f5ca15c83a7913895658d53b9199869f0` | «العلاج بالرقى من الكتاب والسنة», مطبعة سفير، الرياض — [shamela.ws/book/96469](https://shamela.ws/book/96469) | the author's notice | 19 chapters, 170 items, 133 footnotes, 29 Quran passages, 2 counts (`V1_14_1`). Compared word by word with the 1408H edition and with the scans of the original book |
+| `content/duas/ruqyah-kitab-sunnah.json` | 143,934 | `9b91c503ddbd41eecfd57074f033ceb167c2c56c78ad544fcec14db6957f22c4` | «العلاج بالرقى من الكتاب والسنة», مطبعة سفير، الرياض — [shamela.ws/book/96469](https://shamela.ws/book/96469) | the author's notice | 19 chapters, 170 items, 133 footnotes, 29 Quran passages, 2 counts (`V1_14_1`). Compared word by word with the 1408H edition and with the scans of the original book |
 
 The slips of the digital text (a wrong vowel, a missing letter, a stray bracket, an ayah's number) are corrected against the
 print or the author's other books and **listed one by one in each file's `corrections`**. The three
@@ -252,6 +252,8 @@ duas that the official PDF of 2025 words differently were compared with the hadi
 (the PDF drops a sentence); 104 differs in the spelling of «السموات» only; in 127 the PDF is right and the word is corrected
 («الْكَفَرَةَ», Musnad Ahmad 15492, al-Adab al-Mufrad 699, the original book, page 1198). Every phrase that also stands in the hadith
 books of sunnah.com was compared with them in its vowels (2026-12-26, `V1_14_2`).
+The same day every word, and every pair of words, of both books was compared with the hadith, tafsir and dictionary texts of
+the database: five more vowel slips of the ruqyah (`V1_14_3`).
 
 ## How a new source file is added
 
