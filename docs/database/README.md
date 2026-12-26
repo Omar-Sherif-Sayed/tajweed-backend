@@ -39,6 +39,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.13.0 | `V1_13_0__ayah_word_meaning.sql` | `ayah_word_meaning`, `dictionary_entry_ayah` — filled at run time (2026-12-26) |
 | 1.14.0 | `V1_14_0__duas.sql` | the duas and the ruqyah: `dua_book`, `dua_chapter`, `dua_item`, `dua_footnote`, `dua_quran_passage` (2026-12-26) |
 | 1.14.1 | `V1_14_1__ImportDuas` | the two books, from `content/duas/` |
+| 1.14.2 | `V1_14_2__CorrectDuas` | brings a database imported before the corrections of 2026-12-26 to the corrected files (texts only; nothing on a new database) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |

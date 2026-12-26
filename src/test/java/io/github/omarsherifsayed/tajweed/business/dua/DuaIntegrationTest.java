@@ -1,15 +1,20 @@
 package io.github.omarsherifsayed.tajweed.business.dua;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import db.migration.V1_14_2__CorrectDuas;
 import io.github.omarsherifsayed.tajweed.TestcontainersConfiguration;
 import java.nio.charset.StandardCharsets;
+import java.sql.Connection;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.flywaydb.core.api.migration.Context;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -128,6 +133,32 @@ class DuaIntegrationTest {
         JsonNode light = items.get(47).get("body").get("quran").get(0).get("ayahs").get(0);
         assertThat(light.get("text").asString()).startsWith("رَبَّنَآ أَتْمِمْ");
         assertThat(ayah(66, 8)).endsWith(light.get("text").asString());
+    }
+
+    @Test
+    @DisplayName("V1_14_2 brings a database imported before the corrections to the corrected files")
+    void corrects() throws Exception {
+        // given: dua 127 and the checksum as they were imported at first
+        String word = "اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ أُوتُوا الْكِتَابَ";
+        String text = "select text from dua_item where number_in_book = 127";
+        String corrected = jdbcTemplate.queryForObject(text, String.class);
+        assertThat(corrected).contains(word);
+        jdbcTemplate.update("update dua_item set text = replace(text, ?, 'x') where number_in_book = 127", word);
+        jdbcTemplate.update("update dua_book set sha256 = repeat('0', 64)");
+        // when
+        jdbcTemplate.execute((Connection connection) -> {
+            Context context = mock(Context.class);
+            when(context.getConnection()).thenReturn(connection);
+            try {
+                new V1_14_2__CorrectDuas().migrate(context);
+            } catch (Exception e) {
+                throw new IllegalStateException(e);
+            }
+            return null;
+        });
+        // then
+        assertThat(jdbcTemplate.queryForObject(text, String.class)).isEqualTo(corrected);
+        assertThat(count("content_source c join dua_book b on b.code = c.code and b.sha256 = c.sha256")).isEqualTo(2);
     }
 
     @Test

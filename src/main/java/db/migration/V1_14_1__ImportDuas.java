@@ -31,6 +31,8 @@ import tools.jackson.databind.json.JsonMapper;
  * corrected are written inside each file ({@code tajweed-docs/docs/plan/duas-ruqyah-plan.md}). The author's notice allows
  * his books to be printed and distributed free of charge, without deletion, addition or change.
  *
+ * <p>The files were corrected later the same day; a database that imported them before is brought to them by V1_14_2.
+ *
  * <p>Before a row is written: each file's SHA-256; its counts; its chapters and items in order; the book's own numbers
  * one after the other in a run; every footnote's mark exactly once in its owner's text and no mark without its footnote;
  * exactly one Quran passage for every ﴿ ﴾, its ayahs inside its surah; every count's words inside its item.
@@ -40,9 +42,9 @@ public class V1_14_1__ImportDuas extends BaseJavaMigration {
     /** The two books, in the order of their keys. */
     static final List<Book> BOOKS = List.of(
             new Book("content/duas/dua-kitab-sunnah.json",
-                    "c7d1bdff77ec7534e4ae97d29be77417f80e9cf0c0994141f2da8f1d9a96f356", 6, 215, 165, 53, 1),
+                    "fd06dd4a4813905dca94434429edb245b5563c4736209073f49d4ee489a8f9e3", 6, 215, 165, 53, 1),
             new Book("content/duas/ruqyah-kitab-sunnah.json",
-                    "f4d9064f9292ce742bcdc5dce602c16e914ccb7fd8dcbc9897ef8eaba2a6b5b8", 19, 170, 133, 29, 2));
+                    "708c266d68dbd77719fe3abc7da1ac1f5ca15c83a7913895658d53b9199869f0", 19, 170, 133, 29, 2));
 
     /** A footnote mark in a text: ⟦page:position⟧. */
     private static final Pattern MARK = Pattern.compile("⟦(\\d+):(\\d+)⟧");
