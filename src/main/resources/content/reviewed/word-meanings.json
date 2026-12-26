@@ -1,0 +1,33 @@
+{
+  "about": "The two books the meanings of an ayah's words are read from (F34). No line of them is kept in this repository. The first comes from QuranEnc's API, which lists no version for it: the version is the one its page showed when the text with this checksum was read, and is shown only with that text. The second is a book of the dictionary whose entries carry the surah and the ayah's number; its older surah names are given here.",
+  "quranEnc": {
+    "key": "arabic_seraj",
+    "code": "seraj",
+    "title": "معاني الكلمات — من كتاب السراج في بيان غريب القرآن",
+    "version": "1.0.1",
+    "updatedOn": "2026-12-19",
+    "readOn": "2026-12-26",
+    "url": "https://quranenc.com/ar/browse/arabic_seraj",
+    "sha256": "7e2b2e408f7b86b94e781d4e8e2c5dba7110f7303d53ebb0a02719b9d6ca09c8",
+    "ayahs": 3654
+  },
+  "entries": {
+    "dictionary": "qutayba",
+    "numbered": 3436,
+    "placed": 3384,
+    "surahs": {
+      "الحمد": 1,
+      "إبراهيم": 14,
+      "بني إسرائيل": 17,
+      "سبأ": 34,
+      "المؤمن": 40,
+      "محمد ﷺ": 47,
+      "الدهر": 76,
+      "النبأ": 78,
+      "الانفطار": 82,
+      "الانشقاق": 84,
+      "الانشراح": 94,
+      "اللهب": 111
+    }
+  }
+}

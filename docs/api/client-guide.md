@@ -118,6 +118,16 @@ Rules:
 - When `rootInferred` is true the screen says the root is not written in the book. An ayah inside an entry is shown as the book has it, never as the mushaf.
 - The books are Arabic in every interface language (`lang="ar"`, right to left).
 
+## 4.2 The words of an ayah (F34, F52)
+
+| Need | Call |
+| --- | --- |
+| The way into the dictionary | `GET /v1/surahs/{surah}/ayahs/{ayah}/roots` — the words that have a root, each with the entry to open |
+| The meanings of its difficult words | `GET /v1/surahs/{surah}/ayahs/{ayah}/meanings` — `books` in order, each with its `credit` and `version`; no book when none explains a word of the ayah |
+
+- Show `phrase`, a colon, and `meaning` as they are, in Arabic; name the book, its source with the link, and the version when there is one.
+- `entry` opens the entry of the dictionary (`/v1/dictionaries/{code}/entries/{entry}`); it is empty for a book that is not in the dictionary.
+
 ## 5. Recitation (F3, F4) and resilient playback (F11)
 
 | Need | Call |

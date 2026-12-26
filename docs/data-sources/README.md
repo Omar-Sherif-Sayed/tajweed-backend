@@ -127,6 +127,18 @@ listening only; riwayat 19 (هشام عن ابن عامر) and 20 (ابن جما
 | Kept | The file nowhere; the roots in the database only |
 | Checked | 2026-12-26: the letters of all 77,429 words beside ours, no difference (in 2:181, 8:6, 13:37 and 37:130 it joins two words that our text separates); the rows in the database equal to the file. ⚠ The corpus gives its own accuracy as 99%; no reviewer has read the roots |
 
+## QuranEnc — the meanings of the words (F34), since 1.13.0
+
+| | |
+| --- | --- |
+| What | «معاني الكلمات», «من كتاب السراج في بيان غريب القرآن»: 6,109 words and phrases with their meanings, under 3,654 ayahs |
+| From | <https://quranenc.com/ar/browse/arabic_seraj>, version 1.0.1 of 2026-12-19, through its API (key `arabic_seraj`), 114 requests, one a second. The API lists no version for it: the page's number is kept in `content/reviewed/word-meanings.json` with the text's SHA-256 `7e2b2e408f7b86b94e781d4e8e2c5dba7110f7303d53ebb0a02719b9d6ca09c8` |
+| Licence | IslamHouse, 2026-12-05 and 2026-12-15: free to use, unchanged, free of charge, the source named with its version. ☐ Their answers do not name this work, and its page names no author: a question to them before the public release |
+| Kept | In the database only |
+| Checked | 2026-12-26: all 6,236 ayahs answered, each once; every line has a word and a meaning; 6,065 of the 6,109 phrases found in their ayah by a program, the others seen differ in spelling. ⚠ No qualified reviewer yet |
+
+The second book, «غريب القرآن» of ابن قتيبة, is one of the dictionary's (above): only the places of its entries are new.
+
 ## OpenStreetMap — nearby mosques (F46), since 1.9.0
 
 | | |

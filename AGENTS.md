@@ -75,6 +75,12 @@
 > letters of every word beside ours, and the counts of `content/reviewed/word-roots.json` must agree, or nothing is kept. The file never enters a
 > repository. `GET /v1/surahs/{s}/ayahs/{a}/roots` (المفردات first) and `GET /v1/dictionaries/{book}/entries/{number}/ayahs`. ⚠ A root may be wrong (99% by
 > the corpus's own words): a client says so, with the name and the link of the corpus.
+> **2026-12-26 (both tables approved the same day): the meanings of an ayah's words (F34)** — module `study`, 1.13.0. `ayah_word_meaning`: QuranEnc's «معاني
+> الكلمات» under each ayah, as received (`WordMeaningSync`; asked again when 30 days old). `dictionary_entry_ayah`: the ayah of 3,384 entries of ابن قتيبة,
+> found by the surah and number of the entry's chapter **and** its phrase in that very ayah (`EntryAyahImport`, `AyahPhrase`); what is not found gets none. **Never
+> tie a meaning to an ayah by the root or the spelling alone**: measured, it shows another word's meaning. `WORD_MEANINGS_LOAD_ON_START=true` fills both,
+> **after** the dictionary, and again whenever the dictionary is read again (the places go with its entries). The version is shown only while the text's
+> checksum is the reviewed one (`content/reviewed/word-meanings.json`). `GET /v1/surahs/{s}/ayahs/{a}/meanings`.
 
 ## Read first
 
@@ -176,6 +182,9 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (marks, hamza, ة/ه, ى/ي, «ال»); the title's words carry «^» in search_vector
     radio/                   radio_station, radio_stream: GET /v1/radios, /v1/radios/{id} · scheduler/:
                              RadioStreamHealthChecker (a GET, first 4 KB, up to three tries), daily with ShedLock
+    study/                   F34: GET /v1/surahs/{n}/ayahs/{a}/meanings (JdbcTemplate) · scheduler/: WordMeaningManifest, WordMeaningSync
+                             (QuranEnc, through translation/client), EntryAyahImport, WordMeaningStartup (off by default) · search/AyahPhrase
+                             — a phrase in modern spelling found in the mushaf's
     translation/             §8.9: GET /v1/surahs/{n}/translations — every kept translation of the language, each with its
                              source: TranslationSync (the Quran Foundation's Content Sync) and QuranEncTranslationSync
                              (client/QuranEncClient, QuranEncProperties) from content/reviewed/translations.csv

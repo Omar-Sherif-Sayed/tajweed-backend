@@ -36,6 +36,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.10.0 | `V1_10_0__dictionary.sql` | `dictionary`, `dictionary_entry`, `dictionary_entry_root` — filled at run time (2026-12-25) |
 | 1.11.0 | `V1_11_0__dictionary_more_books.sql` | the kind of a dictionary, longer titles and chapters, an entry without a page, `ix_dictionary_entry_place` (2026-12-25) |
 | 1.12.0 | `V1_12_0__ayah_word_root.sql` | `ayah_word_root` — filled at run time (2026-12-26) |
+| 1.13.0 | `V1_13_0__ayah_word_meaning.sql` | `ayah_word_meaning`, `dictionary_entry_ayah` — filled at run time (2026-12-26) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -389,6 +390,35 @@ Quranic Arabic Corpus 0.4 once, by a switch that is off by default. 49,968 rows,
 | `root` | Its root (index). The three columns are the key: one word, 20:94, has two roots |
 
 The state of the import is the row `WORD_ROOTS` of `content_sync`.
+
+## The meanings of the ayahs' words — `ayah_word_meaning`, `dictionary_entry_ayah` (module `study`, F34, since 1.13.0)
+
+Approved by the author on 2026-12-26 (`tajweed-docs/docs/plan/ayah-short-meaning-plan.md` §4). No migration writes the rows.
+
+### `ayah_word_meaning` — «معاني الكلمات» of QuranEnc
+
+3,654 rows: only the ayahs that have a meaning.
+
+| Column | What |
+| --- | --- |
+| `ayah_id` | The key, → `ayah` |
+| `text` | As received, never empty: a line for each word, a colon between it and its meaning |
+| `synced_at` | When it was read |
+| `created_at`, `updated_at` | audit |
+
+The state is the row `QURANENC_WORD_MEANINGS` of `content_sync`; its `sync_token` is the checksum of the whole text (a line for each row: «surah:ayah», a tab, the text).
+
+### `dictionary_entry_ayah` — the ayah an entry of the dictionary explains
+
+The entries of «غريب القرآن» of ابن قتيبة: 3,384 of the 3,436 whose chapter gives an ayah's number. Places only, no text.
+
+| Column | What |
+| --- | --- |
+| `entry_id` | → `dictionary_entry`; goes with it |
+| `ayah_id` | → `ayah` (index); the two are the key: a phrase may run over two ayahs |
+| `first_word`, `last_word` | The phrase's place in the ayah, counted as `ayah_word_root.word` |
+
+The state is the row `ENTRY_AYAHS` of `content_sync`. Fill it again after the dictionary is read again.
 
 ## Nearby mosques — `osm_mosque_cell`, `osm_mosque` (module `mosque`, F46, since 1.9.0)
 

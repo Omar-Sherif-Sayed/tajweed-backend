@@ -25,6 +25,8 @@ tags:
   description: "The application's name, author, API version and languages."
 - name: Hadith collections
   description: "sunnah.com's collections: books, hadiths, grades, translations."
+- name: Study
+  description: "What helps to understand an ayah: the meanings of its difficult words."
 - name: Tafsir
   description: "Tafsirs synced from the Quran Foundation: the list, and every tafsir\
     \ of an ayah."
@@ -488,6 +490,67 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoAyahRoots"
+  /v1/surahs/{surahNumber}/ayahs/{ayahNumber}/meanings:
+    get:
+      tags:
+      - Study
+      summary: "The meanings of an ayah's difficult words, book by book, in Arabic"
+      operationId: getAyahMeanings
+      parameters:
+      - name: surahNumber
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 114
+          minimum: 1
+      - name: ayahNumber
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 286
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoAyahMeanings"
   /v1/reciters:
     get:
       tags:
@@ -2329,6 +2392,59 @@ components:
           type: string
         first:
           $ref: "#/components/schemas/DtoDictionaryLink"
+    BaseResponseDtoAyahMeanings:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoAyahMeanings"
+    DtoAyahMeanings:
+      type: object
+      description: "The meanings of an ayah's difficult words, book by book; no book\
+        \ when none explains a word of it."
+      properties:
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoMeaningBook"
+    DtoMeaningBook:
+      type: object
+      description: "What one book says of an ayah's words, with its name, version\
+        \ and source."
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        version:
+          type: string
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
+        meanings:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoWordMeaning"
+    DtoWordMeaning:
+      type: object
+      description: "A word or phrase of an ayah and its meaning, both exactly as the\
+        \ book writes them."
+      properties:
+        phrase:
+          type: string
+        meaning:
+          type: string
+        entry:
+          type: integer
+          format: int32
     BaseResponseListDtoReciter:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -2973,14 +3089,6 @@ components:
           items:
             $ref: "#/components/schemas/DtoWordMeaning"
         reference:
-          type: string
-    DtoWordMeaning:
-      type: object
-      description: A word of the hadith and its meaning.
-      properties:
-        word:
-          type: string
-        meaning:
           type: string
     BaseResponseDtoHadithCollections:
       type: object
