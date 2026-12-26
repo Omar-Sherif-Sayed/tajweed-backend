@@ -5,7 +5,8 @@
 .DESCRIPTION
   The database lives in a Docker volume: it survives a broken or deleted container, but not the loss of Docker's own
   data. The copy is a consistent picture even while the backend is working. It holds texts that may be kept in the
-  database only (Quran Foundation, sunnah.com, HadeethEnc, QuranEnc), so it never goes into a repository or online.
+  database only (Quran Foundation, sunnah.com, HadeethEnc, QuranEnc), so it never goes into a repository or online
+  - except the author's own private Google Drive, never shared (his decision, 2026-12-26).
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File tools\backup-db.ps1

@@ -9,6 +9,14 @@ import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadi
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollection;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithGrade;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameList;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameLists;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithPlace;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearch;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearchCount;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearchHit;
+import io.github.omarsherifsayed.tajweed.business.hadith.search.HadithNames;
+import io.github.omarsherifsayed.tajweed.business.hadith.search.HadithSearchIndex;
 import io.github.omarsherifsayed.tajweed.business.hadith.service.HadithCollectionRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
@@ -16,6 +24,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -47,6 +56,9 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
 
     /** The database. */
     private final JdbcTemplate jdbc;
+
+    /** Finds the hadiths of a search. */
+    private final HadithSearchIndex index;
 
     /**
      * {@inheritDoc}
@@ -101,24 +113,110 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
             throw new BaseException(ErrorCode.NOT_FOUND_HADITH_BOOK);
         }
         Map<String, Object> b = found.getFirst();
+        List<Integer> ids = jdbc.queryForList("select pk_id from sunnah_hadith where book_id = ? "
+                + "order by position limit ? offset ?", Integer.class, b.get("pk_id"), size, (long) page * size);
+        Map<Integer, DtoCollectionHadith> hadiths = hadiths(ids);
+        DtoHadithBook dtoBook = book(b);
+        return new DtoCollectionHadithPage(collection(c), dtoBook, ids.stream().map(hadiths::get).toList(), page, size,
+                dtoBook.hadithCount(), HadithMapper.SUNNAH_COM);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @param query the words, or a number
+     * @param name  the collection's name, or {@code null}
+     * @param book  the book's number, or {@code null}
+     * @param page  the page, from 0
+     * @param size  the page's size
+     * @return the page
+     */
+    @Override
+    public DtoHadithSearch search(String query, String name, String book, int page, int size) {
+        if (name != null) {
+            findCollection(name);
+        }
+        HadithSearchIndex.Found found = index.search(query, name, name == null ? null : book, page, size);
+        Map<Integer, DtoCollectionHadith> hadiths = hadiths(found.hits().stream().map(HadithSearchIndex.Hit::id).toList());
+        return new DtoHadithSearch(
+                found.hits().stream().filter(h -> hadiths.containsKey(h.id()))
+                        .map(h -> new DtoHadithSearchHit(place(h.place()), hadiths.get(h.id()))).toList(),
+                page > 0 ? List.of() : found.books().stream().map(HadithCollectionRetrievalServiceImpl::place).toList(),
+                found.counts().entrySet().stream().map(e -> new DtoHadithSearchCount(e.getKey(), e.getValue())).toList(),
+                page, size, found.total(), HadithMapper.SUNNAH_COM);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return the lists
+     */
+    @Override
+    public DtoHadithNameLists getNameLists() {
+        List<DtoHadithNameList> lists = new ArrayList<>();
+        nameList("tirmidhi", "3507", "دخل الجنة هو", "الرشيد الصبور", find("mishkat", "2288")).ifPresent(lists::add);
+        nameList("ibnmajah", "3861", "دخل الجنة وهي", "الوتر الأحد الصمد", List.of()).ifPresent(lists::add);
+        return new DtoHadithNameLists(lists, HadithMapper.SUNNAH_COM);
+    }
+
+    /**
+     * The Names one hadith lists.
+     *
+     * @param collection its collection's name
+     * @param number     its number
+     * @param before     the words just before the first Name
+     * @param last       the words the list ends with
+     * @param alsoIn     the same narration in another book
+     * @return the list, or empty when the hadith is not stored or does not hold these words
+     */
+    private Optional<DtoHadithNameList> nameList(String collection, String number, String before, String last,
+                                                 List<DtoHadithSearchHit> alsoIn) {
+        return find(collection, number).stream().findFirst().flatMap(hit -> {
+            List<String> names = hit.hadith().texts().stream().filter(t -> "ar".equals(t.language())).findFirst()
+                    .map(t -> HadithNames.of(t.body(), before, last)).orElse(List.of());
+            return names.isEmpty() ? Optional.empty() : Optional.of(new DtoHadithNameList(hit, names, alsoIn));
+        });
+    }
+
+    /**
+     * The hadith of a number.
+     *
+     * @param collection its collection's name
+     * @param number     its number, exactly
+     * @return it with its place; none when it is not stored
+     */
+    private List<DtoHadithSearchHit> find(String collection, String number) {
+        List<HadithSearchIndex.Hit> found = index.search(number, collection, null, 0, 50).hits();
+        Map<Integer, DtoCollectionHadith> hadiths = hadiths(found.stream().map(HadithSearchIndex.Hit::id).toList());
+        return found.stream().map(h -> new DtoHadithSearchHit(place(h.place()), hadiths.get(h.id())))
+                .filter(h -> h.hadith().number().equals(number)).limit(1).toList();
+    }
+
+    /**
+     * Some hadiths, whole: every text with its grades, and the page on sunnah.com.
+     *
+     * @param ids their rows
+     * @return row → hadith
+     */
+    private Map<Integer, DtoCollectionHadith> hadiths(List<Integer> ids) {
         Map<Integer, String[]> hadiths = new LinkedHashMap<>();
-        jdbc.query("select h.pk_id, h.hadith_number, ch.chapter_key from sunnah_hadith h "
-                + "left join sunnah_chapter ch on ch.pk_id = h.chapter_id where h.book_id = ? "
-                + "order by h.position limit ? offset ?", rs -> {
-                    hadiths.put(rs.getInt(1), new String[] {rs.getString(2), rs.getString(3)});
-                }, b.get("pk_id"), size, (long) page * size);
         Map<Integer, List<DtoHadithGrade>> grades = new LinkedHashMap<>();
         Map<Integer, List<Object[]>> texts = new LinkedHashMap<>();
-        if (!hadiths.isEmpty()) {
-            String ids = String.join(",", hadiths.keySet().stream().map(String::valueOf).toList());
+        if (!ids.isEmpty()) {
+            String in = String.join(",", ids.stream().map(String::valueOf).toList());
+            jdbc.query("select h.pk_id, h.hadith_number, ch.chapter_key, c.name from sunnah_hadith h "
+                    + "join sunnah_collection c on c.pk_id = h.collection_id "
+                    + "left join sunnah_chapter ch on ch.pk_id = h.chapter_id where h.pk_id in (" + in + ")", rs -> {
+                        hadiths.put(rs.getInt(1), new String[] {rs.getString(2), rs.getString(3), rs.getString(4)});
+                    });
             jdbc.query("select g.hadith_text_id, g.graded_by, g.grade from sunnah_hadith_grade g "
-                    + "join sunnah_hadith_text t on t.pk_id = g.hadith_text_id where t.hadith_id in (" + ids + ") "
+                    + "join sunnah_hadith_text t on t.pk_id = g.hadith_text_id where t.hadith_id in (" + in + ") "
                     + "order by g.hadith_text_id, g.position", rs -> {
                         grades.computeIfAbsent(rs.getInt(1), k -> new ArrayList<>())
                                 .add(new DtoHadithGrade(rs.getString(2), rs.getString(3)));
                     });
             jdbc.query("select t.hadith_id, t.pk_id, t.language, t.chapter_number, t.chapter_title, t.body, t.urn "
-                    + "from sunnah_hadith_text t where t.hadith_id in (" + ids + ") "
+                    + "from sunnah_hadith_text t where t.hadith_id in (" + in + ") "
                     + "order by t.hadith_id, case t.language when 'ar' then 0 when 'en' then 1 else 2 end, t.language",
                     rs -> {
                         texts.computeIfAbsent(rs.getInt(1), k -> new ArrayList<>()).add(new Object[] {
@@ -126,19 +224,27 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
                             rs.getObject(7) == null ? null : rs.getInt(7)});
                     });
         }
-        List<DtoCollectionHadith> list = new ArrayList<>();
+        Map<Integer, DtoCollectionHadith> whole = new LinkedHashMap<>();
         for (Map.Entry<Integer, String[]> h : hadiths.entrySet()) {
             List<DtoCollectionHadithText> own = new ArrayList<>();
             for (Object[] t : texts.getOrDefault(h.getKey(), List.of())) {
                 own.add(new DtoCollectionHadithText((String) t[1], (String) t[2], (String) t[3], (String) t[4],
                         grades.getOrDefault((Integer) t[0], List.of()), (Integer) t[5]));
             }
-            list.add(new DtoCollectionHadith(h.getValue()[0], h.getValue()[1], own,
-                    HadithMapper.sunnahComUrl(name, own)));
+            whole.put(h.getKey(), new DtoCollectionHadith(h.getValue()[0], h.getValue()[1], own,
+                    HadithMapper.sunnahComUrl(h.getValue()[2], own)));
         }
-        DtoHadithBook dtoBook = book(b);
-        return new DtoCollectionHadithPage(collection(c), dtoBook, list, page, size, dtoBook.hadithCount(),
-                HadithMapper.SUNNAH_COM);
+        return whole;
+    }
+
+    /**
+     * A book's response object, with its collection's titles.
+     *
+     * @param place the book, as the index holds it
+     * @return the object
+     */
+    private static DtoHadithPlace place(HadithSearchIndex.Place place) {
+        return new DtoHadithPlace(place.collection(), place.titleAr(), place.titleEn(), place.book());
     }
 
     /**

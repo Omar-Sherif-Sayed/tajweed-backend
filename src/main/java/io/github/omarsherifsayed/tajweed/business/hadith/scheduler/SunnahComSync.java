@@ -61,6 +61,9 @@ public class SunnahComSync {
     /** The most pages one list may have — a guard against an answer whose {@code next} never ends. */
     private static final int MAX_PAGES = 1000;
 
+    /** The longest number of a hadith kept: some are lists ({@code 4294, 4295, 4296, 4297, 4298}). */
+    private static final int NUMBER_LENGTH = 100;
+
     /** The longest language code kept. */
     private static final int LANGUAGE_LENGTH = 5;
 
@@ -246,9 +249,11 @@ public class SunnahComSync {
         removeUnlisted("sunnah_book", "book_number", " and collection_id = " + collectionId, numbers,
                 "books of " + name);
         int written = 0;
-        for (Map<String, Object> b : jdbc.queryForList("select pk_id, book_number from sunnah_book where collection_id = ? "
+        for (Map<String, Object> b : jdbc.queryForList("select pk_id, book_number, number_of_hadith from sunnah_book "
+                + "where collection_id = ? "
                 + "and (fetched_at is null or fetched_at < ?) order by position", collectionId, Timestamp.from(staleBefore))) {
-            int n = syncBook(collectionId, name, (Integer) b.get("pk_id"), (String) b.get("book_number"), hasChapters);
+            int n = syncBook(collectionId, name, (Integer) b.get("pk_id"), (String) b.get("book_number"), hasChapters,
+                    (Integer) b.get("number_of_hadith"));
             jdbc.update("update sunnah_book set fetched_at = ?, updated_at = now() where pk_id = ?",
                     Timestamp.from(clock.instant()), b.get("pk_id"));
             written += n;
@@ -261,15 +266,19 @@ public class SunnahComSync {
 
     /**
      * One book: its chapters (when the collection has them) and all its hadiths; the ones no longer listed are removed.
+     * Hadiths of the book with the same number are all kept, told apart by {@code occurrence}. An empty list for a book
+     * that has hadiths is asked for once more (it was answered so once, 2026-12-07).
      *
      * @param collectionId the collection's row
      * @param name         the collection's name
      * @param bookId       the book's row
      * @param bookNumber   the book's number
      * @param hasChapters  whether the collection has chapters
+     * @param expected     the hadiths sunnah.com counts in the book, or {@code null}
      * @return how many hadiths were written
      */
-    private int syncBook(int collectionId, String name, int bookId, String bookNumber, boolean hasChapters) {
+    private int syncBook(int collectionId, String name, int bookId, String bookNumber, boolean hasChapters,
+                         Integer expected) {
         Map<String, Integer> chapters = new HashMap<>();
         if (hasChapters) {
             int position = 0;
@@ -301,12 +310,20 @@ public class SunnahComSync {
             }
         }
         List<JsonNode> list = allPages(page -> client.hadiths(name, bookNumber, LIMIT, page));
-        Set<String> numbers = new HashSet<>();
+        if (list.isEmpty() && expected != null && expected > 0) {
+            list = allPages(page -> client.hadiths(name, bookNumber, LIMIT, page));
+        }
+        Map<String, Integer> occurrences = new HashMap<>();
+        Set<String> listed = new HashSet<>();
         Timestamp now = Timestamp.from(clock.instant());
         int position = 0;
         for (JsonNode h : list) {
             String number = text(h, "hadithNumber");
-            if (number == null || number.length() > 20 || !numbers.add(number)) {
+            if (number == null) {
+                number = "";
+            }
+            if (number.length() > NUMBER_LENGTH) {
+                log.warn("sunnah.com {} {} hadith {} refused: its number is too long", name, bookNumber, number);
                 continue;
             }
             List<JsonNode> texts = new ArrayList<>();
@@ -317,15 +334,18 @@ public class SunnahComSync {
             }
             if (texts.isEmpty()) {
                 log.warn("sunnah.com {} {} hadith {} refused: no text", name, bookNumber, number);
-                numbers.remove(number);
                 continue;
             }
+            int occurrence = occurrences.merge(number, 1, Integer::sum);
+            listed.add(number + "#" + occurrence);
             String chapterKey = text(h, "chapterId");
             Integer hadithId = jdbc.queryForObject("insert into sunnah_hadith (collection_id, book_id, chapter_id, "
-                    + "hadith_number, position, fetched_at) values (?, ?, ?, ?, ?, ?) on conflict (book_id, hadith_number) "
-                    + "do update set chapter_id = excluded.chapter_id, position = excluded.position, "
+                    + "hadith_number, occurrence, position, fetched_at) values (?, ?, ?, ?, ?, ?, ?) "
+                    + "on conflict (book_id, hadith_number, occurrence) do update set "
+                    + "chapter_id = excluded.chapter_id, position = excluded.position, "
                     + "fetched_at = excluded.fetched_at, updated_at = now() returning pk_id", Integer.class,
-                    collectionId, bookId, chapterKey == null ? null : chapters.get(chapterKey), number, position++, now);
+                    collectionId, bookId, chapterKey == null ? null : chapters.get(chapterKey), number, occurrence,
+                    position++, now);
             for (JsonNode t : texts) {
                 Integer textId = jdbc.queryForObject("insert into sunnah_hadith_text (hadith_id, language, urn, "
                         + "chapter_number, chapter_title, body, sha256) values (?, ?, ?, ?, ?, ?, ?) "
@@ -345,9 +365,12 @@ public class SunnahComSync {
                 }
             }
         }
-        removeUnlisted("sunnah_hadith", "hadith_number", " and book_id = " + bookId, numbers,
+        removeUnlisted("sunnah_hadith", "hadith_number || '#' || occurrence", " and book_id = " + bookId, listed,
                 "hadiths of " + name + " " + bookNumber);
-        return numbers.size();
+        if (expected != null && listed.size() < expected) {
+            log.warn("sunnah.com {} {}: {} hadiths stored of the {} it counts", name, bookNumber, listed.size(), expected);
+        }
+        return listed.size();
     }
 
     /**
@@ -355,7 +378,7 @@ public class SunnahComSync {
      * is stored.
      *
      * @param table  the table
-     * @param column the column of the provider's key
+     * @param column the column (or a fixed expression) of the provider's key
      * @param scope  an extra condition on a fixed id ({@code " and book_id = 7"}), or empty
      * @param listed the keys listed now
      * @param what   what the list is, for the message

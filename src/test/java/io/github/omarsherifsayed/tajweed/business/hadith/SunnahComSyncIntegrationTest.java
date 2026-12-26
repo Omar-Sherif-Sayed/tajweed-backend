@@ -35,7 +35,7 @@ import org.springframework.test.web.servlet.MockMvc;
  * answers like sunnah.com's API — with placeholder texts marked «TEST ONLY», never their content (their texts are never
  * in a repository). It proves: the key goes in the {@code X-API-Key} header; the pages of a list are followed; a
  * collection without books (404) is kept empty; chapters, hadiths, every language and every grade are stored as
- * received; a hadith without a text is refused; the run pauses at the day's limit and keeps the day's count; the
+ * received; two hadiths with one number are both kept; a hadith without a text is refused; the run pauses at the day's limit and keeps the day's count; the
  * endpoints give every text with its grades and its page on sunnah.com.
  */
 @Tag("integration")
@@ -94,7 +94,7 @@ class SunnahComSyncIntegrationTest {
         assertThat(sync.isDue()).isTrue();
         int written = sync.run();
 
-        assertThat(written).isEqualTo(3);
+        assertThat(written).isEqualTo(4);
         assertThat(REQUESTS.get()).isEqualTo(8);
         assertThat(count("select count(*) from sunnah_collection")).isEqualTo(2);
         assertThat(jdbcTemplate.queryForList("select name || ':' || has_books || ':' || has_chapters from sunnah_collection "
@@ -102,9 +102,11 @@ class SunnahComSyncIntegrationTest {
         assertThat(count("select count(*) from sunnah_collection_text")).isEqualTo(4);
         assertThat(count("select count(*) from sunnah_book")).isEqualTo(2);
         assertThat(count("select count(*) from sunnah_chapter")).isEqualTo(1);
-        assertThat(count("select count(*) from sunnah_hadith")).isEqualTo(3);
+        assertThat(count("select count(*) from sunnah_hadith")).isEqualTo(4);
         assertThat(count("select count(*) from sunnah_hadith where chapter_id is not null")).isEqualTo(2);
-        assertThat(count("select count(*) from sunnah_hadith_text")).isEqualTo(4);
+        assertThat(count("select count(*) from sunnah_hadith_text")).isEqualTo(5);
+        assertThat(jdbcTemplate.queryForList("select hadith_number || '/' || occurrence from sunnah_hadith "
+                + "order by book_id, position", String.class)).containsExactly("1/1", "2a/1", "3/1", "3/2");
         assertThat(count("select count(*) from sunnah_hadith_grade")).isEqualTo(3);
         assertThat(jdbcTemplate.queryForObject("select body from sunnah_hadith_text where urn = 101",
                 String.class)).isEqualTo("<p>TEST ONLY — نص تجريبي، ليس حديثًا</p>");
@@ -117,7 +119,7 @@ class SunnahComSyncIntegrationTest {
                 .andExpect(jsonPath("$.data.collections.length()").value(1))
                 .andExpect(jsonPath("$.data.collections[0].name").value("testa"))
                 .andExpect(jsonPath("$.data.collections[0].titleAr").value("TEST ONLY — مصنف"))
-                .andExpect(jsonPath("$.data.collections[0].hadithCount").value(3))
+                .andExpect(jsonPath("$.data.collections[0].hadithCount").value(4))
                 .andExpect(jsonPath("$.data.credit.url").value("https://sunnah.com"));
         mockMvc.perform(get("/v1/hadith-collections/testa/books"))
                 .andExpect(status().isOk())
@@ -136,6 +138,34 @@ class SunnahComSyncIntegrationTest {
                 .andExpect(jsonPath("$.data.hadiths[1].number").value("2a"))
                 .andExpect(jsonPath("$.data.hadiths[1].texts.length()").value(1))
                 .andExpect(jsonPath("$.data.hadiths[1].sourceUrl").value("https://sunnah.com/urn/102"));
+        mockMvc.perform(get("/v1/hadith-collections/search").param("q", "نَصّ تجريبي"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(1))
+                .andExpect(jsonPath("$.data.counts[0].collection").value("testa"))
+                .andExpect(jsonPath("$.data.hits[0].place.titleAr").value("TEST ONLY — مصنف"))
+                .andExpect(jsonPath("$.data.hits[0].place.book.number").value("1"))
+                .andExpect(jsonPath("$.data.hits[0].hadith.number").value("1"))
+                .andExpect(jsonPath("$.data.hits[0].hadith.texts.length()").value(2))
+                .andExpect(jsonPath("$.data.credit.url").value("https://sunnah.com"));
+        mockMvc.perform(get("/v1/hadith-collections/search").param("q", "٣").param("collection", "testa"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2));
+        mockMvc.perform(get("/v1/hadith-collections/search").param("q", "3").param("collection", "testa").param("book", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(0));
+        mockMvc.perform(get("/v1/hadith-collections/search").param("q", "book 2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.books.length()").value(1))
+                .andExpect(jsonPath("$.data.books[0].book.number").value("2"));
+        mockMvc.perform(get("/v1/hadith-collections/search").param("q", "x").param("collection", "none"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND_HADITH_COLLECTION"));
+        // The narrations that list the Names are not among the made-up books: no list, not an error.
+        mockMvc.perform(get("/v1/hadith-collections/names-of-allah"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.lists").isEmpty());
+        mockMvc.perform(get("/v1/hadith-collections/search").param("q", " "))
+                .andExpect(status().isBadRequest());
         mockMvc.perform(get("/v1/hadith-collections/none/books"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND_HADITH_COLLECTION"));
@@ -152,7 +182,7 @@ class SunnahComSyncIntegrationTest {
         assertThat(REQUESTS.get()).isEqualTo(10);
         assertThat(jdbcTemplate.queryForObject("select status || ' ' || sync_token from content_sync "
                 + "where code = 'SUNNAH_COM'", String.class)).isEqualTo("PAUSED requests:" + today() + ":10");
-        assertThat(count("select count(*) from sunnah_hadith")).isEqualTo(3);
+        assertThat(count("select count(*) from sunnah_hadith")).isEqualTo(4);
         assertThat(sync.isDue()).isFalse();
     }
 
@@ -178,7 +208,8 @@ class SunnahComSyncIntegrationTest {
 
     /**
      * Starts the local server. Collection {@code testa} has two books; book 1 has a chapter and two hadiths (1 in
-     * Arabic and English with grades, 2a in Arabic only) and a third whose only text is empty; book 2 has one hadith.
+     * Arabic and English with grades, 2a in Arabic only) and a third whose only text is empty; book 2 has two with the
+     * same number.
      * Collection {@code testb} answers 404 for its books. The collections come in two pages.
      *
      * @return the server
@@ -210,7 +241,8 @@ class SunnahComSyncIntegrationTest {
                         + hadith("2b", "1.00", "{\"lang\":\"ar\",\"urn\":103,\"body\":\"\",\"grades\":[]}") + "]", null)),
                 Map.entry("/collections/testa/books/2/chapters" + p + "1", page("[]", null)),
                 Map.entry("/collections/testa/books/2/hadiths" + p + "1", page("["
-                        + hadith("3", "9.00", "{\"lang\":\"ar\",\"urn\":104,\"body\":\"TEST ONLY\",\"grades\":[]}") + "]",
+                        + hadith("3", "9.00", "{\"lang\":\"ar\",\"urn\":104,\"body\":\"TEST ONLY\",\"grades\":[]}") + ","
+                        + hadith("3", "9.00", "{\"lang\":\"ar\",\"urn\":105,\"body\":\"TEST ONLY\",\"grades\":[]}") + "]",
                         null)));
         try {
             HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);

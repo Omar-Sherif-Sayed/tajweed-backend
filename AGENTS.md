@@ -86,6 +86,11 @@
 > in its file, with a row in its `corrections`, then its SHA-256 in the import and a migration like `V1_14_3__CorrectRuqyah` for the databases that hold it. The tests' database allows 300 connections: more than ten contexts hold ten each.
 > **2026-12-26 (approved the same day): the Names of Allah (F39)** — 1.15.0 (`dua_name`, the kind `NAMES`) and `V1_15_1__ImportNames`, which uses the checks and
 > the writing of `V1_14_1__ImportDuas`. The book is not in `V1_14_1`'s `BOOKS`: that list runs before the kind exists.
+> **2026-12-26 (approved the same day): the hadith whole and searched (F13)** — 1.16.0: sunnah.com gives a second narration the **same number**, so
+> `sunnah_hadith` is unique by book, number and `occurrence` (before, the second was dropped); a book answered empty though the API counts hadiths in it is asked
+> for again, and fewer stored than counted is logged. `hadith/search/HadithSearchIndex` searches every hadith **in memory** (one byte a letter, about 40 MB,
+> 8 s to read at the start): the same search in SQL took 4 – 6 s. `HadithNames` cuts the Names of Allah out of the narrations of al-Tirmidhi and Ibn Majah when asked:
+> the lists are sunnah.com's text, so they are **never in a file here**.
 
 ## Read first
 
@@ -200,6 +205,7 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (HTTP interface on RestClient) · scheduler/HadeethEncSync (one request a second, 30 days)
                              sunnah.com: GET /v1/hadith-collections, …/{name}/books, …/books/{book}/hadiths ·
                              client/SunnahComClient (X-API-Key) · scheduler/SunnahComSync (4 / s, 4,500 a day, 25 days)
+                             GET /v1/hadith-collections/search, …/names-of-allah, /v1/hadiths/search · search/
     adhkar/                  F12, F29: GET /v1/adhkar/chapters, …/chapters/{number}, /v1/adhkar/virtues — «حصن المسلم»
                              (JdbcTemplate; the Quran passages from ayah.text_uthmani; sunnah.com's link and English) ·
                              text/ (BookTexts: a printed book's text with its marks and passages, shared with dua/)

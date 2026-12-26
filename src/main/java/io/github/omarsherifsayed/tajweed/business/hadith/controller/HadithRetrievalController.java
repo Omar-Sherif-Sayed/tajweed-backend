@@ -3,14 +3,18 @@ package io.github.omarsherifsayed.tajweed.business.hadith.controller;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadith;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCategories;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithPage;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSummaryPage;
 import io.github.omarsherifsayed.tajweed.business.hadith.service.HadithRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
 import io.github.omarsherifsayed.tajweed.general.schema.BaseResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -69,6 +73,28 @@ public class HadithRetrievalController {
                                                                   @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size,
                                                                   Locale locale) {
         return ok(locale, hadithRetrievalService.getHadiths(categoryId, page, size, locale));
+    }
+
+    /**
+     * Searches the encyclopedia.
+     *
+     * @param q        the words
+     * @param category the category searched in, with its sub-categories; none for all
+     * @param page     the page, from 0
+     * @param size     the page's size, 1 to 50
+     * @param locale   the request's language
+     * @return {@code 200} with one page
+     */
+    @Operation(summary = "Search the encyclopedia: the titles and the hadiths, in Arabic and in the request's language")
+    @GetMapping(path = "/hadiths/search", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoHadithSummaryPage>> search(
+            @Parameter(description = "Words, with or without tashkeel")
+            @RequestParam @NotBlank @Size(max = 200) String q,
+            @Parameter(description = "The category searched in, with its sub-categories; none for all")
+            @RequestParam(required = false) Integer category,
+            @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
+        return ok(locale, hadithRetrievalService.search(q, category, page, size, locale));
     }
 
     /**

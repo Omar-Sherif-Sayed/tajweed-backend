@@ -3,6 +3,8 @@ package io.github.omarsherifsayed.tajweed.business.hadith.service;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithPage;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBooks;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameLists;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearch;
 
 /**
  * Reads sunnah.com's hadith collections as the sync stored them. Every text is given in every language stored, so a
@@ -38,4 +40,24 @@ public interface HadithCollectionRetrievalService {
      *                                                                         {@code NOT_FOUND_HADITH_BOOK}
      */
     DtoCollectionHadithPage getHadiths(String name, String book, int page, int size);
+
+    /**
+     * Searches the hadiths of every collection, of one, or of one of its books.
+     *
+     * @param query words in Arabic or in English, with or without tashkeel, or a hadith's number
+     * @param name  the collection's name, or {@code null} for all
+     * @param book  the number of its book, or {@code null} for all; not looked at without a collection
+     * @param page  the page, from 0
+     * @param size  the page's size
+     * @return the page
+     * @throws io.github.omarsherifsayed.tajweed.general.exception.BaseException {@code NOT_FOUND_HADITH_COLLECTION}
+     */
+    DtoHadithSearch search(String query, String name, String book, int page, int size);
+
+    /**
+     * The Names of Allah as al-Tirmidhi's narration and Ibn Majah's list them.
+     *
+     * @return the lists; one that is not stored is left out
+     */
+    DtoHadithNameLists getNameLists();
 }

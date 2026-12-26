@@ -3,6 +3,7 @@ package io.github.omarsherifsayed.tajweed.business.hadith.service;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadith;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCategories;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithPage;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSummaryPage;
 import java.util.Locale;
 
 /**
@@ -28,6 +29,18 @@ public interface HadithRetrievalService {
      * @return the page
      */
     DtoHadithPage getHadiths(int categoryId, int page, int size, Locale locale);
+
+    /**
+     * Searches the hadiths' titles and texts, in Arabic and in the request's language.
+     *
+     * @param query      the words, with or without tashkeel
+     * @param categoryId the category searched in, with its sub-categories, or {@code null} for all
+     * @param page       the page, from 0
+     * @param size       the page's size
+     * @param locale     the request's language
+     * @return the page
+     */
+    DtoHadithSummaryPage search(String query, Integer categoryId, int page, int size, Locale locale);
 
     /**
      * One hadith.

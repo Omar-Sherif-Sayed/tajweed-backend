@@ -43,6 +43,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.14.3 | `V1_14_3__CorrectRuqyah` | the same work once more: five vowel slips of the ruqyah (texts only; nothing on a new database) |
 | 1.15.0 | `V1_15_0__names_of_allah.sql` | the Names of Allah: `dua_name`, and `NAMES` among the kinds of `dua_book` (2026-12-26) |
 | 1.15.1 | `V1_15_1__ImportNames` | the book, from `content/duas/names-sharh.json`, and its 99 Names |
+| 1.16.0 | `V1_16_0__hadith_occurrence.sql` | `sunnah_hadith.occurrence`, a longer `hadith_number`: every hadith of a book is kept (2026-12-26) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -284,8 +285,10 @@ Every table: `pk_id`, audit columns, named constraints, `ON DELETE CASCADE` to i
 - `sunnah_book_text` — `book_id` · `language` · `name`.
 - `sunnah_chapter` — `book_id` · `chapter_key` · `position` · unique (book, chapter_key).
 - `sunnah_chapter_text` — `chapter_id` · `language` · `chapter_number` · `chapter_title` · `intro` · `ending`.
-- `sunnah_hadith` — `collection_id` · `book_id` · `chapter_id` (null when none; `SET NULL`) · `hadith_number` ·
-  `position` · `fetched_at` · **unique (book, hadith_number)**.
+- `sunnah_hadith` — `collection_id` · `book_id` · `chapter_id` (null when none; `SET NULL`) · `hadith_number`
+  (varchar(100) since 1.16.0: a few are lists, one is empty) · `occurrence` (since 1.16.0: the 1st, 2nd … hadith of the
+  book under one number, as sunnah.com gives them) · `position` · `fetched_at` · **unique (book, hadith_number,
+  occurrence)**.
 - `sunnah_hadith_text` — `hadith_id` · `language` · `urn` (their id of the text; indexed, not unique) ·
   `chapter_number` · `chapter_title` · `body` · `sha256` · unique (hadith, language).
 - `sunnah_hadith_grade` — `hadith_text_id` · `position` (the order received) · `graded_by` (may be empty) · `grade`.

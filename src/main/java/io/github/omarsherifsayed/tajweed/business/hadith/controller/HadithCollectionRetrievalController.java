@@ -3,14 +3,19 @@ package io.github.omarsherifsayed.tajweed.business.hadith.controller;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithPage;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBooks;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameLists;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearch;
 import io.github.omarsherifsayed.tajweed.business.hadith.service.HadithCollectionRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
 import io.github.omarsherifsayed.tajweed.general.schema.BaseResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -51,6 +56,43 @@ public class HadithCollectionRetrievalController {
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoHadithCollections>> getCollections(Locale locale) {
         return ok(locale, service.getCollections());
+    }
+
+    /**
+     * Searches the collections.
+     *
+     * @param q          words in Arabic or in English, or a hadith's number
+     * @param collection the collection searched in; none for all
+     * @param book       the number of its book searched in; none for all
+     * @param page       the page, from 0
+     * @param size       hadiths a page, 1 to 50
+     * @param locale     the request's language
+     * @return {@code 200} with one page
+     */
+    @Operation(summary = "Search the hadiths of every collection, of one, or of one of its books")
+    @GetMapping(path = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoHadithSearch>> search(
+            @Parameter(description = "Words in Arabic or in English, with or without tashkeel, or a hadith's number")
+            @RequestParam @NotBlank @Size(max = 200) String q,
+            @Parameter(description = "The collection searched in; none for all")
+            @RequestParam(required = false) @Size(max = 40) String collection,
+            @Parameter(description = "The number of its book searched in; none for all")
+            @RequestParam(required = false) @Size(max = 20) String book,
+            @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
+        return ok(locale, service.search(q, collection, book, page, size));
+    }
+
+    /**
+     * The Names of Allah as two hadiths list them.
+     *
+     * @param locale the request's language
+     * @return {@code 200} with the lists, each with its hadith whole and its grades
+     */
+    @Operation(summary = "The Names of Allah as the narrations of al-Tirmidhi and Ibn Majah list them")
+    @GetMapping(path = "/names-of-allah", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoHadithNameLists>> getNameLists(Locale locale) {
+        return ok(locale, service.getNameLists());
     }
 
     /**
