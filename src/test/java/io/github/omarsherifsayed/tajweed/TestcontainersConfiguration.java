@@ -17,8 +17,12 @@ import org.testcontainers.utility.DockerImageName;
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
-    /** The one PostgreSQL of the test run; started by the first context that asks for it. */
-    private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer(DockerImageName.parse("postgres:18"));
+    /**
+     * The one PostgreSQL of the test run; started by the first context that asks for it. Every kept context holds its own
+     * pool of ten connections, and there are more than ten contexts: PostgreSQL's usual limit of 100 is too low.
+     */
+    private static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer(DockerImageName.parse("postgres:18"))
+            .withCommand("postgres", "-c", "fsync=off", "-c", "max_connections=300");
 
     /**
      * The shared PostgreSQL container.

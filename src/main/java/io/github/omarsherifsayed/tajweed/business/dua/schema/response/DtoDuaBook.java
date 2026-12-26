@@ -1,0 +1,14 @@
+package io.github.omarsherifsayed.tajweed.business.dua.schema.response;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.List;
+
+/**
+ * A book with the list of its chapters.
+ *
+ * @param source   the book
+ * @param chapters its chapters, in order
+ */
+@Schema(description = "A book with the list of its chapters.")
+public record DtoDuaBook(DtoDuaSource source, List<DtoDuaChapterSummary> chapters) {
+}

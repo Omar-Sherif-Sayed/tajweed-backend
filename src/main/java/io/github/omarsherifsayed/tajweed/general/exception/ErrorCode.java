@@ -46,6 +46,9 @@ public enum ErrorCode {
     /** Hisn al-Muslim has no part with this number (-1 the preface, 0 «فضل الذكر», 1 – 132 its chapters). */
     NOT_FOUND_ADHKAR_CHAPTER(HttpStatus.NOT_FOUND, "error.not_found_adhkar_chapter"),
 
+    /** The books of duas and ruqyah have no such book or chapter. */
+    NOT_FOUND_DUA_CHAPTER(HttpStatus.NOT_FOUND, "error.not_found_dua_chapter"),
+
     /** No tafsir has this id. */
     NOT_FOUND_TAFSIR(HttpStatus.NOT_FOUND, "error.not_found_tafsir"),
 

@@ -81,6 +81,9 @@
 > tie a meaning to an ayah by the root or the spelling alone**: measured, it shows another word's meaning. `WORD_MEANINGS_LOAD_ON_START=true` fills both,
 > **after** the dictionary, and again whenever the dictionary is read again (the places go with its entries). The version is shown only while the text's
 > checksum is the reviewed one (`content/reviewed/word-meanings.json`). `GET /v1/surahs/{s}/ayahs/{a}/meanings`.
+> **2026-12-26 (approved the same day): the duas and the ruqyah (F23, F38)** — module `dua`, 1.14.0 (five tables `dua_*`) and `V1_14_1__ImportDuas` from
+> `content/duas/*.json`; what they share with the adhkar (marks, passages, the words of the Quran) moved to `adhkar/text/BookTexts`. A text is corrected only
+> in its file, with a row in its `corrections`, then its SHA-256 in the import. The tests' database allows 300 connections: more than ten contexts hold ten each.
 
 ## Read first
 
@@ -196,12 +199,14 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              sunnah.com: GET /v1/hadith-collections, …/{name}/books, …/books/{book}/hadiths ·
                              client/SunnahComClient (X-API-Key) · scheduler/SunnahComSync (4 / s, 4,500 a day, 25 days)
     adhkar/                  F12, F29: GET /v1/adhkar/chapters, …/chapters/{number}, /v1/adhkar/virtues — «حصن المسلم»
-                             (JdbcTemplate; the Quran passages from ayah.text_uthmani; sunnah.com's link and English)
+                             (JdbcTemplate; the Quran passages from ayah.text_uthmani; sunnah.com's link and English) ·
+                             text/ (BookTexts: a printed book's text with its marks and passages, shared with dua/)
+    dua/                     F23, F38: GET /v1/duas/books, …/books/{code}/chapters/{number}
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · client/QuranFoundationClient (OAuth2
                              client credentials, token cache) · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit
 src/main/java/db/migration/  Java migrations that import content: V1_0_1__ImportQuranText (checksums, counts, insert),
-                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines, V1_7_1__ImportHisnAlMuslim; the repeatable catalogues
+                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines, V1_7_1__ImportHisnAlMuslim, V1_14_1__ImportDuas; the repeatable catalogues
                              R__01_Reciters, R__02_Radios (every choice checked against the sources, every timing file
                              against the Tanzil ayah count; only the difference written); support/ (ContentFiles,
                              Catalogue — what they share)
@@ -214,7 +219,7 @@ src/main/resources/
                              tanzil/quran-data.xml, tanzil/quran-simple.txt, tanzil/quran-simple-clean.txt,
                              reviewed/hizb-quarter-corrections.csv; mp3quran/ (catalogue, riwayat, 1,482 timing
                              files + SHA256SUMS), everyayah/recitations.js, reviewed/recitations.csv,
-                             timing-exclusions.csv, audio-check.csv; hisn-almuslim/hisn-almuslim.json,
+                             timing-exclusions.csv, audio-check.csv; hisn-almuslim/hisn-almuslim.json, duas/*.json,
                              reviewed/hisn-repeat-counts.csv — docs/data-sources/README.md
   i18n/                      messages.properties (Arabic, default) + messages_<code>.properties × 21
 src/bundle/java/…            the phones' Quran bundle (QuranBundleBuilder): a build tool with its own source set,

@@ -37,6 +37,8 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.11.0 | `V1_11_0__dictionary_more_books.sql` | the kind of a dictionary, longer titles and chapters, an entry without a page, `ix_dictionary_entry_place` (2026-12-25) |
 | 1.12.0 | `V1_12_0__ayah_word_root.sql` | `ayah_word_root` — filled at run time (2026-12-26) |
 | 1.13.0 | `V1_13_0__ayah_word_meaning.sql` | `ayah_word_meaning`, `dictionary_entry_ayah` — filled at run time (2026-12-26) |
+| 1.14.0 | `V1_14_0__duas.sql` | the duas and the ruqyah: `dua_book`, `dua_chapter`, `dua_item`, `dua_footnote`, `dua_quran_passage` (2026-12-26) |
+| 1.14.1 | `V1_14_1__ImportDuas` | the two books, from `content/duas/` |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -522,6 +524,34 @@ Quran passage inside its owner's ﴿ ﴾ and inside its surah; every count's wor
 Every table has the audit columns. The Quran is never shown from the book's letters: the API gives the ayahs of every
 passage from `ayah.text_uthmani` (Tanzil), cut at `word_from` / `word_to`.
 
+## The duas and the ruqyah (module `dua`, F23 and F38, since 1.14.0)
+
+Approved by the author on 2026-12-26 (`tajweed-docs/docs/plan/duas-ruqyah-plan.md` §4). Two books of Sa'id ibn Ali ibn Wahf
+al-Qahtani as printed: «الدعاء من الكتاب والسنة» and «العلاج بالرقى من الكتاب والسنة» (`docs/data-sources/README.md`). His notice
+allows them to be printed and distributed free of charge, without deletion, addition or change. The import,
+`V1_14_1__ImportDuas`, checks before writing a row: each file's SHA-256; the counts (duas: 6 chapters, 215 items, 165
+footnotes, 53 Quran passages, 1 count; ruqyah: 19, 170, 133, 29, 2); the order; every footnote mark present once, in the
+text of its footnote's owner; every passage inside its owner's ﴿ ﴾ and inside its surah.
+
+| Table · column | Type | Meaning |
+| --- | --- | --- |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH` |
+| `dua_book.kind` | `DUA` · `RUQYAH` | the section it is shown in |
+| `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
+| `dua_book.sha256` | char(64) | of the content file its rows came from |
+| `dua_chapter.book_id`, `position` | → `dua_book`, smallint; unique together | its place in the book, from 1 |
+| `dua_chapter.title`, `page` | text, smallint | as printed |
+| `dua_chapter.text` | text, null | a chapter that is prose, a line per paragraph — or only the mark of a footnote that stands on the title |
+| `dua_item.chapter_id`, `position` | → `dua_chapter`, smallint; unique together | its place in the chapter |
+| `dua_item.number_in_book` | smallint, null | the dua's or the point's number; null for a paragraph between them |
+| `dua_item.text`, `page` | text, smallint | as printed; a text that starts with `§ ` is a heading of the book inside the chapter |
+| `dua_item.repeat_count`, `repeat_text` | smallint > 1, text | the count and its words in the book; both null when it gives no single count |
+| `dua_footnote.chapter_id` / `item_id` | → (exactly one) | whose text carries the mark `⟦page:position⟧` |
+| `dua_footnote.page`, `position`, `text` | smallint, smallint, text | the takhrij or note, as printed |
+| `dua_quran_passage.…` | | as `hisn_quran_passage`: the n-th ﴿ ﴾, its ayahs, and the quoted words when it is part of an ayah |
+
+Every table has the audit columns. As in the adhkar, the Quran comes from `ayah.text_uthmani`, never from the book's letters.
+
 ## Planned (not created yet)
 
-- The other modules of `AGENTS.md` §9 (dua, library, the Lives, Dorar …), each written here first.
+- The other modules of `AGENTS.md` §9 (library, the Lives, Dorar …), each written here first.

@@ -289,9 +289,25 @@ Rules:
   (the Sheikh's site) and to `source.sunnahComUrl`, and `source.notice`.
 - Unknown part: `404` with `NOT_FOUND_ADHKAR_CHAPTER`.
 
-## 13. What is not here yet
+## 13. The duas and the ruqyah (F23, F38, since 2026-12-26)
+
+| Need | Call |
+| --- | --- |
+| The two books, each with its chapters | `GET /v1/duas/books` |
+| One chapter: its own text, its items, the previous and next chapter | `GET /v1/duas/books/{code}/chapters/{number}` |
+
+- `code` is `DUA_KITAB_SUNNAH` («الأدعية») or `RUQYAH_KITAB_SUNNAH` («الرقية الشرعية»). A text is `text` + `footnotes` + `quran`,
+  drawn exactly as in §12; never show the letters between ﴿ ﴾.
+- An item: `number` (the book's, `null` for a paragraph), `heading` (a heading of the book inside the chapter), `page`,
+  `repeatCount` and `repeatText`. A dua of the Quran is one with a passage; chapter 6 of the duas holds them all.
+- `intro` that is only a mark is the footnote of the chapter's title.
+- **On every screen**: `source.title`, `author`, `edition`, a link to `source.sourceUrl`, `source.notice`, and the link that reports
+  a mistake.
+- Unknown book or chapter: `404` with `NOT_FOUND_DUA_CHAPTER`.
+
+## 14. What is not here yet
 
 Prayer times and the Qibla are calculated on the device (no API); the default method of each country is in the
-documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Duas, Dorar's encyclopedias, the books and the
+documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Dorar's encyclopedias, the books and the
 Lives come with their phases. A client never calls mp3quran's, EveryAyah's, HadeethEnc's or the Quran
 Foundation's or sunnah.com's APIs itself — only the audio files and streams, through their addresses.

@@ -1,11 +1,8 @@
 package io.github.omarsherifsayed.tajweed.business.adhkar.service.impl;
 
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarAyah;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapter;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapterSummary;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapters;
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarFootnote;
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarQuran;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarSource;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarText;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarVirtue;
@@ -13,12 +10,12 @@ import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhk
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoDhikr;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoDhikrSunnah;
 import io.github.omarsherifsayed.tajweed.business.adhkar.service.AdhkarRetrievalService;
-import io.github.omarsherifsayed.tajweed.business.quran.search.QuranWording;
+import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookFootnote;
+import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookPassage;
+import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookTexts;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Reads the tables of V1_7_0. Nothing of the book is changed: its texts are given as stored, the footnote marks and the
  * ﴿ ﴾ left in place; a Quran passage's words are cut from the Tanzil text of the {@code ayah} table by the word
- * numbers the import checked. Each text says whether it holds words of the Quran outside ﴿ ﴾ ({@link QuranWording}),
+ * numbers the import checked. Each text says whether it holds words of the Quran outside ﴿ ﴾ ({@link BookTexts}),
  * so that a client never hides their tashkeel.
  */
 @Service
@@ -57,9 +54,6 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
     /** A footnote mark. */
     private static final Pattern MARK = Pattern.compile("⟦(\\d+):(\\d+)⟧");
 
-    /** A letter: a piece of an ayah holding one is a word; a pause mark or ۞ alone is not. */
-    private static final Pattern LETTER = Pattern.compile("[\\u0621-\\u064A\\u0671]");
-
     /** The columns of a footnote. */
     private static final String FOOTNOTES = "select pk_id, chapter_id, item_id, page, marker, text from hisn_footnote";
 
@@ -74,8 +68,8 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
     /** The database. */
     private final JdbcTemplate jdbc;
 
-    /** The runs of Quran words, built on first use from the search text (content that changes only by migration). */
-    private volatile QuranWording wording;
+    /** Joins a text with its footnotes and Quran passages. */
+    private final BookTexts texts;
 
     /**
      * {@inheritDoc}
@@ -106,8 +100,8 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
         Map<String, Object> c = found.getFirst();
         List<Map<String, Object>> items = jdbc.queryForList(ITEMS + " where chapter_id = ? order by pk_id", number);
         String ofItems = " in (select pk_id from hisn_item where chapter_id = ?)";
-        List<Footnote> footnotes = footnotes(FOOTNOTES + " where chapter_id = ? or item_id" + ofItems, number, number);
-        List<Passage> passages = passages(PASSAGES + " where p.chapter_id = ? or p.item_id" + ofItems, number, number);
+        List<BookFootnote> footnotes = footnotes(FOOTNOTES + " where chapter_id = ? or item_id" + ofItems, number, number);
+        List<BookPassage> passages = passages(PASSAGES + " where p.chapter_id = ? or p.item_id" + ofItems, number, number);
         Map<String, DtoDhikrSunnah> sunnah = sunnah(items);
         List<DtoDhikr> dhikrs = new ArrayList<>();
         for (Map<String, Object> i : items) {
@@ -115,7 +109,7 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
         }
         String intro = (String) c.get("text");
         DtoAdhkarText introText = intro == null ? null
-                : text(intro, own(footnotes, number, null), own(passages, number, null), 0);
+                : texts.text(intro, BookTexts.own(footnotes, number, null), BookTexts.own(passages, number, null), 0);
         return new DtoAdhkarChapter(number, (String) c.get("title"), ((Number) c.get("page")).intValue(), introText,
                 dhikrs, number > FIRST_CHAPTER ? number - 1 : null, number < LAST_CHAPTER ? number + 1 : null, SOURCE);
     }
@@ -127,8 +121,8 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      */
     @Override
     public DtoAdhkarVirtues getVirtues() {
-        List<Footnote> footnotes = footnotes(FOOTNOTES);
-        List<Passage> passages = passages(PASSAGES);
+        List<BookFootnote> footnotes = footnotes(FOOTNOTES);
+        List<BookPassage> passages = passages(PASSAGES);
         Map<Integer, Map<String, Object>> items = new HashMap<>();
         for (Map<String, Object> i : jdbc.queryForList(ITEMS)) {
             items.put(((Number) i.get("pk_id")).intValue(), i);
@@ -142,7 +136,7 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
                 fadl = (String) c.get("text");
             }
         }
-        Map<Integer, Footnote> byId = new HashMap<>();
+        Map<Integer, BookFootnote> byId = new HashMap<>();
         footnotes.forEach(f -> byId.put(f.id(), f));
         List<DtoAdhkarVirtue> list = new ArrayList<>();
         for (Map<String, Object> v : jdbc.queryForList(
@@ -150,21 +144,23 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
             int position = ((Number) v.get("position")).intValue();
             String kind = (String) v.get("kind");
             Number itemId = (Number) v.get("item_id");
-            Footnote f = v.get("footnote_id") == null ? null : byId.get(((Number) v.get("footnote_id")).intValue());
+            BookFootnote f = v.get("footnote_id") == null ? null : byId.get(((Number) v.get("footnote_id")).intValue());
             if ("FADL_AL_DHIKR".equals(kind)) {
                 list.add(new DtoAdhkarVirtue(position, kind, FADL_AL_DHIKR, titles.get(FADL_AL_DHIKR), null,
-                        piece(fadl, f, own(footnotes, FADL_AL_DHIKR, null), own(passages, FADL_AL_DHIKR, null))));
+                        piece(fadl, f, BookTexts.own(footnotes, FADL_AL_DHIKR, null),
+                                BookTexts.own(passages, FADL_AL_DHIKR, null))));
             } else if (f != null) {
                 Map<String, Object> owner = items.get(f.item());
                 int chapter = ((Number) owner.get("chapter_id")).intValue();
                 list.add(new DtoAdhkarVirtue(position, kind, chapter, titles.get(chapter), f.item(),
-                        new DtoAdhkarText(f.text(), List.of(), List.of(), wording().holds(f.text()))));
+                        new DtoAdhkarText(f.text(), List.of(), List.of(), texts.holdsQuranWording(f.text()))));
             } else {
                 int item = itemId.intValue();
                 Map<String, Object> i = items.get(item);
                 int chapter = ((Number) i.get("chapter_id")).intValue();
                 list.add(new DtoAdhkarVirtue(position, kind, chapter, titles.get(chapter), item,
-                        text((String) i.get("text"), own(footnotes, null, item), own(passages, null, item), 0)));
+                        texts.text((String) i.get("text"), BookTexts.own(footnotes, null, item),
+                                BookTexts.own(passages, null, item), 0)));
             }
         }
         return new DtoAdhkarVirtues(list, SOURCE);
@@ -179,7 +175,7 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      * @param sunnah    sunnah.com's entries by number
      * @return the dhikr
      */
-    private DtoDhikr dhikr(Map<String, Object> row, List<Footnote> footnotes, List<Passage> passages,
+    private DtoDhikr dhikr(Map<String, Object> row, List<BookFootnote> footnotes, List<BookPassage> passages,
             Map<String, DtoDhikrSunnah> sunnah) {
         int n = ((Number) row.get("pk_id")).intValue();
         String number = (String) row.get("sunnah_hadith_number");
@@ -188,7 +184,8 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
         Number inChapter = (Number) row.get("number_in_chapter");
         Number count = (Number) row.get("repeat_count");
         return new DtoDhikr(n, inChapter == null ? null : inChapter.intValue(), ((Number) row.get("page")).intValue(),
-                text((String) row.get("text"), own(footnotes, null, n), own(passages, null, n), 0),
+                texts.text((String) row.get("text"), BookTexts.own(footnotes, null, n),
+                        BookTexts.own(passages, null, n), 0),
                 count == null ? null : count.intValue(), (String) row.get("repeat_text"), onSunnah);
     }
 
@@ -225,54 +222,6 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
     }
 
     /**
-     * A text with its footnotes, in the order of their marks, and its passages.
-     *
-     * @param text      the text
-     * @param footnotes its owner's footnotes
-     * @param passages  its owner's passages
-     * @param skipped   how many ﴿ ﴾ of the owner come before this text (for a piece of a text)
-     * @return the answer
-     */
-    private DtoAdhkarText text(String text, List<Footnote> footnotes, List<Passage> passages, int skipped) {
-        Map<String, Footnote> byMark = new HashMap<>();
-        footnotes.forEach(f -> byMark.put(f.page() + ":" + f.marker(), f));
-        List<DtoAdhkarFootnote> notes = new ArrayList<>();
-        Matcher m = MARK.matcher(text);
-        while (m.find()) {
-            Footnote f = byMark.get(m.group(1) + ":" + m.group(2));
-            if (f != null) {
-                notes.add(new DtoAdhkarFootnote(m.group(1) + ":" + m.group(2), f.text()));
-            }
-        }
-        int count = (int) text.chars().filter(ch -> ch == '﴿').count();
-        List<DtoAdhkarQuran> quran = new ArrayList<>();
-        for (Passage p : passages.stream().sorted(Comparator.comparingInt(Passage::occurrence)).toList()) {
-            if (p.occurrence() > skipped && p.occurrence() <= skipped + count) {
-                quran.add(new DtoAdhkarQuran(p.occurrence() - skipped, p.surah(), p.surahName(), p.ayahFrom(),
-                        p.ayahTo(), ayahs(p)));
-            }
-        }
-        QuranWording w = wording();
-        boolean quranWording = w.holds(text) || notes.stream().anyMatch(n -> w.holds(n.text()));
-        return new DtoAdhkarText(text, notes, quran, quranWording);
-    }
-
-    /**
-     * The runs of Quran words, read once from {@code ayah_search_text} («Simple (Clean)», 6,236 ayahs).
-     *
-     * @return the runs
-     */
-    private QuranWording wording() {
-        QuranWording w = wording;
-        if (w == null) {
-            w = new QuranWording(jdbc.queryForList(
-                    "select text_simple_clean from ayah_search_text order by ayah_id", String.class));
-            wording = w;
-        }
-        return w;
-    }
-
-    /**
      * The piece of «فضل الذكر» that ends at a footnote's mark: from after the mark before it.
      *
      * @param text      the text of «فضل الذكر»
@@ -281,7 +230,8 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      * @param passages  the part's passages
      * @return the piece with its footnote and passages
      */
-    private DtoAdhkarText piece(String text, Footnote footnote, List<Footnote> footnotes, List<Passage> passages) {
+    private DtoAdhkarText piece(String text, BookFootnote footnote, List<BookFootnote> footnotes,
+            List<BookPassage> passages) {
         String mark = "⟦" + footnote.page() + ":" + footnote.marker() + "⟧";
         int end = text.indexOf(mark) + mark.length();
         int start = 0;
@@ -291,68 +241,7 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
         }
         int skipped = (int) text.substring(0, start).chars().filter(ch -> ch == '﴿').count();
         String piece = text.substring(start, end).replaceFirst("^[\\s،.]+", "");
-        return text(piece, footnotes, passages, skipped);
-    }
-
-    /**
-     * The ayahs of a passage from the Tanzil text, cut to the quoted words.
-     *
-     * @param p the passage
-     * @return its ayahs
-     */
-    private List<DtoAdhkarAyah> ayahs(Passage p) {
-        return jdbc.query("select number_in_surah, text_uthmani from ayah where surah_id = ? "
-                + "and number_in_surah between ? and ? order by number_in_surah", (rs, n) -> {
-                    int a = rs.getInt(1);
-                    Integer from = a == p.ayahFrom() ? p.wordFrom() : null;
-                    Integer to = a == p.ayahTo() ? p.wordTo() : null;
-                    return new DtoAdhkarAyah(a, words(rs.getString(2), from, to), from == null, to == null);
-                }, p.surah(), p.ayahFrom(), p.ayahTo());
-    }
-
-    /**
-     * The words {@code from} … {@code to} of an ayah, counting only the pieces that hold a letter; a pause mark between
-     * them is kept, one before the first or after the last is not.
-     *
-     * @param ayah the ayah's text
-     * @param from the first word, or {@code null} for the start
-     * @param to   the last word, or {@code null} for the end
-     * @return the words, joined as in the text
-     */
-    static String words(String ayah, Integer from, Integer to) {
-        if (from == null && to == null) {
-            return ayah;
-        }
-        String[] pieces = ayah.split(" ");
-        int first = 0;
-        int last = pieces.length - 1;
-        int word = 0;
-        for (int k = 0; k < pieces.length; k++) {
-            if (LETTER.matcher(pieces[k]).find()) {
-                word++;
-                if (from != null && word == from) {
-                    first = k;
-                }
-                if (to != null && word == to) {
-                    last = k;
-                }
-            }
-        }
-        return String.join(" ", Arrays.copyOfRange(pieces, first, last + 1));
-    }
-
-    /**
-     * The footnotes or passages of one owner.
-     *
-     * @param all     the rows
-     * @param chapter the part, when the owner is a part's own text
-     * @param item    the dhikr, when the owner is a dhikr
-     * @param <T>     the row's type
-     * @return the owner's rows
-     */
-    private static <T extends Owned> List<T> own(List<T> all, Integer chapter, Integer item) {
-        return all.stream().filter(r -> item != null ? item.equals(r.item())
-                : r.item() == null && chapter.equals(r.chapter())).toList();
+        return texts.text(piece, footnotes, passages, skipped);
     }
 
     /**
@@ -362,8 +251,8 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      * @param args its arguments
      * @return the footnotes
      */
-    private List<Footnote> footnotes(String sql, Object... args) {
-        return jdbc.query(sql, (rs, n) -> new Footnote(rs.getInt(1), (Integer) rs.getObject(2),
+    private List<BookFootnote> footnotes(String sql, Object... args) {
+        return jdbc.query(sql, (rs, n) -> new BookFootnote(rs.getInt(1), (Integer) rs.getObject(2),
                 (Integer) rs.getObject(3), rs.getInt(4), rs.getInt(5), rs.getString(6)), args);
     }
 
@@ -374,57 +263,9 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      * @param args its arguments
      * @return the passages
      */
-    private List<Passage> passages(String sql, Object... args) {
-        return jdbc.query(sql, (rs, n) -> new Passage((Integer) rs.getObject(1), (Integer) rs.getObject(2),
+    private List<BookPassage> passages(String sql, Object... args) {
+        return jdbc.query(sql, (rs, n) -> new BookPassage((Integer) rs.getObject(1), (Integer) rs.getObject(2),
                 rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getInt(7), (Integer) rs.getObject(8),
                 (Integer) rs.getObject(9)), args);
-    }
-
-    /** A row under a part's own text or under a dhikr. */
-    private interface Owned {
-
-        /**
-         * The part, when the row is under a part's own text.
-         *
-         * @return the part, or {@code null}
-         */
-        Integer chapter();
-
-        /**
-         * The dhikr, when the row is under a dhikr.
-         *
-         * @return the dhikr, or {@code null}
-         */
-        Integer item();
-    }
-
-    /**
-     * A footnote's row.
-     *
-     * @param id      its key
-     * @param chapter its part, or {@code null}
-     * @param item    its dhikr, or {@code null}
-     * @param page    its page
-     * @param marker  its number on the page
-     * @param text    its text
-     */
-    private record Footnote(int id, Integer chapter, Integer item, int page, int marker, String text) implements Owned {
-    }
-
-    /**
-     * A passage's row.
-     *
-     * @param chapter    its part, or {@code null}
-     * @param item       its dhikr, or {@code null}
-     * @param occurrence which ﴿ ﴾ of the owner's text
-     * @param surah      the surah
-     * @param surahName  its Arabic name
-     * @param ayahFrom   the first ayah
-     * @param ayahTo     the last ayah
-     * @param wordFrom   the first word of the first ayah, or {@code null}
-     * @param wordTo     the last word of the last ayah, or {@code null}
-     */
-    private record Passage(Integer chapter, Integer item, int occurrence, int surah, String surahName, int ayahFrom,
-            int ayahTo, Integer wordFrom, Integer wordTo) implements Owned {
     }
 }

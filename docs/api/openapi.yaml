@@ -12,6 +12,9 @@ servers:
 - url: http://localhost
   description: Generated server url
 tags:
+- name: Duas
+  description: "The duas and the ruqyah of Sa'id al-Qahtani: books, chapters, footnotes\
+    \ and counts."
 - name: Adhkar
   description: "Hisn al-Muslim: chapters, adhkar with footnotes, counts and sources,\
     \ virtues."
@@ -1481,6 +1484,107 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoHadithPage"
+  /v1/duas/books:
+    get:
+      tags:
+      - Duas
+      summary: "The books of duas and ruqyah, each with its chapters"
+      operationId: getDuaBooks
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoDuaBooks"
+  /v1/duas/books/{code}/chapters/{number}:
+    get:
+      tags:
+      - Duas
+      summary: "One chapter with its duas, footnotes, Quran passages, counts and source"
+      operationId: getDuaChapter
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: number
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoDuaChapter"
   /v1/dictionaries:
     get:
       tags:
@@ -3344,6 +3448,190 @@ components:
           type: string
         grade:
           type: string
+    BaseResponseDtoDuaBooks:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoDuaBooks"
+    DtoDuaBook:
+      type: object
+      description: A book with the list of its chapters.
+      properties:
+        source:
+          $ref: "#/components/schemas/DtoDuaSource"
+        chapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDuaChapterSummary"
+    DtoDuaBooks:
+      type: object
+      description: The books of duas and ruqyah.
+      properties:
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDuaBook"
+    DtoDuaChapterSummary:
+      type: object
+      description: A chapter in the list of its book.
+      properties:
+        number:
+          type: integer
+          format: int32
+        title:
+          type: string
+        page:
+          type: integer
+          format: int32
+        itemCount:
+          type: integer
+          format: int32
+    DtoDuaSource:
+      type: object
+      description: The printed book a text comes from.
+      properties:
+        code:
+          type: string
+        kind:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        edition:
+          type: string
+        sourceUrl:
+          type: string
+        notice:
+          type: string
+    BaseResponseDtoDuaChapter:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoDuaChapter"
+    DtoAdhkarAyah:
+      type: object
+      description: "An ayah, or the quoted part of it, from the Tanzil text."
+      properties:
+        number:
+          type: integer
+          format: int32
+        text:
+          type: string
+        fromStart:
+          type: boolean
+        toEnd:
+          type: boolean
+    DtoAdhkarFootnote:
+      type: object
+      description: "A footnote of the book, by its mark."
+      properties:
+        mark:
+          type: string
+        text:
+          type: string
+    DtoAdhkarQuran:
+      type: object
+      description: "A Quran passage of the book, from the Tanzil text."
+      properties:
+        occurrence:
+          type: integer
+          format: int32
+        surah:
+          type: integer
+          format: int32
+        surahName:
+          type: string
+        ayahFrom:
+          type: integer
+          format: int32
+        ayahTo:
+          type: integer
+          format: int32
+        ayahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarAyah"
+    DtoAdhkarText:
+      type: object
+      description: A text of the book with its footnotes and Quran passages.
+      properties:
+        text:
+          type: string
+        footnotes:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarFootnote"
+        quran:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarQuran"
+        quranWording:
+          type: boolean
+    DtoDuaChapter:
+      type: object
+      description: One chapter with all it holds.
+      properties:
+        number:
+          type: integer
+          format: int32
+        title:
+          type: string
+        page:
+          type: integer
+          format: int32
+        intro:
+          $ref: "#/components/schemas/DtoAdhkarText"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDuaItem"
+        previous:
+          type: integer
+          format: int32
+        next:
+          type: integer
+          format: int32
+        source:
+          $ref: "#/components/schemas/DtoDuaSource"
+    DtoDuaItem:
+      type: object
+      description: "A dua, a point, a paragraph or a heading of a chapter."
+      properties:
+        position:
+          type: integer
+          format: int32
+        number:
+          type: integer
+          format: int32
+        heading:
+          type: boolean
+        page:
+          type: integer
+          format: int32
+        body:
+          $ref: "#/components/schemas/DtoAdhkarText"
+        repeatCount:
+          type: integer
+          format: int32
+        repeatText:
+          type: string
     BaseResponseDtoDictionaries:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -3701,49 +3989,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoAdhkarVirtues"
-    DtoAdhkarAyah:
-      type: object
-      description: "An ayah, or the quoted part of it, from the Tanzil text."
-      properties:
-        number:
-          type: integer
-          format: int32
-        text:
-          type: string
-        fromStart:
-          type: boolean
-        toEnd:
-          type: boolean
-    DtoAdhkarFootnote:
-      type: object
-      description: "A footnote of the book, by its mark."
-      properties:
-        mark:
-          type: string
-        text:
-          type: string
-    DtoAdhkarQuran:
-      type: object
-      description: "A Quran passage of the book, from the Tanzil text."
-      properties:
-        occurrence:
-          type: integer
-          format: int32
-        surah:
-          type: integer
-          format: int32
-        surahName:
-          type: string
-        ayahFrom:
-          type: integer
-          format: int32
-        ayahTo:
-          type: integer
-          format: int32
-        ayahs:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarAyah"
     DtoAdhkarSource:
       type: object
       description: The book of the adhkar and its sources.
@@ -3758,22 +4003,6 @@ components:
           type: string
         notice:
           type: string
-    DtoAdhkarText:
-      type: object
-      description: A text of the book with its footnotes and Quran passages.
-      properties:
-        text:
-          type: string
-        footnotes:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarFootnote"
-        quran:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarQuran"
-        quranWording:
-          type: boolean
     DtoAdhkarVirtue:
       type: object
       description: A virtue stated by Hisn al-Muslim.

@@ -234,6 +234,22 @@ book's own tashkeel, the fuller of the two.
 | `content/hisn-almuslim/hisn-almuslim.json` | 245,964 | `9d9f336ca6450414b4a46e3c84b678ee4ae99b00c5a2e14764c3b74cb9c72901` | «حصن المسلم من أذكار الكتاب والسنة», Sa'id ibn Ali ibn Wahf al-Qahtani — the official PDF of `binwahaf.com/ar/book/854/` (161 pages, SHA-256 `50d53982…cbb9`, downloaded 2026-12-07 with the author's permission, kept privately, never committed). Its text layer cannot be copied, but its fonts keep the name of every glyph: the text was rebuilt from those names (2026-12-08), nothing typed; three misplaced marks corrected against the page images; dhikr 76's two brackets printed the other way restored as dhikrs 70 and 99 print them. Compared with sunnah.com's `hisn`: 260 of 268 equal letter for letter, the other 8 explained (`tajweed-docs/docs/plan/adhkar-hisn-plan.md` §2) | the book's notice: free to print and distribute, unchanged | 134 parts, 267 adhkar, 314 footnotes each tied to its mark, 27 Quran passages (shown from Tanzil, never from the book's letters), 52 virtues — all checked by `V1_7_1` |
 | `content/reviewed/hisn-repeat-counts.csv` | 921 | `c56d6509f365e3e9296c1b684b66eb575d408895165a90c5117d5750d7d1b83b` | Written in this project on 2026-12-08: the 22 adhkar with one count, each with the book's own words for it | MIT (this repository) | each count's words must be inside its dhikr's text |
 
+## The duas (F23) and the ruqyah (F38), since 1.14.0
+
+Two books of Sa'id ibn Ali ibn Wahf al-Qahtani, by the same printed notice as «حصن المسلم»: free to print and distribute,
+without deletion, addition or change (`tajweed-docs/docs/plan/duas-ruqyah-plan.md`, approved 2026-12-26). The text is the digital
+text of the printed editions in al-Maktaba al-Shamela, whose pages follow the print; nothing was typed by hand. The saved
+pages and the official PDFs are kept privately, never committed.
+
+| File | Bytes | SHA-256 | Origin | Licence | Checks |
+| --- | ---: | --- | --- | --- | --- |
+| `content/duas/dua-kitab-sunnah.json` | 148,751 | `c7d1bdff77ec7534e4ae97d29be77417f80e9cf0c0994141f2da8f1d9a96f356` | «الدعاء من الكتاب والسنة», 21st edition, 1430H — [shamela.ws/book/30900](https://shamela.ws/book/30900) | the author's notice | 6 chapters, 215 items, 165 footnotes, 53 Quran passages, 1 count (`V1_14_1`). Duas 49 – 149 compared letter for letter with the official PDF of `binwahaf.com`; the references of 7 – 48 compared with it by eye |
+| `content/duas/ruqyah-kitab-sunnah.json` | 140,236 | `f4d9064f9292ce742bcdc5dce602c16e914ccb7fd8dcbc9897ef8eaba2a6b5b8` | «العلاج بالرقى من الكتاب والسنة», مطبعة سفير، الرياض — [shamela.ws/book/96469](https://shamela.ws/book/96469) | the author's notice | 19 chapters, 170 items, 133 footnotes, 29 Quran passages, 2 counts (`V1_14_1`). Compared word by word with the 1408H edition and with the scans of the original book |
+
+The slips of the digital text (a wrong vowel, a missing letter, a stray bracket, an ayah's number) are corrected against the
+print or the author's other books and **listed one by one in each file's `corrections`**. Where the official PDF of 2025
+words a dua differently (80, 104, 127), the edition named above is kept as it is.
+
 ## How a new source file is added
 
 1. The licence is read on the owner's site and recorded in the documentation repository (`docs/permissions/`).

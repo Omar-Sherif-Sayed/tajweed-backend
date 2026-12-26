@@ -1,0 +1,22 @@
+package io.github.omarsherifsayed.tajweed.business.dua.schema.response;
+
+import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarText;
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.List;
+
+/**
+ * One chapter with all it holds.
+ *
+ * @param number   its place in the book
+ * @param title    its title
+ * @param page     its first page
+ * @param intro    its own text when it is prose, or the footnote of its title, or {@code null}
+ * @param items    its duas, points, paragraphs and headings, in order
+ * @param previous the chapter before, or {@code null}
+ * @param next     the chapter after, or {@code null}
+ * @param source   the book
+ */
+@Schema(description = "One chapter with all it holds.")
+public record DtoDuaChapter(int number, String title, int page, DtoAdhkarText intro, List<DtoDuaItem> items,
+        Integer previous, Integer next, DtoDuaSource source) {
+}

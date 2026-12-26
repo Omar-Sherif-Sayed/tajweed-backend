@@ -1,0 +1,131 @@
+package io.github.omarsherifsayed.tajweed.business.dua.service.impl;
+
+import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookFootnote;
+import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookPassage;
+import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookTexts;
+import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaBook;
+import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaBooks;
+import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaChapter;
+import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaChapterSummary;
+import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaItem;
+import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaSource;
+import io.github.omarsherifsayed.tajweed.business.dua.service.DuaRetrievalService;
+import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
+import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Reads the tables of V1_14_0. Nothing of the books is changed: their texts are given as stored; only the sign that says
+ * «this is a heading» is taken off and told by {@link DtoDuaItem#heading()}.
+ */
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class DuaRetrievalServiceImpl implements DuaRetrievalService {
+
+    /** What the author's printed notice allows. */
+    private static final String NOTICE =
+            "The author's notice: free to print and distribute, without deletion, addition or change — وقف لله تعالى";
+
+    /** What a heading's stored text starts with. */
+    private static final String HEADING = "§ ";
+
+    /** The columns of a book. */
+    private static final String BOOKS = "select code, kind, title, author, edition, source_url, pk_id from dua_book";
+
+    /** The items of one chapter. */
+    private static final String OF_CHAPTER = " in (select pk_id from dua_item where chapter_id = ?)";
+
+    /** The database. */
+    private final JdbcTemplate jdbc;
+
+    /** Joins a text with its footnotes and Quran passages. */
+    private final BookTexts texts;
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return the books
+     */
+    @Override
+    public DtoDuaBooks getBooks() {
+        return new DtoDuaBooks(jdbc.query(BOOKS + " order by pk_id", (rs, n) -> new DtoDuaBook(source(rs),
+                jdbc.query("select c.position, c.title, c.page, (select count(i.number_in_book) from dua_item i "
+                        + "where i.chapter_id = c.pk_id) from dua_chapter c where c.book_id = ? order by c.position",
+                        (c, k) -> new DtoDuaChapterSummary(c.getInt(1), c.getString(2), c.getInt(3), c.getInt(4)),
+                        rs.getInt(7)))));
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @param code   the book's code
+     * @param number the chapter's place in the book
+     * @return the chapter
+     */
+    @Override
+    public DtoDuaChapter getChapter(String code, int number) {
+        List<Chapter> found = jdbc.query("select c.pk_id, c.title, c.page, c.text, (select count(*) from dua_chapter a "
+                + "where a.book_id = c.book_id) from dua_chapter c join dua_book b on b.pk_id = c.book_id "
+                + "where b.code = ? and c.position = ?", (rs, n) -> new Chapter(rs.getInt(1), rs.getString(2),
+                rs.getInt(3), rs.getString(4), rs.getInt(5)), code, number);
+        if (found.isEmpty()) {
+            throw new BaseException(ErrorCode.NOT_FOUND_DUA_CHAPTER);
+        }
+        Chapter c = found.getFirst();
+        List<BookFootnote> footnotes = jdbc.query("select pk_id, chapter_id, item_id, page, position, text "
+                + "from dua_footnote where chapter_id = ? or item_id" + OF_CHAPTER, (rs, n) -> new BookFootnote(
+                rs.getInt(1), (Integer) rs.getObject(2), (Integer) rs.getObject(3), rs.getInt(4), rs.getInt(5),
+                rs.getString(6)), c.id(), c.id());
+        List<BookPassage> passages = jdbc.query("select p.chapter_id, p.item_id, p.occurrence, p.surah_id, s.name_ar, "
+                + "p.ayah_from, p.ayah_to, p.word_from, p.word_to from dua_quran_passage p "
+                + "join surah s on s.pk_id = p.surah_id where p.chapter_id = ? or p.item_id" + OF_CHAPTER,
+                (rs, n) -> new BookPassage((Integer) rs.getObject(1), (Integer) rs.getObject(2), rs.getInt(3),
+                        rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getInt(7), (Integer) rs.getObject(8),
+                        (Integer) rs.getObject(9)), c.id(), c.id());
+        List<DtoDuaItem> items = jdbc.query("select pk_id, position, number_in_book, page, text, repeat_count, "
+                + "repeat_text from dua_item where chapter_id = ? order by position", (rs, n) -> {
+                    int id = rs.getInt(1);
+                    String text = rs.getString(5);
+                    boolean heading = text.startsWith(HEADING);
+                    return new DtoDuaItem(rs.getInt(2), (Integer) rs.getObject(3), heading, rs.getInt(4),
+                            texts.text(heading ? text.substring(HEADING.length()) : text,
+                                    BookTexts.own(footnotes, null, id), BookTexts.own(passages, null, id), 0),
+                            (Integer) rs.getObject(6), rs.getString(7));
+                }, c.id());
+        DtoDuaSource source = jdbc.queryForObject(BOOKS + " where code = ?", (rs, n) -> source(rs), code);
+        return new DtoDuaChapter(number, c.title(), c.page(), c.text() == null ? null : texts.text(c.text(),
+                BookTexts.own(footnotes, c.id(), null), BookTexts.own(passages, c.id(), null), 0), items,
+                number > 1 ? number - 1 : null, number < c.last() ? number + 1 : null, source);
+    }
+
+    /**
+     * A book's row as its source.
+     *
+     * @param rs a row of {@link #BOOKS}
+     * @return the source
+     * @throws SQLException if a column cannot be read
+     */
+    private static DtoDuaSource source(ResultSet rs) throws SQLException {
+        return new DtoDuaSource(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
+                rs.getString(6), NOTICE);
+    }
+
+    /**
+     * A chapter's row.
+     *
+     * @param id    its key
+     * @param title its title
+     * @param page  its first page
+     * @param text  its own text, or {@code null}
+     * @param last  how many chapters its book has
+     */
+    private record Chapter(int id, String title, int page, String text, int last) {
+    }
+}
