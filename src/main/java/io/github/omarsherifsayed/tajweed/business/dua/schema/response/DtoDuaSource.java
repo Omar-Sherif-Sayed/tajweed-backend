@@ -11,7 +11,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * @param author    its author
  * @param edition   the printed edition its text and page numbers follow
  * @param sourceUrl where that edition can be read
- * @param notice    what the author's own notice allows
+ * @param notice    what allows its text to be used: the author's own notice, or a licence
  */
 @Schema(description = "The printed book a text comes from.")
 public record DtoDuaSource(String code, String kind, String title, String author, String edition, String sourceUrl,

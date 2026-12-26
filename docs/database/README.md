@@ -44,6 +44,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.15.0 | `V1_15_0__names_of_allah.sql` | the Names of Allah: `dua_name`, and `NAMES` among the kinds of `dua_book` (2026-12-26) |
 | 1.15.1 | `V1_15_1__ImportNames` | the book, from `content/duas/names-sharh.json`, and its 99 Names |
 | 1.16.0 | `V1_16_0__hadith_occurrence.sql` | `sunnah_hadith.occurrence`, a longer `hadith_number`: every hadith of a book is kept (2026-12-26) |
+| 1.17.0 | `V1_17_0__names_in_more_books.sql` | `dua_chapter.page` and `dua_item.page` may be null, `dua_name.number` up to 100: the Names in two more books (2026-12-27) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -544,23 +545,27 @@ The third book, «شرح أسماء الله الحسنى في ضوء الكتا
 is written by `V1_15_1__ImportNames` after the same checks (83 chapters, 564 items, 592 footnotes, 373 Quran passages) and two
 more: 99 Names numbered 1 – 99, and each Name inside the title of the chapter it points to.
 
+Two more books of the Names (approved on 2026-12-27) are not in the repository: «تفسير أسماء الله الحسنى» of al-Zajjaj (98 chapters, 276 items, 44 Quran
+passages, 99 Names, no page numbers) and the part of «شأن الدعاء» of al-Khattabi on the Names, pages 21 – 113 (94, 280, 113, 100). `NameBookImport` writes them,
+after the same checks, from the folder named by `NAME_BOOKS_FOLDER`; without it the tables hold three books.
+
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH` |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI` |
 | `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |
 | `dua_chapter.book_id`, `position` | → `dua_book`, smallint; unique together | its place in the book, from 1 |
-| `dua_chapter.title`, `page` | text, smallint | as printed |
+| `dua_chapter.title`, `page` | text, smallint | as printed; the page is null when the text names none (since 1.17.0) |
 | `dua_chapter.text` | text, null | a chapter that is prose, a line per paragraph — or only the mark of a footnote that stands on the title |
 | `dua_item.chapter_id`, `position` | → `dua_chapter`, smallint; unique together | its place in the chapter |
 | `dua_item.number_in_book` | smallint, null | the dua's or the point's number; null for a paragraph between them |
-| `dua_item.text`, `page` | text, smallint | as printed; a text that starts with `§ ` is a heading of the book inside the chapter |
+| `dua_item.text`, `page` | text, smallint | as printed, the page null when the text names none (since 1.17.0); a text that starts with `§ ` is a heading of the book inside the chapter |
 | `dua_item.repeat_count`, `repeat_text` | smallint > 1, text | the count and its words in the book; both null when it gives no single count |
 | `dua_footnote.chapter_id` / `item_id` | → (exactly one) | whose text carries the mark `⟦page:position⟧` |
 | `dua_footnote.page`, `position`, `text` | smallint, smallint, text | the takhrij or note, as printed |
 | `dua_quran_passage.…` | | as `hisn_quran_passage`: the n-th ﴿ ﴾, its ayahs, and the quoted words when it is part of an ayah |
-| `dua_name.book_id`, `number` | → `dua_book`, smallint 1 – 99; unique together | the book's own number of the Name |
+| `dua_name.book_id`, `number` | → `dua_book`, smallint 1 – 100 (99 before 1.17.0); unique together | the book's own number of the Name |
 | `dua_name.chapter_id` | → `dua_chapter` | the entry that explains it; one entry can explain several Names |
 | `dua_name.name` | text | the Name as the entry's title writes it |
 

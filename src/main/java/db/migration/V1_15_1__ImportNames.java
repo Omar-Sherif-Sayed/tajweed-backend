@@ -1,11 +1,9 @@
 package db.migration;
 
-import static db.migration.support.ContentFiles.check;
-
-import db.migration.V1_14_1__ImportDuas.Book;
 import db.migration.support.ContentFiles;
+import db.migration.support.DuaBooks;
+import db.migration.support.DuaBooks.Book;
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import org.flywaydb.core.api.migration.BaseJavaMigration;
 import org.flywaydb.core.api.migration.Context;
 import tools.jackson.databind.JsonNode;
@@ -49,25 +47,9 @@ public class V1_15_1__ImportNames extends BaseJavaMigration {
     public void migrate(Context context) throws Exception {
         Connection connection = context.getConnection();
         JsonNode content = JsonMapper.builder().build().readTree(ContentFiles.read(BOOK.file(), BOOK.sha256()));
-        V1_14_1__ImportDuas.verify(BOOK, content, V1_14_1__ImportDuas.ayahCounts(connection));
-        JsonNode names = content.get("names");
-        check(names.size() == NAMES, "the count of the Names");
-        int last = 0;
-        for (JsonNode n : names) {
-            String title = content.get("chapters").get(n.get("chapter").asInt() - 1).get("title").asString();
-            check(n.get("number").asInt() == ++last && title.contains(n.get("name").asString()),
-                    "Name " + last + " in the title of its entry");
-        }
-        V1_14_1__ImportDuas.write(connection, ID, BOOK, content);
-        try (PreparedStatement ps = connection.prepareStatement("insert into dua_name (book_id, chapter_id, number, name) "
-                + "select c.book_id, c.pk_id, ?, ? from dua_chapter c where c.book_id = ? and c.position = ?")) {
-            for (JsonNode n : names) {
-                ps.setInt(1, n.get("number").asInt());
-                ps.setString(2, n.get("name").asString());
-                ps.setInt(3, ID);
-                ps.setInt(4, n.get("chapter").asInt());
-                check(ps.executeUpdate() == 1, "the entry of Name " + n.get("number").asInt());
-            }
-        }
+        DuaBooks.verify(BOOK, content, DuaBooks.ayahCounts(connection));
+        DuaBooks.verifyNames(content, NAMES);
+        DuaBooks.write(connection, ID, BOOK, content, DuaBooks.AUTHOR_NOTICE);
+        DuaBooks.writeNames(connection, ID, content);
     }
 }

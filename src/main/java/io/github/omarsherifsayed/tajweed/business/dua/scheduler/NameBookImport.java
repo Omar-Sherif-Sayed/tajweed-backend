@@ -1,0 +1,143 @@
+package io.github.omarsherifsayed.tajweed.business.dua.scheduler;
+
+import db.migration.support.ContentFiles;
+import db.migration.support.DuaBooks;
+import db.migration.support.DuaBooks.Book;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.Connection;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionTemplate;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
+/**
+ * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj and the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39) from
+ * the private folder {@link NameBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one
+ * source). No line of their text is in the repository: only their names, counts and checksums are here.
+ *
+ * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela; the editor's notes and numbers
+ * are left out, the ayahs are shown from the Tanzil text, and each slip corrected is written inside its file
+ * ({@code tajweed-docs/docs/plan/many-books-plan.md}). Each file is read after its SHA-256 and checked as the other books are; a
+ * book is whole or absent, and one already there with the same checksum is not read again.
+ */
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class NameBookImport {
+
+    /** What allows the texts to be used, and what was left out of them. */
+    private static final String LICENCE =
+            "OpenITI corpus 2025.1.9, CC BY-NC-SA 4.0; without the editor's notes, the ayahs from Tanzil";
+
+    /**
+     * A private book.
+     *
+     * @param code  its code
+     * @param book  its file and what it must hold
+     * @param names how many Names it explains
+     */
+    record NameBook(String code, Book book, int names) {
+    }
+
+    /** The books, in the order they are shown. */
+    static final List<NameBook> BOOKS = List.of(
+            new NameBook("ASMA_ZAJJAJ", new Book("names-zajjaj.json",
+                    "6e3afd688acb813d4ba5083d164e1185d57482213d72ee92e2d5aed04c0a1414", 98, 276, 0, 44, 0), 99),
+            new NameBook("ASMA_KHATTABI", new Book("names-khattabi.json",
+                    "b288dd7f61249645b823063368192559eb2f337adeaa2ee2e783f1b7358ee817", 94, 280, 0, 113, 0), 100));
+
+    /** What a book's rows are deleted with, when its file was corrected. */
+    private static final List<String> DELETES = List.of(
+            "delete from dua_name where book_id = ?",
+            "delete from dua_quran_passage where item_id in (select i.pk_id from dua_item i "
+                    + "join dua_chapter c on c.pk_id = i.chapter_id where c.book_id = ?)",
+            "delete from dua_item where chapter_id in (select pk_id from dua_chapter where book_id = ?)",
+            "delete from dua_chapter where book_id = ?",
+            "delete from content_source where code = (select code from dua_book where pk_id = ?)",
+            "delete from dua_book where pk_id = ?");
+
+    /** The folder. */
+    private final NameBookProperties properties;
+
+    /** Writes the rows. */
+    private final JdbcTemplate jdbc;
+
+    /** Replaces a book in one transaction. */
+    private final TransactionTemplate transaction;
+
+    /**
+     * Reads the books once the application has started, when a folder is named.
+     */
+    @EventListener(ApplicationReadyEvent.class)
+    public void onReady() {
+        if (!properties.folder().isBlank()) {
+            run(Path.of(properties.folder()), BOOKS);
+        }
+    }
+
+    /**
+     * Reads the books that are missing or whose file was corrected. A book that fails is left as it was and told in the
+     * log; the others are read.
+     *
+     * @param folder the folder of the files
+     * @param books  the books
+     */
+    void run(Path folder, List<NameBook> books) {
+        for (NameBook b : books) {
+            List<String> stored = jdbc.queryForList("select sha256 from dua_book where code = ?", String.class, b.code());
+            if (stored.contains(b.book().sha256())) {
+                continue;
+            }
+            try {
+                byte[] bytes = Files.readAllBytes(folder.resolve(b.book().file()));
+                ContentFiles.check(ContentFiles.sha256(bytes).equals(b.book().sha256()), "checksum of " + b.book().file());
+                JsonNode content = JsonMapper.builder().build().readTree(bytes);
+                ContentFiles.check(b.code().equals(content.get("code").asString()), "the code of " + b.book().file());
+                transaction.executeWithoutResult(status -> replace(b, content));
+                log.info("Book of the Names read: {}", b.code());
+            } catch (Exception e) {
+                log.error("Book of the Names {} was not read", b.code(), e);
+            }
+        }
+    }
+
+    /**
+     * Takes a book out with all it holds; nothing happens when it is not there.
+     *
+     * @param code its code
+     */
+    void remove(String code) {
+        for (int id : jdbc.queryForList("select pk_id from dua_book where code = ?", Integer.class, code)) {
+            DELETES.forEach(sql -> jdbc.update(sql, id));
+        }
+    }
+
+    /**
+     * Writes a book in place of its earlier rows.
+     *
+     * @param b       the book
+     * @param content its file
+     */
+    private void replace(NameBook b, JsonNode content) {
+        remove(b.code());
+        int id = jdbc.queryForObject("select max(pk_id) + 1 from dua_book", Integer.class);
+        jdbc.execute((Connection connection) -> {
+            try {
+                DuaBooks.verify(b.book(), content, DuaBooks.ayahCounts(connection));
+                DuaBooks.verifyNames(content, b.names());
+                DuaBooks.write(connection, id, b.book(), content, LICENCE);
+                DuaBooks.writeNames(connection, id, content);
+            } catch (Exception e) {
+                throw new IllegalStateException("The book " + b.code() + " could not be written", e);
+            }
+            return null;
+        });
+    }
+}

@@ -91,6 +91,10 @@
 > for again, and fewer stored than counted is logged. `hadith/search/HadithSearchIndex` searches every hadith **in memory** (one byte a letter, about 40 MB,
 > 8 s to read at the start): the same search in SQL took 4 – 6 s. `HadithNames` cuts the Names of Allah out of the narrations of al-Tirmidhi and Ibn Majah when asked:
 > the lists are sunnah.com's text, so they are **never in a file here**.
+> **2026-12-27 (approved the same day): the Names of Allah in two more books (F39)** — 1.17.0 (a page may be empty in `dua_chapter` and `dua_item`; a Name's number
+> goes to 100). al-Zajjaj and al-Khattabi are OpenITI's text (CC BY-NC-SA 4.0): **never in a file here**. `dua/scheduler/NameBookImport` reads them once at start from the
+> private folder `NAME_BOOKS_FOLDER`, each after its SHA-256; empty: nothing is read, and the web does not offer them. A corrected file needs its new SHA-256 there: the book is
+> then replaced whole. The checks and the writing of a book are in `db.migration.support.DuaBooks`, for the migrations and this import. `content_source.licence` holds 100 letters.
 
 ## Read first
 

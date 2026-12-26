@@ -2,8 +2,8 @@ package db.migration;
 
 import static db.migration.support.ContentFiles.check;
 
-import db.migration.V1_14_1__ImportDuas.Book;
 import db.migration.support.ContentFiles;
+import db.migration.support.DuaBooks.Book;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
