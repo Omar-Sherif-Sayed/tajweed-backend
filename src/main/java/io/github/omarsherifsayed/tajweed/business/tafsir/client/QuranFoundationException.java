@@ -38,11 +38,14 @@ public class QuranFoundationException extends RuntimeException {
 
     /**
      * Whether Content Sync asks for a new bootstrap: one of its recovery codes, or {@code 410}, which it answers only
-     * for {@code resync_required} — so that a change in how it names the error cannot stop the sync again.
+     * for {@code resync_required} — so that a change in how it names the error cannot stop the sync again. Since
+     * 2026-12-25 it answers a token of another list of resources with a plain {@code 422 unprocessable_entity} whose
+     * message names the {@code sync_token} (or the cursor): that asks for the same.
      *
      * @return {@code true} when the stored token must be dropped and the sync started again from a bootstrap
      */
     public boolean asksForBootstrap() {
-        return status == 410 || BOOTSTRAP_AGAIN.contains(type);
+        return status == 410 || BOOTSTRAP_AGAIN.contains(type)
+                || status == 422 && (getMessage().contains("sync_token") || getMessage().contains("cursor"));
     }
 }

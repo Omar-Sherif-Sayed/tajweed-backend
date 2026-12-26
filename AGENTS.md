@@ -358,6 +358,10 @@ Commit `docs/api/openapi.yaml` whenever `integrationTest` changes it — CI fail
   resync_required`, `422` token or cursor / filter mismatch) the page glyphs, tafsirs and translations start again from
   a bootstrap (`QuranFoundationException.asksForBootstrap()`); covered by `TafsirSyncIntegrationTest`; 82 unit and 49
   integration tests passed.
+- **2026-12-26, the same when the list of translations changes**: the Quran Foundation now answers a token made for another
+  list with a plain `422 unprocessable_entity` naming the `sync_token`; `asksForBootstrap()` takes it as the same request
+  (`TranslationSyncIntegrationTest`). Seen on the author's backend: 18 translations, 112,248 rows, `OK`. 138 unit and 66
+  integration tests passed.
 - **2026-11-26, `./gradlew liveTest` with the author's pre-live keys**: token obtained; Content Sync bootstrap and
   snapshot in the shape the sync reads; **pre-live offers only the tafsirs 159, 169, 170, 381, 804, 926 — none of our
   seven Arabic ones** (they are in the public Quran.com list, so expected in production). The sync now skips a chosen

@@ -49,6 +49,9 @@ class TranslationSyncIntegrationTest {
     @Autowired
     private TranslationSync sync;
 
+    /** Whether the stand-in refuses every stored token. */
+    private static volatile boolean refuseToken;
+
     /** The database. */
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -112,6 +115,16 @@ class TranslationSyncIntegrationTest {
         assertThat(jdbcTemplate.queryForObject("select count(*) from translation_text", Integer.class)).isEqualTo(6236);
         assertThat(jdbcTemplate.queryForObject("select status from content_sync where code = ?", String.class,
                 TranslationSync.CODE)).isEqualTo("FAILED");
+
+        // when: the stored token is refused, as the Quran Foundation did when the list of translations had changed
+        refuseToken = true;
+        int again = sync.run();
+
+        // then: the sync begins again by itself
+        assertThat(again).isEqualTo(6236);
+        assertThat(jdbcTemplate.queryForObject("select status || ' ' || sync_token from content_sync where code = ?",
+                String.class, TranslationSync.CODE)).isEqualTo("OK token-1");
+        assertThat(jdbcTemplate.queryForObject("select count(*) from translation_text", Integer.class)).isEqualTo(6236);
     }
 
     /**
@@ -147,6 +160,9 @@ class TranslationSyncIntegrationTest {
         } else if (path.endsWith("/resources/sync") && query.contains("bootstrap=true")
                 && query.contains("resources=translations:20")) {
             write(e, 200, mutation("token-1", "RESOURCE_CREATE", ""));
+        } else if (path.endsWith("/resources/sync") && query.contains("sync_token=") && refuseToken) {
+            write(e, 422, "{\"message\":\"sync_token does not match the requested resources\","
+                    + "\"type\":\"unprocessable_entity\",\"success\":false}");
         } else if (path.endsWith("/resources/sync") && query.contains("sync_token=token-1")) {
             write(e, 200, mutation("token-2", "RESOURCE_INVALIDATE", "?broken=1"));
         } else if (path.endsWith("/resources/snapshots/translations/20")) {
