@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 
 /**
- * The hadith collections stored, in sunnah.com's order, with the credit.
+ * The hadith collections stored, in sunnah.com's order, then the books that are not sunnah.com's.
  *
  * @param collections the collections that have hadiths stored
  * @param credit      sunnah.com, to be shown

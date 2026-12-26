@@ -4,14 +4,15 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 
 /**
- * A hadith of a collection, in every language sunnah.com gives it.
+ * A hadith of a collection, in every language it is stored in.
  *
- * @param number     its number in the collection (a text: {@code 1}, {@code 8a} …)
- * @param chapterKey sunnah.com's id of its chapter, or {@code null}
+ * @param number     its number in the collection (a text: {@code 1}, {@code 8a} …), or {@code null} when it has none
+ * @param chapterKey the id of its chapter, or {@code null}
  * @param texts      its texts, Arabic first
- * @param sourceUrl  its page on sunnah.com
+ * @param sourceUrl  its page on sunnah.com, or its book's page when the book is not sunnah.com's
+ * @param page       its page in the printed edition, or {@code null}
  */
 @Schema(description = "A hadith of a collection.")
 public record DtoCollectionHadith(String number, String chapterKey, List<DtoCollectionHadithText> texts,
-                                  String sourceUrl) {
+                                  String sourceUrl, Integer page) {
 }

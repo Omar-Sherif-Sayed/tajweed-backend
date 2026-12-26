@@ -99,6 +99,9 @@
 > none). al-Nawawi's «الأذكار» is read by `PrivateBookImport` like the two books of the Names: **never in a file here**. `DuaBooks.write` runs in migrations older than `part`: what
 > a later version adds is written by a method of its own (`writeParts`). «حصن المسلم» keeps its `hisn_*` tables. `adhkar/search/AdhkarSearchIndex` searches the texts of both in
 > memory with the rules of the hadith search (`HadithWords`); it is read again when a book's checksum changes.
+> **2026-12-27 (approved the same day): Malik's Muwatta and al-Darimi (F13)** — 1.19.0 (`hadith_*`, apart from sunnah.com's `sunnah_*`). OpenITI's text again: **never in a file here**;
+> `hadith/scheduler/HadithBookImport` reads them from `NAME_BOOKS_FOLDER`. They are served as two more collections of `/v1/hadith-collections` (`HadithBookReader`): `edition` is not null, the
+> introduction is book `0`, a hadith may have no number, no grade is given, and `texts[].quran` holds the passages of the plain text. `HadithSearchIndex` holds them beside sunnah.com's (`Place.own`: whose key it is) and reads again when a file changes.
 
 ## Read first
 

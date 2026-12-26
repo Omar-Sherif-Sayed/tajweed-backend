@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 
 /**
- * One page of a search in sunnah.com's collections.
+ * One page of a search in the hadith collections.
  *
  * @param hits   the hadiths of the page: those with the words together first, then those with every word
  * @param books  the books whose name answers the search, on the first page only

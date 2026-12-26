@@ -60,6 +60,9 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
     /** Finds the hadiths of a search. */
     private final HadithSearchIndex index;
 
+    /** The books that are not sunnah.com's. */
+    private final HadithBookReader own;
+
     /**
      * {@inheritDoc}
      *
@@ -74,6 +77,7 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
                 list.add(c);
             }
         }
+        own.collections().forEach(c -> list.add(c.value()));
         return new DtoHadithCollections(list, HadithMapper.SUNNAH_COM);
     }
 
@@ -85,6 +89,11 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
      */
     @Override
     public DtoHadithBooks getBooks(String name) {
+        Optional<HadithBookReader.Row<DtoHadithCollection>> mine = own.find(name);
+        if (mine.isPresent()) {
+            return new DtoHadithBooks(mine.get().value(), own.sections(mine.get().id()).stream()
+                    .map(HadithBookReader.Row::value).toList(), HadithBookReader.OPENITI);
+        }
         Map<String, Object> c = findCollection(name);
         List<DtoHadithBook> books = new ArrayList<>();
         for (Map<String, Object> row : jdbc.queryForList(BOOKS + " order by b.position", c.get("pk_id"))) {
@@ -107,6 +116,16 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
      */
     @Override
     public DtoCollectionHadithPage getHadiths(String name, String book, int page, int size) {
+        Optional<HadithBookReader.Row<DtoHadithCollection>> mine = own.find(name);
+        if (mine.isPresent()) {
+            HadithBookReader.Row<DtoHadithBook> section = own.sections(mine.get().id()).stream()
+                    .filter(s -> s.value().number().equals(book)).findFirst()
+                    .orElseThrow(() -> new BaseException(ErrorCode.NOT_FOUND_HADITH_BOOK));
+            List<Integer> items = own.items(section.id(), page, size);
+            Map<Integer, DtoCollectionHadith> whole = own.hadiths(items);
+            return new DtoCollectionHadithPage(mine.get().value(), section.value(), items.stream().map(whole::get).toList(),
+                    page, size, section.value().hadithCount(), HadithBookReader.OPENITI);
+        }
         Map<String, Object> c = findCollection(name);
         List<Map<String, Object>> found = jdbc.queryForList(BOOKS + " and b.book_number = ?", c.get("pk_id"), book);
         if (found.isEmpty()) {
@@ -133,17 +152,29 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
      */
     @Override
     public DtoHadithSearch search(String query, String name, String book, int page, int size) {
-        if (name != null) {
+        if (name != null && own.find(name).isEmpty()) {
             findCollection(name);
         }
         HadithSearchIndex.Found found = index.search(query, name, name == null ? null : book, page, size);
-        Map<Integer, DtoCollectionHadith> hadiths = hadiths(found.hits().stream().map(HadithSearchIndex.Hit::id).toList());
+        Map<Integer, DtoCollectionHadith> theirs = hadiths(ids(found, false));
+        Map<Integer, DtoCollectionHadith> mine = own.hadiths(ids(found, true));
         return new DtoHadithSearch(
-                found.hits().stream().filter(h -> hadiths.containsKey(h.id()))
-                        .map(h -> new DtoHadithSearchHit(place(h.place()), hadiths.get(h.id()))).toList(),
+                found.hits().stream().filter(h -> (h.place().own() ? mine : theirs).containsKey(h.id()))
+                        .map(h -> new DtoHadithSearchHit(place(h.place()), (h.place().own() ? mine : theirs).get(h.id()))).toList(),
                 page > 0 ? List.of() : found.books().stream().map(HadithCollectionRetrievalServiceImpl::place).toList(),
                 found.counts().entrySet().stream().map(e -> new DtoHadithSearchCount(e.getKey(), e.getValue())).toList(),
                 page, size, found.total(), HadithMapper.SUNNAH_COM);
+    }
+
+    /**
+     * The rows of the hadiths found, of sunnah.com's collections or of the other books.
+     *
+     * @param found what was found
+     * @param mine  whether those of the other books are asked for
+     * @return their keys
+     */
+    private static List<Integer> ids(HadithSearchIndex.Found found, boolean mine) {
+        return found.hits().stream().filter(h -> h.place().own() == mine).map(HadithSearchIndex.Hit::id).toList();
     }
 
     /**
@@ -226,13 +257,13 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
         }
         Map<Integer, DtoCollectionHadith> whole = new LinkedHashMap<>();
         for (Map.Entry<Integer, String[]> h : hadiths.entrySet()) {
-            List<DtoCollectionHadithText> own = new ArrayList<>();
+            List<DtoCollectionHadithText> all = new ArrayList<>();
             for (Object[] t : texts.getOrDefault(h.getKey(), List.of())) {
-                own.add(new DtoCollectionHadithText((String) t[1], (String) t[2], (String) t[3], (String) t[4],
-                        grades.getOrDefault((Integer) t[0], List.of()), (Integer) t[5]));
+                all.add(new DtoCollectionHadithText((String) t[1], (String) t[2], (String) t[3], (String) t[4],
+                        grades.getOrDefault((Integer) t[0], List.of()), (Integer) t[5], null));
             }
-            whole.put(h.getKey(), new DtoCollectionHadith(h.getValue()[0], h.getValue()[1], own,
-                    HadithMapper.sunnahComUrl(h.getValue()[2], own)));
+            whole.put(h.getKey(), new DtoCollectionHadith(h.getValue()[0], h.getValue()[1], all,
+                    HadithMapper.sunnahComUrl(h.getValue()[2], all), null));
         }
         return whole;
     }
@@ -270,7 +301,7 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
     private static DtoHadithCollection collection(Map<String, Object> row) {
         return new DtoHadithCollection((String) row.get("name"), (String) row.get("title_ar"),
                 (String) row.get("title_en"), (String) row.get("intro_en"), (Boolean) row.get("has_chapters"),
-                ((Number) row.get("hadiths")).intValue(), (Integer) row.get("total_hadith"));
+                ((Number) row.get("hadiths")).intValue(), (Integer) row.get("total_hadith"), null);
     }
 
     /**

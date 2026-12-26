@@ -21,10 +21,11 @@ tags:
 - name: Hadith
   description: "HadeethEnc's encyclopedia: categories, hadiths, grades, explanations,\
     \ translations."
+- name: Hadith collections
+  description: "The collections, sunnah.com's and others: books, hadiths, grades,\
+    \ translations."
 - name: App info
   description: "The application's name, author, API version and languages."
-- name: Hadith collections
-  description: "sunnah.com's collections: books, hadiths, grades, translations."
 - name: Study
   description: "What helps to understand an ayah: the meanings of its difficult words."
 - name: Tafsir
@@ -1286,8 +1287,8 @@ paths:
     get:
       tags:
       - Hadith collections
-      summary: "sunnah.com's hadith collections that have hadiths stored, in sunnah.com's\
-        \ order"
+      summary: "The hadith collections stored: sunnah.com's in its order, then the\
+        \ books of their own editions"
       operationId: getCollections
       parameters:
       - name: Accept-Language
@@ -1383,7 +1384,7 @@ paths:
       tags:
       - Hadith collections
       summary: "One page of the hadiths of a book, every text with its grades and\
-        \ its page on sunnah.com"
+        \ its source"
       operationId: getHadiths
       parameters:
       - name: name
@@ -3551,7 +3552,7 @@ components:
           $ref: "#/components/schemas/DtoHadithCollections"
     DtoHadithCollection:
       type: object
-      description: A hadith collection of sunnah.com.
+      description: "A hadith collection of sunnah.com, or a book of its own edition."
       properties:
         name:
           type: string
@@ -3569,6 +3570,8 @@ components:
         totalHadith:
           type: integer
           format: int32
+        edition:
+          $ref: "#/components/schemas/DtoHadithEdition"
     DtoHadithCollections:
       type: object
       description: sunnah.com's hadith collections and their credit.
@@ -3579,6 +3582,20 @@ components:
             $ref: "#/components/schemas/DtoHadithCollection"
         credit:
           $ref: "#/components/schemas/DtoCredit"
+    DtoHadithEdition:
+      type: object
+      description: The edition of a collection that is not sunnah.com's.
+      properties:
+        author:
+          type: string
+        narrator:
+          type: string
+        edition:
+          type: string
+        sourceUrl:
+          type: string
+        notice:
+          type: string
     BaseResponseDtoHadithBooks:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -3636,6 +3653,41 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoCollectionHadithPage"
+    DtoAdhkarAyah:
+      type: object
+      description: "An ayah, or the quoted part of it, from the Tanzil text."
+      properties:
+        number:
+          type: integer
+          format: int32
+        text:
+          type: string
+        fromStart:
+          type: boolean
+        toEnd:
+          type: boolean
+    DtoAdhkarQuran:
+      type: object
+      description: "A Quran passage of the book, from the Tanzil text."
+      properties:
+        occurrence:
+          type: integer
+          format: int32
+        surah:
+          type: integer
+          format: int32
+        surahName:
+          type: string
+        ayahFrom:
+          type: integer
+          format: int32
+        ayahTo:
+          type: integer
+          format: int32
+        ayahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarAyah"
     DtoCollectionHadith:
       type: object
       description: A hadith of a collection.
@@ -3650,6 +3702,9 @@ components:
             $ref: "#/components/schemas/DtoCollectionHadithText"
         sourceUrl:
           type: string
+        page:
+          type: integer
+          format: int32
     DtoCollectionHadithPage:
       type: object
       description: One page of the hadiths of a book of a collection.
@@ -3692,6 +3747,10 @@ components:
         urn:
           type: integer
           format: int32
+        quran:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarQuran"
     DtoHadithGrade:
       type: object
       description: A grade of a hadith and who gave it.
@@ -3977,19 +4036,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoDuaChapter"
-    DtoAdhkarAyah:
-      type: object
-      description: "An ayah, or the quoted part of it, from the Tanzil text."
-      properties:
-        number:
-          type: integer
-          format: int32
-        text:
-          type: string
-        fromStart:
-          type: boolean
-        toEnd:
-          type: boolean
     DtoAdhkarFootnote:
       type: object
       description: "A footnote of the book, by its mark."
@@ -3998,28 +4044,6 @@ components:
           type: string
         text:
           type: string
-    DtoAdhkarQuran:
-      type: object
-      description: "A Quran passage of the book, from the Tanzil text."
-      properties:
-        occurrence:
-          type: integer
-          format: int32
-        surah:
-          type: integer
-          format: int32
-        surahName:
-          type: string
-        ayahFrom:
-          type: integer
-          format: int32
-        ayahTo:
-          type: integer
-          format: int32
-        ayahs:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarAyah"
     DtoAdhkarText:
       type: object
       description: A text of the book with its footnotes and Quran passages.

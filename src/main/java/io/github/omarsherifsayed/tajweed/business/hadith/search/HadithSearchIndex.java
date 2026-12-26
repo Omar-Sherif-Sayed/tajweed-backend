@@ -16,10 +16,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 /**
- * sunnah.com's hadiths in memory, tidied for the search ({@link HadithWords}): their Arabic and their English, in the
- * order of the collections and of each book. A search reads them all, which takes a few hundredths of a second; the
- * same search in the database takes four seconds. About 40 MB. Read from the database when the application starts, and
- * again after a sync has finished.
+ * The hadiths in memory, tidied for the search ({@link HadithWords}): sunnah.com's in Arabic and in English, then those of the
+ * other books in Arabic, in the order of the collections and of each book. A search reads them all, which takes a few hundredths of a second; the
+ * same search in the database takes four seconds. About 45 MB. Read from the database when the application starts, and
+ * again after a sync has finished or a book was read.
  */
 @Slf4j
 @Component
@@ -43,8 +43,10 @@ public class HadithSearchIndex {
      * @param titleEn    its English title
      * @param book       the book
      * @param names      the book's names, tidied
+     * @param own        whether it is not sunnah.com's: its hadiths are rows of {@code hadith_item}
      */
-    public record Place(String collection, String titleAr, String titleEn, DtoHadithBook book, List<String> names) {
+    public record Place(String collection, String titleAr, String titleEn, DtoHadithBook book, List<String> names,
+                        boolean own) {
     }
 
     /**
@@ -83,10 +85,11 @@ public class HadithSearchIndex {
      * One reading of the database.
      *
      * @param sync    the sync it was read after
+     * @param own     the books that are not sunnah.com's, with their checksums
      * @param entries the hadiths
      * @param places  the books
      */
-    private record Snapshot(String sync, List<Entry> entries, List<Place> places) {
+    private record Snapshot(String sync, String own, List<Entry> entries, List<Place> places) {
     }
 
     /**
@@ -156,7 +159,8 @@ public class HadithSearchIndex {
     }
 
     /**
-     * What is searched now: read again when a sync has finished since; not while one is running.
+     * What is searched now: read again when a sync has finished since, not while one is running; and when the books that
+     * are not sunnah.com's have changed.
      *
      * @return the hadiths and the books
      */
@@ -164,12 +168,14 @@ public class HadithSearchIndex {
         Snapshot now = snapshot;
         String sync = jdbc.query("select status, last_finished_at from content_sync where code = 'SUNNAH_COM'",
                 rs -> rs.next() ? rs.getString(1) + " " + rs.getString(2) : "");
-        if (now != null && (Objects.equals(now.sync(), sync) || sync.startsWith("RUNNING"))) {
+        String own = jdbc.queryForObject("select coalesce(string_agg(code || sha256, ' ' order by pk_id), '') from hadith_book",
+                String.class);
+        if (now != null && now.own().equals(own) && (Objects.equals(now.sync(), sync) || sync.startsWith("RUNNING"))) {
             return now;
         }
         synchronized (this) {
             if (snapshot == null || snapshot == now) {
-                snapshot = read(sync);
+                snapshot = read(sync, own);
             }
             return snapshot;
         }
@@ -179,9 +185,10 @@ public class HadithSearchIndex {
      * Reads the hadiths and tidies them.
      *
      * @param sync the last sync
+     * @param own  the books that are not sunnah.com's
      * @return the reading
      */
-    private Snapshot read(String sync) {
+    private Snapshot read(String sync, String own) {
         long start = System.nanoTime();
         Map<Integer, Place> places = new LinkedHashMap<>();
         jdbc.query("select b.pk_id, c.name, "
@@ -199,7 +206,7 @@ public class HadithSearchIndex {
                     if (book.hadithCount() > 0) {
                         places.put(rs.getInt(1), new Place(rs.getString(2), rs.getString(3), rs.getString(4), book,
                                 Arrays.asList(book.nameAr(), book.nameEn()).stream().filter(Objects::nonNull)
-                                        .map(HadithWords::plain).toList()));
+                                        .map(HadithWords::plain).toList(), false));
                     }
                 });
         List<Entry> entries = new ArrayList<>();
@@ -212,13 +219,40 @@ public class HadithSearchIndex {
                                 = HadithWords.plain(rs.getString(3));
                     }, p.getKey());
             jdbc.query("select pk_id, hadith_number from sunnah_hadith where book_id = ? order by position", rs -> {
-                String[] own = texts.getOrDefault(rs.getInt(1), new String[] {"", ""});
+                String[] bodies = texts.getOrDefault(rs.getInt(1), new String[] {"", ""});
                 entries.add(new Entry(rs.getInt(1), p.getValue(),
-                        " " + rs.getString(2).replaceAll("[^0-9]+", " ").strip() + " ", own[0], own[1]));
+                        " " + rs.getString(2).replaceAll("[^0-9]+", " ").strip() + " ", bodies[0], bodies[1]));
             }, p.getKey());
         }
-        log.info("Hadith search index: {} hadiths of {} books read in {} ms", entries.size(), places.size(),
+        List<Place> all = new ArrayList<>(places.values());
+        readOwn(entries, all);
+        log.info("Hadith search index: {} hadiths of {} books read in {} ms", entries.size(), all.size(),
                 (System.nanoTime() - start) / 1_000_000);
-        return new Snapshot(sync, List.copyOf(entries), List.copyOf(places.values()));
+        return new Snapshot(sync, own, List.copyOf(entries), List.copyOf(all));
+    }
+
+    /**
+     * Reads the books that are not sunnah.com's, after its collections.
+     *
+     * @param entries where their hadiths are put
+     * @param places  where their sections are put
+     */
+    private void readOwn(List<Entry> entries, List<Place> places) {
+        Map<Integer, Place> own = new LinkedHashMap<>();
+        jdbc.query("select s.pk_id, replace(lower(b.code), '_', '-'), b.title, coalesce(s.number_in_book, 0), s.title, "
+                + "(select count(*) from hadith_item i join hadith_chapter c on c.pk_id = i.chapter_id "
+                + "where c.section_id = s.pk_id) from hadith_section s join hadith_book b on b.pk_id = s.book_id "
+                + "order by b.pk_id, s.position", rs -> {
+                    own.put(rs.getInt(1), new Place(rs.getString(2), rs.getString(3), null, new DtoHadithBook(
+                            rs.getString(4), rs.getString(5), null, null, null, rs.getInt(6)),
+                            List.of(HadithWords.plain(rs.getString(5))), true));
+                });
+        jdbc.query("select i.pk_id, c.section_id, coalesce(i.number_in_book, ''), i.text from hadith_item i "
+                + "join hadith_chapter c on c.pk_id = i.chapter_id join hadith_section s on s.pk_id = c.section_id "
+                + "order by s.book_id, s.position, c.position, i.position", rs -> {
+                    entries.add(new Entry(rs.getInt(1), own.get(rs.getInt(2)),
+                            " " + rs.getString(3).replaceAll("[^0-9]+", " ").strip() + " ", HadithWords.plain(rs.getString(4)), ""));
+                });
+        places.addAll(own.values());
     }
 }

@@ -46,6 +46,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.16.0 | `V1_16_0__hadith_occurrence.sql` | `sunnah_hadith.occurrence`, a longer `hadith_number`: every hadith of a book is kept (2026-12-26) |
 | 1.17.0 | `V1_17_0__names_in_more_books.sql` | `dua_chapter.page` and `dua_item.page` may be null, `dua_name.number` up to 100: the Names in two more books (2026-12-27) |
 | 1.18.0 | `V1_18_0__adhkar_in_more_books.sql` | the kind `ADHKAR` in `dua_book.kind`, `dua_chapter.part`: the adhkar in a second book (2026-12-27) |
+| 1.19.0 | `V1_19_0__hadith_books.sql` | the books of hadith that are not sunnah.com's: `hadith_book`, `hadith_section`, `hadith_chapter`, `hadith_item`, `hadith_quran_passage` — filled at the start from the private folder (2026-12-27) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -299,6 +300,22 @@ Changes from the proposal (`docs/plan/sunnah-com-plan.md` §3 of the documentati
 (their order kept); a hadith is unique in its book, not its collection (Malik's Muwatta numbers every book from 1);
 `urn` not unique and `graded_by` nullable (as the API gives them). `content_sync.status` gains `PAUSED` (the day's limit
 reached; `sync_token` keeps `requests:<date>:<n>`).
+
+### The books of hadith of their own editions (F13, since 1.19.0 — approved by the author 2026-12-27)
+
+Malik's Muwatta (the narration of Yahya al-Laythi) and the Sunan of al-Darimi, read once by `HadithBookImport` from the private
+folder `NAME_BOOKS_FOLDER`; a corrected file replaces its book whole, under the same `hadith_book.pk_id`. Apart from the
+`sunnah_*` tables, which belong to sunnah.com's sync. Every table also has `created_at` and `updated_at`.
+
+- `hadith_book` — `pk_id` · `code` (unique; in small letters with hyphens it is the collection's name in the API:
+  `muwatta-yahya`) · `title` · `author` · `narrator` (null when none) · `edition` · `source_url` · `sha256` of its file.
+- `hadith_section` — a «كتاب»: `book_id` · `position` (unique in the book) · `number_in_book` as printed (null for the
+  introduction, `0` in the API) · `title` · `page`.
+- `hadith_chapter` — a «باب»: `section_id` · `position` (unique in the section) · `title` (null when it has none) · `page`.
+- `hadith_item` — `chapter_id` · `position` (unique in the chapter) · `number_in_book` (a text: «1224 م»; null when the
+  edition does not number it) · `text` (plain, a line break between paragraphs, the Quran between ﴿ ﴾) · `page`.
+- `hadith_quran_passage` — `item_id` · `occurrence` (its n-th ﴿ ﴾; unique in the item) · `surah_id` · `ayah_from` · `ayah_to` ·
+  `word_from` · `word_to` (null when whole): shown from the Tanzil text, as in `dua_quran_passage`.
 
 ### The tafsirs (F5, F26)
 

@@ -28,13 +28,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * {@code /v1/hadith-collections} — sunnah.com's hadith collections (F13): the collections, the books of one, and the
- * hadiths of a book, each text in every language stored with every grade and the scholar who gave it.
+ * {@code /v1/hadith-collections} — the hadith collections (F13): sunnah.com's, each text in every language stored with every
+ * grade and the scholar who gave it, and after them the books of their own editions (Malik's Muwatta, al-Darimi), in Arabic and
+ * without a grade; the books of a collection, and the hadiths of a book.
  *
  * <p>An unknown collection answers {@code 404 NOT_FOUND_HADITH_COLLECTION}, an unknown book
  * {@code 404 NOT_FOUND_HADITH_BOOK}. The content is refreshed from sunnah.com at most daily, so it is cached for a day.
  */
-@Tag(name = "Hadith collections", description = "sunnah.com's collections: books, hadiths, grades, translations.")
+@Tag(name = "Hadith collections", description = "The collections, sunnah.com's and others: books, hadiths, grades, translations.")
 @RestController
 @RequestMapping("/v1/hadith-collections")
 @RequiredArgsConstructor
@@ -52,7 +53,7 @@ public class HadithCollectionRetrievalController {
      * @param locale the request's language (for the message)
      * @return {@code 200} with the collections and the credit
      */
-    @Operation(summary = "sunnah.com's hadith collections that have hadiths stored, in sunnah.com's order")
+    @Operation(summary = "The hadith collections stored: sunnah.com's in its order, then the books of their own editions")
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoHadithCollections>> getCollections(Locale locale) {
         return ok(locale, service.getCollections());
@@ -118,7 +119,7 @@ public class HadithCollectionRetrievalController {
      * @param locale the request's language
      * @return {@code 200} with one page
      */
-    @Operation(summary = "One page of the hadiths of a book, every text with its grades and its page on sunnah.com")
+    @Operation(summary = "One page of the hadiths of a book, every text with its grades and its source")
     @GetMapping(path = "/{name}/books/{book}/hadiths", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoCollectionHadithPage>> getHadiths(
             @PathVariable String name, @PathVariable String book, @RequestParam(defaultValue = "0") @Min(0) int page,
