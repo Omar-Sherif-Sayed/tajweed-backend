@@ -36,6 +36,9 @@ public class SurahAudioReader {
     /** The most of ffmpeg's error text that is kept for the log. */
     private static final int ERROR_CHARS = 500;
 
+    /** What is said of a file that stopped arriving. */
+    private static final String STALLED = "the sound stopped arriving";
+
     /** How much of a file is passed to ffmpeg at a time. */
     private static final int BUFFER = 64 * 1024;
 
@@ -136,12 +139,15 @@ public class SurahAudioReader {
             CompletableFuture<String> errors = CompletableFuture.supplyAsync(() -> errorsOf(ffmpeg), BESIDE);
             CompletableFuture<Void> feeding = CompletableFuture.runAsync(() -> feed(file, ffmpeg, arrived), BESIDE);
             LoudnessMeter meter = new LoudnessMeter();
-            meter.read(ffmpeg.getInputStream());
+            try {
+                meter.read(ffmpeg.getInputStream());
+            } catch (IOException e) {
+                // On Linux an ended program's output is closed under its reader; on Windows it only comes to its end.
+                throw stalled(arrived) ? new IOException(STALLED, e) : e;
+            }
             int exit = ffmpeg.waitFor();
             if (exit != 0) {
-                boolean stalled = System.nanoTime() - arrived.get() > properties.stall().toNanos();
-                throw new IOException(stalled ? "the sound stopped arriving"
-                        : "ffmpeg ended with " + exit + ": " + errors.join());
+                throw new IOException(stalled(arrived) ? STALLED : "ffmpeg ended with " + exit + ": " + errors.join());
             }
             feeding.join();
             return meter;
@@ -175,6 +181,16 @@ public class SurahAudioReader {
     }
 
     /**
+     * Whether nothing has arrived for longer than a file may stop.
+     *
+     * @param arrived when a part last arrived
+     * @return {@code true} when the file has stopped arriving
+     */
+    private boolean stalled(AtomicLong arrived) {
+        return System.nanoTime() - arrived.get() > properties.stall().toNanos();
+    }
+
+    /**
      * Ends ffmpeg when the file has stopped arriving: a connection that hangs would otherwise hold its place until the
      * whole time limit.
      *
@@ -185,7 +201,7 @@ public class SurahAudioReader {
         long stall = properties.stall().toNanos();
         try {
             while (!ffmpeg.waitFor(Math.max(1, stall / 4), TimeUnit.NANOSECONDS)) {
-                if (System.nanoTime() - arrived.get() > stall) {
+                if (stalled(arrived)) {
                     ffmpeg.destroyForcibly();
                 }
             }
