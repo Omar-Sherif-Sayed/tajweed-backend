@@ -45,6 +45,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.15.1 | `V1_15_1__ImportNames` | the book, from `content/duas/names-sharh.json`, and its 99 Names |
 | 1.16.0 | `V1_16_0__hadith_occurrence.sql` | `sunnah_hadith.occurrence`, a longer `hadith_number`: every hadith of a book is kept (2026-12-26) |
 | 1.17.0 | `V1_17_0__names_in_more_books.sql` | `dua_chapter.page` and `dua_item.page` may be null, `dua_name.number` up to 100: the Names in two more books (2026-12-27) |
+| 1.18.0 | `V1_18_0__adhkar_in_more_books.sql` | the kind `ADHKAR` in `dua_book.kind`, `dua_chapter.part`: the adhkar in a second book (2026-12-27) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -546,17 +547,21 @@ is written by `V1_15_1__ImportNames` after the same checks (83 chapters, 564 ite
 more: 99 Names numbered 1 – 99, and each Name inside the title of the chapter it points to.
 
 Two more books of the Names (approved on 2026-12-27) are not in the repository: «تفسير أسماء الله الحسنى» of al-Zajjaj (98 chapters, 276 items, 44 Quran
-passages, 99 Names, no page numbers) and the part of «شأن الدعاء» of al-Khattabi on the Names, pages 21 – 113 (94, 280, 113, 100). `NameBookImport` writes them,
+passages, 99 Names, no page numbers) and the part of «شأن الدعاء» of al-Khattabi on the Names, pages 21 – 113 (94, 280, 113, 100). `PrivateBookImport` writes them,
 after the same checks, from the folder named by `NAME_BOOKS_FOLDER`; without it the tables hold three books.
+
+A book of adhkar (approved on 2026-12-27) comes from the same folder: al-Nawawi's «الأذكار» (359 chapters, 327 of them in 23 parts, 1,507 items, 298 Quran passages). Its
+hadiths are numbered through the whole book, 1 – 1091, and 162 is printed twice: a number may go on from the chapter before, or repeat the one before it.
 
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI` |
-| `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` | the section it is shown in |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI` |
+| `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |
 | `dua_chapter.book_id`, `position` | → `dua_book`, smallint; unique together | its place in the book, from 1 |
 | `dua_chapter.title`, `page` | text, smallint | as printed; the page is null when the text names none (since 1.17.0) |
+| `dua_chapter.part` | text, null | the part of the book it stands in («كتاب أذكار الصيام»); null for none (since 1.18.0) |
 | `dua_chapter.text` | text, null | a chapter that is prose, a line per paragraph — or only the mark of a footnote that stands on the title |
 | `dua_item.chapter_id`, `position` | → `dua_chapter`, smallint; unique together | its place in the chapter |
 | `dua_item.number_in_book` | smallint, null | the dua's or the point's number; null for a paragraph between them |

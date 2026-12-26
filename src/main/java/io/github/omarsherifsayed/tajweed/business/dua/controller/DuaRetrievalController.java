@@ -19,13 +19,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * {@code /v1/duas} — the duas (F23), the ruqyah (F38) and the Names of Allah (F39): the books with their chapters,
+ * {@code /v1/duas} — the duas (F23), the ruqyah (F38), the Names of Allah (F39) and the adhkar of al-Nawawi (F12): the books with their chapters,
  * and a chapter with all it holds.
  *
  * <p>An unknown book or chapter answers {@code 404 NOT_FOUND_DUA_CHAPTER}. The books do not change, so the answers are
  * cached like the rest of the content.
  */
-@Tag(name = "Duas", description = "The duas, the ruqyah and the Names of Allah by Sa'id al-Qahtani: books and chapters.")
+@Tag(name = "Duas", description = "The duas, the ruqyah, the Names of Allah and al-Nawawi's adhkar: books and chapters.")
 @RestController
 @RequestMapping("/v1/duas")
 @RequiredArgsConstructor
@@ -43,7 +43,7 @@ public class DuaRetrievalController {
      * @param locale the request's language (for the message)
      * @return {@code 200} with the books and their chapters
      */
-    @Operation(summary = "The books of duas, ruqyah and the Names of Allah, each with its chapters, and the 99 Names")
+    @Operation(summary = "The books of duas, ruqyah, adhkar and the Names of Allah, each with its chapters, and the Names")
     @GetMapping(path = "/books", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoDuaBooks>> getDuaBooks(Locale locale) {
         return ok(locale, service.getBooks());

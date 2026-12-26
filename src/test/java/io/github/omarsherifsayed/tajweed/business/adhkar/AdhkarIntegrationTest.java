@@ -64,6 +64,24 @@ class AdhkarIntegrationTest {
     }
 
     @Test
+    @DisplayName("The search finds a dhikr without its tashkeel, whole with its footnotes; a mark's digits are no words")
+    void search() throws Exception {
+        // given: the first dhikr of the book, a word of it without its tashkeel
+        JsonNode first = data("/v1/adhkar/chapters/1").get("items").get(0);
+        // when
+        JsonNode found = data("/v1/adhkar/search?size=50&q=النشور");
+        // then
+        assertThat(found.get("total").asInt()).isPositive().isEqualTo(found.get("counts").get(0).get("count").asInt());
+        assertThat(found.get("counts").get(0).get("book").asString()).isEqualTo("HISN_ALMUSLIM");
+        JsonNode hit = found.get("hits").get(0);
+        assertThat(hit.get("number").asInt()).isEqualTo(1);
+        assertThat(hit.get("chapter").asInt()).isEqualTo(1);
+        assertThat(hit.get("body")).isEqualTo(first.get("body"));
+        assertThat(data("/v1/adhkar/search?q=13").get("total").asInt()).isZero();
+        mockMvc.perform(get("/v1/adhkar/search").param("q", " ")).andExpect(status().isBadRequest());
+    }
+
+    @Test
     @DisplayName("Every part: each mark with its footnote, each ﴿ ﴾ with its passage, every dhikr with sunnah.com")
     void everyPart() throws Exception {
         // given

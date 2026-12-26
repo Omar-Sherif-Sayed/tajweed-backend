@@ -8,7 +8,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import db.migration.support.ContentFiles;
 import db.migration.support.DuaBooks.Book;
 import io.github.omarsherifsayed.tajweed.TestcontainersConfiguration;
-import io.github.omarsherifsayed.tajweed.business.dua.scheduler.NameBookImport.NameBook;
+import io.github.omarsherifsayed.tajweed.business.dua.scheduler.PrivateBookImport.PrivateBook;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -26,14 +26,15 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Proves the reading of a private book of the Names (F39) with a made-up one: a page its text does not name, the 1st Name, the
- * ayah from the Tanzil text, a corrected file in place of the earlier one, a changed or missing file refused.
+ * Proves the reading of a private book (F39, F12) with made-up ones; of the Names: a page its text does not name, the 1st Name, the
+ * ayah from the Tanzil text, a corrected file in place of the earlier one, a changed or missing file refused; of the adhkar:
+ * the parts, a number that goes on in the next chapter and one printed twice, the search beside «حصن المسلم».
  */
 @Tag("integration")
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
-class NameBookImportIntegrationTest {
+class PrivateBookImportIntegrationTest {
 
     /** The made-up book's code. */
     private static final String CODE = "TEST_NAMES";
@@ -44,7 +45,7 @@ class NameBookImportIntegrationTest {
 
     /** The import. */
     @Autowired
-    private NameBookImport nameBookImport;
+    private PrivateBookImport privateBookImport;
 
     /** The API. */
     @Autowired
@@ -57,14 +58,14 @@ class NameBookImportIntegrationTest {
     /** Takes the made-up book out again: the other tests count the books. */
     @AfterEach
     void clean() {
-        nameBookImport.remove(CODE);
+        privateBookImport.remove(CODE);
     }
 
     @Test
     @DisplayName("A book is read whole, served with its licence and without a page it does not name, and replaced when corrected")
     void reads() throws Exception {
         // when
-        nameBookImport.run(folder, List.of(book("TEST ONLY first")));
+        privateBookImport.run(folder, List.of(book("TEST ONLY first")));
         // then
         mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.page").isEmpty())
@@ -76,10 +77,10 @@ class NameBookImportIntegrationTest {
         assertThat(names()).containsExactly("TEST ONLY");
         // when: the same file again, then a corrected one
         int id = jdbcTemplate.queryForObject("select pk_id from dua_chapter where title = 'TEST ONLY'", Integer.class);
-        nameBookImport.run(folder, List.of(book("TEST ONLY first")));
+        privateBookImport.run(folder, List.of(book("TEST ONLY first")));
         assertThat(jdbcTemplate.queryForObject("select pk_id from dua_chapter where title = 'TEST ONLY'", Integer.class))
                 .isEqualTo(id);
-        nameBookImport.run(folder, List.of(book("TEST ONLY second")));
+        privateBookImport.run(folder, List.of(book("TEST ONLY second")));
         // then
         mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.items.length()").value(1))
@@ -88,16 +89,60 @@ class NameBookImportIntegrationTest {
     }
 
     @Test
+    @DisplayName("A book of adhkar has its parts and its numbers through the chapters, and is searched beside Hisn al-Muslim")
+    void adhkar() throws Exception {
+        // given: the search has read the books without it
+        mockMvc.perform(get("/v1/adhkar/search").param("q", "TESTONLY")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(0)).andExpect(jsonPath("$.data.counts").isEmpty());
+        byte[] bytes = """
+                {"code": "TEST_NAMES", "kind": "ADHKAR", "title": "TEST ONLY", "author": "TEST ONLY", "edition": "TEST ONLY",
+                 "source": "https://example.test/", "obtainedOn": "2026-12-27", "footnotes": [], "names": [],
+                 "chapters": [{"position": 1, "part": null, "title": "TEST ONLY 1", "page": 3, "text": null},
+                              {"position": 2, "part": "TEST PART", "title": "TEST ONLY 2", "page": 4, "text": null}],
+                 "items": [{"chapter": 1, "position": 1, "number": 1, "text": "TESTONLY one", "repeatCount": null,
+                            "repeatText": null, "page": 3},
+                           {"chapter": 2, "position": 1, "number": 2, "text": "TESTONLY two ﴿x﴾", "repeatCount": null,
+                            "repeatText": null, "page": 4},
+                           {"chapter": 2, "position": 2, "number": 2, "text": "one TESTONLY", "repeatCount": null,
+                            "repeatText": null, "page": 4}],
+                 "quran": [{"chapter": 2, "item": 1, "occurrence": 1, "surah": 112, "ayahFrom": 1, "ayahTo": 1,
+                            "wordFrom": null, "wordTo": null}]}
+                """.getBytes(StandardCharsets.UTF_8);
+        Files.write(folder.resolve("adhkar.json"), bytes);
+        // when
+        privateBookImport.run(folder, List.of(new PrivateBook(CODE,
+                new Book("adhkar.json", ContentFiles.sha256(bytes), 2, 3, 0, 1, 0), 0)));
+        // then
+        mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(jsonPath("$.data.part").isEmpty());
+        mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/2")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.part").value("TEST PART"))
+                .andExpect(jsonPath("$.data.source.kind").value("ADHKAR"));
+        mockMvc.perform(get("/v1/duas/books")).andExpect(jsonPath("$.data.books[3].chapters[1].part").value("TEST PART"));
+        assertThat(jdbcTemplate.queryForObject("select obtained_on::text from content_source where code = ?", String.class, CODE))
+                .isEqualTo("2026-12-27");
+        mockMvc.perform(get("/v1/adhkar/search").param("q", "testonly one").param("book", CODE)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2))
+                .andExpect(jsonPath("$.data.counts[0].book").value(CODE))
+                .andExpect(jsonPath("$.data.hits[0].body.text").value("TESTONLY one"))
+                .andExpect(jsonPath("$.data.hits[1].chapterTitle").value("TEST ONLY 2"))
+                .andExpect(jsonPath("$.data.hits[1].number").value(2));
+        mockMvc.perform(get("/v1/adhkar/search").param("q", "two")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.hits[0].body.quran[0].surah").value(112));
+        mockMvc.perform(get("/v1/adhkar/search").param("q", "testonly").param("book", "HISN_ALMUSLIM"))
+                .andExpect(jsonPath("$.data.total").value(0)).andExpect(jsonPath("$.data.counts[0].count").value(3));
+    }
+
+    @Test
     @DisplayName("A file that is missing, changed or has too few Names writes nothing")
     void refuses() throws Exception {
         // given
-        NameBook good = book("TEST ONLY");
+        PrivateBook good = book("TEST ONLY");
         Book b = good.book();
-        NameBook changed = new NameBook(CODE, new Book(b.file(), "0".repeat(64), 1, 1, 0, 1, 0), 1);
-        NameBook missing = new NameBook(CODE, new Book("none.json", b.sha256(), 1, 1, 0, 1, 0), 1);
-        NameBook fewer = new NameBook(CODE, b, 2);
+        PrivateBook changed = new PrivateBook(CODE, new Book(b.file(), "0".repeat(64), 1, 1, 0, 1, 0), 1);
+        PrivateBook missing = new PrivateBook(CODE, new Book("none.json", b.sha256(), 1, 1, 0, 1, 0), 1);
+        PrivateBook fewer = new PrivateBook(CODE, b, 2);
         // when
-        nameBookImport.run(folder, List.of(changed, missing, fewer));
+        privateBookImport.run(folder, List.of(changed, missing, fewer));
         // then
         assertThat(names()).isEmpty();
         mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(status().isNotFound());
@@ -112,7 +157,7 @@ class NameBookImportIntegrationTest {
      * @return what is asked of it
      * @throws Exception if the file cannot be written
      */
-    private NameBook book(String text) throws Exception {
+    private PrivateBook book(String text) throws Exception {
         byte[] bytes = """
                 {"code": "TEST_NAMES", "kind": "NAMES", "title": "TEST ONLY", "author": "TEST ONLY", "edition": "TEST ONLY",
                  "source": "https://example.test/", "footnotes": [],
@@ -124,7 +169,7 @@ class NameBookImportIntegrationTest {
                  "names": [{"number": 1, "name": "TEST ONLY", "chapter": 1}]}
                 """.formatted(text).getBytes(StandardCharsets.UTF_8);
         Files.write(folder.resolve("test.json"), bytes);
-        return new NameBook(CODE, new Book("test.json", ContentFiles.sha256(bytes), 1, 1, 0, 1, 0), 1);
+        return new PrivateBook(CODE, new Book("test.json", ContentFiles.sha256(bytes), 1, 1, 0, 1, 0), 1);
     }
 
     /**

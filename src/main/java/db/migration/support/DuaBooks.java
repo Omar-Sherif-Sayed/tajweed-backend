@@ -18,11 +18,11 @@ import java.util.regex.Pattern;
 import tools.jackson.databind.JsonNode;
 
 /**
- * Checks a book of the duas, the ruqyah or the Names of Allah and writes it into the tables of V1_14_0 and V1_15_0 — one
+ * Checks a book of the duas, the ruqyah, the Names of Allah or the adhkar and writes it into the tables of V1_14_0 and V1_15_0 — one
  * place for the migrations and for the books whose text is not in the repository.
  *
  * <p>Before a row is written: the book's counts; its chapters and items in order; the book's own numbers one after the
- * other in a run; every footnote's mark exactly once in its owner's text and no mark without its footnote; exactly one
+ * other in a run, in the chapter or through the book; every footnote's mark exactly once in its owner's text and no mark without its footnote; exactly one
  * Quran passage for every ﴿ ﴾, its ayahs inside its surah; every count's words inside its item.
  */
 public final class DuaBooks {
@@ -94,6 +94,7 @@ public final class DuaBooks {
         }
         Map<Integer, Integer> last = new HashMap<>();
         Map<Integer, Integer> number = new HashMap<>();
+        int inBook = 0;
         int counts = 0;
         for (JsonNode i : items) {
             int chapter = i.get("chapter").asInt();
@@ -106,8 +107,11 @@ public final class DuaBooks {
             if (!i.get("number").isNull()) {
                 int n = i.get("number").asInt();
                 // a list can be printed with its first point unnumbered: «المعنى الأول: … ٢ - والمعنى الثاني»
-                check(n == 1 || n == number.getOrDefault(chapter, 1) + 1, "the book's number " + n + " in " + chapter);
+                // al-Nawawi's hadiths are numbered through the whole book, and one number is printed twice
+                check(n == 1 || n == number.getOrDefault(chapter, 1) + 1 || n == inBook || n == inBook + 1,
+                        "the book's number " + n + " in " + chapter);
                 number.put(chapter, n);
+                inBook = n;
             }
             if (!i.get("repeatCount").isNull()) {
                 counts++;
@@ -238,7 +242,8 @@ public final class DuaBooks {
             ps.setString(4, book.sha256());
             ps.setString(5, licence);
             ps.setString(6, source);
-            ps.setDate(7, Date.valueOf(LocalDate.of(2026, 12, 26)));
+            ps.setDate(7, Date.valueOf(content.hasNonNull("obtainedOn")
+                    ? LocalDate.parse(content.get("obtainedOn").asString()) : LocalDate.of(2026, 12, 26)));
             ps.executeUpdate();
         }
     }
@@ -286,6 +291,28 @@ public final class DuaBooks {
         boolean chapter = entry.get("item").isNull();
         ps.setObject(1, chapter ? id : null, Types.INTEGER);
         ps.setObject(2, chapter ? null : id, Types.INTEGER);
+    }
+
+    /**
+     * Writes the parts a book's chapters stand in (since V1_18_0), for a book that has them.
+     *
+     * @param connection the connection
+     * @param id         the book's key
+     * @param content    the file, verified, its chapters written
+     * @throws Exception if a chapter is missing
+     */
+    public static void writeParts(Connection connection, int id, JsonNode content) throws Exception {
+        try (PreparedStatement ps = connection.prepareStatement(
+                "update dua_chapter set part = ? where book_id = ? and position = ?")) {
+            for (JsonNode c : content.get("chapters")) {
+                if (c.hasNonNull("part")) {
+                    ps.setString(1, c.get("part").asString());
+                    ps.setInt(2, id);
+                    ps.setInt(3, c.get("position").asInt());
+                    check(ps.executeUpdate() == 1, "the part of chapter " + c.get("position").asInt());
+                }
+            }
+        }
     }
 
     /**

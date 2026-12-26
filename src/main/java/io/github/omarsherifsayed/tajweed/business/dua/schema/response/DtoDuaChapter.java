@@ -9,6 +9,7 @@ import java.util.List;
  *
  * @param number   its place in the book
  * @param title    its title
+ * @param part     the part of the book it stands in, or {@code null}
  * @param page     its first page, or {@code null} when its text names none
  * @param intro    its own text when it is prose, or the footnote of its title, or {@code null}
  * @param items    its duas, points, paragraphs and headings, in order
@@ -17,6 +18,6 @@ import java.util.List;
  * @param source   the book
  */
 @Schema(description = "One chapter with all it holds.")
-public record DtoDuaChapter(int number, String title, Integer page, DtoAdhkarText intro, List<DtoDuaItem> items,
-        Integer previous, Integer next, DtoDuaSource source) {
+public record DtoDuaChapter(int number, String title, String part, Integer page, DtoAdhkarText intro,
+        List<DtoDuaItem> items, Integer previous, Integer next, DtoDuaSource source) {
 }

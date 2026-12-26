@@ -2,13 +2,19 @@ package io.github.omarsherifsayed.tajweed.business.adhkar.controller;
 
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapter;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapters;
+import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarSearch;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarVirtues;
 import io.github.omarsherifsayed.tajweed.business.adhkar.service.AdhkarRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
 import io.github.omarsherifsayed.tajweed.general.schema.BaseResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -17,10 +23,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * {@code /v1/adhkar} — «حصن المسلم» (F12): its parts, the adhkar of a part, and the virtues it states (F29).
+ * {@code /v1/adhkar} — «حصن المسلم» (F12): its parts, the adhkar of a part, and the virtues it states (F29);
+ * and the search in it and in the other books of adhkar.
  *
  * <p>An unknown part answers {@code 404 NOT_FOUND_ADHKAR_CHAPTER}. The book does not change, so the answers are cached
  * like the rest of the content.
@@ -72,6 +80,27 @@ public class AdhkarRetrievalController {
     @GetMapping(path = "/virtues", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoAdhkarVirtues>> getVirtues(Locale locale) {
         return ok(locale, service.getVirtues());
+    }
+
+    /**
+     * Searches the books of adhkar.
+     *
+     * @param q      words, with or without tashkeel
+     * @param book   the book searched in; none for all
+     * @param page   the page, from 0
+     * @param size   texts a page, 1 to 50
+     * @param locale the request's language
+     * @return {@code 200} with one page
+     */
+    @Operation(summary = "Search the texts of Hisn al-Muslim and of the other books of adhkar, in one or in all")
+    @GetMapping(path = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoAdhkarSearch>> search(
+            @Parameter(description = "Words, with or without tashkeel") @RequestParam @NotBlank @Size(max = 200) String q,
+            @Parameter(description = "The book searched in: HISN_ALMUSLIM or a code of /v1/duas/books; none for all")
+            @RequestParam(required = false) @Size(max = 30) String book,
+            @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
+        return ok(locale, service.search(q, book, page, size));
     }
 
     /**

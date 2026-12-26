@@ -18,9 +18,9 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj and the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39) from
- * the private folder {@link NameBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one
- * source). No line of their text is in the repository: only their names, counts and checksums are here.
+ * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj, the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39) and
+ * «الأذكار» by al-Nawawi (F12) from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one
+ * source). No line of their text is in the repository: only their titles, counts and checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela; the editor's notes and numbers
  * are left out, the ayahs are shown from the Tanzil text, and each slip corrected is written inside its file
@@ -30,7 +30,7 @@ import tools.jackson.databind.json.JsonMapper;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class NameBookImport {
+public class PrivateBookImport {
 
     /** What allows the texts to be used, and what was left out of them. */
     private static final String LICENCE =
@@ -41,17 +41,19 @@ public class NameBookImport {
      *
      * @param code  its code
      * @param book  its file and what it must hold
-     * @param names how many Names it explains
+     * @param names how many Names it explains, 0 for a book of adhkar
      */
-    record NameBook(String code, Book book, int names) {
+    record PrivateBook(String code, Book book, int names) {
     }
 
     /** The books, in the order they are shown. */
-    static final List<NameBook> BOOKS = List.of(
-            new NameBook("ASMA_ZAJJAJ", new Book("names-zajjaj.json",
+    static final List<PrivateBook> BOOKS = List.of(
+            new PrivateBook("ASMA_ZAJJAJ", new Book("names-zajjaj.json",
                     "6e3afd688acb813d4ba5083d164e1185d57482213d72ee92e2d5aed04c0a1414", 98, 276, 0, 44, 0), 99),
-            new NameBook("ASMA_KHATTABI", new Book("names-khattabi.json",
-                    "b288dd7f61249645b823063368192559eb2f337adeaa2ee2e783f1b7358ee817", 94, 280, 0, 113, 0), 100));
+            new PrivateBook("ASMA_KHATTABI", new Book("names-khattabi.json",
+                    "b288dd7f61249645b823063368192559eb2f337adeaa2ee2e783f1b7358ee817", 94, 280, 0, 113, 0), 100),
+            new PrivateBook("ADHKAR_NAWAWI", new Book("adhkar-nawawi.json",
+                    "976bda5bef22c8c188311946748c429d12c28eefa6eb9032d8d8cff0ac0a72b5", 359, 1507, 0, 298, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(
@@ -64,7 +66,7 @@ public class NameBookImport {
             "delete from dua_book where pk_id = ?");
 
     /** The folder. */
-    private final NameBookProperties properties;
+    private final PrivateBookProperties properties;
 
     /** Writes the rows. */
     private final JdbcTemplate jdbc;
@@ -89,8 +91,8 @@ public class NameBookImport {
      * @param folder the folder of the files
      * @param books  the books
      */
-    void run(Path folder, List<NameBook> books) {
-        for (NameBook b : books) {
+    void run(Path folder, List<PrivateBook> books) {
+        for (PrivateBook b : books) {
             List<String> stored = jdbc.queryForList("select sha256 from dua_book where code = ?", String.class, b.code());
             if (stored.contains(b.book().sha256())) {
                 continue;
@@ -101,9 +103,9 @@ public class NameBookImport {
                 JsonNode content = JsonMapper.builder().build().readTree(bytes);
                 ContentFiles.check(b.code().equals(content.get("code").asString()), "the code of " + b.book().file());
                 transaction.executeWithoutResult(status -> replace(b, content));
-                log.info("Book of the Names read: {}", b.code());
+                log.info("Private book read: {}", b.code());
             } catch (Exception e) {
-                log.error("Book of the Names {} was not read", b.code(), e);
+                log.error("Private book {} was not read", b.code(), e);
             }
         }
     }
@@ -125,7 +127,7 @@ public class NameBookImport {
      * @param b       the book
      * @param content its file
      */
-    private void replace(NameBook b, JsonNode content) {
+    private void replace(PrivateBook b, JsonNode content) {
         remove(b.code());
         int id = jdbc.queryForObject("select max(pk_id) + 1 from dua_book", Integer.class);
         jdbc.execute((Connection connection) -> {
@@ -133,6 +135,7 @@ public class NameBookImport {
                 DuaBooks.verify(b.book(), content, DuaBooks.ayahCounts(connection));
                 DuaBooks.verifyNames(content, b.names());
                 DuaBooks.write(connection, id, b.book(), content, LICENCE);
+                DuaBooks.writeParts(connection, id, content);
                 DuaBooks.writeNames(connection, id, content);
             } catch (Exception e) {
                 throw new IllegalStateException("The book " + b.code() + " could not be written", e);

@@ -54,10 +54,10 @@ public class DuaRetrievalServiceImpl implements DuaRetrievalService {
     @Override
     public DtoDuaBooks getBooks() {
         return new DtoDuaBooks(jdbc.query(BOOKS + " order by pk_id", (rs, n) -> new DtoDuaBook(source(rs),
-                jdbc.query("select c.position, c.title, c.page, (select count(i.number_in_book) from dua_item i "
+                jdbc.query("select c.position, c.title, c.part, c.page, (select count(i.number_in_book) from dua_item i "
                         + "where i.chapter_id = c.pk_id) from dua_chapter c where c.book_id = ? order by c.position",
-                        (c, k) -> new DtoDuaChapterSummary(c.getInt(1), c.getString(2), c.getObject(3, Integer.class),
-                                c.getInt(4)),
+                        (c, k) -> new DtoDuaChapterSummary(c.getInt(1), c.getString(2), c.getString(3),
+                                c.getObject(4, Integer.class), c.getInt(5)),
                         rs.getInt(7)),
                 jdbc.query("select a.number, a.name, c.position from dua_name a join dua_chapter c on c.pk_id = a.chapter_id "
                         + "where a.book_id = ? order by a.number",
@@ -74,9 +74,9 @@ public class DuaRetrievalServiceImpl implements DuaRetrievalService {
     @Override
     public DtoDuaChapter getChapter(String code, int number) {
         List<Chapter> found = jdbc.query("select c.pk_id, c.title, c.page, c.text, (select count(*) from dua_chapter a "
-                + "where a.book_id = c.book_id) from dua_chapter c join dua_book b on b.pk_id = c.book_id "
+                + "where a.book_id = c.book_id), c.part from dua_chapter c join dua_book b on b.pk_id = c.book_id "
                 + "where b.code = ? and c.position = ?", (rs, n) -> new Chapter(rs.getInt(1), rs.getString(2),
-                rs.getObject(3, Integer.class), rs.getString(4), rs.getInt(5)), code, number);
+                rs.getObject(3, Integer.class), rs.getString(4), rs.getInt(5), rs.getString(6)), code, number);
         if (found.isEmpty()) {
             throw new BaseException(ErrorCode.NOT_FOUND_DUA_CHAPTER);
         }
@@ -103,7 +103,7 @@ public class DuaRetrievalServiceImpl implements DuaRetrievalService {
                             (Integer) rs.getObject(6), rs.getString(7));
                 }, c.id());
         DtoDuaSource source = jdbc.queryForObject(BOOKS + " where code = ?", (rs, n) -> source(rs), code);
-        return new DtoDuaChapter(number, c.title(), c.page(), c.text() == null ? null : texts.text(c.text(),
+        return new DtoDuaChapter(number, c.title(), c.part(), c.page(), c.text() == null ? null : texts.text(c.text(),
                 BookTexts.own(footnotes, c.id(), null), BookTexts.own(passages, c.id(), null), 0), items,
                 number > 1 ? number - 1 : null, number < c.last() ? number + 1 : null, source);
     }
@@ -128,7 +128,8 @@ public class DuaRetrievalServiceImpl implements DuaRetrievalService {
      * @param page  its first page, or {@code null}
      * @param text  its own text, or {@code null}
      * @param last  how many chapters its book has
+     * @param part  the part it stands in, or {@code null}
      */
-    private record Chapter(int id, String title, Integer page, String text, int last) {
+    private record Chapter(int id, String title, Integer page, String text, int last, String part) {
     }
 }
