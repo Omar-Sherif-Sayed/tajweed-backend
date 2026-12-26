@@ -8,6 +8,7 @@ import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaBook
 import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaChapter;
 import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaChapterSummary;
 import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaItem;
+import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaName;
 import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaSource;
 import io.github.omarsherifsayed.tajweed.business.dua.service.DuaRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
@@ -21,7 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Reads the tables of V1_14_0. Nothing of the books is changed: their texts are given as stored; only the sign that says
+ * Reads the tables of V1_14_0 and V1_15_0. Nothing of the books is changed: their texts are given as stored; only the sign that says
  * «this is a heading» is taken off and told by {@link DtoDuaItem#heading()}.
  */
 @Service
@@ -59,7 +60,10 @@ public class DuaRetrievalServiceImpl implements DuaRetrievalService {
                 jdbc.query("select c.position, c.title, c.page, (select count(i.number_in_book) from dua_item i "
                         + "where i.chapter_id = c.pk_id) from dua_chapter c where c.book_id = ? order by c.position",
                         (c, k) -> new DtoDuaChapterSummary(c.getInt(1), c.getString(2), c.getInt(3), c.getInt(4)),
-                        rs.getInt(7)))));
+                        rs.getInt(7)),
+                jdbc.query("select a.number, a.name, c.position from dua_name a join dua_chapter c on c.pk_id = a.chapter_id "
+                        + "where a.book_id = ? order by a.number",
+                        (a, k) -> new DtoDuaName(a.getInt(1), a.getString(2), a.getInt(3)), rs.getInt(7)))));
     }
 
     /**

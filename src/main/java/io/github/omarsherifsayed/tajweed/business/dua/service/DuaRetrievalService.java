@@ -4,12 +4,12 @@ import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaBook
 import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaChapter;
 
 /**
- * Reads the books of duas and ruqyah as the import stored them.
+ * Reads the books of duas, ruqyah and the Names of Allah as the import stored them.
  */
 public interface DuaRetrievalService {
 
     /**
-     * The books, each with the list of its chapters.
+     * The books, each with the list of its chapters and, for the Names of Allah, the 99 Names.
      *
      * @return the books, in order
      */

@@ -29,7 +29,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Proves the duas (F23) and the ruqyah (F38) as the import V1_14_1 stored them and the endpoints serve them: every mark
+ * Proves the duas (F23), the ruqyah (F38) and the Names of Allah (F39) as V1_14_1 and V1_15_1 stored them and the endpoints serve them: every mark
  * with its footnote, every ﴿ ﴾ with its passage from the Tanzil text, the 149 duas in the book's own numbers, the
  * headings told apart, the counts in the book's own words; an unknown book or chapter refused.
  */
@@ -60,26 +60,28 @@ class DuaIntegrationTest {
     private JdbcTemplate jdbcTemplate;
 
     @Test
-    @DisplayName("The import wrote both books whole, their counts and their source rows")
+    @DisplayName("The imports wrote the three books whole, their counts and their source rows")
     void imported() {
         // when / then
-        assertThat(count("dua_book")).isEqualTo(2);
-        assertThat(count("dua_chapter")).isEqualTo(6 + 19);
-        assertThat(count("dua_item")).isEqualTo(215 + 170);
-        assertThat(count("dua_footnote")).isEqualTo(165 + 133);
-        assertThat(count("dua_quran_passage")).isEqualTo(53 + 29);
+        assertThat(count("dua_book")).isEqualTo(3);
+        assertThat(count("dua_chapter")).isEqualTo(6 + 19 + 83);
+        assertThat(count("dua_item")).isEqualTo(215 + 170 + 564);
+        assertThat(count("dua_footnote")).isEqualTo(165 + 133 + 592);
+        assertThat(count("dua_quran_passage")).isEqualTo(53 + 29 + 373);
+        assertThat(count("dua_name")).isEqualTo(99);
         assertThat(count("dua_item where repeat_count is not null")).isEqualTo(3);
-        assertThat(count("content_source c join dua_book b on b.code = c.code and b.sha256 = c.sha256")).isEqualTo(2);
+        assertThat(count("content_source c join dua_book b on b.code = c.code and b.sha256 = c.sha256")).isEqualTo(3);
     }
 
     @Test
-    @DisplayName("Every chapter of both books: each mark with its footnote, each ﴿ ﴾ with its passage")
+    @DisplayName("Every chapter of the three books: each mark with its footnote, each ﴿ ﴾ with its passage")
     void everyChapter() throws Exception {
         // given
         JsonNode books = data("/v1/duas/books").get("books");
-        assertThat(books).hasSize(2);
+        assertThat(books).hasSize(3);
         assertThat(books.get(0).get("source").get("kind").asString()).isEqualTo("DUA");
         assertThat(books.get(1).get("source").get("kind").asString()).isEqualTo("RUQYAH");
+        assertThat(books.get(2).get("source").get("kind").asString()).isEqualTo("NAMES");
         int footnotes = 0;
         int passages = 0;
         for (JsonNode book : books) {
@@ -102,8 +104,8 @@ class DuaIntegrationTest {
                 assertThat(numbered).isEqualTo(c.get("itemCount").asInt());
             }
         }
-        assertThat(footnotes).isEqualTo(298);
-        assertThat(passages).isEqualTo(82);
+        assertThat(footnotes).isEqualTo(298 + 592);
+        assertThat(passages).isEqualTo(82 + 373);
     }
 
     @Test
@@ -144,7 +146,7 @@ class DuaIntegrationTest {
         String corrected = jdbcTemplate.queryForObject(text, String.class);
         assertThat(corrected).contains(word);
         jdbcTemplate.update("update dua_item set text = replace(text, ?, 'x') where number_in_book = 127", word);
-        jdbcTemplate.update("update dua_book set sha256 = repeat('0', 64)");
+        jdbcTemplate.update("update dua_book set sha256 = repeat('0', 64) where pk_id < 3");
         // when
         jdbcTemplate.execute((Connection connection) -> {
             Context context = mock(Context.class);
@@ -158,7 +160,7 @@ class DuaIntegrationTest {
         });
         // then
         assertThat(jdbcTemplate.queryForObject(text, String.class)).isEqualTo(corrected);
-        assertThat(count("content_source c join dua_book b on b.code = c.code and b.sha256 = c.sha256")).isEqualTo(2);
+        assertThat(count("content_source c join dua_book b on b.code = c.code and b.sha256 = c.sha256")).isEqualTo(3);
     }
 
     @Test
@@ -177,6 +179,27 @@ class DuaIntegrationTest {
                 .contains(items.get(21).get("repeatText").asString());
         assertThat(data(RUQYAH + 1).get("previous").isNull()).isTrue();
         assertThat(data(RUQYAH + 19).get("next").isNull()).isTrue();
+    }
+
+    @Test
+    @DisplayName("The 99 Names in the book's numbers, each in the title of the chapter that explains it")
+    void names() throws Exception {
+        // when
+        JsonNode books = data("/v1/duas/books").get("books");
+        // then
+        assertThat(books.get(0).get("names")).isEmpty();
+        assertThat(books.get(1).get("names")).isEmpty();
+        JsonNode book = books.get(2);
+        assertThat(book.get("names")).hasSize(99);
+        for (int i = 0; i < 99; i++) {
+            JsonNode name = book.get("names").get(i);
+            assertThat(name.get("number").asInt()).isEqualTo(i + 1);
+            assertThat(book.get("chapters").get(name.get("chapter").asInt() - 1).get("title").asString())
+                    .contains(name.get("name").asString());
+        }
+        // the entry of 59:24's Names; its ayah is the Tanzil text's
+        JsonNode chapter = data("/v1/duas/books/ASMA_SHARH/chapters/" + book.get("names").get(68).get("chapter").asInt());
+        assertThat(chapter.get("items").get(0).get("body").get("quran").get(0).get("surah").asInt()).isEqualTo(59);
     }
 
     @Test

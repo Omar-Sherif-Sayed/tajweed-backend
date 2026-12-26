@@ -82,13 +82,7 @@ public class V1_14_1__ImportDuas extends BaseJavaMigration {
     @Override
     public void migrate(Context context) throws Exception {
         Connection connection = context.getConnection();
-        Map<Integer, Integer> ayahCount = new HashMap<>();
-        try (Statement st = connection.createStatement();
-             ResultSet rs = st.executeQuery("select pk_id, ayah_count from surah")) {
-            while (rs.next()) {
-                ayahCount.put(rs.getInt(1), rs.getInt(2));
-            }
-        }
+        Map<Integer, Integer> ayahCount = ayahCounts(connection);
         int id = 0;
         for (Book book : BOOKS) {
             JsonNode content = JsonMapper.builder().build().readTree(ContentFiles.read(book.file(), book.sha256()));
@@ -98,13 +92,31 @@ public class V1_14_1__ImportDuas extends BaseJavaMigration {
     }
 
     /**
+     * How many ayahs each surah has.
+     *
+     * @param connection the migration's connection
+     * @return surah → its number of ayahs
+     * @throws Exception if the surahs cannot be read
+     */
+    static Map<Integer, Integer> ayahCounts(Connection connection) throws Exception {
+        Map<Integer, Integer> ayahCount = new HashMap<>();
+        try (Statement st = connection.createStatement();
+             ResultSet rs = st.executeQuery("select pk_id, ayah_count from surah")) {
+            while (rs.next()) {
+                ayahCount.put(rs.getInt(1), rs.getInt(2));
+            }
+        }
+        return ayahCount;
+    }
+
+    /**
      * Checks a book's content before anything of it is written.
      *
      * @param book      what it must hold
      * @param content   the file
      * @param ayahCount surah → its number of ayahs
      */
-    private static void verify(Book book, JsonNode content, Map<Integer, Integer> ayahCount) {
+    static void verify(Book book, JsonNode content, Map<Integer, Integer> ayahCount) {
         JsonNode chapters = content.get("chapters");
         JsonNode items = content.get("items");
         JsonNode footnotes = content.get("footnotes");
@@ -130,7 +142,8 @@ public class V1_14_1__ImportDuas extends BaseJavaMigration {
             texts.put(chapter + "/" + position, text);
             if (!i.get("number").isNull()) {
                 int n = i.get("number").asInt();
-                check(n == 1 || n == number.getOrDefault(chapter, 0) + 1, "the book's number " + n + " in " + chapter);
+                // a list can be printed with its first point unnumbered: «المعنى الأول: … ٢ - والمعنى الثاني»
+                check(n == 1 || n == number.getOrDefault(chapter, 1) + 1, "the book's number " + n + " in " + chapter);
                 number.put(chapter, n);
             }
             if (!i.get("repeatCount").isNull()) {
@@ -186,7 +199,7 @@ public class V1_14_1__ImportDuas extends BaseJavaMigration {
      * @param content    the file, verified
      * @throws Exception if a row cannot be written
      */
-    private static void write(Connection connection, int id, Book book, JsonNode content) throws Exception {
+    static void write(Connection connection, int id, Book book, JsonNode content) throws Exception {
         String title = content.get("title").asString();
         String author = content.get("author").asString();
         String source = content.get("source").asString();

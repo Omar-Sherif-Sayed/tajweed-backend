@@ -289,17 +289,20 @@ Rules:
   (the Sheikh's site) and to `source.sunnahComUrl`, and `source.notice`.
 - Unknown part: `404` with `NOT_FOUND_ADHKAR_CHAPTER`.
 
-## 13. The duas and the ruqyah (F23, F38, since 2026-12-26)
+## 13. The duas, the ruqyah and the Names of Allah (F23, F38, F39, since 2026-12-26)
 
 | Need | Call |
 | --- | --- |
-| The two books, each with its chapters | `GET /v1/duas/books` |
+| The three books, each with its chapters, and the 99 Names | `GET /v1/duas/books` |
 | One chapter: its own text, its items, the previous and next chapter | `GET /v1/duas/books/{code}/chapters/{number}` |
 
-- `code` is `DUA_KITAB_SUNNAH` («الأدعية») or `RUQYAH_KITAB_SUNNAH` («الرقية الشرعية»). A text is `text` + `footnotes` + `quran`,
+- `code` is `DUA_KITAB_SUNNAH` («الأدعية»), `RUQYAH_KITAB_SUNNAH` («الرقية الشرعية») or `ASMA_SHARH` («أسماء الله الحسنى»); choose a
+  book by its code, never by its place in the list. A text is `text` + `footnotes` + `quran`,
   drawn exactly as in §12; never show the letters between ﴿ ﴾.
 - An item: `number` (the book's, `null` for a paragraph), `heading` (a heading of the book inside the chapter), `page`,
   `repeatCount` and `repeatText`. A dua of the Quran is one with a passage; chapter 6 of the duas holds them all.
+- `names` (only in `ASMA_SHARH`): `number` (1 – 99, the book's), `name`, `chapter` — the chapter that explains it; one chapter can
+  explain several Names. The other chapters are the rest of the book: its introduction, its studies and the fatwas.
 - `intro` that is only a mark is the footnote of the chapter's title.
 - **On every screen**: `source.title`, `author`, `edition`, a link to `source.sourceUrl`, `source.notice`, and the link that reports
   a mistake.

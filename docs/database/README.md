@@ -41,6 +41,8 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.14.1 | `V1_14_1__ImportDuas` | the two books, from `content/duas/` |
 | 1.14.2 | `V1_14_2__CorrectDuas` | brings a database imported before the corrections of 2026-12-26 to the corrected files (texts only; nothing on a new database) |
 | 1.14.3 | `V1_14_3__CorrectRuqyah` | the same work once more: five vowel slips of the ruqyah (texts only; nothing on a new database) |
+| 1.15.0 | `V1_15_0__names_of_allah.sql` | the Names of Allah: `dua_name`, and `NAMES` among the kinds of `dua_book` (2026-12-26) |
+| 1.15.1 | `V1_15_1__ImportNames` | the book, from `content/duas/names-sharh.json`, and its 99 Names |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -526,7 +528,7 @@ Quran passage inside its owner's ﴿ ﴾ and inside its surah; every count's wor
 Every table has the audit columns. The Quran is never shown from the book's letters: the API gives the ayahs of every
 passage from `ayah.text_uthmani` (Tanzil), cut at `word_from` / `word_to`.
 
-## The duas and the ruqyah (module `dua`, F23 and F38, since 1.14.0)
+## The duas, the ruqyah and the Names of Allah (module `dua`: F23 and F38 since 1.14.0, F39 since 1.15.0)
 
 Approved by the author on 2026-12-26 (`tajweed-docs/docs/plan/duas-ruqyah-plan.md` §4). Two books of Sa'id ibn Ali ibn Wahf
 al-Qahtani as printed: «الدعاء من الكتاب والسنة» and «العلاج بالرقى من الكتاب والسنة» (`docs/data-sources/README.md`). His notice
@@ -535,10 +537,14 @@ allows them to be printed and distributed free of charge, without deletion, addi
 footnotes, 53 Quran passages, 1 count; ruqyah: 19, 170, 133, 29, 2); the order; every footnote mark present once, in the
 text of its footnote's owner; every passage inside its owner's ﴿ ﴾ and inside its surah.
 
+The third book, «شرح أسماء الله الحسنى في ضوء الكتاب والسنة» (approved the same day, `tajweed-docs/docs/plan/names-of-allah-plan.md` §4),
+is written by `V1_15_1__ImportNames` after the same checks (83 chapters, 564 items, 592 footnotes, 373 Quran passages) and two
+more: 99 Names numbered 1 – 99, and each Name inside the title of the chapter it points to.
+
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH` |
-| `dua_book.kind` | `DUA` · `RUQYAH` | the section it is shown in |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH` |
+| `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |
 | `dua_chapter.book_id`, `position` | → `dua_book`, smallint; unique together | its place in the book, from 1 |
@@ -551,6 +557,9 @@ text of its footnote's owner; every passage inside its owner's ﴿ ﴾ and insid
 | `dua_footnote.chapter_id` / `item_id` | → (exactly one) | whose text carries the mark `⟦page:position⟧` |
 | `dua_footnote.page`, `position`, `text` | smallint, smallint, text | the takhrij or note, as printed |
 | `dua_quran_passage.…` | | as `hisn_quran_passage`: the n-th ﴿ ﴾, its ayahs, and the quoted words when it is part of an ayah |
+| `dua_name.book_id`, `number` | → `dua_book`, smallint 1 – 99; unique together | the book's own number of the Name |
+| `dua_name.chapter_id` | → `dua_chapter` | the entry that explains it; one entry can explain several Names |
+| `dua_name.name` | text | the Name as the entry's title writes it |
 
 Every table has the audit columns. As in the adhkar, the Quran comes from `ayah.text_uthmani`, never from the book's letters.
 

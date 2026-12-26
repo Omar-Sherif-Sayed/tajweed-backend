@@ -8,7 +8,8 @@ import java.util.List;
  *
  * @param source   the book
  * @param chapters its chapters, in order
+ * @param names    the Names of Allah it explains, in its numbers; empty for the duas and the ruqyah
  */
 @Schema(description = "A book with the list of its chapters.")
-public record DtoDuaBook(DtoDuaSource source, List<DtoDuaChapterSummary> chapters) {
+public record DtoDuaBook(DtoDuaSource source, List<DtoDuaChapterSummary> chapters, List<DtoDuaName> names) {
 }

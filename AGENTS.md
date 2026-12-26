@@ -84,6 +84,8 @@
 > **2026-12-26 (approved the same day): the duas and the ruqyah (F23, F38)** — module `dua`, 1.14.0 (five tables `dua_*`) and `V1_14_1__ImportDuas` from
 > `content/duas/*.json`; what they share with the adhkar (marks, passages, the words of the Quran) moved to `adhkar/text/BookTexts`. A text is corrected only
 > in its file, with a row in its `corrections`, then its SHA-256 in the import and a migration like `V1_14_3__CorrectRuqyah` for the databases that hold it. The tests' database allows 300 connections: more than ten contexts hold ten each.
+> **2026-12-26 (approved the same day): the Names of Allah (F39)** — 1.15.0 (`dua_name`, the kind `NAMES`) and `V1_15_1__ImportNames`, which uses the checks and
+> the writing of `V1_14_1__ImportDuas`. The book is not in `V1_14_1`'s `BOOKS`: that list runs before the kind exists.
 
 ## Read first
 
@@ -201,12 +203,12 @@ src/main/java/io/github/omarsherifsayed/tajweed/
     adhkar/                  F12, F29: GET /v1/adhkar/chapters, …/chapters/{number}, /v1/adhkar/virtues — «حصن المسلم»
                              (JdbcTemplate; the Quran passages from ayah.text_uthmani; sunnah.com's link and English) ·
                              text/ (BookTexts: a printed book's text with its marks and passages, shared with dua/)
-    dua/                     F23, F38: GET /v1/duas/books, …/books/{code}/chapters/{number}
+    dua/                     F23, F38, F39: GET /v1/duas/books, …/books/{code}/chapters/{number}
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · client/QuranFoundationClient (OAuth2
                              client credentials, token cache) · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit
 src/main/java/db/migration/  Java migrations that import content: V1_0_1__ImportQuranText (checksums, counts, insert),
-                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines, V1_7_1__ImportHisnAlMuslim, V1_14_1__ImportDuas, V1_14_2__CorrectDuas, V1_14_3__CorrectRuqyah; the repeatable catalogues
+                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines, V1_7_1__ImportHisnAlMuslim, V1_14_1__ImportDuas, V1_14_2__CorrectDuas, V1_14_3__CorrectRuqyah, V1_15_1__ImportNames; the repeatable catalogues
                              R__01_Reciters, R__02_Radios (every choice checked against the sources, every timing file
                              against the Tanzil ayah count; only the difference written); support/ (ContentFiles,
                              Catalogue — what they share)

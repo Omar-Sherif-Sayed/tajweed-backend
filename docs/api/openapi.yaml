@@ -12,9 +12,6 @@ servers:
 - url: http://localhost
   description: Generated server url
 tags:
-- name: Duas
-  description: "The duas and the ruqyah of Sa'id al-Qahtani: books, chapters, footnotes\
-    \ and counts."
 - name: Adhkar
   description: "Hisn al-Muslim: chapters, adhkar with footnotes, counts and sources,\
     \ virtues."
@@ -24,6 +21,9 @@ tags:
 - name: Hadith
   description: "HadeethEnc's encyclopedia: categories, hadiths, grades, explanations,\
     \ translations."
+- name: Duas
+  description: "The duas, the ruqyah and the Names of Allah by Sa'id al-Qahtani: books\
+    \ and chapters."
 - name: App info
   description: "The application's name, author, API version and languages."
 - name: Hadith collections
@@ -1488,7 +1488,8 @@ paths:
     get:
       tags:
       - Duas
-      summary: "The books of duas and ruqyah, each with its chapters"
+      summary: "The books of duas, ruqyah and the Names of Allah, each with its chapters,\
+        \ and the 99 Names"
       operationId: getDuaBooks
       parameters:
       - name: Accept-Language
@@ -3471,9 +3472,13 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DtoDuaChapterSummary"
+        names:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDuaName"
     DtoDuaBooks:
       type: object
-      description: The books of duas and ruqyah.
+      description: The books of duas and ruqyah and of the Names of Allah.
       properties:
         books:
           type: array
@@ -3492,6 +3497,18 @@ components:
           type: integer
           format: int32
         itemCount:
+          type: integer
+          format: int32
+    DtoDuaName:
+      type: object
+      description: One of the Names of Allah and the chapter that explains it.
+      properties:
+        number:
+          type: integer
+          format: int32
+        name:
+          type: string
+        chapter:
           type: integer
           format: int32
     DtoDuaSource:
