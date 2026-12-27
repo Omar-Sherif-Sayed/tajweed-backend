@@ -585,7 +585,7 @@ those printed, 9743 – 10913; five items have none, and one stands under two, 9
 
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI`, `YAWM_NASAI` |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI`, `YAWM_NASAI`, `YAWM_SUNNI` |
 | `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |

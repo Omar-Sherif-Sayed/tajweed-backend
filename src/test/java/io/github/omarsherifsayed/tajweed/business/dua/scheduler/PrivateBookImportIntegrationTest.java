@@ -96,7 +96,7 @@ class PrivateBookImportIntegrationTest {
     }
 
     @Test
-    @DisplayName("A book of adhkar has its parts and its numbers through the chapters, from the first one printed, one text under two of them, and is searched beside Hisn al-Muslim")
+    @DisplayName("A book of adhkar has its parts and its numbers through the chapters, from the first one printed, one text under two of them and one without its own, and is searched beside Hisn al-Muslim")
     void adhkar() throws Exception {
         // given: the search has read the books without it
         mockMvc.perform(get("/v1/adhkar/search").param("q", "TESTONLY")).andExpect(status().isOk())
@@ -111,6 +111,10 @@ class PrivateBookImportIntegrationTest {
                            {"chapter": 2, "position": 1, "number": 42, "text": "TESTONLY two ﴿x﴾", "repeatCount": null,
                             "repeatText": null, "page": 4},
                            {"chapter": 2, "position": 2, "number": 42, "text": "one TESTONLY", "repeatCount": null,
+                            "repeatText": null, "page": 4},
+                           {"chapter": 2, "position": 3, "number": null, "numberTo": 43, "text": "TEST ONLY, its number not agreed on",
+                            "repeatCount": null, "repeatText": null, "page": 4},
+                           {"chapter": 2, "position": 4, "number": 44, "text": "TEST ONLY last", "repeatCount": null,
                             "repeatText": null, "page": 4}],
                  "quran": [{"chapter": 2, "item": 1, "occurrence": 1, "surah": 112, "ayahFrom": 1, "ayahTo": 1,
                             "wordFrom": null, "wordTo": null}]}
@@ -118,11 +122,13 @@ class PrivateBookImportIntegrationTest {
         Files.write(folder.resolve("adhkar.json"), bytes);
         // when
         privateBookImport.run(folder, List.of(new PrivateBook(CODE,
-                new Book("adhkar.json", ContentFiles.sha256(bytes), 2, 3, 0, 1, 0), 0)));
+                new Book("adhkar.json", ContentFiles.sha256(bytes), 2, 5, 0, 1, 0), 0)));
         // then
         mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(jsonPath("$.data.part").isEmpty());
         mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/2")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.part").value("TEST PART"))
+                .andExpect(jsonPath("$.data.items[2].number").isEmpty())
+                .andExpect(jsonPath("$.data.items[3].number").value(44))
                 .andExpect(jsonPath("$.data.source.kind").value("ADHKAR"));
         mockMvc.perform(get("/v1/duas/books")).andExpect(jsonPath("$.data.books[3].chapters[1].part").value("TEST PART"));
         assertThat(jdbcTemplate.queryForObject("select obtained_on::text from content_source where code = ?", String.class, CODE))

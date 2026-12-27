@@ -111,6 +111,8 @@
 > (7922 – 8047).
 > **The same day: al-Nasa'i's «عمل اليوم والليلة» among the adhkar (F12)**: `YAWM_NASAI`, from the same work (9743 – 10913). An item of the file may carry `numberTo`, when the edition prints one text
 > under two numbers; it is checked, not stored.
+> **2026-12-28: Ibn al-Sunni's «عمل اليوم والليلة» among the adhkar (F12)**: `YAWM_SUNNI`, a book of the same title, so a client shows the author.
+> An item without a number may carry `numberTo` too: its place in the numbering when the copies of the edition do not agree on it (218 and 219); no number is stored.
 
 ## Read first
 

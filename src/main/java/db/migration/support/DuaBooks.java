@@ -115,6 +115,10 @@ public final class DuaBooks {
                 inBook = i.hasNonNull("numberTo") ? i.get("numberTo").asInt() : n;
                 check(inBook >= n, "the last number of " + n);
                 number.put(chapter, inBook);
+            } else if (i.hasNonNull("numberTo")) {
+                // a text whose number the copies of the edition do not agree on: none is stored, and the count goes on
+                check(i.get("numberTo").asInt() == inBook + 1, "the place of the text without a number at " + chapter + "/" + position);
+                inBook++;
             }
             if (!i.get("repeatCount").isNull()) {
                 counts++;
