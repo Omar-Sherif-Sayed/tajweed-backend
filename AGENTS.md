@@ -265,7 +265,8 @@ src/test/java/…              mirrors main; ArchitectureTest; ApplicationIntegr
   `scheduler/`. The model: `business/appinfo/`.
 - **Controller**: path, status and headers only. Example `AppInfoRetrievalController`: `@RequestMapping("/v1/app-info")`,
   takes the request's `Locale`, returns `ResponseEntity<BaseResponse<Dto…>>` with `Cache-Control` and
-  `Vary: Accept-Language`.
+  `Vary: Accept-Language`. Content that can change without a migration (a private book, a synced collection) takes `HttpCaching.REVISED`, never a day: a client
+  would go on showing the old list (found by the author, 2026-12-28).
 - **Every answer is a `BaseResponse<T>`** (`success`, `code`, `message` in the request's language, `data`). No time
   stamp in the body: equal content gives an equal body, so the `ETag` works (a repeated request answers `304`).
 - **Errors**: throw `new BaseException(ErrorCode.X)`; `GlobalExceptionHandler` answers with the code's status and its

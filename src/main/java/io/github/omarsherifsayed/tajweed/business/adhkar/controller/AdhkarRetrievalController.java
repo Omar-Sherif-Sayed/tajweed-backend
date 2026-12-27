@@ -18,6 +18,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -55,7 +56,7 @@ public class AdhkarRetrievalController {
     @Operation(summary = "The parts of Hisn al-Muslim: -1 the preface, 0 «فضل الذكر», 1 – 132 its chapters")
     @GetMapping(path = "/chapters", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoAdhkarChapters>> getChapters(Locale locale) {
-        return ok(locale, service.getChapters());
+        return ok(locale, HttpCaching.CONTENT, service.getChapters());
     }
 
     /**
@@ -68,7 +69,7 @@ public class AdhkarRetrievalController {
     @Operation(summary = "One part of Hisn al-Muslim with its adhkar, footnotes, Quran passages, counts and sources")
     @GetMapping(path = "/chapters/{number}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoAdhkarChapter>> getChapter(@PathVariable int number, Locale locale) {
-        return ok(locale, service.getChapter(number));
+        return ok(locale, HttpCaching.CONTENT, service.getChapter(number));
     }
 
     /**
@@ -80,7 +81,7 @@ public class AdhkarRetrievalController {
     @Operation(summary = "The virtues stated by Hisn al-Muslim, in order")
     @GetMapping(path = "/virtues", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoAdhkarVirtues>> getVirtues(Locale locale) {
-        return ok(locale, service.getVirtues());
+        return ok(locale, HttpCaching.CONTENT, service.getVirtues());
     }
 
     /**
@@ -101,20 +102,21 @@ public class AdhkarRetrievalController {
             @RequestParam(required = false) @Size(max = 30) String book,
             @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
-        return ok(locale, service.search(q, AdhkarSearchIndex.ADHKAR, book, page, size));
+        return ok(locale, HttpCaching.REVISED, service.search(q, AdhkarSearchIndex.ADHKAR, book, page, size));
     }
 
     /**
      * A successful answer, cached.
      *
-     * @param locale the request's language
-     * @param data   the answer's data
-     * @param <T>    its type
+     * @param locale  the request's language
+     * @param caching how long it may be kept: the search also reads the books added later
+     * @param data    the answer's data
+     * @param <T>     its type
      * @return {@code 200}, varying with the language
      */
-    private <T> ResponseEntity<BaseResponse<T>> ok(Locale locale, T data) {
+    private <T> ResponseEntity<BaseResponse<T>> ok(Locale locale, CacheControl caching, T data) {
         return ResponseEntity.ok()
-                .cacheControl(HttpCaching.CONTENT)
+                .cacheControl(caching)
                 .varyBy(HttpHeaders.ACCEPT_LANGUAGE)
                 .body(BaseResponse.ok(messages.get(locale, "response.success"), data));
     }

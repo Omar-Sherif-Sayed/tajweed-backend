@@ -2,6 +2,7 @@ package io.github.omarsherifsayed.tajweed.business.dua.scheduler;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -22,6 +23,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpHeaders;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -63,6 +65,22 @@ class PrivateBookImportIntegrationTest {
     void clean() {
         privateBookImport.remove(CODE);
         privateBookImport.remove(LATER);
+    }
+
+    @Test
+    @DisplayName("A client that keeps the list of books is told at once when one is added, and a 304 while none is")
+    void listAskedAbout() throws Exception {
+        // given
+        String kept = mockMvc.perform(get("/v1/duas/books")).andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-cache, public"))
+                .andReturn().getResponse().getHeader(HttpHeaders.ETAG);
+        mockMvc.perform(get("/v1/duas/books").header(HttpHeaders.IF_NONE_MATCH, kept)).andExpect(status().isNotModified());
+        // when
+        privateBookImport.run(folder, List.of(book(CODE, "TEST ONLY first")));
+        // then
+        mockMvc.perform(get("/v1/duas/books").header(HttpHeaders.IF_NONE_MATCH, kept)).andExpect(status().isOk());
+        mockMvc.perform(get("/v1/adhkar/search").param("q", "TESTONLY"))
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-cache, public"));
     }
 
     @Test

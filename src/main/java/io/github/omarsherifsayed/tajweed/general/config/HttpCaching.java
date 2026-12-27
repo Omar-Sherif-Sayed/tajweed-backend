@@ -14,6 +14,12 @@ public final class HttpCaching {
     /** Content (the Quran text, its metadata, the sources): it changes only with a migration — a day. */
     public static final CacheControl CONTENT = CacheControl.maxAge(Duration.ofDays(1)).cachePublic();
 
+    /**
+     * Content read or synced while the database's version stays the same (the private books, the hadith collections): kept,
+     * but asked about each time, so that a book added or corrected is seen at once and an unchanged answer costs a {@code 304}.
+     */
+    public static final CacheControl REVISED = CacheControl.noCache().cachePublic();
+
     /** Facts about the application: they change only with a release — an hour. */
     public static final CacheControl APP_INFO = CacheControl.maxAge(Duration.ofHours(1)).cachePublic();
 

@@ -12,7 +12,7 @@ in the parent `AGENTS.md` (§6 data integrity, §8.1 – §8.3 reader, search an
 | Method | `GET` only (and `HEAD`, `OPTIONS`). There is no login, no key, no cookie, no user data. |
 | Language | `Accept-Language` with one of the 22 codes (`ar`, `en`, `ur`, …; a region is ignored: `zh-CN` → `zh`); anything else answers in Arabic. It changes only `message` and the names that exist in that language — never the Quran text. |
 | Envelope | Every answer, success or error: `{ "success": true, "code": "OK", "message": "…", "data": … }`. An error has `success: false`, a `code` from the list below and `data: null`. |
-| Caching | Every answer carries an `ETag`; send it back as `If-None-Match` and a `304` (no body) means "unchanged". `Cache-Control` says how long to keep it: content 1 day, a recitation with its sources' health 1 hour, app info 1 hour. |
+| Caching | Every answer carries an `ETag`; send it back as `If-None-Match` and a `304` (no body) means "unchanged". `Cache-Control` says how long to keep it: content 1 day, the books of duas and adhkar and the hadith collections `no-cache` (kept, but asked about each time: a book can be added without a new version), a recitation with its sources' health 1 hour, app info 1 hour. |
 | Limit | 120 requests a minute per client by default. Above it: `429 RATE_LIMITED` with `Retry-After` (seconds) — wait, then retry. |
 | Browser | CORS allows the web application's own origin only. |
 

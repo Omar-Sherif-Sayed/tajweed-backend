@@ -128,7 +128,7 @@ public class HadithCollectionRetrievalController {
     }
 
     /**
-     * A successful answer, cached for a day.
+     * A successful answer, kept but asked about each time: a collection can be added or synced without a new version.
      *
      * @param locale the request's language
      * @param data   the answer's data
@@ -137,7 +137,7 @@ public class HadithCollectionRetrievalController {
      */
     private <T> ResponseEntity<BaseResponse<T>> ok(Locale locale, T data) {
         return ResponseEntity.ok()
-                .cacheControl(HttpCaching.CONTENT)
+                .cacheControl(HttpCaching.REVISED)
                 .varyBy(HttpHeaders.ACCEPT_LANGUAGE)
                 .body(BaseResponse.ok(messages.get(locale, "response.success"), data));
     }
