@@ -15,6 +15,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -79,7 +80,7 @@ public class HadithRetrievalController {
      * Searches the encyclopedia.
      *
      * @param q        the words
-     * @param category the category searched in, with its sub-categories; none for all
+     * @param category the categories searched in, with their sub-categories; none for all
      * @param page     the page, from 0
      * @param size     the page's size, 1 to 50
      * @param locale   the request's language
@@ -90,8 +91,8 @@ public class HadithRetrievalController {
     public ResponseEntity<BaseResponse<DtoHadithSummaryPage>> search(
             @Parameter(description = "Words, with or without tashkeel")
             @RequestParam @NotBlank @Size(max = 200) String q,
-            @Parameter(description = "The category searched in, with its sub-categories; none for all")
-            @RequestParam(required = false) Integer category,
+            @Parameter(description = "The categories searched in (the name may be repeated), with their sub-categories; none for all")
+            @RequestParam(required = false) @Size(max = 50) List<Integer> category,
             @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
         return ok(locale, hadithRetrievalService.search(q, category, page, size, locale));

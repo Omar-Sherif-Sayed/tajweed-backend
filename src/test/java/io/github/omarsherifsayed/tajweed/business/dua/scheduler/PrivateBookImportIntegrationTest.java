@@ -133,6 +133,38 @@ class PrivateBookImportIntegrationTest {
     }
 
     @Test
+    @DisplayName("A book of virtues is searched among its own kind, in its items and in a chapter's own text, not in its headings")
+    void virtues() throws Exception {
+        // given
+        byte[] bytes = """
+                {"code": "TEST_NAMES", "kind": "VIRTUES", "title": "TEST ONLY", "author": "TEST ONLY", "edition": "TEST ONLY",
+                 "source": "https://example.test/", "obtainedOn": "2026-12-27", "footnotes": [], "names": [],
+                 "chapters": [{"position": 1, "title": "TEST ONLY 1", "page": 3, "text": "TESTONLY own ﴿x﴾"}],
+                 "items": [{"chapter": 1, "position": 1, "number": null, "text": "§ TESTONLY heading", "repeatCount": null,
+                            "repeatText": null, "page": 3},
+                           {"chapter": 1, "position": 2, "number": null, "text": "TESTONLY item", "repeatCount": null,
+                            "repeatText": null, "page": 4}],
+                 "quran": [{"chapter": 1, "item": null, "occurrence": 1, "surah": 112, "ayahFrom": 1, "ayahTo": 1,
+                            "wordFrom": null, "wordTo": null}]}
+                """.getBytes(StandardCharsets.UTF_8);
+        Files.write(folder.resolve("virtues.json"), bytes);
+        // when
+        privateBookImport.run(folder, List.of(new PrivateBook(CODE,
+                new Book("virtues.json", ContentFiles.sha256(bytes), 1, 2, 0, 1, 0), 0)));
+        // then
+        mockMvc.perform(get("/v1/duas/search").param("q", "testonly").param("kind", "VIRTUES")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2))
+                .andExpect(jsonPath("$.data.counts[0].book").value(CODE))
+                .andExpect(jsonPath("$.data.hits[0].body.text").value("TESTONLY own ﴿x﴾"))
+                .andExpect(jsonPath("$.data.hits[0].body.quran[0].surah").value(112))
+                .andExpect(jsonPath("$.data.hits[1].page").value(4));
+        mockMvc.perform(get("/v1/duas/search").param("q", "testonly").param("kind", "RUQYAH"))
+                .andExpect(jsonPath("$.data.total").value(0));
+        mockMvc.perform(get("/v1/adhkar/search").param("q", "testonly")).andExpect(jsonPath("$.data.total").value(0));
+        mockMvc.perform(get("/v1/duas/search").param("q", "testonly").param("kind", "NONE")).andExpect(status().isBadRequest());
+    }
+
+    @Test
     @DisplayName("A file that is missing, changed or has too few Names writes nothing")
     void refuses() throws Exception {
         // given

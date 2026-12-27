@@ -18,9 +18,9 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj, the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39) and
- * «الأذكار» by al-Nawawi (F12) from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one
- * source). No line of their text is in the repository: only their titles, counts and checksums are here.
+ * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj, the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39),
+ * «الأذكار» by al-Nawawi (F12), «الطب النبوي» by Ibn al-Qayyim (F38) and «فضائل القرآن» by Ibn Kathir (F29) from the private folder
+ * {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela; the editor's notes and numbers
  * are left out, the ayahs are shown from the Tanzil text, and each slip corrected is written inside its file
@@ -41,7 +41,7 @@ public class PrivateBookImport {
      *
      * @param code  its code
      * @param book  its file and what it must hold
-     * @param names how many Names it explains, 0 for a book of adhkar
+     * @param names how many Names it explains, 0 for another book
      */
     record PrivateBook(String code, Book book, int names) {
     }
@@ -53,11 +53,19 @@ public class PrivateBookImport {
             new PrivateBook("ASMA_KHATTABI", new Book("names-khattabi.json",
                     "b288dd7f61249645b823063368192559eb2f337adeaa2ee2e783f1b7358ee817", 94, 280, 0, 113, 0), 100),
             new PrivateBook("ADHKAR_NAWAWI", new Book("adhkar-nawawi.json",
-                    "976bda5bef22c8c188311946748c429d12c28eefa6eb9032d8d8cff0ac0a72b5", 359, 1507, 0, 298, 0), 0));
+                    "976bda5bef22c8c188311946748c429d12c28eefa6eb9032d8d8cff0ac0a72b5", 359, 1507, 0, 298, 0), 0),
+            new PrivateBook("TIBB_NABAWI", new Book("tibb-nabawi.json",
+                    "2511f09d5231bd875b3858e8fa12c52aae2f246fb27f6edd2fea697f7225abbd", 195, 484, 0, 115, 0), 0),
+            new PrivateBook("FADAIL_QURAN", new Book("fadail-quran.json",
+                    "4a80e3f8095ec55007f3e60c5d956056e048daf0770de15259d32419a7735431", 31, 238, 0, 103, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(
             "delete from dua_name where book_id = ?",
+            "delete from dua_footnote where chapter_id in (select pk_id from dua_chapter where book_id = ?)",
+            "delete from dua_footnote where item_id in (select i.pk_id from dua_item i "
+                    + "join dua_chapter c on c.pk_id = i.chapter_id where c.book_id = ?)",
+            "delete from dua_quran_passage where chapter_id in (select pk_id from dua_chapter where book_id = ?)",
             "delete from dua_quran_passage where item_id in (select i.pk_id from dua_item i "
                     + "join dua_chapter c on c.pk_id = i.chapter_id where c.book_id = ?)",
             "delete from dua_item where chapter_id in (select pk_id from dua_chapter where book_id = ?)",

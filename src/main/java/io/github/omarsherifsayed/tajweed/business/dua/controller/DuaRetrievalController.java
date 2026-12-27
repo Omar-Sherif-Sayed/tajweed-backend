@@ -1,5 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.dua.controller;
 
+import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarSearch;
+import io.github.omarsherifsayed.tajweed.business.adhkar.service.AdhkarRetrievalService;
 import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaBooks;
 import io.github.omarsherifsayed.tajweed.business.dua.schema.response.DtoDuaChapter;
 import io.github.omarsherifsayed.tajweed.business.dua.service.DuaRetrievalService;
@@ -7,7 +9,13 @@ import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
 import io.github.omarsherifsayed.tajweed.general.schema.BaseResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -16,16 +24,17 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * {@code /v1/duas} — the duas (F23), the ruqyah (F38), the Names of Allah (F39) and the adhkar of al-Nawawi (F12): the books with their chapters,
- * and a chapter with all it holds.
+ * {@code /v1/duas} — the duas (F23), the ruqyah (F38), the Names of Allah (F39), the adhkar of al-Nawawi (F12) and Ibn Kathir's virtues of the
+ * Quran (F29): the books with their chapters, a chapter with all it holds, and a search in the texts of one kind of books.
  *
  * <p>An unknown book or chapter answers {@code 404 NOT_FOUND_DUA_CHAPTER}. The books do not change, so the answers are
  * cached like the rest of the content.
  */
-@Tag(name = "Duas", description = "The duas, the ruqyah, the Names of Allah and al-Nawawi's adhkar: books and chapters.")
+@Tag(name = "Duas", description = "The duas, the ruqyah, the Names of Allah, al-Nawawi's adhkar and the virtues of the Quran: books, chapters, search.")
 @RestController
 @RequestMapping("/v1/duas")
 @RequiredArgsConstructor
@@ -33,6 +42,9 @@ public class DuaRetrievalController {
 
     /** Builds the answers. */
     private final DuaRetrievalService service;
+
+    /** Searches the texts of the books. */
+    private final AdhkarRetrievalService texts;
 
     /** Reads the success message in the request's language. */
     private final MessageService messages;
@@ -43,7 +55,7 @@ public class DuaRetrievalController {
      * @param locale the request's language (for the message)
      * @return {@code 200} with the books and their chapters
      */
-    @Operation(summary = "The books of duas, ruqyah, adhkar and the Names of Allah, each with its chapters, and the Names")
+    @Operation(summary = "The books of duas, ruqyah, adhkar, virtues and the Names of Allah, each with its chapters, and the Names")
     @GetMapping(path = "/books", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoDuaBooks>> getDuaBooks(Locale locale) {
         return ok(locale, service.getBooks());
@@ -62,6 +74,29 @@ public class DuaRetrievalController {
     public ResponseEntity<BaseResponse<DtoDuaChapter>> getDuaChapter(@PathVariable String code, @PathVariable int number,
             Locale locale) {
         return ok(locale, service.getChapter(code, number));
+    }
+
+    /**
+     * Searches the books of one kind.
+     *
+     * @param q      words, with or without tashkeel
+     * @param kind   the kind of the books
+     * @param book   the book searched in; none for all of the kind
+     * @param page   the page, from 0
+     * @param size   texts a page, 1 to 50
+     * @param locale the request's language
+     * @return {@code 200} with one page
+     */
+    @Operation(summary = "Search the texts of the books of one kind, in one of them or in all")
+    @GetMapping(path = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoAdhkarSearch>> searchDuaBooks(
+            @Parameter(description = "Words, with or without tashkeel") @RequestParam @NotBlank @Size(max = 200) String q,
+            @Parameter(description = "The kind of the books") @RequestParam @Pattern(regexp = "DUA|RUQYAH|NAMES|ADHKAR|VIRTUES") String kind,
+            @Parameter(description = "The code of the book searched in; none for all of the kind")
+            @RequestParam(required = false) @Size(max = 30) String book,
+            @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
+        return ok(locale, texts.search(q, kind, book, page, size));
     }
 
     /**

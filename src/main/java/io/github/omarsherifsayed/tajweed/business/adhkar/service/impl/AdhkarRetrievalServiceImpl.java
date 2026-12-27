@@ -177,14 +177,15 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      * {@inheritDoc}
      *
      * @param query words, with or without tashkeel
+     * @param kind  the kind of the books
      * @param book  the code of the book searched in, or {@code null} for all
      * @param page  the page, from 0
      * @param size  the page's size
      * @return the page
      */
     @Override
-    public DtoAdhkarSearch search(String query, String book, int page, int size) {
-        AdhkarSearchIndex.Found found = index.search(query, book, page, size);
+    public DtoAdhkarSearch search(String query, String kind, String book, int page, int size) {
+        AdhkarSearchIndex.Found found = index.search(query, kind, book, page, size);
         List<DtoAdhkarBookCount> counts = new ArrayList<>();
         found.counts().forEach((code, count) -> counts.add(AdhkarSearchIndex.HISN.equals(code)
                 ? new DtoAdhkarBookCount(code, SOURCE.title(), SOURCE.author(), count)
@@ -201,11 +202,13 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      */
     private DtoAdhkarSearchHit hit(AdhkarSearchIndex.Hit h) {
         boolean hisn = AdhkarSearchIndex.HISN.equals(h.book());
-        String text = jdbc.queryForObject("select text from " + (hisn ? "hisn_item" : "dua_item") + " where pk_id = ?",
+        String table = hisn ? "hisn_item" : h.own() ? "dua_chapter" : "dua_item";
+        String owner = h.own() ? "chapter_id = ?" : "item_id = ?";
+        String text = jdbc.queryForObject("select text from " + table + " where pk_id = ?",
                 String.class, h.id());
         List<BookFootnote> footnotes = footnotes((hisn ? FOOTNOTES
-                : "select pk_id, chapter_id, item_id, page, position, text from dua_footnote") + " where item_id = ?", h.id());
-        List<BookPassage> passages = passages((hisn ? PASSAGES : PASSAGES.replace("hisn_", "dua_")) + " where p.item_id = ?",
+                : "select pk_id, chapter_id, item_id, page, position, text from dua_footnote") + " where " + owner, h.id());
+        List<BookPassage> passages = passages((hisn ? PASSAGES : PASSAGES.replace("hisn_", "dua_")) + " where p." + owner,
                 h.id());
         return new DtoAdhkarSearchHit(h.book(), h.chapter(), h.title(), h.number(), h.page(),
                 texts.text(text, footnotes, passages, 0));

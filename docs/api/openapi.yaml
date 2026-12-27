@@ -24,6 +24,9 @@ tags:
 - name: Hadith collections
   description: "The collections, sunnah.com's and others: books, hadiths, grades,\
     \ translations."
+- name: Duas
+  description: "The duas, the ruqyah, the Names of Allah, al-Nawawi's adhkar and the\
+    \ virtues of the Quran: books, chapters, search."
 - name: App info
   description: "The application's name, author, API version and languages."
 - name: Study
@@ -42,9 +45,6 @@ tags:
 - name: Dictionary
   description: "Classical Arabic dictionaries: search by root, word or sentence; the\
     \ texts as the books have them, with volume and page."
-- name: Duas
-  description: "The duas, the ruqyah, the Names of Allah and al-Nawawi's adhkar: books\
-    \ and chapters."
 paths:
   /v1/tafsirs:
     get:
@@ -1221,12 +1221,16 @@ paths:
           minLength: 0
       - name: category
         in: query
-        description: "The category searched in, with its sub-categories; none for\
-          \ all"
+        description: "The categories searched in (the name may be repeated), with\
+          \ their sub-categories; none for all"
         required: false
         schema:
-          type: integer
-          format: int32
+          type: array
+          items:
+            type: integer
+            format: int32
+          maxItems: 50
+          minItems: 0
       - name: page
         in: query
         required: false
@@ -1699,12 +1703,98 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoHadithPage"
+  /v1/duas/search:
+    get:
+      tags:
+      - Duas
+      summary: "Search the texts of the books of one kind, in one of them or in all"
+      operationId: searchDuaBooks
+      parameters:
+      - name: q
+        in: query
+        description: "Words, with or without tashkeel"
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+          minLength: 0
+      - name: kind
+        in: query
+        description: The kind of the books
+        required: true
+        schema:
+          type: string
+          pattern: DUA|RUQYAH|NAMES|ADHKAR|VIRTUES
+      - name: book
+        in: query
+        description: The code of the book searched in; none for all of the kind
+        required: false
+        schema:
+          type: string
+          maxLength: 30
+          minLength: 0
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+          maximum: 5000
+          minimum: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 50
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoAdhkarSearch"
   /v1/duas/books:
     get:
       tags:
       - Duas
-      summary: "The books of duas, ruqyah, adhkar and the Names of Allah, each with\
-        \ its chapters, and the Names"
+      summary: "The books of duas, ruqyah, adhkar, virtues and the Names of Allah,\
+        \ each with its chapters, and the Names"
       operationId: getDuaBooks
       parameters:
       - name: Accept-Language
@@ -3941,6 +4031,96 @@ components:
           format: int32
         credit:
           $ref: "#/components/schemas/DtoCredit"
+    BaseResponseDtoAdhkarSearch:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoAdhkarSearch"
+    DtoAdhkarBookCount:
+      type: object
+      description: How many adhkar of a book answer a search.
+      properties:
+        book:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        count:
+          type: integer
+          format: int32
+    DtoAdhkarFootnote:
+      type: object
+      description: "A footnote of the book, by its mark."
+      properties:
+        mark:
+          type: string
+        text:
+          type: string
+    DtoAdhkarSearch:
+      type: object
+      description: A page of what a search found in the books of adhkar.
+      properties:
+        hits:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarSearchHit"
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        total:
+          type: integer
+          format: int32
+        counts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarBookCount"
+    DtoAdhkarSearchHit:
+      type: object
+      description: "A dhikr, a hadith or a paragraph found, whole."
+      properties:
+        book:
+          type: string
+        chapter:
+          type: integer
+          format: int32
+        chapterTitle:
+          type: string
+        number:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        body:
+          $ref: "#/components/schemas/DtoAdhkarText"
+    DtoAdhkarText:
+      type: object
+      description: A text of the book with its footnotes and Quran passages.
+      properties:
+        text:
+          type: string
+        footnotes:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarFootnote"
+        quran:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarQuran"
+        quranWording:
+          type: boolean
     BaseResponseDtoDuaBooks:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -4036,30 +4216,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoDuaChapter"
-    DtoAdhkarFootnote:
-      type: object
-      description: "A footnote of the book, by its mark."
-      properties:
-        mark:
-          type: string
-        text:
-          type: string
-    DtoAdhkarText:
-      type: object
-      description: A text of the book with its footnotes and Quran passages.
-      properties:
-        text:
-          type: string
-        footnotes:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarFootnote"
-        quran:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarQuran"
-        quranWording:
-          type: boolean
     DtoDuaChapter:
       type: object
       description: One chapter with all it holds.
@@ -4510,72 +4666,6 @@ components:
             $ref: "#/components/schemas/DtoAdhkarVirtue"
         source:
           $ref: "#/components/schemas/DtoAdhkarSource"
-    BaseResponseDtoAdhkarSearch:
-      type: object
-      description: "The envelope of every answer: success flag, code, message in the\
-        \ request's language, data."
-      properties:
-        success:
-          type: boolean
-        code:
-          type: string
-        message:
-          type: string
-        data:
-          $ref: "#/components/schemas/DtoAdhkarSearch"
-    DtoAdhkarBookCount:
-      type: object
-      description: How many adhkar of a book answer a search.
-      properties:
-        book:
-          type: string
-        title:
-          type: string
-        author:
-          type: string
-        count:
-          type: integer
-          format: int32
-    DtoAdhkarSearch:
-      type: object
-      description: A page of what a search found in the books of adhkar.
-      properties:
-        hits:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarSearchHit"
-        page:
-          type: integer
-          format: int32
-        size:
-          type: integer
-          format: int32
-        total:
-          type: integer
-          format: int32
-        counts:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarBookCount"
-    DtoAdhkarSearchHit:
-      type: object
-      description: "A dhikr, a hadith or a paragraph found, whole."
-      properties:
-        book:
-          type: string
-        chapter:
-          type: integer
-          format: int32
-        chapterTitle:
-          type: string
-        number:
-          type: integer
-          format: int32
-        page:
-          type: integer
-          format: int32
-        body:
-          $ref: "#/components/schemas/DtoAdhkarText"
     BaseResponseDtoAdhkarChapters:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

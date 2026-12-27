@@ -47,6 +47,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.17.0 | `V1_17_0__names_in_more_books.sql` | `dua_chapter.page` and `dua_item.page` may be null, `dua_name.number` up to 100: the Names in two more books (2026-12-27) |
 | 1.18.0 | `V1_18_0__adhkar_in_more_books.sql` | the kind `ADHKAR` in `dua_book.kind`, `dua_chapter.part`: the adhkar in a second book (2026-12-27) |
 | 1.19.0 | `V1_19_0__hadith_books.sql` | the books of hadith that are not sunnah.com's: `hadith_book`, `hadith_section`, `hadith_chapter`, `hadith_item`, `hadith_quran_passage` — filled at the start from the private folder (2026-12-27) |
+| 1.20.0 | `V1_20_0__virtues_in_a_book.sql` | the kind `VIRTUES` in `dua_book.kind`: Ibn Kathir's «فضائل القرآن»; no new table or column (2026-12-27) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -570,10 +571,13 @@ after the same checks, from the folder named by `NAME_BOOKS_FOLDER`; without it 
 A book of adhkar (approved on 2026-12-27) comes from the same folder: al-Nawawi's «الأذكار» (359 chapters, 327 of them in 23 parts, 1,507 items, 298 Quran passages). Its
 hadiths are numbered through the whole book, 1 – 1091, and 162 is printed twice: a number may go on from the chapter before, or repeat the one before it.
 
+Two more books come from it (approved on 2026-12-27): Ibn al-Qayyim's «الطب النبوي», of the kind `RUQYAH` (195 chapters in its parts, 484 items, 115 Quran
+passages), and Ibn Kathir's «فضائل القرآن», of the kind `VIRTUES` (31 chapters, 238 items, 103 Quran passages). Their items have no numbers.
+
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI` |
-| `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) | the section it is shown in |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN` |
+| `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |
 | `dua_chapter.book_id`, `position` | → `dua_book`, smallint; unique together | its place in the book, from 1 |

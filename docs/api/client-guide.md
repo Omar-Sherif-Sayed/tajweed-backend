@@ -295,6 +295,7 @@ Rules:
 | --- | --- |
 | The three books, each with its chapters, and the 99 Names | `GET /v1/duas/books` |
 | One chapter: its own text, its items, the previous and next chapter | `GET /v1/duas/books/{code}/chapters/{number}` |
+| A search in the texts of the books of one kind, in one of them or in all (since 1.20.0) | `GET /v1/duas/search?kind=RUQYAH&q=…&book=…&page=0&size=20` |
 
 - `code` is `DUA_KITAB_SUNNAH` («الأدعية»), `RUQYAH_KITAB_SUNNAH` («الرقية الشرعية») or `ASMA_SHARH` («أسماء الله الحسنى»); choose a
   book by its code, never by its place in the list. A text is `text` + `footnotes` + `quran`,
@@ -306,6 +307,11 @@ Rules:
 - `intro` that is only a mark is the footnote of the chapter's title.
 - **On every screen**: `source.title`, `author`, `edition`, a link to `source.sourceUrl`, `source.notice`, and the link that reports
   a mistake.
+- `source.kind` is the section: `DUA`, `RUQYAH`, `NAMES`, `ADHKAR` or `VIRTUES`. Books beside al-Qahtani's come from private files and may be missing:
+  `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI` («الطب النبوي»), `FADAIL_QURAN` («فضائل القرآن»). Offer only those in the list; `chapters[].part`
+  is the part of the book a chapter stands in.
+- The search answers whole texts (`body`), those that hold the words together first; `counts` says how many each book of the kind holds, whatever
+  book was chosen. «حصن المسلم» (`HISN_ALMUSLIM`) is among the kind `ADHKAR`.
 - Unknown book or chapter: `404` with `NOT_FOUND_DUA_CHAPTER`.
 
 ## 14. What is not here yet

@@ -116,12 +116,12 @@ class HadithSyncIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.total").value(1))
                 .andExpect(jsonPath("$.data.hadiths[0].id").value(102));
-        mockMvc.perform(get("/v1/hadiths/search").param("q", "text 101").param("category", "1")
+        mockMvc.perform(get("/v1/hadiths/search").param("q", "text 101").param("category", "1", "1")
                         .header("Accept-Language", "en"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.total").value(1))
                 .andExpect(jsonPath("$.data.hadiths[0].titleLanguage").value("en"));
-        mockMvc.perform(get("/v1/hadiths/search").param("q", "x").param("category", "77"))
+        mockMvc.perform(get("/v1/hadiths/search").param("q", "x").param("category", "1", "77"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND_HADITH_CATEGORY"));
         mockMvc.perform(get("/v1/hadith-categories/77/hadiths"))

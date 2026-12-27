@@ -122,24 +122,27 @@ public class HadithRetrievalServiceImpl implements HadithRetrievalService {
      * {@inheritDoc}
      *
      * @param query      the words
-     * @param categoryId the category, or {@code null}
+     * @param categoryIds the categories, or {@code null}
      * @param page       the page, from 0
      * @param size       the page's size
      * @param locale     the request's language
      * @return the page
      */
     @Override
-    public DtoHadithSummaryPage search(String query, Integer categoryId, int page, int size, Locale locale) {
+    public DtoHadithSummaryPage search(String query, List<Integer> categoryIds, int page, int size, Locale locale) {
         Set<Integer> within = null;
-        if (categoryId != null) {
-            Set<Integer> subtree = subtrees(categoryRepository.findAll()).get(categoryId);
-            if (subtree == null) {
-                throw new BaseException(ErrorCode.NOT_FOUND_HADITH_CATEGORY);
-            }
+        if (categoryIds != null && !categoryIds.isEmpty()) {
+            Map<Integer, Set<Integer>> subtrees = subtrees(categoryRepository.findAll());
             Map<Integer, Set<Integer>> hadithsByCategory = hadithsByCategory();
             within = new HashSet<>();
-            for (int sub : subtree) {
-                within.addAll(hadithsByCategory.getOrDefault(sub, Set.of()));
+            for (Integer categoryId : categoryIds) {
+                Set<Integer> subtree = subtrees.get(categoryId);
+                if (subtree == null) {
+                    throw new BaseException(ErrorCode.NOT_FOUND_HADITH_CATEGORY);
+                }
+                for (int sub : subtree) {
+                    within.addAll(hadithsByCategory.getOrDefault(sub, Set.of()));
+                }
             }
         }
         List<String> words = HadithWords.words(query);

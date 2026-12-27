@@ -4,6 +4,7 @@ import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhk
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapters;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarSearch;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarVirtues;
+import io.github.omarsherifsayed.tajweed.business.adhkar.search.AdhkarSearchIndex;
 import io.github.omarsherifsayed.tajweed.business.adhkar.service.AdhkarRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
@@ -100,7 +101,7 @@ public class AdhkarRetrievalController {
             @RequestParam(required = false) @Size(max = 30) String book,
             @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
-        return ok(locale, service.search(q, book, page, size));
+        return ok(locale, service.search(q, AdhkarSearchIndex.ADHKAR, book, page, size));
     }
 
     /**

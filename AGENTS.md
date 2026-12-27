@@ -102,6 +102,9 @@
 > **2026-12-27 (approved the same day): Malik's Muwatta and al-Darimi (F13)** — 1.19.0 (`hadith_*`, apart from sunnah.com's `sunnah_*`). OpenITI's text again: **never in a file here**;
 > `hadith/scheduler/HadithBookImport` reads them from `NAME_BOOKS_FOLDER`. They are served as two more collections of `/v1/hadith-collections` (`HadithBookReader`): `edition` is not null, the
 > introduction is book `0`, a hadith may have no number, no grade is given, and `texts[].quran` holds the passages of the plain text. `HadithSearchIndex` holds them beside sunnah.com's (`Place.own`: whose key it is) and reads again when a file changes.
+> **2026-12-27 (approved the same day): «الطب النبوي» beside the ruqyah (F38) and Ibn Kathir's «فضائل القرآن» among the virtues (F29)** — 1.20.0 (only the kind `VIRTUES`). Read by
+> `PrivateBookImport`: **never in a file here**. `AdhkarSearchIndex` now holds the texts of every `dua_book`, each search staying in one kind (`GET /v1/duas/search?kind=`); a book's headings
+> (`§ `) are no texts, a chapter's own text is one. `GET /v1/hadiths/search` takes several `category`. No line of ours stands beside a book's words.
 
 ## Read first
 
