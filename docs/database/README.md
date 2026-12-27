@@ -577,9 +577,12 @@ passages), and Ibn Kathir's «فضائل القرآن», of the kind `VIRTUES` (
 Two more, of the kinds already there (2026-12-27): Ibn Taymiyyah's «الكلم الطيب», `ADHKAR` (63 chapters, 263 items without numbers, 51 Quran passages), and al-Bayhaqi's
 «الدعوات الكبير», `DUA` (138 chapters in its two volumes, 675 items, the hadiths numbered 1 – 671, 41 Quran passages; the pages of its items are null).
 
+The second book of `VIRTUES` (2026-12-27): al-Nasa'i's «فضائل القرآن», from his «السنن الكبرى» (62 chapters, 126 items numbered 7922 – 8047 as printed, 18 Quran passages; the
+pages of its items are null).
+
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR` |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI` |
 | `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |

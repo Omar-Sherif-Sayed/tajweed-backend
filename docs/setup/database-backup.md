@@ -9,6 +9,8 @@ It is lost when the volume is deleted (`docker compose down -v`, «Purge data» 
 | What | the whole database, compressed (107 MB for 477 MB on 2026-12-25) |
 | Never | into a repository or online: it holds texts that may be kept in the database only (Quran Foundation, sunnah.com, HadeethEnc, QuranEnc) |
 
+**When:** only when the author asks for one (2026-12-27); no copy is made before a new version or an import.
+
 **Make a copy** — also while the backend is working, about a minute:
 
 ```powershell

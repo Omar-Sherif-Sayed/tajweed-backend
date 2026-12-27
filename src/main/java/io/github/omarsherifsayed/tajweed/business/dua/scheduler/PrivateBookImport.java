@@ -20,7 +20,7 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj, the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39),
  * «الأذكار» by al-Nawawi and «الكلم الطيب» by Ibn Taymiyyah (F12), «الدعوات الكبير» by al-Bayhaqi (F23), «الطب النبوي» by Ibn
- * al-Qayyim (F38) and «فضائل القرآن» by Ibn Kathir (F29) from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
+ * al-Qayyim (F38) and «فضائل القرآن» by al-Nasa'i and by Ibn Kathir (F29) from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela; the editor's notes and numbers
  * are left out, the ayahs are shown from the Tanzil text, and each slip corrected is written inside its file
@@ -61,7 +61,9 @@ public class PrivateBookImport {
             new PrivateBook("KALIM_TAYYIB", new Book("kalim-tayyib.json",
                     "193b836d9968efc6a0387ac94c949026264ee2b74c6176f2957f7aed330ef692", 63, 263, 0, 51, 0), 0),
             new PrivateBook("DAWAT_KABIR", new Book("dawat-kabir.json",
-                    "0dc53b1e853b732663fa802f759e442f0ed809532d0d2dd7dff909102edb72a8", 138, 675, 0, 41, 0), 0));
+                    "0dc53b1e853b732663fa802f759e442f0ed809532d0d2dd7dff909102edb72a8", 138, 675, 0, 41, 0), 0),
+            new PrivateBook("FADAIL_NASAI", new Book("fadail-nasai.json",
+                    "f683dea19f429dfc68e9455c75c24d63cc8c9e945d72192fa2aa9221cd500df0", 62, 126, 0, 18, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(

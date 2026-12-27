@@ -89,7 +89,7 @@ class PrivateBookImportIntegrationTest {
     }
 
     @Test
-    @DisplayName("A book of adhkar has its parts and its numbers through the chapters, and is searched beside Hisn al-Muslim")
+    @DisplayName("A book of adhkar has its parts and its numbers through the chapters, from the first one printed, and is searched beside Hisn al-Muslim")
     void adhkar() throws Exception {
         // given: the search has read the books without it
         mockMvc.perform(get("/v1/adhkar/search").param("q", "TESTONLY")).andExpect(status().isOk())
@@ -99,11 +99,11 @@ class PrivateBookImportIntegrationTest {
                  "source": "https://example.test/", "obtainedOn": "2026-12-27", "footnotes": [], "names": [],
                  "chapters": [{"position": 1, "part": null, "title": "TEST ONLY 1", "page": 3, "text": null},
                               {"position": 2, "part": "TEST PART", "title": "TEST ONLY 2", "page": 4, "text": null}],
-                 "items": [{"chapter": 1, "position": 1, "number": 1, "text": "TESTONLY one", "repeatCount": null,
+                 "items": [{"chapter": 1, "position": 1, "number": 41, "text": "TESTONLY one", "repeatCount": null,
                             "repeatText": null, "page": 3},
-                           {"chapter": 2, "position": 1, "number": 2, "text": "TESTONLY two ﴿x﴾", "repeatCount": null,
+                           {"chapter": 2, "position": 1, "number": 42, "text": "TESTONLY two ﴿x﴾", "repeatCount": null,
                             "repeatText": null, "page": 4},
-                           {"chapter": 2, "position": 2, "number": 2, "text": "one TESTONLY", "repeatCount": null,
+                           {"chapter": 2, "position": 2, "number": 42, "text": "one TESTONLY", "repeatCount": null,
                             "repeatText": null, "page": 4}],
                  "quran": [{"chapter": 2, "item": 1, "occurrence": 1, "surah": 112, "ayahFrom": 1, "ayahTo": 1,
                             "wordFrom": null, "wordTo": null}]}
@@ -125,7 +125,7 @@ class PrivateBookImportIntegrationTest {
                 .andExpect(jsonPath("$.data.counts[0].book").value(CODE))
                 .andExpect(jsonPath("$.data.hits[0].body.text").value("TESTONLY one"))
                 .andExpect(jsonPath("$.data.hits[1].chapterTitle").value("TEST ONLY 2"))
-                .andExpect(jsonPath("$.data.hits[1].number").value(2));
+                .andExpect(jsonPath("$.data.hits[1].number").value(42));
         mockMvc.perform(get("/v1/adhkar/search").param("q", "two")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.hits[0].body.quran[0].surah").value(112));
         mockMvc.perform(get("/v1/adhkar/search").param("q", "testonly").param("book", "HISN_ALMUSLIM"))

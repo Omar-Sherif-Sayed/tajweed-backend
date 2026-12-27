@@ -107,6 +107,8 @@
 > (`§ `) are no texts, a chapter's own text is one. `GET /v1/hadiths/search` takes several `category`. No line of ours stands beside a book's words.
 > **2026-12-27: Ibn Taymiyyah's «الكلم الطيب» among the adhkar (F12) and al-Bayhaqi's «الدعوات الكبير» among the duas (F23)** — no migration: a book of a kind already there is a file in the
 > private folder and an entry of `PrivateBookImport.BOOKS`. `KALIM_TAYYIB` has no numbers; `DAWAT_KABIR` has no page beside its items and at some chapters none.
+> **The same day: al-Nasa'i's «فضائل القرآن» among the virtues (F29)**, beside Ibn Kathir's: `FADAIL_NASAI`, the «كتاب فضائل القرآن» of his «السنن الكبرى», its hadiths with the numbers of that edition
+> (7922 – 8047).
 
 ## Read first
 
