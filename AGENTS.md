@@ -94,7 +94,7 @@
 > **2026-12-27 (approved the same day): the Names of Allah in two more books (F39)** — 1.17.0 (a page may be empty in `dua_chapter` and `dua_item`; a Name's number
 > goes to 100). al-Zajjaj and al-Khattabi are OpenITI's text (CC BY-NC-SA 4.0): **never in a file here**. `dua/scheduler/PrivateBookImport` (`NameBookImport` before 1.18.0) reads them once at start from the
 > private folder `NAME_BOOKS_FOLDER`, each after its SHA-256; empty: nothing is read, and the web does not offer them. A corrected file needs its new SHA-256 there: the book is
-> then replaced whole. The checks and the writing of a book are in `db.migration.support.DuaBooks`, for the migrations and this import. `content_source.licence` holds 100 letters.
+> then replaced whole and keeps its number, so its place among the books. The checks and the writing of a book are in `db.migration.support.DuaBooks`, for the migrations and this import. `content_source.licence` holds 100 letters.
 > **2026-12-27 (approved the same day): the adhkar in a second book (F12)** — 1.18.0 (the kind `ADHKAR`; `dua_chapter.part`, the part of the book a chapter stands in, null for
 > none). al-Nawawi's «الأذكار» is read by `PrivateBookImport` like the two books of the Names: **never in a file here**. `DuaBooks.write` runs in migrations older than `part`: what
 > a later version adds is written by a method of its own (`writeParts`). «حصن المسلم» keeps its `hisn_*` tables. `adhkar/search/AdhkarSearchIndex` searches the texts of both in

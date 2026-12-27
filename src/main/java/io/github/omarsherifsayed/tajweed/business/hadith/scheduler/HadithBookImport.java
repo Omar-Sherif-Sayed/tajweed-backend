@@ -63,7 +63,7 @@ public class HadithBookImport {
     /** The books, in the order they are shown. */
     static final List<HadithFile> BOOKS = List.of(
             new HadithFile("MUWATTA_YAHYA", "hadith-muwatta.json",
-                    "70521bb48291477553b6952fedcde7cfb988ac2ec192b6539d9ca7f4832008ee", 61, 703, 1891, 133),
+                    "21533dc5a470d64943207d20204a1e653f41fdbcb33752b49bf5c1c039857828", 61, 703, 1891, 133),
             new HadithFile("SUNAN_DARIMI", "hadith-darimi.json",
                     "95fa2ff0bb87105993e1bb5648b37dc379a17fb501eacf6f107a34e493ea9b95", 24, 1374, 3546, 168));
 

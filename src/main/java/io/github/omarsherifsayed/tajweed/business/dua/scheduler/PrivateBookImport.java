@@ -53,11 +53,11 @@ public class PrivateBookImport {
             new PrivateBook("ASMA_KHATTABI", new Book("names-khattabi.json",
                     "b288dd7f61249645b823063368192559eb2f337adeaa2ee2e783f1b7358ee817", 94, 280, 0, 113, 0), 100),
             new PrivateBook("ADHKAR_NAWAWI", new Book("adhkar-nawawi.json",
-                    "976bda5bef22c8c188311946748c429d12c28eefa6eb9032d8d8cff0ac0a72b5", 359, 1507, 0, 298, 0), 0),
+                    "a2a061c59477a9738e35354799e4ce3f05a97262d92bcf451e22c1f053f0c8a7", 359, 1507, 0, 298, 0), 0),
             new PrivateBook("TIBB_NABAWI", new Book("tibb-nabawi.json",
                     "2511f09d5231bd875b3858e8fa12c52aae2f246fb27f6edd2fea697f7225abbd", 195, 484, 0, 115, 0), 0),
             new PrivateBook("FADAIL_QURAN", new Book("fadail-quran.json",
-                    "4a80e3f8095ec55007f3e60c5d956056e048daf0770de15259d32419a7735431", 31, 238, 0, 103, 0), 0),
+                    "266103e7bb6912fd333c735d3be0ee1ce6f1e710916b90427997e46d3a627204", 31, 238, 0, 103, 0), 0),
             new PrivateBook("KALIM_TAYYIB", new Book("kalim-tayyib.json",
                     "193b836d9968efc6a0387ac94c949026264ee2b74c6176f2957f7aed330ef692", 63, 263, 0, 51, 0), 0),
             new PrivateBook("DAWAT_KABIR", new Book("dawat-kabir.json",
@@ -136,14 +136,15 @@ public class PrivateBookImport {
     }
 
     /**
-     * Writes a book in place of its earlier rows.
+     * Writes a book in place of its earlier rows. A corrected book keeps its number, and with it its place among the books.
      *
      * @param b       the book
      * @param content its file
      */
     private void replace(PrivateBook b, JsonNode content) {
+        int id = jdbc.queryForObject("select coalesce((select pk_id from dua_book where code = ?), "
+                + "(select max(pk_id) + 1 from dua_book))", Integer.class, b.code());
         remove(b.code());
-        int id = jdbc.queryForObject("select max(pk_id) + 1 from dua_book", Integer.class);
         jdbc.execute((Connection connection) -> {
             try {
                 DuaBooks.verify(b.book(), content, DuaBooks.ayahCounts(connection));

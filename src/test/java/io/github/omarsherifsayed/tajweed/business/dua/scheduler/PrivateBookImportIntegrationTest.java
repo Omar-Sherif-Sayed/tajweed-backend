@@ -39,6 +39,9 @@ class PrivateBookImportIntegrationTest {
     /** The made-up book's code. */
     private static final String CODE = "TEST_NAMES";
 
+    /** The code of a made-up book read after it. */
+    private static final String LATER = "TEST_LATER";
+
     /** The folder of the made-up file. */
     @TempDir
     private Path folder;
@@ -55,17 +58,18 @@ class PrivateBookImportIntegrationTest {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
-    /** Takes the made-up book out again: the other tests count the books. */
+    /** Takes the made-up books out again: the other tests count the books. */
     @AfterEach
     void clean() {
         privateBookImport.remove(CODE);
+        privateBookImport.remove(LATER);
     }
 
     @Test
     @DisplayName("A book is read whole, served with its licence and without a page it does not name, and replaced when corrected")
     void reads() throws Exception {
         // when
-        privateBookImport.run(folder, List.of(book("TEST ONLY first")));
+        privateBookImport.run(folder, List.of(book(CODE, "TEST ONLY first")));
         // then
         mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.page").isEmpty())
@@ -77,11 +81,14 @@ class PrivateBookImportIntegrationTest {
         assertThat(names()).containsExactly("TEST ONLY");
         // when: the same file again, then a corrected one
         int id = jdbcTemplate.queryForObject("select pk_id from dua_chapter where title = 'TEST ONLY'", Integer.class);
-        privateBookImport.run(folder, List.of(book("TEST ONLY first")));
+        privateBookImport.run(folder, List.of(book(CODE, "TEST ONLY first")));
         assertThat(jdbcTemplate.queryForObject("select pk_id from dua_chapter where title = 'TEST ONLY'", Integer.class))
                 .isEqualTo(id);
-        privateBookImport.run(folder, List.of(book("TEST ONLY second")));
-        // then
+        privateBookImport.run(folder, List.of(book(LATER, "TEST ONLY later")));
+        privateBookImport.run(folder, List.of(book(CODE, "TEST ONLY second")));
+        // then: the corrected book is still before the one read after it
+        assertThat(jdbcTemplate.queryForList("select code from dua_book where code like 'TEST%' order by pk_id", String.class))
+                .containsExactly(CODE, LATER);
         mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.items.length()").value(1))
                 .andExpect(jsonPath("$.data.items[0].body.text").value("TEST ONLY second ﴿x﴾"));
@@ -168,7 +175,7 @@ class PrivateBookImportIntegrationTest {
     @DisplayName("A file that is missing, changed or has too few Names writes nothing")
     void refuses() throws Exception {
         // given
-        PrivateBook good = book("TEST ONLY");
+        PrivateBook good = book(CODE, "TEST ONLY");
         Book b = good.book();
         PrivateBook changed = new PrivateBook(CODE, new Book(b.file(), "0".repeat(64), 1, 1, 0, 1, 0), 1);
         PrivateBook missing = new PrivateBook(CODE, new Book("none.json", b.sha256(), 1, 1, 0, 1, 0), 1);
@@ -185,13 +192,14 @@ class PrivateBookImportIntegrationTest {
     /**
      * Writes a made-up book of one Name.
      *
+     * @param code its code
      * @param text the text of its only item
      * @return what is asked of it
      * @throws Exception if the file cannot be written
      */
-    private PrivateBook book(String text) throws Exception {
+    private PrivateBook book(String code, String text) throws Exception {
         byte[] bytes = """
-                {"code": "TEST_NAMES", "kind": "NAMES", "title": "TEST ONLY", "author": "TEST ONLY", "edition": "TEST ONLY",
+                {"code": "%s", "kind": "NAMES", "title": "TEST ONLY", "author": "TEST ONLY", "edition": "TEST ONLY",
                  "source": "https://example.test/", "footnotes": [],
                  "chapters": [{"position": 1, "title": "TEST ONLY", "page": null, "text": null}],
                  "items": [{"chapter": 1, "position": 1, "number": null, "text": "%s ﴿x﴾", "repeatCount": null,
@@ -199,9 +207,9 @@ class PrivateBookImportIntegrationTest {
                  "quran": [{"chapter": 1, "item": 1, "occurrence": 1, "surah": 112, "ayahFrom": 1, "ayahTo": 1,
                             "wordFrom": 5, "wordTo": null}],
                  "names": [{"number": 1, "name": "TEST ONLY", "chapter": 1}]}
-                """.formatted(text).getBytes(StandardCharsets.UTF_8);
+                """.formatted(code, text).getBytes(StandardCharsets.UTF_8);
         Files.write(folder.resolve("test.json"), bytes);
-        return new PrivateBook(CODE, new Book("test.json", ContentFiles.sha256(bytes), 1, 1, 0, 1, 0), 1);
+        return new PrivateBook(code, new Book("test.json", ContentFiles.sha256(bytes), 1, 1, 0, 1, 0), 1);
     }
 
     /**
