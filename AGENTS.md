@@ -105,6 +105,8 @@
 > **2026-12-27 (approved the same day): «الطب النبوي» beside the ruqyah (F38) and Ibn Kathir's «فضائل القرآن» among the virtues (F29)** — 1.20.0 (only the kind `VIRTUES`). Read by
 > `PrivateBookImport`: **never in a file here**. `AdhkarSearchIndex` now holds the texts of every `dua_book`, each search staying in one kind (`GET /v1/duas/search?kind=`); a book's headings
 > (`§ `) are no texts, a chapter's own text is one. `GET /v1/hadiths/search` takes several `category`. No line of ours stands beside a book's words.
+> **2026-12-27: Ibn Taymiyyah's «الكلم الطيب» among the adhkar (F12) and al-Bayhaqi's «الدعوات الكبير» among the duas (F23)** — no migration: a book of a kind already there is a file in the
+> private folder and an entry of `PrivateBookImport.BOOKS`. `KALIM_TAYYIB` has no numbers; `DAWAT_KABIR` has no page beside its items and at some chapters none.
 
 ## Read first
 

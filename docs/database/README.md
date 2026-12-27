@@ -574,9 +574,12 @@ hadiths are numbered through the whole book, 1 – 1091, and 162 is printed twic
 Two more books come from it (approved on 2026-12-27): Ibn al-Qayyim's «الطب النبوي», of the kind `RUQYAH` (195 chapters in its parts, 484 items, 115 Quran
 passages), and Ibn Kathir's «فضائل القرآن», of the kind `VIRTUES` (31 chapters, 238 items, 103 Quran passages). Their items have no numbers.
 
+Two more, of the kinds already there (2026-12-27): Ibn Taymiyyah's «الكلم الطيب», `ADHKAR` (63 chapters, 263 items without numbers, 51 Quran passages), and al-Bayhaqi's
+«الدعوات الكبير», `DUA` (138 chapters in its two volumes, 675 items, the hadiths numbered 1 – 671, 41 Quran passages; the pages of its items are null).
+
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN` |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR` |
 | `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |

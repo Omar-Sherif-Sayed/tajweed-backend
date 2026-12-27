@@ -308,7 +308,7 @@ Rules:
 - **On every screen**: `source.title`, `author`, `edition`, a link to `source.sourceUrl`, `source.notice`, and the link that reports
   a mistake.
 - `source.kind` is the section: `DUA`, `RUQYAH`, `NAMES`, `ADHKAR` or `VIRTUES`. Books beside al-Qahtani's come from private files and may be missing:
-  `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI` («الطب النبوي»), `FADAIL_QURAN` («فضائل القرآن»). Offer only those in the list; `chapters[].part`
+  `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI` («الطب النبوي»), `FADAIL_QURAN` («فضائل القرآن»), `KALIM_TAYYIB` («الكلم الطيب»), `DAWAT_KABIR` («الدعوات الكبير»). Offer only those in the list; `chapters[].part`
   is the part of the book a chapter stands in.
 - The search answers whole texts (`body`), those that hold the words together first; `counts` says how many each book of the kind holds, whatever
   book was chosen. «حصن المسلم» (`HISN_ALMUSLIM`) is among the kind `ADHKAR`.
