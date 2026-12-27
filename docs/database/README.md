@@ -580,9 +580,12 @@ Two more, of the kinds already there (2026-12-27): Ibn Taymiyyah's «الكلم 
 The second book of `VIRTUES` (2026-12-27): al-Nasa'i's «فضائل القرآن», from his «السنن الكبرى» (62 chapters, 126 items numbered 7922 – 8047 as printed, 18 Quran passages; the
 pages of its items are null).
 
+A third book of `ADHKAR` beside «حصن المسلم» (2026-12-27): his «عمل اليوم والليلة», from the same work (380 chapters in no parts, 1,175 items, 71 Quran passages). Its numbers are
+those printed, 9743 – 10913; five items have none, and one stands under two, 9775 and 9776: the file's `numberTo` says the second, and only the check before the import reads it.
+
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI` |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI`, `YAWM_NASAI` |
 | `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |

@@ -111,8 +111,10 @@ public final class DuaBooks {
                 // a book taken from a larger one keeps that one's numbers: al-Nasa'i's begins at 7922
                 check(n == 1 || inBook == 0 || n == number.getOrDefault(chapter, 1) + 1 || n == inBook || n == inBook + 1,
                         "the book's number " + n + " in " + chapter);
-                number.put(chapter, n);
-                inBook = n;
+                // one text can stand under two numbers: «9775/ 9776» in al-Nasa'i
+                inBook = i.hasNonNull("numberTo") ? i.get("numberTo").asInt() : n;
+                check(inBook >= n, "the last number of " + n);
+                number.put(chapter, inBook);
             }
             if (!i.get("repeatCount").isNull()) {
                 counts++;

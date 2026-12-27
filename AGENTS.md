@@ -109,6 +109,8 @@
 > private folder and an entry of `PrivateBookImport.BOOKS`. `KALIM_TAYYIB` has no numbers; `DAWAT_KABIR` has no page beside its items and at some chapters none.
 > **The same day: al-Nasa'i's «فضائل القرآن» among the virtues (F29)**, beside Ibn Kathir's: `FADAIL_NASAI`, the «كتاب فضائل القرآن» of his «السنن الكبرى», its hadiths with the numbers of that edition
 > (7922 – 8047).
+> **The same day: al-Nasa'i's «عمل اليوم والليلة» among the adhkar (F12)**: `YAWM_NASAI`, from the same work (9743 – 10913). An item of the file may carry `numberTo`, when the edition prints one text
+> under two numbers; it is checked, not stored.
 
 ## Read first
 
