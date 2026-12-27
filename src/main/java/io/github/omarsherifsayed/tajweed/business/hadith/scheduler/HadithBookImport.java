@@ -63,9 +63,9 @@ public class HadithBookImport {
     /** The books, in the order they are shown. */
     static final List<HadithFile> BOOKS = List.of(
             new HadithFile("MUWATTA_YAHYA", "hadith-muwatta.json",
-                    "21533dc5a470d64943207d20204a1e653f41fdbcb33752b49bf5c1c039857828", 61, 703, 1891, 133),
+                    "71a00653d3fc85b7e89b96e50b04293800911c776740b8198c510ccd193eaaea", 61, 703, 1891, 133),
             new HadithFile("SUNAN_DARIMI", "hadith-darimi.json",
-                    "95fa2ff0bb87105993e1bb5648b37dc379a17fb501eacf6f107a34e493ea9b95", 24, 1374, 3546, 168));
+                    "b769a9ff98af5d815d8a9eabd804cd4f8d2fb4c17e6bc4ce7c113868af29427f", 24, 1374, 3546, 168));
 
     /** The sections of a book. */
     private static final String SECTIONS = "(select pk_id from hadith_section where book_id = ?)";
