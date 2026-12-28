@@ -114,6 +114,34 @@ class PrivateBookImportIntegrationTest {
     }
 
     @Test
+    @DisplayName("An unnumbered treatise keeps its paragraphs in order and is searchable alone and with all adhkar")
+    void unnumberedAdhkar() throws Exception {
+        // given
+        byte[] bytes = """
+                {"code": "TEST_NAMES", "kind": "ADHKAR", "title": "TEST ONLY", "author": "TEST ONLY", "edition": "TEST ONLY",
+                 "source": "https://example.test/", "obtainedOn": "2026-12-28", "footnotes": [], "names": [],
+                 "chapters": [{"position": 1, "part": "TEST ONLY", "title": "TEST ONLY", "page": 5, "text": null}],
+                 "items": [{"chapter": 1, "position": 1, "number": null, "text": "TEST ONLY first", "repeatCount": null,
+                            "repeatText": null, "page": null},
+                           {"chapter": 1, "position": 2, "number": null, "text": "TEST ONLY unnumbered", "repeatCount": null,
+                            "repeatText": null, "page": null}],
+                 "quran": []}
+                """.getBytes(StandardCharsets.UTF_8);
+        Files.write(folder.resolve("treatise.json"), bytes);
+        // when
+        privateBookImport.run(folder, List.of(new PrivateBook(CODE,
+                new Book("treatise.json", ContentFiles.sha256(bytes), 1, 2, 0, 0, 0), 0)));
+        // then
+        mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items[0].number").isEmpty())
+                .andExpect(jsonPath("$.data.items[1].body.text").value("TEST ONLY unnumbered"));
+        mockMvc.perform(get("/v1/adhkar/search").param("q", "unnumbered").param("book", CODE))
+                .andExpect(jsonPath("$.data.total").value(1));
+        mockMvc.perform(get("/v1/adhkar/search").param("q", "unnumbered"))
+                .andExpect(jsonPath("$.data.counts[0].book").value(CODE));
+    }
+
+    @Test
     @DisplayName("A book of adhkar has its parts and its numbers through the chapters, from the first one printed, one text under two of them and one without its own, and is searched beside Hisn al-Muslim")
     void adhkar() throws Exception {
         // given: the search has read the books without it

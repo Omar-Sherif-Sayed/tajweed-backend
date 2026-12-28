@@ -114,6 +114,8 @@
 > **2026-12-28: Ibn al-Sunni's «عمل اليوم والليلة» among the adhkar (F12)**: `YAWM_SUNNI`, a book of the same title, so a client shows the author.
 > An item without a number may carry `numberTo` too: its place in the numbering when the copies of the edition do not agree on it (218 and 219); no number is stored.
 
+> **2026-12-28 · F12 (ChatGPT)** — `WABIL_SAYYIB` adds Ibn al-Qayyim’s «الوابل الصيب» to the private adhkar books. Its opening treatise and later chapters use source order, part titles and unnumbered paragraphs. No migration.
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no

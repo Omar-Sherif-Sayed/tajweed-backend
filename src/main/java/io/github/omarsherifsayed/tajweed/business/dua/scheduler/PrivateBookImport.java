@@ -19,7 +19,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj, the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39),
- * «الأذكار» by al-Nawawi, «الكلم الطيب» by Ibn Taymiyyah and «عمل اليوم والليلة» by al-Nasa'i and by Ibn al-Sunni (F12), «الدعوات الكبير» by al-Bayhaqi (F23), «الطب النبوي» by Ibn
+ * «الأذكار» by al-Nawawi, «الكلم الطيب» by Ibn Taymiyyah and «عمل اليوم والليلة» by al-Nasa'i, by Ibn al-Sunni and «الوابل الصيب» by Ibn al-Qayyim (F12), «الدعوات الكبير» by al-Bayhaqi (F23), «الطب النبوي» by Ibn
  * al-Qayyim (F38) and «فضائل القرآن» by al-Nasa'i and by Ibn Kathir (F29) from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela; the editor's notes and numbers
@@ -67,7 +67,9 @@ public class PrivateBookImport {
             new PrivateBook("YAWM_NASAI", new Book("yawm-nasai.json",
                     "521371db9309c53bc4cdadddeb4d314cf1ec4dcd7831f5194d2b8d59c2a20591", 380, 1175, 0, 71, 0), 0),
             new PrivateBook("YAWM_SUNNI", new Book("yawm-sunni.json",
-                    "ba7940c301f4077f3b4ec84a987b9fc3efd3a7107e002c1886c775a284645534", 700, 772, 0, 63, 0), 0));
+                    "ba7940c301f4077f3b4ec84a987b9fc3efd3a7107e002c1886c775a284645534", 700, 772, 0, 63, 0), 0),
+            new PrivateBook("WABIL_SAYYIB", new Book("wabil-sayyib.json",
+                    "c17a36d91bafda617f0cd744faf23e9ff6ac03aab95b6821859509f1e9ed348e", 160, 1033, 0, 142, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(
