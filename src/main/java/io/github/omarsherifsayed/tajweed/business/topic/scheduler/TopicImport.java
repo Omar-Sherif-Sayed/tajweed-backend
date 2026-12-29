@@ -180,7 +180,7 @@ public class TopicImport {
         }
         List<Explanation> explanations = explanations();
         for (Subject t : manifest.topics()) {
-            write(t, topics, explanations);
+            write(t, topics, explanations, manifest.marks());
         }
         log.info("Topics written: {} subjects, {} stations, {} chapters, {} passages", topics.size(), count("topic_station"),
                 count("topic_station_chapter"), count("topic_ayah"));
@@ -192,8 +192,9 @@ public class TopicImport {
      * @param t            the subject
      * @param topics       code → key of the subjects
      * @param explanations the explanations
+     * @param marks        the marks that name another ayah than the one written, by the chapter's key
      */
-    private void write(Subject t, Map<String, Integer> topics, List<Explanation> explanations) {
+    private void write(Subject t, Map<String, Integer> topics, List<Explanation> explanations, Map<String, Map<String, String>> marks) {
         int topic = topics.get(t.code());
         int position = 0;
         Set<Passage> all = new HashSet<>();
@@ -212,7 +213,7 @@ public class TopicImport {
                 }
                 chapters.add(new Object[] {found.getFirst(), shelf});
                 switch (shelf) {
-                    case SUNNAH -> quoted.addAll(theirs(found.getFirst()));
+                    case SUNNAH -> quoted.addAll(theirs(found.getFirst(), marks.getOrDefault(key, Map.of())));
                     case HADITH -> quoted.addAll(ours(found.getFirst()));
                     // a scholar's chapter is long and quotes in passing: its ayahs are read in their place there
                     case DUA -> { }
@@ -304,9 +305,10 @@ public class TopicImport {
      * The passages a chapter of sunnah.com quotes, by the marks of its texts.
      *
      * @param chapter its row
+     * @param meant   the marks of the chapter that name another ayah than the one written, each to the one written
      * @return the passages, in the order they are quoted
      */
-    private List<Passage> theirs(int chapter) {
+    private List<Passage> theirs(int chapter, Map<String, String> meant) {
         List<Passage> list = new ArrayList<>();
         for (String text : jdbc.queryForList(THEIR_TEXTS, String.class, chapter, chapter, chapter)) {
             Matcher m = QUOTED.matcher(text);
@@ -314,7 +316,8 @@ public class TopicImport {
                 int g = m.group(1) != null ? 1 : 4;
                 int from = Integer.parseInt(m.group(g + 1));
                 int to = m.group(g + 2) == null ? from : Integer.parseInt(m.group(g + 2));
-                list.add(new Passage(Integer.parseInt(m.group(g)), from, to));
+                String mark = m.group(g) + ':' + from + (to == from ? "" : "-" + to);
+                list.add(meant.containsKey(mark) ? Passage.of(meant.get(mark)) : new Passage(Integer.parseInt(m.group(g)), from, to));
             }
         }
         return list.stream().filter(this::exists).toList();

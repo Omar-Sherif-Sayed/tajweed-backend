@@ -3,6 +3,7 @@ package io.github.omarsherifsayed.tajweed.business.topic.scheduler;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.Map;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
@@ -10,8 +11,10 @@ import tools.jackson.databind.json.JsonMapper;
  *
  * @param groups the groups, in their order
  * @param topics the subjects, in their order inside each group
+ * @param marks  the marks of sunnah.com that name another ayah than the one written beside them: by the chapter's key, the ayah
+ *               marked and the ayah written ({@code 35:39} to {@code 35:41}); {@code tools/check-topic-marks.py} finds them
  */
-public record TopicManifest(List<Group> groups, List<Subject> topics) {
+public record TopicManifest(List<Group> groups, List<Subject> topics, Map<String, Map<String, String>> marks) {
 
     /** The list. */
     public static final String FILE = "content/reviewed/topics.json";

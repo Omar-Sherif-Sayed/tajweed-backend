@@ -11,6 +11,7 @@ import io.github.omarsherifsayed.tajweed.business.topic.scheduler.TopicManifest.
 import io.github.omarsherifsayed.tajweed.business.topic.scheduler.TopicManifest.Station;
 import io.github.omarsherifsayed.tajweed.business.topic.scheduler.TopicManifest.Subject;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -58,7 +59,7 @@ class TopicImportIntegrationTest {
         int book = key("insert into sunnah_book (collection_id, book_number, position) values (?, '7', 1) returning pk_id", collection);
         jdbc.update("insert into sunnah_book_text (book_id, language, name) values (?, 'ar', 'TEST BOOK')", book);
         chapter(collection, book, 1, "TEST CHAPTER <a href=\"https://quran.com/112/1-2\">x</a>",
-                "TEST ONLY [quran sura=\"112\" aya_start=\"1\" aya_end=\"1\"]x[/quran] [quran sura=\"99\" aya_start=\"1\" aya_end=\"1\"]"
+                "TEST ONLY [quran sura=\"112\" aya_start=\"1\" aya_end=\"1\"]x[/quran] [quran sura=\"99\" aya_start=\"2\" aya_end=\"2\"]"
                         + " [quran sura=\"2\" aya_start=\"1\" aya_end=\"200\"] [quran sura=\"112\" aya_start=\"4\" aya_end=\"9\"]");
         chapter(collection, book, 2, "TEST OTHER CHAPTER", "TEST ONLY");
         jdbc.update("insert into dua_book (pk_id, code, kind, title, author, edition, source_url, sha256) values (9000, 'TEST_KNOWLEDGE', "
@@ -120,7 +121,8 @@ class TopicImportIntegrationTest {
     void station() throws Exception {
         // when
         topicImport.run(manifest("112:1"));
-        // then: what the list names comes first; 112:1 lies in 112:1-2; a mark of 200 ayahs, or past the surah's end, is no passage
+        // then: what the list names comes first; 112:1 lies in 112:1-2; a mark of 200 ayahs, or past the surah's end, is no passage;
+        // the mark 99:2 is written beside the words of 99:1
         mockMvc.perform(get(PATH + "/stations/1")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.path.length()").value(2))
                 .andExpect(jsonPath("$.data.quoted.length()").value(3))
@@ -183,7 +185,7 @@ class TopicImportIntegrationTest {
         assertThat(jdbc.queryForObject("select count(*) from topic_ayah", Integer.class)).isEqualTo(rows);
         // when
         topicImport.run(new TopicManifest(List.of(new Group("g", "TEST GROUP")), List.of(new Subject("x", "no-group", "X", "REVIEWED",
-                null, null, List.of(), List.of()))));
+                null, null, List.of(), List.of())), Map.of()));
         // then
         mockMvc.perform(get(PATH)).andExpect(status().isOk());
         // when
@@ -193,14 +195,18 @@ class TopicImportIntegrationTest {
     }
 
     @Test
-    @DisplayName("The list of the application can be read: its links and its groups are there, its chapters' keys have three parts, or two for a scholar's book, which comes last")
+    @DisplayName("The list of the application can be read: its links and its groups are there, its chapters' keys have three parts, or two for a scholar's book, which comes last, and each corrected mark is of a chapter of it")
     void list() {
         // when
         TopicManifest manifest = TopicManifest.read();
         // then
         List<String> codes = manifest.topics().stream().map(Subject::code).toList();
-        assertThat(codes).doesNotHaveDuplicates().contains("day-of-judgement", "paradise", "fire", "prayer");
+        assertThat(codes).doesNotHaveDuplicates().contains("day-of-judgement", "paradise", "fire", "prayer", "heavens");
         assertThat(manifest.groups()).hasSize(11).extracting(Group::code).containsAll(manifest.topics().stream().map(Subject::group).toList());
+        assertThat(manifest.marks()).allSatisfy((key, meant) -> {
+            assertThat(manifest.topics()).anySatisfy(t -> assertThat(t.stations()).anySatisfy(s -> assertThat(s.chapters()).contains(key)));
+            assertThat(meant).isNotEmpty().allSatisfy((marked, written) -> assertThat(Passage.of(marked)).isNotEqualTo(Passage.of(written)));
+        });
         assertThat(manifest.topics()).allSatisfy(t -> {
             assertThat(codes).containsAll(t.links());
             assertThat(t.stations()).extracting(Station::title).doesNotHaveDuplicates().doesNotContainNull();
@@ -237,7 +243,8 @@ class TopicImportIntegrationTest {
                 new Subject("test-linked", "test-group", "TEST LINKED", "REVIEWED", null, null, List.of(),
                         List.of(new Station("TEST STATION", null, null, null, null, List.of("testonly/7/2.00")))),
                 new Subject("test-draft", "test-group", "TEST DRAFT", "DRAFT", null, null, List.of(),
-                        List.of(new Station("TEST STATION", null, null, null, null, List.of("testonly/7/2.00"))))));
+                        List.of(new Station("TEST STATION", null, null, null, null, List.of("testonly/7/2.00"))))),
+                Map.of("testonly/7/1.00", Map.of("99:2", "99:1")));
     }
 
     /**

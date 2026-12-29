@@ -132,6 +132,9 @@
 > **Then prayer, the fourth subject** ([session](../tajweed-docs/docs/sessions/2026-12-29-prayer.md)): only `topics.json` changed. Before a chapter is listed its hadiths are read: sunnah.com's copy sometimes puts a
 > chapter's hadiths under its neighbour (`bukhari/65/2.42`), and a page of a station opens with the first of them.
 
+> **Then the heavens, the fifth** ([session](../tajweed-docs/docs/sessions/2026-12-29-heavens.md)). ⚠ Sunnah.com's marks sometimes name another ayah than the one written: `marks` of `topics.json` corrects them, and
+> `python -X utf8 tools/check-topic-marks.py` finds them. **Run it after every change of the subjects' chapters**; it ends with «0 left to correct».
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no
@@ -195,7 +198,7 @@ still no WireMock and no new library.
 build.gradle                 dependencies (why each one: comments), test tasks, Javadoc checks, JaCoCo
 config/checkstyle/           checkstyle.xml (main: Javadoc everywhere) · checkstyle-test.xml (tests)
 compose.yaml                 local PostgreSQL 18 — started by bootRun itself
-tools/                       backup-db.ps1, restore-db.ps1: the local database's copy (docs/setup/database-backup.md)
+tools/                       backup-db.ps1, restore-db.ps1: the local database's copy (docs/setup/database-backup.md); check-topic-marks.py: the ayah marks of the subjects
                              · run-backend.ps1: runs or restarts the backend without an IDE
 Dockerfile                   build on JDK 25, run on JRE 25 as a non-root user
 .github/workflows/ci.yml     build + unit tests + Javadoc checks · integration tests · OpenAPI contract check
