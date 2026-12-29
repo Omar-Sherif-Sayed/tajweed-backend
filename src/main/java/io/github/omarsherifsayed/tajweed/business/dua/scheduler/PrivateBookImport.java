@@ -85,7 +85,13 @@ public class PrivateBookImport {
             new PrivateBook("TAKHWIF_NAR", new Book("takhwif-nar.json",
                     "f8cad84fd76de1abc4364824cba3aee93fe6c71ded8ae2a364e92a2f23836e0c", 86, 1870, 0, 471, 0), 0),
             new PrivateBook("AHWAL_QUBUR", new Book("ahwal-qubur.json",
-                    "b87fc737e56322f0f4269edf8b65fde98e89beec16b52292834e2d7b6a168b16", 30, 985, 0, 90, 0), 0));
+                    "b87fc737e56322f0f4269edf8b65fde98e89beec16b52292834e2d7b6a168b16", 30, 985, 0, 90, 0), 0),
+            new PrivateBook("SIRA_IBN_HISHAM", new Book("sira-ibn-hisham.json",
+                    "300a48b7eeeebd2e5f8383c15dda05a4b56b22868b2e5da0f46150afa8167d32", 264, 5844, 0, 875, 0), 0),
+            new PrivateBook("ZAD_MAAD", new Book("zad-maad.json",
+                    "231b60b45ed1db7bd365076151154142ea47ad0f9a349d6ee100d5ac7eefacf5", 1037, 10149, 0, 1012, 0), 0),
+            new PrivateBook("QISAS_ANBIYA", new Book("qisas-anbiya.json",
+                    "c3763c02bf122a9571ca18e993449901b198d3370a2bf1042ffb446e648457fd", 86, 1177, 0, 867, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(

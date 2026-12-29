@@ -135,6 +135,9 @@
 > **Then the heavens, the fifth** ([session](../tajweed-docs/docs/sessions/2026-12-29-heavens.md)). ⚠ Sunnah.com's marks sometimes name another ayah than the one written: `marks` of `topics.json` corrects them, and
 > `python -X utf8 tools/check-topic-marks.py` finds them. **Run it after every change of the subjects' chapters**; it ends with «0 left to correct».
 
+> **Then three books on the Prophet ﷺ and the prophets** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-books-of-the-prophets.md)): `SIRA_IBN_HISHAM`, `ZAD_MAAD` (1,037 chapters; `part` is the volume), `QISAS_ANBIYA`, of the kind
+> `KNOWLEDGE`, from the private folder, and 42 of their chapters in the subjects. No table or endpoint changed.
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no

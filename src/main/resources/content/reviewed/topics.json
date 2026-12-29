@@ -384,7 +384,8 @@
             "BATH_NUSHUR/48",
             "TADHKIRA/199",
             "TADHKIRA/200",
-            "HADI_ARWAH/52"
+            "HADI_ARWAH/52",
+            "QISAS_ANBIYA/24"
           ]
         },
         {
@@ -819,7 +820,8 @@
             "nasai/5/1.00",
             "nasai/5/3.00",
             "tirmidhi/2/45.00",
-            "ibnmajah/5/194.00"
+            "ibnmajah/5/194.00",
+            "SIRA_IBN_HISHAM/59"
           ]
         },
         {
@@ -944,7 +946,10 @@
             "tirmidhi/2/25.00",
             "ibnmajah/3/1.00",
             "SUNAN_DARIMI/2/3",
-            "ADHKAR_NAWAWI/27"
+            "SIRA_IBN_HISHAM/117",
+            "ADHKAR_NAWAWI/27",
+            "ZAD_MAAD/274",
+            "ZAD_MAAD/347"
           ]
         },
         {
@@ -995,7 +1000,8 @@
             "ADHKAR_NAWAWI/29",
             "ADHKAR_NAWAWI/30",
             "KALIM_TAYYIB/14",
-            "WABIL_SAYYIB/94"
+            "WABIL_SAYYIB/94",
+            "ZAD_MAAD/275"
           ]
         },
         {
@@ -1034,7 +1040,8 @@
             "abudawud/2/12.00",
             "tirmidhi/2/120.00",
             "ibnmajah/4/1.00",
-            "SUNAN_DARIMI/2/113"
+            "SUNAN_DARIMI/2/113",
+            "ZAD_MAAD/343"
           ]
         },
         {
@@ -1115,7 +1122,9 @@
             "tirmidhi/2/139.00",
             "ibnmajah/5/56.00",
             "MUWATTA_YAHYA/14/4",
-            "SUNAN_DARIMI/2/30"
+            "SUNAN_DARIMI/2/30",
+            "SIRA_IBN_HISHAM/138",
+            "ZAD_MAAD/346"
           ]
         },
         {
@@ -1143,7 +1152,8 @@
             "MUWATTA_YAHYA/9/11",
             "SUNAN_DARIMI/2/124",
             "SUNAN_DARIMI/2/125",
-            "SUNAN_DARIMI/2/130"
+            "SUNAN_DARIMI/2/130",
+            "ZAD_MAAD/76"
           ]
         },
         {
@@ -1375,7 +1385,10 @@
             "SUNAN_DARIMI/2/39",
             "ADHKAR_NAWAWI/39",
             "TIBYAN_NAWAWI/63",
-            "TIBYAN_NAWAWI/67"
+            "TIBYAN_NAWAWI/67",
+            "ZAD_MAAD/58",
+            "ZAD_MAAD/59",
+            "ZAD_MAAD/60"
           ]
         },
         {
@@ -1401,7 +1414,8 @@
             "ibnmajah/5/16.00",
             "SUNAN_DARIMI/2/78",
             "SUNAN_DARIMI/2/92",
-            "SUNAN_DARIMI/2/165"
+            "SUNAN_DARIMI/2/165",
+            "ZAD_MAAD/57"
           ]
         },
         {
@@ -1451,7 +1465,10 @@
             "ADHKAR_NAWAWI/42",
             "ADHKAR_NAWAWI/43",
             "KALIM_TAYYIB/16",
-            "WABIL_SAYYIB/96"
+            "WABIL_SAYYIB/96",
+            "ZAD_MAAD/61",
+            "ZAD_MAAD/62",
+            "ZAD_MAAD/64"
           ]
         },
         {
@@ -1472,7 +1489,8 @@
             "ibnmajah/5/19.00",
             "ibnmajah/5/201.00",
             "SUNAN_DARIMI/2/73",
-            "SUNAN_DARIMI/2/157"
+            "SUNAN_DARIMI/2/157",
+            "ZAD_MAAD/63"
           ]
         },
         {
@@ -1491,7 +1509,10 @@
             "SUNAN_DARIMI/2/84",
             "DAWAT_KABIR/19",
             "ADHKAR_NAWAWI/46",
-            "WABIL_SAYYIB/99"
+            "WABIL_SAYYIB/99",
+            "ZAD_MAAD/65",
+            "ZAD_MAAD/66",
+            "ZAD_MAAD/67"
           ]
         },
         {
@@ -1530,7 +1551,9 @@
             "DAWAT_KABIR/21",
             "ADHKAR_NAWAWI/48",
             "KALIM_TAYYIB/17",
-            "WABIL_SAYYIB/97"
+            "WABIL_SAYYIB/97",
+            "ZAD_MAAD/69",
+            "ZAD_MAAD/70"
           ]
         },
         {
@@ -1547,7 +1570,8 @@
             "ibnmajah/5/28.00",
             "ibnmajah/5/29.00",
             "SUNAN_DARIMI/2/87",
-            "ADHKAR_NAWAWI/49"
+            "ADHKAR_NAWAWI/49",
+            "ZAD_MAAD/68"
           ]
         },
         {
@@ -1582,7 +1606,8 @@
             "YAWM_SUNNI/96",
             "DAWAT_KABIR/22",
             "ADHKAR_NAWAWI/51",
-            "WABIL_SAYYIB/98"
+            "WABIL_SAYYIB/98",
+            "ZAD_MAAD/75"
           ]
         },
         {
@@ -1606,7 +1631,8 @@
             "MUWATTA_YAHYA/3/18",
             "SUNAN_DARIMI/2/67",
             "SUNAN_DARIMI/2/134",
-            "WABIL_SAYYIB/5"
+            "WABIL_SAYYIB/5",
+            "ZAD_MAAD/74"
           ]
         },
         {
@@ -1659,7 +1685,9 @@
             "MUWATTA_YAHYA/4/1",
             "SUNAN_DARIMI/2/174",
             "SUNAN_DARIMI/2/175",
-            "SUNAN_DARIMI/2/176"
+            "SUNAN_DARIMI/2/176",
+            "ZAD_MAAD/72",
+            "ZAD_MAAD/73"
           ]
         },
         {
@@ -1752,7 +1780,8 @@
             "DAWAT_KABIR/55",
             "TIBYAN_NAWAWI/68",
             "TIBYAN_NAWAWI/69",
-            "TIBYAN_NAWAWI/84"
+            "TIBYAN_NAWAWI/84",
+            "ZAD_MAAD/85"
           ]
         },
         {
@@ -1778,7 +1807,8 @@
             "ibnmajah/5/101.00",
             "ibnmajah/5/186.00",
             "SUNAN_DARIMI/2/96",
-            "SUNAN_DARIMI/2/144"
+            "SUNAN_DARIMI/2/144",
+            "ZAD_MAAD/77"
           ]
         },
         {
@@ -1793,7 +1823,8 @@
             "MUWATTA_YAHYA/9/8",
             "MUWATTA_YAHYA/9/9",
             "SUNAN_DARIMI/2/151",
-            "SUNAN_DARIMI/2/153"
+            "SUNAN_DARIMI/2/153",
+            "ZAD_MAAD/83"
           ]
         },
         {
@@ -1812,7 +1843,9 @@
             "ibnmajah/5/73.00",
             "MUWATTA_YAHYA/9/2",
             "MUWATTA_YAHYA/9/3",
-            "SUNAN_DARIMI/2/179"
+            "SUNAN_DARIMI/2/179",
+            "ZAD_MAAD/94",
+            "ZAD_MAAD/95"
           ]
         },
         {
@@ -1831,7 +1864,10 @@
             "tirmidhi/6/42.00",
             "ibnmajah/5/74.00",
             "MUWATTA_YAHYA/9/1",
-            "SUNAN_DARIMI/2/182"
+            "SUNAN_DARIMI/2/182",
+            "ZAD_MAAD/97",
+            "ZAD_MAAD/98",
+            "ZAD_MAAD/535"
           ]
         },
         {
@@ -1871,7 +1907,8 @@
             "tirmidhi/6/46.00",
             "ibnmajah/5/151.00",
             "MUWATTA_YAHYA/11/1",
-            "SUNAN_DARIMI/2/185"
+            "SUNAN_DARIMI/2/185",
+            "ZAD_MAAD/118"
           ]
         },
         {
@@ -2020,7 +2057,12 @@
             "bukhari/63/41.00",
             "bukhari/63/42.00",
             "muslim/1/74.00",
-            "nasai/5/1.00"
+            "nasai/5/1.00",
+            "SIRA_IBN_HISHAM/94",
+            "SIRA_IBN_HISHAM/95",
+            "ZAD_MAAD/333",
+            "ZAD_MAAD/334",
+            "ZAD_MAAD/335"
           ]
         },
         {
