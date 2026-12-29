@@ -199,7 +199,7 @@ class TopicImportIntegrationTest {
         TopicManifest manifest = TopicManifest.read();
         // then
         List<String> codes = manifest.topics().stream().map(Subject::code).toList();
-        assertThat(codes).doesNotHaveDuplicates().contains("day-of-judgement", "paradise", "fire");
+        assertThat(codes).doesNotHaveDuplicates().contains("day-of-judgement", "paradise", "fire", "prayer");
         assertThat(manifest.groups()).hasSize(11).extracting(Group::code).containsAll(manifest.topics().stream().map(Subject::group).toList());
         assertThat(manifest.topics()).allSatisfy(t -> {
             assertThat(codes).containsAll(t.links());

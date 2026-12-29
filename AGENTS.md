@@ -129,6 +129,9 @@
 > in, and is served by its title (`scholars`). The ayahs quoted in it are not added to the station's. For the library ([session](../tajweed-docs/docs/sessions/2026-12-29-library.md)) `kind` may be left out of
 > `GET /v1/duas/search`: every book is searched, «حصن المسلم» among them.
 
+> **Then prayer, the fourth subject** ([session](../tajweed-docs/docs/sessions/2026-12-29-prayer.md)): only `topics.json` changed. Before a chapter is listed its hadiths are read: sunnah.com's copy sometimes puts a
+> chapter's hadiths under its neighbour (`bukhari/65/2.42`), and a page of a station opens with the first of them.
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no
