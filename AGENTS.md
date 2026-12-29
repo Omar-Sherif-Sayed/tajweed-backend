@@ -116,6 +116,8 @@
 
 > **2026-12-28 · F12 (ChatGPT)** — `WABIL_SAYYIB` adds Ibn al-Qayyim’s «الوابل الصيب» to the private adhkar books. Its opening treatise and later chapters use source order, part titles and unnumbered paragraphs. No migration.
 
+> **2026-12-29: al-Tabarani's «الدعاء» among the duas (F23)** — `DUA_TABARANI`, 2,251 hadiths, the longest private book of this kind. No migration.
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no

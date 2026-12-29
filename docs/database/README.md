@@ -577,6 +577,9 @@ passages), and Ibn Kathir's «فضائل القرآن», of the kind `VIRTUES` (
 Two more, of the kinds already there (2026-12-27): Ibn Taymiyyah's «الكلم الطيب», `ADHKAR` (63 chapters, 263 items without numbers, 51 Quran passages), and al-Bayhaqi's
 «الدعوات الكبير», `DUA` (138 chapters in its two volumes, 675 items, the hadiths numbered 1 – 671, 41 Quran passages; the pages of its items are null).
 
+The third book of `DUA` (2026-12-29): al-Tabarani's «الدعاء» (346 chapters, the first his preface in `intro`; 2,251 items numbered 1 – 2251, 303 Quran passages; the pages
+of its items are null; `part` is a heading of the book that another heading follows at once).
+
 The second book of `VIRTUES` (2026-12-27): al-Nasa'i's «فضائل القرآن», from his «السنن الكبرى» (62 chapters, 126 items numbered 7922 – 8047 as printed, 18 Quran passages; the
 pages of its items are null).
 
@@ -585,7 +588,7 @@ those printed, 9743 – 10913; five items have none, and one stands under two, 9
 
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI`, `YAWM_NASAI`, `YAWM_SUNNI`, `WABIL_SAYYIB` |
+| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI`, `YAWM_NASAI`, `YAWM_SUNNI`, `WABIL_SAYYIB`, `DUA_TABARANI` |
 | `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |
