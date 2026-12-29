@@ -61,6 +61,9 @@ class TopicImportIntegrationTest {
                 "TEST ONLY [quran sura=\"112\" aya_start=\"1\" aya_end=\"1\"]x[/quran] [quran sura=\"99\" aya_start=\"1\" aya_end=\"1\"]"
                         + " [quran sura=\"2\" aya_start=\"1\" aya_end=\"200\"] [quran sura=\"112\" aya_start=\"4\" aya_end=\"9\"]");
         chapter(collection, book, 2, "TEST OTHER CHAPTER", "TEST ONLY");
+        jdbc.update("insert into dua_book (pk_id, code, kind, title, author, edition, source_url, sha256) values (9000, 'TEST_KNOWLEDGE', "
+                + "'KNOWLEDGE', 'TEST KNOWLEDGE', 'TEST AUTHOR', 'TEST ONLY', 'https://example.test/', repeat('0', 64))");
+        jdbc.update("insert into dua_chapter (book_id, position, title, page) values (9000, 1, 'TEST FIRST', 1), (9000, 2, 'TEST SECOND', 2)");
         // The made-up books of the tafsir test may still be here: the tests share one database.
         jdbc.update("delete from tafsir where pk_id = ?", TopicImport.MUYASSAR);
         jdbc.update("insert into tafsir (pk_id, provider, name_ar, name_en, language, sort_order) "
@@ -77,6 +80,8 @@ class TopicImportIntegrationTest {
     void clean() {
         jdbc.update("delete from sunnah_collection where name = 'testonly'");
         jdbc.update("delete from tafsir where pk_id = ? and name_ar = 'TEST TAFSIR'", TopicImport.MUYASSAR);
+        jdbc.update("delete from dua_chapter where book_id = 9000");
+        jdbc.update("delete from dua_book where pk_id = 9000");
         topicImport.onReady();
     }
 
@@ -131,11 +136,18 @@ class TopicImportIntegrationTest {
                 .andExpect(jsonPath("$.data.chapters[0].place.book.number").value("7"))
                 .andExpect(jsonPath("$.data.chapters[0].texts[0].intro").value("TEST INTRO"))
                 .andExpect(jsonPath("$.data.chapters[0].hadiths.length()").value(1))
+                .andExpect(jsonPath("$.data.scholars").isEmpty())
                 .andExpect(jsonPath("$.data.links[0].code").value("test-linked"))
                 .andExpect(jsonPath("$.data.credits.length()").value(2));
         mockMvc.perform(get(PATH + "/stations/2")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.quoted").isEmpty())
                 .andExpect(jsonPath("$.data.explained").isEmpty())
+                .andExpect(jsonPath("$.data.chapters.length()").value(1))
+                .andExpect(jsonPath("$.data.scholars.length()").value(1))
+                .andExpect(jsonPath("$.data.scholars[0].book").value("TEST_KNOWLEDGE"))
+                .andExpect(jsonPath("$.data.scholars[0].author").value("TEST AUTHOR"))
+                .andExpect(jsonPath("$.data.scholars[0].number").value(2))
+                .andExpect(jsonPath("$.data.scholars[0].title").value("TEST SECOND"))
                 .andExpect(jsonPath("$.data.credits.length()").value(1));
         mockMvc.perform(get(PATH + "/stations/3")).andExpect(status().isNotFound());
         mockMvc.perform(get(PATH + "/stations/0")).andExpect(status().isNotFound());
@@ -181,7 +193,7 @@ class TopicImportIntegrationTest {
     }
 
     @Test
-    @DisplayName("The list of the application can be read: its links and its groups are there, its chapters' keys have three parts")
+    @DisplayName("The list of the application can be read: its links and its groups are there, its chapters' keys have three parts, or two for a scholar's book, which comes last")
     void list() {
         // when
         TopicManifest manifest = TopicManifest.read();
@@ -192,7 +204,12 @@ class TopicImportIntegrationTest {
         assertThat(manifest.topics()).allSatisfy(t -> {
             assertThat(codes).containsAll(t.links());
             assertThat(t.stations()).extracting(Station::title).doesNotHaveDuplicates().doesNotContainNull();
-            assertThat(t.stations()).flatExtracting(Station::chapters).allMatch(k -> k.split("/").length == 3);
+            assertThat(t.stations()).allSatisfy(s -> {
+                List<Integer> parts = s.chapters().stream().map(k -> k.split("/").length).toList();
+                assertThat(parts).containsOnly(parts.contains(2) ? new Integer[] {3, 2} : new Integer[] {3})
+                        .isSortedAccordingTo(java.util.Comparator.reverseOrder());
+                assertThat(s.chapters()).doesNotHaveDuplicates();
+            });
         });
     }
 
@@ -216,7 +233,7 @@ class TopicImportIntegrationTest {
                         List.of(new Station("TEST STATION 1", "باء|جيم", List.of("111:1"), List.of("test-linked"), List.of("110:1-2"),
                                         List.of("testonly/7/1.00")),
                                 new Station("TEST STATION 2", null, null, null, null, List.of("testonly/7/9.00", "NO_BOOK/1/1")),
-                                new Station("TEST STATION 3", null, null, null, null, List.of("testonly/7/2.00")))),
+                                new Station("TEST STATION 3", null, null, null, null, List.of("testonly/7/2.00", "TEST_KNOWLEDGE/2", "TEST_KNOWLEDGE/9")))),
                 new Subject("test-linked", "test-group", "TEST LINKED", "REVIEWED", null, null, List.of(),
                         List.of(new Station("TEST STATION", null, null, null, null, List.of("testonly/7/2.00")))),
                 new Subject("test-draft", "test-group", "TEST DRAFT", "DRAFT", null, null, List.of(),

@@ -6,7 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * The printed book a text comes from — shown with every answer.
  *
  * @param code      the book's name in the addresses
- * @param kind      {@code DUA}, {@code RUQYAH}, {@code NAMES}, {@code ADHKAR} or {@code VIRTUES}
+ * @param kind      {@code DUA}, {@code RUQYAH}, {@code NAMES}, {@code ADHKAR}, {@code VIRTUES} or {@code KNOWLEDGE}
  * @param title     its title
  * @param author    its author
  * @param edition   the printed edition its text and page numbers follow

@@ -28,13 +28,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * {@code /v1/duas} — the duas (F23), the ruqyah (F38), the Names of Allah (F39), the adhkar of al-Nawawi (F12) and Ibn Kathir's virtues of the
- * Quran (F29): the books with their chapters, a chapter with all it holds, and a search in the texts of one kind of books.
+ * {@code /v1/duas} — the duas (F23), the ruqyah (F38), the Names of Allah (F39), the adhkar of al-Nawawi (F12), Ibn Kathir's virtues of the
+ * Quran (F29) and the books of knowledge (F14, F54): the books with their chapters, a chapter with all it holds, and a search in the texts of one kind of books.
  *
  * <p>An unknown book or chapter answers {@code 404 NOT_FOUND_DUA_CHAPTER}. The books do not change, so the answers are
  * cached like the rest of the content.
  */
-@Tag(name = "Duas", description = "The duas, the ruqyah, the Names of Allah, al-Nawawi's adhkar and the virtues of the Quran: books, chapters, search.")
+@Tag(name = "Duas", description = "The duas, the ruqyah, the Names of Allah, al-Nawawi's adhkar, the virtues of the Quran and the books of knowledge: books, chapters, search.")
 @RestController
 @RequestMapping("/v1/duas")
 @RequiredArgsConstructor
@@ -55,7 +55,7 @@ public class DuaRetrievalController {
      * @param locale the request's language (for the message)
      * @return {@code 200} with the books and their chapters
      */
-    @Operation(summary = "The books of duas, ruqyah, adhkar, virtues and the Names of Allah, each with its chapters, and the Names")
+    @Operation(summary = "The books of duas, ruqyah, adhkar, virtues, knowledge and the Names of Allah, each with its chapters, and the Names")
     @GetMapping(path = "/books", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoDuaBooks>> getDuaBooks(Locale locale) {
         return ok(locale, service.getBooks());
@@ -91,7 +91,7 @@ public class DuaRetrievalController {
     @GetMapping(path = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoAdhkarSearch>> searchDuaBooks(
             @Parameter(description = "Words, with or without tashkeel") @RequestParam @NotBlank @Size(max = 200) String q,
-            @Parameter(description = "The kind of the books") @RequestParam @Pattern(regexp = "DUA|RUQYAH|NAMES|ADHKAR|VIRTUES") String kind,
+            @Parameter(description = "The kind of the books") @RequestParam @Pattern(regexp = "DUA|RUQYAH|NAMES|ADHKAR|VIRTUES|KNOWLEDGE") String kind,
             @Parameter(description = "The code of the book searched in; none for all of the kind")
             @RequestParam(required = false) @Size(max = 30) String book,
             @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,

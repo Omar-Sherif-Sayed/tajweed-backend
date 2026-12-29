@@ -307,7 +307,7 @@ Rules:
 - `intro` that is only a mark is the footnote of the chapter's title.
 - **On every screen**: `source.title`, `author`, `edition`, a link to `source.sourceUrl`, `source.notice`, and the link that reports
   a mistake.
-- `source.kind` is the section: `DUA`, `RUQYAH`, `NAMES`, `ADHKAR` or `VIRTUES`. Books beside al-Qahtani's come from private files and may be missing:
+- `source.kind` is the section: `DUA`, `RUQYAH`, `NAMES`, `ADHKAR`, `VIRTUES` or `KNOWLEDGE` (since 1.22.0: the scholars' books, F14). Books beside al-Qahtani's come from private files and may be missing:
   `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI` («الطب النبوي»), `FADAIL_QURAN` («فضائل القرآن»), `KALIM_TAYYIB` («الكلم الطيب»), `DAWAT_KABIR` («الدعوات الكبير»), `FADAIL_NASAI` (al-Nasa'i's «فضائل القرآن»: the same title as Ibn Kathir's, so show the author), `YAWM_NASAI` (al-Nasa'i's «عمل اليوم والليلة»: 43 of its chapters have the one title «نوع آخر», so show them in the book's order), `YAWM_SUNNI` (Ibn al-Sunni's «عمل اليوم والليلة»: the same title again, and so many chapters titled «نوع آخر»), `WABIL_SAYYIB` (Ibn al-Qayyim’s «الوابل الصيب», including the opening treatise). Its paragraphs have null numbers and pages. The page belongs to the chapter. `DUA_TABARANI` (al-Tabarani's «الدعاء», kind `DUA`: 32 of its chapters are titled «باب منه», so show the page and the `part`), `TIBYAN_NAWAWI` (al-Nawawi's «التبيان في آداب حملة القرآن», kind `VIRTUES`: a book of prose without numbers; a «فصل» the author left without a title has its opening words as `title`, and its text begins whole with «فصل: »). Offer only those in the list; `chapters[].part`
   is the part of the book a chapter stands in.
 - The search answers whole texts (`body`), those that hold the words together first; `counts` says how many each book of the kind holds, whatever
@@ -327,12 +327,14 @@ Foundation's or sunnah.com's APIs itself — only the audio files and streams, t
 | --- | --- |
 | The subjects by group | `GET /v1/topics` |
 | A subject: its stations, books, linked subjects, and the surahs whose explanation names it | `GET /v1/topics/{code}` |
-| A station: its ayahs, then its chapters whole | `GET /v1/topics/{code}/stations/{position}` |
+| A station: its ayahs, its chapters of hadith whole, then the scholars' chapters by title | `GET /v1/topics/{code}/stations/{position}` |
 | The ayahs whose explanation names the subject, all or of one surah | `GET /v1/topics/{code}/ayahs?surah=&page=0&size=20` |
 
 - **The ayahs come first on the screen**, then the hadiths. `quoted` and `explained` are two lists and are never joined: the first are
   the ayahs the scholars quote in these chapters, the second those whose text in `tafsirName` names the station. The second is not a
   complete index of the Quran: name the book above it.
 - A hadith its source grades weak is shown apart, with its grade. A chapter's `title` and `intro` are the source's HTML.
+- `scholars` (since 1.22.0): chapters of the books of `KNOWLEDGE`, already by the years their authors died in; one opens with
+  `GET /v1/duas/books/{book}/chapters/{number}`.
 - `stations[].title` is Arabic, from the scholars' chapter titles; the names of the subjects in the 22 languages are texts of the client.
 - Unknown subject or station: `404` with `NOT_FOUND_TOPIC`.

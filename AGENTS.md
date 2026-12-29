@@ -124,6 +124,10 @@
 > and chapter, never a text — and the words looked for in «التفسير الميسر». `TopicImport` writes the rows again at every start, after the books, and once a day (`TOPICS_CRON`): an import of a
 > book replaces its chapters, so the rows would go with them. A key without a chapter is logged and left out; an opening its chapters do not quote is refused. Only `REVIEWED` subjects are served.
 
+> **Then five books on death and the hereafter** (1.22.0, approved by the author: only the kind `KNOWLEDGE`; [session](../tajweed-docs/docs/sessions/2026-12-29-books-of-the-hereafter.md)): `BATH_NUSHUR`, `TADHKIRA`, `HADI_ARWAH`, `TAKHWIF_NAR`,
+> `AHWAL_QUBUR`, from the private folder. A key of **two** parts in `topics.json` (`TADHKIRA/114`) is a chapter of such a book: it stands after the books of hadith, by the years the authors died
+> in, and is served by its title (`scholars`). The ayahs quoted in it are not added to the station's.
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no

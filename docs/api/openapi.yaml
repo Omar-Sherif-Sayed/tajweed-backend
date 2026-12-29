@@ -12,6 +12,9 @@ servers:
 - url: http://localhost
   description: Generated server url
 tags:
+- name: Duas
+  description: "The duas, the ruqyah, the Names of Allah, al-Nawawi's adhkar, the\
+    \ virtues of the Quran and the books of knowledge: books, chapters, search."
 - name: Hadith
   description: "HadeethEnc's encyclopedia: categories, hadiths, grades, explanations,\
     \ translations."
@@ -35,9 +38,6 @@ tags:
 - name: Hadith collections
   description: "The collections, sunnah.com's and others: books, hadiths, grades,\
     \ translations."
-- name: Duas
-  description: "The duas, the ruqyah, the Names of Allah, al-Nawawi's adhkar and the\
-    \ virtues of the Quran: books, chapters, search."
 - name: Study
   description: "What helps to understand an ayah: the meanings of its difficult words."
 - name: Tafsir
@@ -1958,7 +1958,7 @@ paths:
         required: true
         schema:
           type: string
-          pattern: DUA|RUQYAH|NAMES|ADHKAR|VIRTUES
+          pattern: DUA|RUQYAH|NAMES|ADHKAR|VIRTUES|KNOWLEDGE
       - name: book
         in: query
         description: The code of the book searched in; none for all of the kind
@@ -2027,8 +2027,8 @@ paths:
     get:
       tags:
       - Duas
-      summary: "The books of duas, ruqyah, adhkar, virtues and the Names of Allah,\
-        \ each with its chapters, and the Names"
+      summary: "The books of duas, ruqyah, adhkar, virtues, knowledge and the Names\
+        \ of Allah, each with its chapters, and the Names"
       operationId: getDuaBooks
       parameters:
       - name: Accept-Language
@@ -3088,6 +3088,21 @@ components:
           type: string
         book:
           $ref: "#/components/schemas/DtoHadithBook"
+    DtoTopicScholarChapter:
+      type: object
+      description: "A chapter of a scholar's book, by its title."
+      properties:
+        book:
+          type: string
+        bookTitle:
+          type: string
+        author:
+          type: string
+        number:
+          type: integer
+          format: int32
+        title:
+          type: string
     DtoTopicStation:
       type: object
       description: A station whole.
@@ -3117,6 +3132,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DtoHadithChapter"
+        scholars:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicScholarChapter"
         links:
           type: array
           items:

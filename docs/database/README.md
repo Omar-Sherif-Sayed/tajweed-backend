@@ -49,6 +49,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.19.0 | `V1_19_0__hadith_books.sql` | the books of hadith that are not sunnah.com's: `hadith_book`, `hadith_section`, `hadith_chapter`, `hadith_item`, `hadith_quran_passage` — filled at the start from the private folder (2026-12-27) |
 | 1.20.0 | `V1_20_0__virtues_in_a_book.sql` | the kind `VIRTUES` in `dua_book.kind`: Ibn Kathir's «فضائل القرآن»; no new table or column (2026-12-27) |
 | 1.21.0 | `V1_21_0__topics.sql` | «أبواب العلم»: `topic_group`, `topic`, `topic_station`, `topic_station_chapter`, `topic_ayah`, `topic_link`; keys and titles only, written again at every start from `content/reviewed/topics.json` ([the columns](../../../tajweed-docs/docs/plan/topics-plan.md)) (2026-12-29) |
+| 1.22.0 | `V1_22_0__books_of_knowledge.sql` | the kind `KNOWLEDGE` in `dua_book.kind`, for whole books of the scholars; no new table or column (2026-12-29) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -587,13 +588,17 @@ pages of its items are null).
 The third book of `VIRTUES` (2026-12-29): al-Nawawi's «التبيان في آداب حملة القرآن» (122 chapters, the first his preface and the others in `part` «الباب الأول» – «الباب العاشر»; 238 items,
 their numbers and pages null; 117 Quran passages).
 
+The books of `KNOWLEDGE` (2026-12-29), all from the private folder: al-Bayhaqi's «البعث والنشور» (74 chapters, 3,014 items with the book's numbers 1 – 1192, 841 Quran passages), and without
+numbers al-Qurtubi's «التذكرة» (296, 6,144, 1,282), Ibn al-Qayyim's «حادي الأرواح» (137, 1,084, 571), Ibn Rajab's «التخويف من النار» (86, 1,870, 471) and «أهوال القبور» (30, 985, 90).
+Their chapters are those `topic_station_chapter.dua_chapter_id` points to.
+
 A third book of `ADHKAR` beside «حصن المسلم» (2026-12-27): his «عمل اليوم والليلة», from the same work (380 chapters in no parts, 1,175 items, 71 Quran passages). Its numbers are
 those printed, 9743 – 10913; five items have none, and one stands under two, 9775 and 9776: the file's `numberTo` says the second, and only the check before the import reads it.
 
 | Table · column | Type | Meaning |
 | --- | --- | --- |
 | `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI`, `YAWM_NASAI`, `YAWM_SUNNI`, `WABIL_SAYYIB`, `DUA_TABARANI`, `TIBYAN_NAWAWI` |
-| `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) | the section it is shown in |
+| `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) · `KNOWLEDGE` (since 1.22.0) | the section it is shown in |
 | `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
 | `dua_book.sha256` | char(64) | of the content file its rows came from |
 | `dua_chapter.book_id`, `position` | → `dua_book`, smallint; unique together | its place in the book, from 1 |

@@ -21,7 +21,8 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj, the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39),
  * «الأذكار» by al-Nawawi, «الكلم الطيب» by Ibn Taymiyyah and «عمل اليوم والليلة» by al-Nasa'i, by Ibn al-Sunni and «الوابل الصيب» by Ibn al-Qayyim (F12), «الدعوات الكبير» by al-Bayhaqi and «الدعاء» by al-Tabarani (F23), «الطب النبوي» by Ibn
- * al-Qayyim (F38), «فضائل القرآن» by al-Nasa'i and by Ibn Kathir and «التبيان في آداب حملة القرآن» by al-Nawawi (F29) from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
+ * al-Qayyim (F38), «فضائل القرآن» by al-Nasa'i and by Ibn Kathir and «التبيان في آداب حملة القرآن» by al-Nawawi (F29), and the books of knowledge on death and the hereafter (F54, 2026-12-29) — «البعث
+ * والنشور» by al-Bayhaqi, «التذكرة» by al-Qurtubi, «حادي الأرواح» by Ibn al-Qayyim, «التخويف من النار» and «أهوال القبور» by Ibn Rajab — from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela; the editor's notes and numbers
  * are left out, the ayahs are shown from the Tanzil text, and each slip corrected is written inside its file
@@ -74,7 +75,17 @@ public class PrivateBookImport {
             new PrivateBook("DUA_TABARANI", new Book("dua-tabarani.json",
                     "1f524160e7bd9f5a042224344c1554732589606c0ae7bf4db57bf4292d3ad8b6", 346, 2251, 0, 303, 0), 0),
             new PrivateBook("TIBYAN_NAWAWI", new Book("tibyan-nawawi.json",
-                    "6ebb92e6e1c1e4abac5a39f6675699205b5f63466b4b8b4693ffb82a8ab4c82b", 122, 238, 0, 117, 0), 0));
+                    "6ebb92e6e1c1e4abac5a39f6675699205b5f63466b4b8b4693ffb82a8ab4c82b", 122, 238, 0, 117, 0), 0),
+            new PrivateBook("BATH_NUSHUR", new Book("bath-nushur.json",
+                    "f141239e9f55c7513dfcf38f87a634ccec6694ab32c390b6a9d8eeea62a0a96b", 74, 3014, 0, 841, 0), 0),
+            new PrivateBook("TADHKIRA", new Book("tadhkira.json",
+                    "c61561a20e06f0af4f0a77b82b3f9195f1c7c5d49c85423b6dd67dbb4eab3b7f", 296, 6144, 0, 1282, 0), 0),
+            new PrivateBook("HADI_ARWAH", new Book("hadi-arwah.json",
+                    "2f9f46997da47ef40d677a92dbfd28c458f98517e671171457295b189560002a", 137, 1084, 0, 571, 0), 0),
+            new PrivateBook("TAKHWIF_NAR", new Book("takhwif-nar.json",
+                    "f8cad84fd76de1abc4364824cba3aee93fe6c71ded8ae2a364e92a2f23836e0c", 86, 1870, 0, 471, 0), 0),
+            new PrivateBook("AHWAL_QUBUR", new Book("ahwal-qubur.json",
+                    "b87fc737e56322f0f4269edf8b65fde98e89beec16b52292834e2d7b6a168b16", 30, 985, 0, 90, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(

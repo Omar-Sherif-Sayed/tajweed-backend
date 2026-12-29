@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -85,6 +86,32 @@ public class TopicImport {
          */
         boolean holds(Passage p) {
             return surah == p.surah && from <= p.from && to >= p.to;
+        }
+    }
+
+    /** The tables a chapter's book is in; the name begins its column in {@code topic_station_chapter}. */
+    private enum Shelf {
+
+        /** The collections of sunnah.com. */
+        SUNNAH,
+
+        /** The other books of hadith. */
+        HADITH,
+
+        /** The books of the scholars, kept with those of duas. */
+        DUA;
+
+        /**
+         * The tables a key points into.
+         *
+         * @param key a key of the list
+         * @return the tables
+         */
+        static Shelf of(String key) {
+            if (!Character.isUpperCase(key.charAt(0))) {
+                return SUNNAH;
+            }
+            return key.indexOf('/') == key.lastIndexOf('/') ? DUA : HADITH;
         }
     }
 
@@ -177,14 +204,19 @@ public class TopicImport {
                 s.quoted().forEach(q -> quoted.add(Passage.of(q)));
             }
             for (String key : s.chapters()) {
-                boolean own = Character.isUpperCase(key.charAt(0));
-                List<Integer> found = chapter(key, own);
+                Shelf shelf = Shelf.of(key);
+                List<Integer> found = chapter(key, shelf);
                 if (found.isEmpty()) {
                     log.warn("Topic {}, «{}»: the chapter {} is not found", t.code(), s.title(), key);
                     continue;
                 }
-                chapters.add(new Object[] {found.getFirst(), own});
-                quoted.addAll(own ? ours(found.getFirst()) : theirs(found.getFirst()));
+                chapters.add(new Object[] {found.getFirst(), shelf});
+                switch (shelf) {
+                    case SUNNAH -> quoted.addAll(theirs(found.getFirst()));
+                    case HADITH -> quoted.addAll(ours(found.getFirst()));
+                    // a scholar's chapter is long and quotes in passing: its ayahs are read in their place there
+                    case DUA -> { }
+                }
             }
             List<Passage> named = named(s.tafsir(), s.tafsirExcept(), explanations);
             if (chapters.isEmpty()) {
@@ -194,7 +226,7 @@ public class TopicImport {
                     + "returning pk_id", Integer.class, topic, ++position, s.title());
             int n = 0;
             for (Object[] c : chapters) {
-                jdbc.update("insert into topic_station_chapter (station_id, position, " + ((boolean) c[1] ? "hadith" : "sunnah")
+                jdbc.update("insert into topic_station_chapter (station_id, position, " + ((Shelf) c[1]).name().toLowerCase(Locale.ROOT)
                         + "_chapter_id) values (?, ?, ?)", station, ++n, c[0]);
             }
             List<Passage> kept = distinct(quoted);
@@ -250,13 +282,17 @@ public class TopicImport {
     /**
      * Finds a chapter.
      *
-     * @param key its key in the list
-     * @param own whether it is of a book that is not sunnah.com's
+     * @param key   its key in the list
+     * @param shelf the tables its book is in
      * @return its row, or none
      */
-    private List<Integer> chapter(String key, boolean own) {
+    private List<Integer> chapter(String key, Shelf shelf) {
         String[] k = key.split("/");
-        return own ? jdbc.queryForList("select c.pk_id from hadith_chapter c join hadith_section s on s.pk_id = c.section_id "
+        if (shelf == Shelf.DUA) {
+            return jdbc.queryForList("select c.pk_id from dua_chapter c join dua_book b on b.pk_id = c.book_id where b.code = ? "
+                    + "and c.position = ?", Integer.class, k[0], Integer.valueOf(k[1]));
+        }
+        return shelf == Shelf.HADITH ? jdbc.queryForList("select c.pk_id from hadith_chapter c join hadith_section s on s.pk_id = c.section_id "
                 + "join hadith_book b on b.pk_id = s.book_id where b.code = ? and s.number_in_book = ? and c.position = ?",
                 Integer.class, k[0], Integer.valueOf(k[1]), Integer.valueOf(k[2]))
                 : jdbc.queryForList("select c.pk_id from sunnah_chapter c join sunnah_book b on b.pk_id = c.book_id "

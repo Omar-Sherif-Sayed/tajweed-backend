@@ -12,6 +12,7 @@ import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopic
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicGroup;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassage;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassagePage;
+import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicScholarChapter;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicStation;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicStationSummary;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicSummary;
@@ -158,10 +159,14 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
                 + "where station_id = ? and num_nonnulls(sunnah_chapter_id, hadith_chapter_id) = 1 order by position",
                 (rs, n) -> new Object[] {rs.getInt(1), rs.getBoolean(2)}, station)
                 .forEach(c -> hadiths.getChapter((Integer) c[0], (Boolean) c[1]).ifPresent(chapters::add));
+        List<DtoTopicScholarChapter> scholars = jdbc.query("select b.code, b.title, b.author, d.position, d.title from topic_station_chapter c "
+                + "join dua_chapter d on d.pk_id = c.dua_chapter_id join dua_book b on b.pk_id = d.book_id where c.station_id = ? "
+                + "order by c.position", (rs, n) -> new DtoTopicScholarChapter(rs.getString(1), rs.getString(2), rs.getString(3),
+                rs.getInt(4), rs.getString(5)), station);
         List<DtoCredit> credits = Stream.of(
                 Optional.of(TafsirMapper.QURAN_FOUNDATION).filter(c -> !quoted.isEmpty() || !explained.isEmpty()),
                 Optional.of(HadithMapper.SUNNAH_COM).filter(c -> !chapters.isEmpty())).flatMap(Optional::stream).toList();
-        return new DtoTopicStation(summary(t), position, path.get(position - 1), path, quoted, tafsirName(t.id()), explained, chapters,
+        return new DtoTopicStation(summary(t), position, path.get(position - 1), path, quoted, tafsirName(t.id()), explained, chapters, scholars,
                 links(t, station), credits);
     }
 

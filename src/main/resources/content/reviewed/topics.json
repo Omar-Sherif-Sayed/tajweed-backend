@@ -64,7 +64,11 @@
           "chapters": [
             "bukhari/81/42.00",
             "muslim/53/17.00",
-            "muslim/53/19.00"
+            "muslim/53/19.00",
+            "TADHKIRA/9",
+            "TADHKIRA/17",
+            "TADHKIRA/23",
+            "AHWAL_QUBUR/14"
           ]
         },
         {
@@ -76,7 +80,11 @@
             "bukhari/65/78.01",
             "abudawud/42/24.00",
             "tirmidhi/37/8.00",
-            "SUNAN_DARIMI/20/79"
+            "SUNAN_DARIMI/20/79",
+            "BATH_NUSHUR/15",
+            "TADHKIRA/74",
+            "TADHKIRA/75",
+            "TADHKIRA/78"
           ]
         },
         {
@@ -86,7 +94,9 @@
             "bukhari/81/44.00",
             "bukhari/65/39.03",
             "muslim/52/2.00",
-            "SUNAN_DARIMI/20/88"
+            "SUNAN_DARIMI/20/88",
+            "TADHKIRA/76",
+            "TADHKIRA/83"
           ]
         },
         {
@@ -100,7 +110,14 @@
             "muslim/52/11.00",
             "tirmidhi/37/3.00",
             "ibnmajah/37/33.00",
-            "SUNAN_DARIMI/20/82"
+            "SUNAN_DARIMI/20/82",
+            "BATH_NUSHUR/16",
+            "BATH_NUSHUR/17",
+            "BATH_NUSHUR/18",
+            "TADHKIRA/85",
+            "TADHKIRA/86",
+            "TADHKIRA/87",
+            "TADHKIRA/88"
           ]
         },
         {
@@ -111,7 +128,8 @@
           ],
           "chapters": [
             "bukhari/81/46.00",
-            "muslim/1/96.00"
+            "muslim/1/96.00",
+            "BATH_NUSHUR/21"
           ]
         },
         {
@@ -126,7 +144,12 @@
             "bukhari/65/83.01",
             "bukhari/65/68.02",
             "muslim/53/15.00",
-            "SUNAN_DARIMI/20/83"
+            "SUNAN_DARIMI/20/83",
+            "BATH_NUSHUR/19",
+            "BATH_NUSHUR/20",
+            "TADHKIRA/90",
+            "TADHKIRA/91",
+            "TADHKIRA/92"
           ]
         },
         {
@@ -135,7 +158,10 @@
           "chapters": [
             "bukhari/81/48.00",
             "muslim/28/8.00",
-            "tirmidhi/37/2.00"
+            "tirmidhi/37/2.00",
+            "BATH_NUSHUR/25",
+            "TADHKIRA/102",
+            "TADHKIRA/103"
           ]
         },
         {
@@ -147,7 +173,14 @@
             "muslim/53/18.00",
             "tirmidhi/37/1.00",
             "tirmidhi/37/4.00",
-            "SUNAN_DARIMI/2/91"
+            "SUNAN_DARIMI/2/91",
+            "BATH_NUSHUR/22",
+            "BATH_NUSHUR/23",
+            "TADHKIRA/97",
+            "TADHKIRA/100",
+            "TADHKIRA/101",
+            "TADHKIRA/104",
+            "TADHKIRA/105"
           ]
         },
         {
@@ -155,7 +188,10 @@
           "chapters": [
             "bukhari/81/50.00",
             "muslim/1/94.00",
-            "SUNAN_DARIMI/20/86"
+            "SUNAN_DARIMI/20/86",
+            "BATH_NUSHUR/29",
+            "TADHKIRA/144",
+            "HADI_ARWAH/48"
           ]
         },
         {
@@ -166,7 +202,9 @@
           ],
           "chapters": [
             "bukhari/81/51.00",
-            "abudawud/42/25.00"
+            "abudawud/42/25.00",
+            "BATH_NUSHUR/42",
+            "TADHKIRA/138"
           ]
         },
         {
@@ -174,7 +212,13 @@
           "tafsir": "الصراط المنصوب|نورهم على الصراط|وهم على الصراط|مشيهم على الصراط",
           "chapters": [
             "bukhari/81/52.00",
-            "tirmidhi/37/9.00"
+            "tirmidhi/37/9.00",
+            "BATH_NUSHUR/26",
+            "TADHKIRA/123",
+            "TADHKIRA/124",
+            "TADHKIRA/125",
+            "TADHKIRA/128",
+            "TAKHWIF_NAR/79"
           ]
         },
         {
@@ -190,14 +234,22 @@
             "tirmidhi/37/14.00",
             "tirmidhi/37/15.00",
             "ibnmajah/37/36.00",
-            "SUNAN_DARIMI/20/113"
+            "SUNAN_DARIMI/20/113",
+            "BATH_NUSHUR/41",
+            "TADHKIRA/114",
+            "TADHKIRA/115",
+            "TADHKIRA/116",
+            "TADHKIRA/117"
           ]
         },
         {
           "title": "الميزان",
           "tafsir": "الميزان العادل|موازين (اعماله|حسناته)",
           "chapters": [
-            "abudawud/42/28.00"
+            "abudawud/42/28.00",
+            "BATH_NUSHUR/24",
+            "TADHKIRA/119",
+            "TADHKIRA/120"
           ]
         },
         {
@@ -220,7 +272,17 @@
             "ibnmajah/37/37.00",
             "SUNAN_DARIMI/20/84",
             "SUNAN_DARIMI/20/85",
-            "SUNAN_DARIMI/20/87"
+            "SUNAN_DARIMI/20/87",
+            "BATH_NUSHUR/30",
+            "BATH_NUSHUR/31",
+            "BATH_NUSHUR/32",
+            "BATH_NUSHUR/33",
+            "TADHKIRA/94",
+            "TADHKIRA/95",
+            "TADHKIRA/96",
+            "TADHKIRA/130",
+            "TADHKIRA/131",
+            "TADHKIRA/132"
           ]
         }
       ]
@@ -249,7 +311,13 @@
             "tirmidhi/38/2.00",
             "ibnmajah/37/39.00",
             "SUNAN_DARIMI/20/104",
-            "SUNAN_DARIMI/20/99"
+            "SUNAN_DARIMI/20/99",
+            "BATH_NUSHUR/42",
+            "BATH_NUSHUR/43",
+            "TADHKIRA/186",
+            "HADI_ARWAH/4",
+            "HADI_ARWAH/10",
+            "HADI_ARWAH/11"
           ]
         },
         {
@@ -262,13 +330,23 @@
           "chapters": [
             "bukhari/59/9.00",
             "tirmidhi/38/14.00",
-            "SUNAN_DARIMI/20/97"
+            "SUNAN_DARIMI/20/97",
+            "BATH_NUSHUR/47",
+            "TADHKIRA/197",
+            "HADI_ARWAH/12",
+            "HADI_ARWAH/13",
+            "HADI_ARWAH/14",
+            "HADI_ARWAH/16",
+            "HADI_ARWAH/40"
           ]
         },
         {
           "title": "بناء الجنة",
           "chapters": [
-            "SUNAN_DARIMI/20/100"
+            "SUNAN_DARIMI/20/100",
+            "BATH_NUSHUR/49",
+            "TADHKIRA/218",
+            "HADI_ARWAH/50"
           ]
         },
         {
@@ -278,14 +356,20 @@
             "bukhari/65/56.01",
             "muslim/53/1.00",
             "tirmidhi/38/1.00",
-            "SUNAN_DARIMI/20/114"
+            "SUNAN_DARIMI/20/114",
+            "BATH_NUSHUR/50",
+            "TADHKIRA/191",
+            "TADHKIRA/193",
+            "TADHKIRA/194",
+            "HADI_ARWAH/60"
           ]
         },
         {
           "title": "إحلال الرضوان على أهل الجنة",
           "tafsir": "رضوان من الله",
           "chapters": [
-            "muslim/53/2.00"
+            "muslim/53/2.00",
+            "TADHKIRA/220"
           ]
         },
         {
@@ -295,7 +379,11 @@
             "muslim/53/3.00",
             "tirmidhi/38/19.00",
             "tirmidhi/38/3.00",
-            "SUNAN_DARIMI/20/107"
+            "SUNAN_DARIMI/20/107",
+            "BATH_NUSHUR/48",
+            "TADHKIRA/199",
+            "TADHKIRA/200",
+            "HADI_ARWAH/52"
           ]
         },
         {
@@ -304,7 +392,10 @@
           "chapters": [
             "bukhari/65/55.01",
             "tirmidhi/38/4.00",
-            "SUNAN_DARIMI/20/101"
+            "SUNAN_DARIMI/20/101",
+            "TADHKIRA/198",
+            "HADI_ARWAH/22",
+            "HADI_ARWAH/23"
           ]
         },
         {
@@ -318,20 +409,27 @@
           "chapters": [
             "muslim/53/5.00",
             "tirmidhi/38/15.00",
-            "SUNAN_DARIMI/20/116"
+            "SUNAN_DARIMI/20/116",
+            "BATH_NUSHUR/54",
+            "TADHKIRA/202",
+            "HADI_ARWAH/95"
           ]
         },
         {
           "title": "أول زمرة تدخل الجنة",
           "chapters": [
             "muslim/53/6.00",
-            "SUNAN_DARIMI/20/102"
+            "SUNAN_DARIMI/20/102",
+            "BATH_NUSHUR/57",
+            "HADI_ARWAH/42",
+            "HADI_ARWAH/43"
           ]
         },
         {
           "title": "تسبيح أهل الجنة بكرة وعشيا",
           "chapters": [
-            "muslim/53/7.00"
+            "muslim/53/7.00",
+            "HADI_ARWAH/136"
           ]
         },
         {
@@ -339,7 +437,8 @@
           "chapters": [
             "muslim/53/8.00",
             "SUNAN_DARIMI/20/98",
-            "SUNAN_DARIMI/20/103"
+            "SUNAN_DARIMI/20/103",
+            "TADHKIRA/211"
           ]
         },
         {
@@ -348,7 +447,10 @@
           "chapters": [
             "bukhari/65/55.02",
             "muslim/53/9.00",
-            "SUNAN_DARIMI/20/109"
+            "SUNAN_DARIMI/20/109",
+            "BATH_NUSHUR/51",
+            "TADHKIRA/202",
+            "HADI_ARWAH/75"
           ]
         },
         {
@@ -356,7 +458,11 @@
           "tafsir": "انهار من لبن",
           "chapters": [
             "muslim/53/10.00",
-            "SUNAN_DARIMI/20/112"
+            "SUNAN_DARIMI/20/112",
+            "BATH_NUSHUR/50",
+            "TADHKIRA/187",
+            "TADHKIRA/189",
+            "HADI_ARWAH/64"
           ]
         },
         {
@@ -372,53 +478,74 @@
             "bukhari/56/6.00",
             "tirmidhi/38/5.00",
             "tirmidhi/38/24.00",
-            "SUNAN_DARIMI/20/108"
+            "SUNAN_DARIMI/20/108",
+            "BATH_NUSHUR/53",
+            "TADHKIRA/205",
+            "TADHKIRA/207",
+            "HADI_ARWAH/78"
           ]
         },
         {
           "title": "جماع أهل الجنة",
           "chapters": [
-            "tirmidhi/38/6.00"
+            "tirmidhi/38/6.00",
+            "TADHKIRA/209",
+            "HADI_ARWAH/87"
           ]
         },
         {
           "title": "صفة أهل الجنة",
           "chapters": [
             "tirmidhi/38/7.00",
-            "tirmidhi/38/12.00"
+            "tirmidhi/38/12.00",
+            "BATH_NUSHUR/57",
+            "TADHKIRA/138",
+            "HADI_ARWAH/55"
           ]
         },
         {
           "title": "ولد أهل الجنة",
           "chapters": [
-            "SUNAN_DARIMI/20/110"
+            "SUNAN_DARIMI/20/110",
+            "TADHKIRA/210",
+            "HADI_ARWAH/88"
           ]
         },
         {
           "title": "ثياب أهل الجنة",
           "tafsir": "لباسهم المعتاد في الجنة|يلبسون ثيابا ذات|الحرير|السندس|يلبسون ما رق",
           "chapters": [
-            "tirmidhi/38/8.00"
+            "tirmidhi/38/8.00",
+            "BATH_NUSHUR/51",
+            "TADHKIRA/192",
+            "HADI_ARWAH/69"
           ]
         },
         {
           "title": "ثمار أهل الجنة",
           "tafsir": "الجنة فاكهة|الفاكهة اللذيذة|فاكهة كثيرة|ثمارها ونعيمها|ثمارها قريبة|اخذ ثمارها",
           "chapters": [
-            "tirmidhi/38/9.00"
+            "tirmidhi/38/9.00",
+            "BATH_NUSHUR/50",
+            "TADHKIRA/191",
+            "TADHKIRA/195",
+            "HADI_ARWAH/62"
           ]
         },
         {
           "title": "طير الجنة",
           "tafsir": "لحم طير",
           "chapters": [
-            "tirmidhi/38/10.00"
+            "tirmidhi/38/10.00",
+            "TADHKIRA/213"
           ]
         },
         {
           "title": "خيل الجنة",
           "chapters": [
-            "tirmidhi/38/11.00"
+            "tirmidhi/38/11.00",
+            "TADHKIRA/213",
+            "HADI_ARWAH/92"
           ]
         },
         {
@@ -426,7 +553,9 @@
           "chapters": [
             "muslim/1/95.00",
             "tirmidhi/38/13.00",
-            "SUNAN_DARIMI/20/111"
+            "SUNAN_DARIMI/20/111",
+            "TADHKIRA/145",
+            "HADI_ARWAH/46"
           ]
         },
         {
@@ -436,7 +565,12 @@
             "tirmidhi/38/16.00",
             "tirmidhi/38/17.00",
             "tirmidhi/38/18.00",
-            "SUNAN_DARIMI/20/81"
+            "SUNAN_DARIMI/20/81",
+            "BATH_NUSHUR/61",
+            "TADHKIRA/221",
+            "TADHKIRA/222",
+            "HADI_ARWAH/101",
+            "HADI_ARWAH/123"
           ]
         },
         {
@@ -446,7 +580,12 @@
           ],
           "chapters": [
             "tirmidhi/38/20.00",
-            "SUNAN_DARIMI/20/90"
+            "SUNAN_DARIMI/20/90",
+            "BATH_NUSHUR/59",
+            "BATH_NUSHUR/72",
+            "TADHKIRA/182",
+            "HADI_ARWAH/124",
+            "HADI_ARWAH/135"
           ]
         },
         {
@@ -454,20 +593,25 @@
           "chapters": [
             "bukhari/81/28.00",
             "tirmidhi/38/21.00",
-            "SUNAN_DARIMI/20/117"
+            "SUNAN_DARIMI/20/117",
+            "TADHKIRA/136"
           ]
         },
         {
           "title": "احتجاج الجنة والنار",
           "chapters": [
-            "tirmidhi/38/22.00"
+            "tirmidhi/38/22.00",
+            "TADHKIRA/137",
+            "HADI_ARWAH/129"
           ]
         },
         {
           "title": "دخول الفقراء الجنة قبل الأغنياء",
           "chapters": [
             "tirmidhi/36/37.00",
-            "SUNAN_DARIMI/20/118"
+            "SUNAN_DARIMI/20/118",
+            "TADHKIRA/204",
+            "HADI_ARWAH/44"
           ]
         },
         {
@@ -475,14 +619,18 @@
           "chapters": [
             "muslim/1/84.00",
             "tirmidhi/38/23.00",
-            "SUNAN_DARIMI/20/106"
+            "SUNAN_DARIMI/20/106",
+            "BATH_NUSHUR/58",
+            "TADHKIRA/219",
+            "HADI_ARWAH/56"
           ]
         },
         {
           "title": "ما أعد الله لعباده الصالحين",
           "chapters": [
             "bukhari/65/32.01",
-            "SUNAN_DARIMI/20/105"
+            "SUNAN_DARIMI/20/105",
+            "HADI_ARWAH/100"
           ]
         }
       ]
@@ -505,14 +653,23 @@
             "bukhari/59/10.00",
             "tirmidhi/39/1.00",
             "ibnmajah/37/38.00",
-            "MUWATTA_YAHYA/57/1"
+            "MUWATTA_YAHYA/57/1",
+            "BATH_NUSHUR/43",
+            "TADHKIRA/151",
+            "TAKHWIF_NAR/17"
           ]
         },
         {
           "title": "شدة حر جهنم وبعد قعرها",
           "chapters": [
             "muslim/53/12.00",
-            "tirmidhi/39/2.00"
+            "tirmidhi/39/2.00",
+            "BATH_NUSHUR/66",
+            "BATH_NUSHUR/67",
+            "TADHKIRA/161",
+            "TADHKIRA/162",
+            "TAKHWIF_NAR/18",
+            "TAKHWIF_NAR/25"
           ]
         },
         {
@@ -520,26 +677,36 @@
           "chapters": [
             "bukhari/65/50.01",
             "muslim/53/13.00",
-            "SUNAN_DARIMI/20/122"
+            "SUNAN_DARIMI/20/122",
+            "TADHKIRA/137",
+            "TAKHWIF_NAR/85"
           ]
         },
         {
           "title": "أودية جهنم",
           "chapters": [
-            "SUNAN_DARIMI/20/95"
+            "SUNAN_DARIMI/20/95",
+            "BATH_NUSHUR/65",
+            "TADHKIRA/166",
+            "TAKHWIF_NAR/34"
           ]
         },
         {
           "title": "عظم أهل النار",
           "chapters": [
-            "tirmidhi/39/3.00"
+            "tirmidhi/39/3.00",
+            "TADHKIRA/169",
+            "TAKHWIF_NAR/49"
           ]
         },
         {
           "title": "شراب أهل النار",
           "tafsir": "الحميم|صديد|غساق|ماء شديد الحرارة|ماء حار",
           "chapters": [
-            "tirmidhi/39/4.00"
+            "tirmidhi/39/4.00",
+            "BATH_NUSHUR/69",
+            "TADHKIRA/173",
+            "TAKHWIF_NAR/44"
           ]
         },
         {
@@ -547,7 +714,11 @@
           "tafsir": "الزقوم|غسلين|شجرة شديدة المرارة|نبت ذي شوك",
           "chapters": [
             "tirmidhi/39/5.00",
-            "tirmidhi/39/6.00"
+            "tirmidhi/39/6.00",
+            "BATH_NUSHUR/69",
+            "TADHKIRA/173",
+            "TADHKIRA/174",
+            "TAKHWIF_NAR/42"
           ]
         },
         {
@@ -555,21 +726,30 @@
           "chapters": [
             "tirmidhi/39/7.00",
             "tirmidhi/39/8.00",
-            "SUNAN_DARIMI/20/120"
+            "SUNAN_DARIMI/20/120",
+            "BATH_NUSHUR/67",
+            "TADHKIRA/161",
+            "TAKHWIF_NAR/25"
           ]
         },
         {
           "title": "نفس جهنم",
           "chapters": [
             "tirmidhi/39/9.00",
-            "SUNAN_DARIMI/20/119"
+            "SUNAN_DARIMI/20/119",
+            "BATH_NUSHUR/67",
+            "TADHKIRA/162",
+            "TAKHWIF_NAR/25"
           ]
         },
         {
           "title": "ورود النار",
           "tafsir": "وارد النار|الصراط المنصوب",
           "chapters": [
-            "SUNAN_DARIMI/20/89"
+            "SUNAN_DARIMI/20/89",
+            "BATH_NUSHUR/27",
+            "TADHKIRA/123",
+            "TAKHWIF_NAR/80"
           ]
         },
         {
@@ -577,14 +757,20 @@
           "chapters": [
             "muslim/1/91.00",
             "SUNAN_DARIMI/20/121",
-            "SUNAN_DARIMI/20/94"
+            "SUNAN_DARIMI/20/94",
+            "BATH_NUSHUR/66",
+            "TADHKIRA/175",
+            "TAKHWIF_NAR/56"
           ]
         },
         {
           "title": "أكثر أهل النار",
           "chapters": [
             "muslim/49/1.00",
-            "tirmidhi/39/11.00"
+            "tirmidhi/39/11.00",
+            "TADHKIRA/139",
+            "HADI_ARWAH/47",
+            "TAKHWIF_NAR/84"
           ]
         },
         {
@@ -592,7 +778,13 @@
           "chapters": [
             "muslim/1/83.00",
             "tirmidhi/39/10.00",
-            "SUNAN_DARIMI/20/96"
+            "SUNAN_DARIMI/20/96",
+            "BATH_NUSHUR/33",
+            "BATH_NUSHUR/39",
+            "TADHKIRA/129",
+            "TADHKIRA/178",
+            "TADHKIRA/179",
+            "TAKHWIF_NAR/82"
           ]
         },
         {
@@ -600,7 +792,11 @@
           "tafsir": "احفظوا انفسكم[^.]{0,200}نار|اتقوا النار|وقاية بينكم وبين النار|احذروا النار",
           "chapters": [
             "bukhari/24/10.00",
-            "SUNAN_DARIMI/20/91"
+            "SUNAN_DARIMI/20/91",
+            "TADHKIRA/148",
+            "TADHKIRA/149",
+            "TAKHWIF_NAR/2",
+            "TAKHWIF_NAR/13"
           ]
         }
       ]
