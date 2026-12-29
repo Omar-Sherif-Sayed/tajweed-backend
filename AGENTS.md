@@ -118,6 +118,8 @@
 
 > **2026-12-29: al-Tabarani's «الدعاء» among the duas (F23)** — `DUA_TABARANI`, 2,251 hadiths, the longest private book of this kind. No migration.
 
+> **The same day: al-Nawawi's «التبيان في آداب حملة القرآن» among the virtues (F29)** — `TIBYAN_NAWAWI`, 122 chapters of prose without numbers. No migration.
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no

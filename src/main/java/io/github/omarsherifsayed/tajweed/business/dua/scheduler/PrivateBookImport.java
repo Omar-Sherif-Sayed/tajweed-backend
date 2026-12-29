@@ -20,7 +20,7 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * Reads «تفسير أسماء الله الحسنى» by al-Zajjaj, the part of «شأن الدعاء» by al-Khattabi that explains the Names (F39),
  * «الأذكار» by al-Nawawi, «الكلم الطيب» by Ibn Taymiyyah and «عمل اليوم والليلة» by al-Nasa'i, by Ibn al-Sunni and «الوابل الصيب» by Ibn al-Qayyim (F12), «الدعوات الكبير» by al-Bayhaqi and «الدعاء» by al-Tabarani (F23), «الطب النبوي» by Ibn
- * al-Qayyim (F38) and «فضائل القرآن» by al-Nasa'i and by Ibn Kathir (F29) from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
+ * al-Qayyim (F38), «فضائل القرآن» by al-Nasa'i and by Ibn Kathir and «التبيان في آداب حملة القرآن» by al-Nawawi (F29) from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela; the editor's notes and numbers
  * are left out, the ayahs are shown from the Tanzil text, and each slip corrected is written inside its file
@@ -71,7 +71,9 @@ public class PrivateBookImport {
             new PrivateBook("WABIL_SAYYIB", new Book("wabil-sayyib.json",
                     "4d15a9410b60055db7ca501befe5b433a5dddd0631ebc8a34008b1ba8e1aaad5", 160, 1033, 0, 142, 0), 0),
             new PrivateBook("DUA_TABARANI", new Book("dua-tabarani.json",
-                    "1f524160e7bd9f5a042224344c1554732589606c0ae7bf4db57bf4292d3ad8b6", 346, 2251, 0, 303, 0), 0));
+                    "1f524160e7bd9f5a042224344c1554732589606c0ae7bf4db57bf4292d3ad8b6", 346, 2251, 0, 303, 0), 0),
+            new PrivateBook("TIBYAN_NAWAWI", new Book("tibyan-nawawi.json",
+                    "6ebb92e6e1c1e4abac5a39f6675699205b5f63466b4b8b4693ffb82a8ab4c82b", 122, 238, 0, 117, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(
