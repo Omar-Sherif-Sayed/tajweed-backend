@@ -126,7 +126,8 @@
 
 > **Then five books on death and the hereafter** (1.22.0, approved by the author: only the kind `KNOWLEDGE`; [session](../tajweed-docs/docs/sessions/2026-12-29-books-of-the-hereafter.md)): `BATH_NUSHUR`, `TADHKIRA`, `HADI_ARWAH`, `TAKHWIF_NAR`,
 > `AHWAL_QUBUR`, from the private folder. A key of **two** parts in `topics.json` (`TADHKIRA/114`) is a chapter of such a book: it stands after the books of hadith, by the years the authors died
-> in, and is served by its title (`scholars`). The ayahs quoted in it are not added to the station's.
+> in, and is served by its title (`scholars`). The ayahs quoted in it are not added to the station's. For the library ([session](../tajweed-docs/docs/sessions/2026-12-29-library.md)) `kind` may be left out of
+> `GET /v1/duas/search`: every book is searched, «حصن المسلم» among them.
 
 ## Read first
 

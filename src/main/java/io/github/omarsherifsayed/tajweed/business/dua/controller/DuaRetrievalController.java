@@ -77,22 +77,23 @@ public class DuaRetrievalController {
     }
 
     /**
-     * Searches the books of one kind.
+     * Searches the books of one kind, or every book (the library, F14).
      *
      * @param q      words, with or without tashkeel
-     * @param kind   the kind of the books
-     * @param book   the book searched in; none for all of the kind
+     * @param kind   the kind of the books; none for every book, «حصن المسلم» among them
+     * @param book   the book searched in; none for all of them
      * @param page   the page, from 0
      * @param size   texts a page, 1 to 50
      * @param locale the request's language
      * @return {@code 200} with one page
      */
-    @Operation(summary = "Search the texts of the books of one kind, in one of them or in all")
+    @Operation(summary = "Search the texts of the books of one kind or of every kind, in one of them or in all")
     @GetMapping(path = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoAdhkarSearch>> searchDuaBooks(
             @Parameter(description = "Words, with or without tashkeel") @RequestParam @NotBlank @Size(max = 200) String q,
-            @Parameter(description = "The kind of the books") @RequestParam @Pattern(regexp = "DUA|RUQYAH|NAMES|ADHKAR|VIRTUES|KNOWLEDGE") String kind,
-            @Parameter(description = "The code of the book searched in; none for all of the kind")
+            @Parameter(description = "The kind of the books; none for every book")
+            @RequestParam(required = false) @Pattern(regexp = "DUA|RUQYAH|NAMES|ADHKAR|VIRTUES|KNOWLEDGE") String kind,
+            @Parameter(description = "The code of the book searched in; none for all of them")
             @RequestParam(required = false) @Size(max = 30) String book,
             @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {

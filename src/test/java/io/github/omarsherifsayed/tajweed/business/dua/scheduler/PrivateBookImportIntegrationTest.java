@@ -222,6 +222,9 @@ class PrivateBookImportIntegrationTest {
                 .andExpect(jsonPath("$.data.total").value(0));
         mockMvc.perform(get("/v1/adhkar/search").param("q", "testonly")).andExpect(jsonPath("$.data.total").value(0));
         mockMvc.perform(get("/v1/duas/search").param("q", "testonly").param("kind", "NONE")).andExpect(status().isBadRequest());
+        // Without a kind, every book is searched.
+        mockMvc.perform(get("/v1/duas/search").param("q", "testonly")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.total").value(2)).andExpect(jsonPath("$.data.counts[0].book").value(CODE));
     }
 
     @Test

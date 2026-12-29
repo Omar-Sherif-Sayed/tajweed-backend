@@ -1941,7 +1941,8 @@ paths:
     get:
       tags:
       - Duas
-      summary: "Search the texts of the books of one kind, in one of them or in all"
+      summary: "Search the texts of the books of one kind or of every kind, in one\
+        \ of them or in all"
       operationId: searchDuaBooks
       parameters:
       - name: q
@@ -1954,14 +1955,14 @@ paths:
           minLength: 0
       - name: kind
         in: query
-        description: The kind of the books
-        required: true
+        description: The kind of the books; none for every book
+        required: false
         schema:
           type: string
           pattern: DUA|RUQYAH|NAMES|ADHKAR|VIRTUES|KNOWLEDGE
       - name: book
         in: query
-        description: The code of the book searched in; none for all of the kind
+        description: The code of the book searched in; none for all of them
         required: false
         schema:
           type: string

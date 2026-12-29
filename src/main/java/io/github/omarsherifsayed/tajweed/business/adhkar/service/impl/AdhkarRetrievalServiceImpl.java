@@ -177,7 +177,7 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      * {@inheritDoc}
      *
      * @param query words, with or without tashkeel
-     * @param kind  the kind of the books
+     * @param kind  the kind of the books, or {@code null} for every book
      * @param book  the code of the book searched in, or {@code null} for all
      * @param page  the page, from 0
      * @param size  the page's size

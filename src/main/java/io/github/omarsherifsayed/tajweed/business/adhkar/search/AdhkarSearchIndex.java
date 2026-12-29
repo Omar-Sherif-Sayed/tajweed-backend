@@ -91,8 +91,8 @@ public class AdhkarSearchIndex {
      * Searches the texts.
      *
      * @param query words, with or without tashkeel
-     * @param kind  the kind of the books searched in
-     * @param book  the code of the book searched in, or {@code null} for all of the kind
+     * @param kind  the kind of the books searched in, or {@code null} for every book
+     * @param book  the code of the book searched in, or {@code null} for all of them
      * @param page  the page, from 0
      * @param size  the page's size
      * @return what was found
@@ -106,7 +106,7 @@ public class AdhkarSearchIndex {
         List<Hit> together = new ArrayList<>();
         List<Hit> others = new ArrayList<>();
         for (Entry e : current().entries()) {
-            int match = kind.equals(e.kind()) ? HadithWords.match(e.plain(), words) : HadithWords.NONE;
+            int match = kind == null || kind.equals(e.kind()) ? HadithWords.match(e.plain(), words) : HadithWords.NONE;
             if (match != HadithWords.NONE) {
                 counts.merge(e.hit().book(), 1, Integer::sum);
                 if (book == null || book.equals(e.hit().book())) {
