@@ -6,6 +6,8 @@ import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoColl
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBook;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBooks;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithChapter;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithChapterText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollection;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithGrade;
@@ -47,12 +49,17 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
             + "intro_en, (select count(*) from sunnah_hadith h where h.collection_id = c.pk_id) hadiths "
             + "from sunnah_collection c";
 
-    /** The books with their names and the hadiths stored. */
-    private static final String BOOKS = "select b.pk_id, b.book_number, b.hadith_start_number, b.hadith_end_number, "
+    /** A book with its names and the hadiths stored. */
+    private static final String BOOK_COLUMNS = "select b.pk_id, b.book_number, b.hadith_start_number, b.hadith_end_number, "
             + "(select name from sunnah_book_text t where t.book_id = b.pk_id and t.language = 'ar') name_ar, "
             + "(select name from sunnah_book_text t where t.book_id = b.pk_id and t.language = 'en') name_en, "
-            + "(select count(*) from sunnah_hadith h where h.book_id = b.pk_id) hadiths from sunnah_book b "
-            + "where b.collection_id = ?";
+            + "(select count(*) from sunnah_hadith h where h.book_id = b.pk_id) hadiths from sunnah_book b ";
+
+    /** The books of a collection. */
+    private static final String BOOKS = BOOK_COLUMNS + "where b.collection_id = ?";
+
+    /** One book. */
+    private static final String BOOK = BOOK_COLUMNS + "where b.pk_id = ?";
 
     /** The database. */
     private final JdbcTemplate jdbc;
@@ -188,6 +195,36 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
         nameList("tirmidhi", "3507", "دخل الجنة هو", "الرشيد الصبور", find("mishkat", "2288")).ifPresent(lists::add);
         nameList("ibnmajah", "3861", "دخل الجنة وهي", "الوتر الأحد الصمد", List.of()).ifPresent(lists::add);
         return new DtoHadithNameLists(lists, HadithMapper.SUNNAH_COM);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @param id  its row
+     * @param own whether it is of a book that is not sunnah.com's
+     * @return the chapter
+     */
+    @Override
+    public Optional<DtoHadithChapter> getChapter(int id, boolean own) {
+        if (own) {
+            return this.own.chapter(id);
+        }
+        List<Map<String, Object>> found = jdbc.queryForList("select b.pk_id book, c.name from sunnah_chapter ch "
+                + "join sunnah_book b on b.pk_id = ch.book_id join sunnah_collection c on c.pk_id = b.collection_id "
+                + "where ch.pk_id = ?", id);
+        if (found.isEmpty()) {
+            return Optional.empty();
+        }
+        DtoHadithCollection c = collection(findCollection((String) found.getFirst().get("name")));
+        DtoHadithBook b = book(jdbc.queryForMap(BOOK, found.getFirst().get("book")));
+        List<DtoHadithChapterText> texts = jdbc.query("select language, chapter_number, chapter_title, intro "
+                + "from sunnah_chapter_text where chapter_id = ? order by case language when 'ar' then 0 else 1 end, language",
+                (rs, n) -> new DtoHadithChapterText(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4)), id);
+        List<Integer> ids = jdbc.queryForList("select pk_id from sunnah_hadith where chapter_id = ? order by position",
+                Integer.class, id);
+        Map<Integer, DtoCollectionHadith> whole = hadiths(ids);
+        return Optional.of(new DtoHadithChapter(new DtoHadithPlace(c.name(), c.titleAr(), c.titleEn(), b), texts,
+                ids.stream().map(whole::get).toList()));
     }
 
     /**

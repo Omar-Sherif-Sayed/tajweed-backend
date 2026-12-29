@@ -49,6 +49,9 @@ public enum ErrorCode {
     /** The books of duas and ruqyah have no such book or chapter. */
     NOT_FOUND_DUA_CHAPTER(HttpStatus.NOT_FOUND, "error.not_found_dua_chapter"),
 
+    /** No subject has this code, or it has no station with this place. */
+    NOT_FOUND_TOPIC(HttpStatus.NOT_FOUND, "error.not_found_topic"),
+
     /** No tafsir has this id. */
     NOT_FOUND_TAFSIR(HttpStatus.NOT_FOUND, "error.not_found_tafsir"),
 

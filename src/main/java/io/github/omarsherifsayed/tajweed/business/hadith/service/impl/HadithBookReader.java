@@ -5,8 +5,11 @@ import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookTexts;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadith;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBook;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithChapter;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithChapterText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollection;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithEdition;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithPlace;
 import io.github.omarsherifsayed.tajweed.business.source.schema.response.DtoCredit;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -103,6 +106,28 @@ class HadithBookReader {
         return jdbc.queryForList("select i.pk_id from hadith_item i join hadith_chapter c on c.pk_id = i.chapter_id "
                 + "where c.section_id = ? order by c.position, i.position limit ? offset ?", Integer.class, section, size,
                 (long) page * size);
+    }
+
+    /**
+     * A chapter whole.
+     *
+     * @param id its key
+     * @return the chapter, or empty when there is none
+     */
+    Optional<DtoHadithChapter> chapter(int id) {
+        List<Integer> items = jdbc.queryForList("select pk_id from hadith_item where chapter_id = ? order by position",
+                Integer.class, id);
+        Map<Integer, DtoCollectionHadith> whole = hadiths(items);
+        return jdbc.query("select s.book_id, s.pk_id, c.title from hadith_chapter c "
+                + "join hadith_section s on s.pk_id = c.section_id where c.pk_id = ?", (rs, n) -> {
+                    int book = rs.getInt(1);
+                    int section = rs.getInt(2);
+                    DtoHadithCollection c = collections().stream().filter(b -> b.id() == book).findFirst().orElseThrow().value();
+                    DtoHadithBook s = sections(book).stream().filter(b -> b.id() == section).findFirst().orElseThrow().value();
+                    return new DtoHadithChapter(new DtoHadithPlace(c.name(), c.titleAr(), c.titleEn(), s),
+                            List.of(new DtoHadithChapterText("ar", null, rs.getString(3), null)),
+                            items.stream().map(whole::get).toList());
+                }, id).stream().findFirst();
     }
 
     /**

@@ -2,9 +2,11 @@ package io.github.omarsherifsayed.tajweed.business.hadith.service;
 
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithPage;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBooks;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithChapter;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameLists;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearch;
+import java.util.Optional;
 
 /**
  * Reads sunnah.com's hadith collections as the sync stored them. Every text is given in every language stored, so a
@@ -60,4 +62,13 @@ public interface HadithCollectionRetrievalService {
      * @return the lists; one that is not stored is left out
      */
     DtoHadithNameLists getNameLists();
+
+    /**
+     * A chapter whole, for the pages that gather chapters of several books.
+     *
+     * @param id  its row
+     * @param own whether it is of a book that is not sunnah.com's
+     * @return the chapter, or empty when there is none
+     */
+    Optional<DtoHadithChapter> getChapter(int id, boolean own);
 }

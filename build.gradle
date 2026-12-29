@@ -116,7 +116,8 @@ tasks.register('integrationTest', Test) {
     // No key and no schedule: a run that passes the hour of a sync must not call the real API into the tests' database
     // (it did on 2026-12-26, at a quarter past the hour).
     ['SUNNAH_API_KEY', 'QF_CLIENT_ID', 'QF_CLIENT_SECRET'].each { environment it, '' }
-    ['SUNNAH_SYNC_CRON', 'HADEETHENC_SYNC_CRON', 'QURANENC_SYNC_CRON', 'QF_SYNC_CRON', 'WORD_MEANINGS_CRON', 'AUDIO_HEALTH_CRON']
+    ['SUNNAH_SYNC_CRON', 'HADEETHENC_SYNC_CRON', 'QURANENC_SYNC_CRON', 'QF_SYNC_CRON', 'WORD_MEANINGS_CRON', 'AUDIO_HEALTH_CRON',
+     'TOPICS_CRON']
             .each { environment it, '-' }
     shouldRunAfter tasks.named('test')
 }

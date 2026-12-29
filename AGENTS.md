@@ -120,6 +120,10 @@
 
 > **The same day: al-Nawawi's «التبيان في آداب حملة القرآن» among the virtues (F29)** — `TIBYAN_NAWAWI`, 122 chapters of prose without numbers. No migration.
 
+> **The same day: «أبواب العلم» (F54), module `business/topic`, 1.21.0** (six tables, approved by the author). `content/reviewed/topics.json` holds **keys only** — collection, book
+> and chapter, never a text — and the words looked for in «التفسير الميسر». `TopicImport` writes the rows again at every start, after the books, and once a day (`TOPICS_CRON`): an import of a
+> book replaces its chapters, so the rows would go with them. A key without a chapter is logged and left out; an opening its chapters do not quote is refused. Only `REVIEWED` subjects are served.
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no
@@ -238,6 +242,8 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (JdbcTemplate; the Quran passages from ayah.text_uthmani; sunnah.com's link and English) ·
                              text/ (BookTexts: a printed book's text with its marks and passages, shared with dua/)
     dua/                     F23, F38, F39: GET /v1/duas/books, …/books/{code}/chapters/{number}
+    topic/                   F54: GET /v1/topics, …/{code}, …/{code}/stations/{position}, …/{code}/ayahs · scheduler/TopicImport
+                             (the rows from content/reviewed/topics.json) · text/ExplanationWords
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · client/QuranFoundationClient (OAuth2
                              client credentials, token cache) · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit

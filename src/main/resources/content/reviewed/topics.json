@@ -1,0 +1,609 @@
+{
+  "groups": [
+    {
+      "code": "faith",
+      "nameAr": "الإيمان"
+    },
+    {
+      "code": "creation",
+      "nameAr": "الخلق والكون"
+    },
+    {
+      "code": "hereafter",
+      "nameAr": "الموت والآخرة"
+    },
+    {
+      "code": "worship",
+      "nameAr": "العبادات"
+    },
+    {
+      "code": "quran",
+      "nameAr": "القرآن"
+    },
+    {
+      "code": "heart",
+      "nameAr": "القلب والتزكية"
+    },
+    {
+      "code": "manners",
+      "nameAr": "الأخلاق والآداب"
+    },
+    {
+      "code": "family",
+      "nameAr": "الأسرة والناس"
+    },
+    {
+      "code": "dealings",
+      "nameAr": "المال والحقوق"
+    },
+    {
+      "code": "history",
+      "nameAr": "السيرة والتاريخ"
+    },
+    {
+      "code": "knowledge",
+      "nameAr": "العلم والحياة"
+    }
+  ],
+  "topics": [
+    {
+      "code": "day-of-judgement",
+      "group": "hereafter",
+      "nameAr": "يوم القيامة",
+      "status": "REVIEWED",
+      "opening": "83:4-6",
+      "tafsir": "يوم القيامة|يوم البعث|يوم الحساب|يوم الجزاء|يوم الحشر|قيام الساعة|القيامة|الساعة التي تقرع",
+      "links": [
+        "paradise",
+        "fire"
+      ],
+      "stations": [
+        {
+          "title": "سكرات الموت",
+          "tafsir": "سكرات الموت|شدة الموت|الحلقوم|اهوال الموت|عند الاحتضار|ساعة الاحتضار|عند الموت قائلين|قبض الملائكة ارواح|تنزع ارواح|لتقبض ارواحهم|يقبضون ارواحهم|وصلت الروح",
+          "chapters": [
+            "bukhari/81/42.00",
+            "muslim/53/17.00",
+            "muslim/53/19.00"
+          ]
+        },
+        {
+          "title": "نفخ الصور",
+          "tafsir": "في [«\"]القرن[»\"]|النفخة (الاولى|الثانية)|نفخة (الاماتة|البعث)",
+          "chapters": [
+            "bukhari/81/43.00",
+            "bukhari/65/39.04",
+            "bukhari/65/78.01",
+            "abudawud/42/24.00",
+            "tirmidhi/37/8.00",
+            "SUNAN_DARIMI/20/79"
+          ]
+        },
+        {
+          "title": "يقبض الله الأرض",
+          "tafsir": "في قبضته يوم القيامة|تبدل هذه الارض|نطوي السماء",
+          "chapters": [
+            "bukhari/81/44.00",
+            "bukhari/65/39.03",
+            "muslim/52/2.00",
+            "SUNAN_DARIMI/20/88"
+          ]
+        },
+        {
+          "title": "كيف الحشر",
+          "tafsir": "[ينت]حشر|يوم الحشر|المحشر",
+          "chapters": [
+            "bukhari/81/45.00",
+            "bukhari/65/25.01",
+            "bukhari/65/21.02",
+            "muslim/53/14.00",
+            "muslim/52/11.00",
+            "tirmidhi/37/3.00",
+            "ibnmajah/37/33.00",
+            "SUNAN_DARIMI/20/82"
+          ]
+        },
+        {
+          "title": "زلزلة الساعة",
+          "tafsir": "اذا رجت الارض|زلزلت الارض|حركت الارض|تضطرب الارض (والجبال|بالنفخة)|زلزلة الساعة|حركة شديدة للارض",
+          "quoted": [
+            "22:1"
+          ],
+          "chapters": [
+            "bukhari/81/46.00",
+            "muslim/1/96.00"
+          ]
+        },
+        {
+          "title": "يوم يقوم الناس لرب العالمين",
+          "tafsir": "يقوم الناس بين يدي الله",
+          "quoted": [
+            "83:4-6",
+            "2:166"
+          ],
+          "chapters": [
+            "bukhari/81/47.00",
+            "bukhari/65/83.01",
+            "bukhari/65/68.02",
+            "muslim/53/15.00",
+            "SUNAN_DARIMI/20/83"
+          ]
+        },
+        {
+          "title": "القصاص يوم القيامة",
+          "tafsir": "ليقتص الله|عند ربكم تتنازعون",
+          "chapters": [
+            "bukhari/81/48.00",
+            "muslim/28/8.00",
+            "tirmidhi/37/2.00"
+          ]
+        },
+        {
+          "title": "من نوقش الحساب عذب",
+          "tafsir": "حسابا يسيرا|صحيفة اعمال|كتاب اعمال",
+          "chapters": [
+            "bukhari/81/49.00",
+            "bukhari/65/84.01",
+            "muslim/53/18.00",
+            "tirmidhi/37/1.00",
+            "tirmidhi/37/4.00",
+            "SUNAN_DARIMI/2/91"
+          ]
+        },
+        {
+          "title": "سبعون ألفا بغير حساب",
+          "chapters": [
+            "bukhari/81/50.00",
+            "muslim/1/94.00",
+            "SUNAN_DARIMI/20/86"
+          ]
+        },
+        {
+          "title": "صفة الجنة والنار",
+          "links": [
+            "paradise",
+            "fire"
+          ],
+          "chapters": [
+            "bukhari/81/51.00",
+            "abudawud/42/25.00"
+          ]
+        },
+        {
+          "title": "الصراط جسر جهنم",
+          "tafsir": "الصراط المنصوب|نورهم على الصراط|وهم على الصراط|مشيهم على الصراط",
+          "chapters": [
+            "bukhari/81/52.00",
+            "tirmidhi/37/9.00"
+          ]
+        },
+        {
+          "title": "الحوض",
+          "tafsir": "نهر الكوثر",
+          "quoted": [
+            "108:1"
+          ],
+          "chapters": [
+            "bukhari/81/53.00",
+            "bukhari/65/108.01",
+            "abudawud/42/26.00",
+            "tirmidhi/37/14.00",
+            "tirmidhi/37/15.00",
+            "ibnmajah/37/36.00",
+            "SUNAN_DARIMI/20/113"
+          ]
+        },
+        {
+          "title": "الميزان",
+          "tafsir": "الميزان العادل|موازين (اعماله|حسناته)",
+          "chapters": [
+            "abudawud/42/28.00"
+          ]
+        },
+        {
+          "title": "الشفاعة",
+          "tafsir": "شفاع|شفيع|شافع|شفعاء|يشفع",
+          "tafsirExcept": [
+            "4:85",
+            "6:152"
+          ],
+          "chapters": [
+            "bukhari/65/17.12",
+            "muslim/1/82.00",
+            "muslim/1/85.00",
+            "muslim/1/86.00",
+            "abudawud/42/23.00",
+            "tirmidhi/37/10.00",
+            "tirmidhi/37/11.00",
+            "tirmidhi/37/12.00",
+            "tirmidhi/37/13.00",
+            "ibnmajah/37/37.00",
+            "SUNAN_DARIMI/20/84",
+            "SUNAN_DARIMI/20/85",
+            "SUNAN_DARIMI/20/87"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "paradise",
+      "group": "hereafter",
+      "nameAr": "الجنة",
+      "status": "REVIEWED",
+      "opening": "32:17",
+      "tafsir": "(?<!\\w)[وفبلك]{0,2}(الجنة|للجنة|الجنات|الفردوس)(?!\\w)|جنات (تجري|عدن|النعيم|الخلد|الاقامة)|جنة الخلد",
+      "links": [
+        "day-of-judgement",
+        "fire"
+      ],
+      "stations": [
+        {
+          "title": "صفة الجنة وأنها مخلوقة",
+          "quoted": [
+            "2:25",
+            "55:54",
+            "55:64"
+          ],
+          "chapters": [
+            "bukhari/59/8.00",
+            "tirmidhi/38/2.00",
+            "ibnmajah/37/39.00",
+            "SUNAN_DARIMI/20/104",
+            "SUNAN_DARIMI/20/99"
+          ]
+        },
+        {
+          "title": "أبواب الجنة",
+          "tafsir": "ابواب الجنة|ابوابها",
+          "tafsirExcept": [
+            "2:189",
+            "39:71"
+          ],
+          "chapters": [
+            "bukhari/59/9.00",
+            "tirmidhi/38/14.00",
+            "SUNAN_DARIMI/20/97"
+          ]
+        },
+        {
+          "title": "بناء الجنة",
+          "chapters": [
+            "SUNAN_DARIMI/20/100"
+          ]
+        },
+        {
+          "title": "شجر الجنة",
+          "tafsir": "ظل دائم",
+          "chapters": [
+            "bukhari/65/56.01",
+            "muslim/53/1.00",
+            "tirmidhi/38/1.00",
+            "SUNAN_DARIMI/20/114"
+          ]
+        },
+        {
+          "title": "إحلال الرضوان على أهل الجنة",
+          "tafsir": "رضوان من الله",
+          "chapters": [
+            "muslim/53/2.00"
+          ]
+        },
+        {
+          "title": "غرف الجنة",
+          "tafsir": "غرف مبنية|الجنة غرفا",
+          "chapters": [
+            "muslim/53/3.00",
+            "tirmidhi/38/19.00",
+            "tirmidhi/38/3.00",
+            "SUNAN_DARIMI/20/107"
+          ]
+        },
+        {
+          "title": "درجات الجنة",
+          "tafsir": "الفردوس",
+          "chapters": [
+            "bukhari/65/55.01",
+            "tirmidhi/38/4.00",
+            "SUNAN_DARIMI/20/101"
+          ]
+        },
+        {
+          "title": "من يود رؤية النبي صلى الله عليه وسلم بأهله وماله",
+          "chapters": [
+            "muslim/53/4.00"
+          ]
+        },
+        {
+          "title": "سوق الجنة",
+          "chapters": [
+            "muslim/53/5.00",
+            "tirmidhi/38/15.00",
+            "SUNAN_DARIMI/20/116"
+          ]
+        },
+        {
+          "title": "أول زمرة تدخل الجنة",
+          "chapters": [
+            "muslim/53/6.00",
+            "SUNAN_DARIMI/20/102"
+          ]
+        },
+        {
+          "title": "تسبيح أهل الجنة بكرة وعشيا",
+          "chapters": [
+            "muslim/53/7.00"
+          ]
+        },
+        {
+          "title": "دوام نعيم أهل الجنة",
+          "chapters": [
+            "muslim/53/8.00",
+            "SUNAN_DARIMI/20/98",
+            "SUNAN_DARIMI/20/103"
+          ]
+        },
+        {
+          "title": "خيام الجنة",
+          "tafsir": "الخيام",
+          "chapters": [
+            "bukhari/65/55.02",
+            "muslim/53/9.00",
+            "SUNAN_DARIMI/20/109"
+          ]
+        },
+        {
+          "title": "أنهار الجنة",
+          "tafsir": "انهار من لبن",
+          "chapters": [
+            "muslim/53/10.00",
+            "SUNAN_DARIMI/20/112"
+          ]
+        },
+        {
+          "title": "أقوام أفئدتهم مثل أفئدة الطير",
+          "chapters": [
+            "muslim/53/11.00"
+          ]
+        },
+        {
+          "title": "نساء أهل الجنة",
+          "tafsir": "(?<!\\w)(ال)?حور(?!\\w)",
+          "chapters": [
+            "bukhari/56/6.00",
+            "tirmidhi/38/5.00",
+            "tirmidhi/38/24.00",
+            "SUNAN_DARIMI/20/108"
+          ]
+        },
+        {
+          "title": "جماع أهل الجنة",
+          "chapters": [
+            "tirmidhi/38/6.00"
+          ]
+        },
+        {
+          "title": "صفة أهل الجنة",
+          "chapters": [
+            "tirmidhi/38/7.00",
+            "tirmidhi/38/12.00"
+          ]
+        },
+        {
+          "title": "ولد أهل الجنة",
+          "chapters": [
+            "SUNAN_DARIMI/20/110"
+          ]
+        },
+        {
+          "title": "ثياب أهل الجنة",
+          "tafsir": "لباسهم المعتاد في الجنة|يلبسون ثيابا ذات|الحرير|السندس|يلبسون ما رق",
+          "chapters": [
+            "tirmidhi/38/8.00"
+          ]
+        },
+        {
+          "title": "ثمار أهل الجنة",
+          "tafsir": "الجنة فاكهة|الفاكهة اللذيذة|فاكهة كثيرة|ثمارها ونعيمها|ثمارها قريبة|اخذ ثمارها",
+          "chapters": [
+            "tirmidhi/38/9.00"
+          ]
+        },
+        {
+          "title": "طير الجنة",
+          "tafsir": "لحم طير",
+          "chapters": [
+            "tirmidhi/38/10.00"
+          ]
+        },
+        {
+          "title": "خيل الجنة",
+          "chapters": [
+            "tirmidhi/38/11.00"
+          ]
+        },
+        {
+          "title": "صفوف أهل الجنة",
+          "chapters": [
+            "muslim/1/95.00",
+            "tirmidhi/38/13.00",
+            "SUNAN_DARIMI/20/111"
+          ]
+        },
+        {
+          "title": "رؤية الرب تبارك وتعالى",
+          "tafsir": "ترى خالقها|رؤية ربهم|النظر الى وجه",
+          "chapters": [
+            "tirmidhi/38/16.00",
+            "tirmidhi/38/17.00",
+            "tirmidhi/38/18.00",
+            "SUNAN_DARIMI/20/81"
+          ]
+        },
+        {
+          "title": "خلود أهل الجنة وأهل النار",
+          "links": [
+            "fire"
+          ],
+          "chapters": [
+            "tirmidhi/38/20.00",
+            "SUNAN_DARIMI/20/90"
+          ]
+        },
+        {
+          "title": "حفت الجنة بالمكاره وحفت النار بالشهوات",
+          "chapters": [
+            "bukhari/81/28.00",
+            "tirmidhi/38/21.00",
+            "SUNAN_DARIMI/20/117"
+          ]
+        },
+        {
+          "title": "احتجاج الجنة والنار",
+          "chapters": [
+            "tirmidhi/38/22.00"
+          ]
+        },
+        {
+          "title": "دخول الفقراء الجنة قبل الأغنياء",
+          "chapters": [
+            "tirmidhi/36/37.00",
+            "SUNAN_DARIMI/20/118"
+          ]
+        },
+        {
+          "title": "أدنى أهل الجنة منزلة",
+          "chapters": [
+            "muslim/1/84.00",
+            "tirmidhi/38/23.00",
+            "SUNAN_DARIMI/20/106"
+          ]
+        },
+        {
+          "title": "ما أعد الله لعباده الصالحين",
+          "chapters": [
+            "bukhari/65/32.01",
+            "SUNAN_DARIMI/20/105"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "fire",
+      "group": "hereafter",
+      "nameAr": "النار",
+      "status": "REVIEWED",
+      "opening": "50:30",
+      "tafsir": "جهنم|عذاب النار|اهل النار|اصحاب النار|دخول النار|في النار يوم|الجحيم|سقر|خزنة النار|نار (موقدة|حامية)",
+      "links": [
+        "day-of-judgement",
+        "paradise"
+      ],
+      "stations": [
+        {
+          "title": "صفة النار وأنها مخلوقة",
+          "chapters": [
+            "bukhari/59/10.00",
+            "tirmidhi/39/1.00",
+            "ibnmajah/37/38.00",
+            "MUWATTA_YAHYA/57/1"
+          ]
+        },
+        {
+          "title": "شدة حر جهنم وبعد قعرها",
+          "chapters": [
+            "muslim/53/12.00",
+            "tirmidhi/39/2.00"
+          ]
+        },
+        {
+          "title": "النار يدخلها الجبارون",
+          "chapters": [
+            "bukhari/65/50.01",
+            "muslim/53/13.00",
+            "SUNAN_DARIMI/20/122"
+          ]
+        },
+        {
+          "title": "أودية جهنم",
+          "chapters": [
+            "SUNAN_DARIMI/20/95"
+          ]
+        },
+        {
+          "title": "عظم أهل النار",
+          "chapters": [
+            "tirmidhi/39/3.00"
+          ]
+        },
+        {
+          "title": "شراب أهل النار",
+          "tafsir": "الحميم|صديد|غساق|ماء شديد الحرارة|ماء حار",
+          "chapters": [
+            "tirmidhi/39/4.00"
+          ]
+        },
+        {
+          "title": "طعام أهل النار",
+          "tafsir": "الزقوم|غسلين|شجرة شديدة المرارة|نبت ذي شوك",
+          "chapters": [
+            "tirmidhi/39/5.00",
+            "tirmidhi/39/6.00"
+          ]
+        },
+        {
+          "title": "ناركم هذه جزء من نار جهنم",
+          "chapters": [
+            "tirmidhi/39/7.00",
+            "tirmidhi/39/8.00",
+            "SUNAN_DARIMI/20/120"
+          ]
+        },
+        {
+          "title": "نفس جهنم",
+          "chapters": [
+            "tirmidhi/39/9.00",
+            "SUNAN_DARIMI/20/119"
+          ]
+        },
+        {
+          "title": "ورود النار",
+          "tafsir": "وارد النار|الصراط المنصوب",
+          "chapters": [
+            "SUNAN_DARIMI/20/89"
+          ]
+        },
+        {
+          "title": "أهون أهل النار عذابا",
+          "chapters": [
+            "muslim/1/91.00",
+            "SUNAN_DARIMI/20/121",
+            "SUNAN_DARIMI/20/94"
+          ]
+        },
+        {
+          "title": "أكثر أهل النار",
+          "chapters": [
+            "muslim/49/1.00",
+            "tirmidhi/39/11.00"
+          ]
+        },
+        {
+          "title": "من يخرج من النار من أهل التوحيد",
+          "chapters": [
+            "muslim/1/83.00",
+            "tirmidhi/39/10.00",
+            "SUNAN_DARIMI/20/96"
+          ]
+        },
+        {
+          "title": "اتقوا النار",
+          "tafsir": "احفظوا انفسكم[^.]{0,200}نار|اتقوا النار|وقاية بينكم وبين النار|احذروا النار",
+          "chapters": [
+            "bukhari/24/10.00",
+            "SUNAN_DARIMI/20/91"
+          ]
+        }
+      ]
+    }
+  ]
+}

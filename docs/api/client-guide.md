@@ -320,3 +320,19 @@ Prayer times and the Qibla are calculated on the device (no API); the default me
 documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Dorar's encyclopedias, the books and the
 Lives come with their phases. A client never calls mp3quran's, EveryAyah's, HadeethEnc's or the Quran
 Foundation's or sunnah.com's APIs itself — only the audio files and streams, through their addresses.
+
+## 15. The topics — «أبواب العلم» (F54, since 1.21.0, 2026-12-29)
+
+| Need | Call |
+| --- | --- |
+| The subjects by group | `GET /v1/topics` |
+| A subject: its stations, books, linked subjects, and the surahs whose explanation names it | `GET /v1/topics/{code}` |
+| A station: its ayahs, then its chapters whole | `GET /v1/topics/{code}/stations/{position}` |
+| The ayahs whose explanation names the subject, all or of one surah | `GET /v1/topics/{code}/ayahs?surah=&page=0&size=20` |
+
+- **The ayahs come first on the screen**, then the hadiths. `quoted` and `explained` are two lists and are never joined: the first are
+  the ayahs the scholars quote in these chapters, the second those whose text in `tafsirName` names the station. The second is not a
+  complete index of the Quran: name the book above it.
+- A hadith its source grades weak is shown apart, with its grade. A chapter's `title` and `intro` are the source's HTML.
+- `stations[].title` is Arabic, from the scholars' chapter titles; the names of the subjects in the 22 languages are texts of the client.
+- Unknown subject or station: `404` with `NOT_FOUND_TOPIC`.

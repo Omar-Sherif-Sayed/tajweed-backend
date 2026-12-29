@@ -12,40 +12,274 @@ servers:
 - url: http://localhost
   description: Generated server url
 tags:
+- name: Hadith
+  description: "HadeethEnc's encyclopedia: categories, hadiths, grades, explanations,\
+    \ translations."
+- name: App info
+  description: "The application's name, author, API version and languages."
+- name: Radio
+  description: "Quran radio stations: recitation only, streams in order with their\
+    \ health."
+- name: Dictionary
+  description: "Classical Arabic dictionaries: search by root, word or sentence; the\
+    \ texts as the books have them, with volume and page."
+- name: Topics
+  description: "The subjects: the ayahs and the chapters of the books that speak of\
+    \ each, gathered."
 - name: Adhkar
   description: "Hisn al-Muslim: chapters, adhkar with footnotes, counts and sources,\
     \ virtues."
 - name: Quran
   description: "Surahs, ayahs, pages and juz of the Madinah mushaf — text verbatim\
     \ from Tanzil."
-- name: Hadith
-  description: "HadeethEnc's encyclopedia: categories, hadiths, grades, explanations,\
-    \ translations."
 - name: Hadith collections
   description: "The collections, sunnah.com's and others: books, hadiths, grades,\
     \ translations."
 - name: Duas
   description: "The duas, the ruqyah, the Names of Allah, al-Nawawi's adhkar and the\
     \ virtues of the Quran: books, chapters, search."
-- name: App info
-  description: "The application's name, author, API version and languages."
 - name: Study
   description: "What helps to understand an ayah: the meanings of its difficult words."
 - name: Tafsir
   description: "Tafsirs synced from the Quran Foundation: the list, and every tafsir\
     \ of an ayah."
-- name: Radio
-  description: "Quran radio stations: recitation only, streams in order with their\
-    \ health."
 - name: Reciters
   description: "Reciters, recitations (riwayah, style, surahs), audio sources and\
     \ ayah timings."
 - name: Content
   description: The content's version and its sources.
-- name: Dictionary
-  description: "Classical Arabic dictionaries: search by root, word or sentence; the\
-    \ texts as the books have them, with volume and page."
 paths:
+  /v1/topics:
+    get:
+      tags:
+      - Topics
+      summary: "The groups of subjects, each subject with what it holds counted"
+      operationId: getTopics
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoTopics"
+  /v1/topics/{code}:
+    get:
+      tags:
+      - Topics
+      summary: "A subject: its stations, its books, the surahs whose explanation names\
+        \ it"
+      operationId: getTopic
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoTopic"
+  /v1/topics/{code}/stations/{position}:
+    get:
+      tags:
+      - Topics
+      summary: "A station: its ayahs with their explanation, then the chapters of\
+        \ the books, whole"
+      operationId: getStation
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: position
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoTopicStation"
+  /v1/topics/{code}/ayahs:
+    get:
+      tags:
+      - Topics
+      summary: The ayahs whose explanation in «التفسير الميسر» names the subject;
+        not an index of all its ayahs
+      operationId: getAyahs
+      parameters:
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: surah
+        in: query
+        description: One surah; none for all
+        required: false
+        schema:
+          type: integer
+          format: int32
+          maximum: 114
+          minimum: 1
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+          maximum: 1000
+          minimum: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 20
+          maximum: 50
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoTopicPassagePage"
   /v1/tafsirs:
     get:
       tags:
@@ -2535,6 +2769,396 @@ paths:
                 $ref: "#/components/schemas/BaseResponseDtoAdhkarChapter"
 components:
   schemas:
+    BaseResponseDtoTopics:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoTopics"
+    DtoAdhkarAyah:
+      type: object
+      description: "An ayah, or the quoted part of it, from the Tanzil text."
+      properties:
+        number:
+          type: integer
+          format: int32
+        text:
+          type: string
+        fromStart:
+          type: boolean
+        toEnd:
+          type: boolean
+    DtoTopicGroup:
+      type: object
+      description: A group of subjects.
+      properties:
+        code:
+          type: string
+        nameAr:
+          type: string
+        topics:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicSummary"
+    DtoTopicPassage:
+      type: object
+      description: "A passage of the Quran from the Tanzil text, with its explanation."
+      properties:
+        surah:
+          type: integer
+          format: int32
+        surahName:
+          type: string
+        ayahFrom:
+          type: integer
+          format: int32
+        ayahTo:
+          type: integer
+          format: int32
+        ayahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarAyah"
+        tafsir:
+          type: array
+          items:
+            type: string
+    DtoTopicSummary:
+      type: object
+      description: "A subject, counted."
+      properties:
+        code:
+          type: string
+        nameAr:
+          type: string
+        stations:
+          type: integer
+          format: int32
+        hadiths:
+          type: integer
+          format: int32
+        passages:
+          type: integer
+          format: int32
+        opening:
+          $ref: "#/components/schemas/DtoTopicPassage"
+    DtoTopics:
+      type: object
+      description: The groups that have a subject to show.
+      properties:
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicGroup"
+    BaseResponseDtoTopic:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoTopic"
+    DtoTopic:
+      type: object
+      description: A subject whole.
+      properties:
+        topic:
+          $ref: "#/components/schemas/DtoTopicSummary"
+        groupNameAr:
+          type: string
+        stations:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicStationSummary"
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicBook"
+        tafsirName:
+          type: string
+        surahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicSurah"
+        links:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicSummary"
+    DtoTopicBook:
+      type: object
+      description: "A book, with its hadiths counted."
+      properties:
+        name:
+          type: string
+        titleAr:
+          type: string
+        titleEn:
+          type: string
+        hadiths:
+          type: integer
+          format: int32
+    DtoTopicStationSummary:
+      type: object
+      description: "A station, counted."
+      properties:
+        position:
+          type: integer
+          format: int32
+        title:
+          type: string
+        hadiths:
+          type: integer
+          format: int32
+        passages:
+          type: integer
+          format: int32
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicBook"
+    DtoTopicSurah:
+      type: object
+      description: "A surah, with its ayahs counted."
+      properties:
+        surah:
+          type: integer
+          format: int32
+        ayahs:
+          type: integer
+          format: int32
+    BaseResponseDtoTopicStation:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoTopicStation"
+    DtoAdhkarQuran:
+      type: object
+      description: "A Quran passage of the book, from the Tanzil text."
+      properties:
+        occurrence:
+          type: integer
+          format: int32
+        surah:
+          type: integer
+          format: int32
+        surahName:
+          type: string
+        ayahFrom:
+          type: integer
+          format: int32
+        ayahTo:
+          type: integer
+          format: int32
+        ayahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarAyah"
+    DtoCollectionHadith:
+      type: object
+      description: A hadith of a collection.
+      properties:
+        number:
+          type: string
+        chapterKey:
+          type: string
+        texts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoCollectionHadithText"
+        sourceUrl:
+          type: string
+        page:
+          type: integer
+          format: int32
+    DtoCollectionHadithText:
+      type: object
+      description: "A hadith in one language, with its grades."
+      properties:
+        language:
+          type: string
+        chapterNumber:
+          type: string
+        chapterTitle:
+          type: string
+        body:
+          type: string
+        grades:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithGrade"
+        urn:
+          type: integer
+          format: int32
+        quran:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoAdhkarQuran"
+    DtoCredit:
+      type: object
+      description: "The credit of content fetched from its owner: name, link and terms."
+      properties:
+        name:
+          type: string
+        url:
+          type: string
+        terms:
+          type: string
+    DtoHadithBook:
+      type: object
+      description: A book of a hadith collection.
+      properties:
+        number:
+          type: string
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        hadithStartNumber:
+          type: integer
+          format: int32
+        hadithEndNumber:
+          type: integer
+          format: int32
+        hadithCount:
+          type: integer
+          format: int32
+    DtoHadithChapter:
+      type: object
+      description: "A chapter of a book of hadith, whole."
+      properties:
+        place:
+          $ref: "#/components/schemas/DtoHadithPlace"
+        texts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithChapterText"
+        hadiths:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoCollectionHadith"
+    DtoHadithChapterText:
+      type: object
+      description: A chapter's title and opening words in one language.
+      properties:
+        language:
+          type: string
+        number:
+          type: string
+        title:
+          type: string
+        intro:
+          type: string
+    DtoHadithGrade:
+      type: object
+      description: A grade of a hadith and who gave it.
+      properties:
+        gradedBy:
+          type: string
+        grade:
+          type: string
+    DtoHadithPlace:
+      type: object
+      description: "A book of a collection, with the collection's titles."
+      properties:
+        collection:
+          type: string
+        titleAr:
+          type: string
+        titleEn:
+          type: string
+        book:
+          $ref: "#/components/schemas/DtoHadithBook"
+    DtoTopicStation:
+      type: object
+      description: A station whole.
+      properties:
+        topic:
+          $ref: "#/components/schemas/DtoTopicSummary"
+        position:
+          type: integer
+          format: int32
+        title:
+          type: string
+        path:
+          type: array
+          items:
+            type: string
+        quoted:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicPassage"
+        tafsirName:
+          type: string
+        explained:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicPassage"
+        chapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithChapter"
+        links:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicSummary"
+        credits:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoCredit"
+    BaseResponseDtoTopicPassagePage:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoTopicPassagePage"
+    DtoTopicPassagePage:
+      type: object
+      description: The ayahs whose explanation names a subject.
+      properties:
+        tafsirName:
+          type: string
+        passages:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicPassage"
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        total:
+          type: integer
+          format: int32
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
     BaseResponseDtoTafsirs:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -2548,16 +3172,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoTafsirs"
-    DtoCredit:
-      type: object
-      description: "The credit of content fetched from its owner: name, link and terms."
-      properties:
-        name:
-          type: string
-        url:
-          type: string
-        terms:
-          type: string
     DtoTafsir:
       type: object
       description: "A tafsir: names, author, language."
@@ -3699,25 +4313,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoHadithBooks"
-    DtoHadithBook:
-      type: object
-      description: A book of a hadith collection.
-      properties:
-        number:
-          type: string
-        nameAr:
-          type: string
-        nameEn:
-          type: string
-        hadithStartNumber:
-          type: integer
-          format: int32
-        hadithEndNumber:
-          type: integer
-          format: int32
-        hadithCount:
-          type: integer
-          format: int32
     DtoHadithBooks:
       type: object
       description: The books of a hadith collection.
@@ -3743,58 +4338,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoCollectionHadithPage"
-    DtoAdhkarAyah:
-      type: object
-      description: "An ayah, or the quoted part of it, from the Tanzil text."
-      properties:
-        number:
-          type: integer
-          format: int32
-        text:
-          type: string
-        fromStart:
-          type: boolean
-        toEnd:
-          type: boolean
-    DtoAdhkarQuran:
-      type: object
-      description: "A Quran passage of the book, from the Tanzil text."
-      properties:
-        occurrence:
-          type: integer
-          format: int32
-        surah:
-          type: integer
-          format: int32
-        surahName:
-          type: string
-        ayahFrom:
-          type: integer
-          format: int32
-        ayahTo:
-          type: integer
-          format: int32
-        ayahs:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarAyah"
-    DtoCollectionHadith:
-      type: object
-      description: A hadith of a collection.
-      properties:
-        number:
-          type: string
-        chapterKey:
-          type: string
-        texts:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoCollectionHadithText"
-        sourceUrl:
-          type: string
-        page:
-          type: integer
-          format: int32
     DtoCollectionHadithPage:
       type: object
       description: One page of the hadiths of a book of a collection.
@@ -3818,37 +4361,6 @@ components:
           format: int32
         credit:
           $ref: "#/components/schemas/DtoCredit"
-    DtoCollectionHadithText:
-      type: object
-      description: "A hadith in one language, with its grades."
-      properties:
-        language:
-          type: string
-        chapterNumber:
-          type: string
-        chapterTitle:
-          type: string
-        body:
-          type: string
-        grades:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoHadithGrade"
-        urn:
-          type: integer
-          format: int32
-        quran:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarQuran"
-    DtoHadithGrade:
-      type: object
-      description: A grade of a hadith and who gave it.
-      properties:
-        gradedBy:
-          type: string
-        grade:
-          type: string
     BaseResponseDtoHadithSearch:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -3862,18 +4374,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoHadithSearch"
-    DtoHadithPlace:
-      type: object
-      description: "A book of a collection, with the collection's titles."
-      properties:
-        collection:
-          type: string
-        titleAr:
-          type: string
-        titleEn:
-          type: string
-        book:
-          $ref: "#/components/schemas/DtoHadithBook"
     DtoHadithSearch:
       type: object
       description: One page of a search in the hadith collections.
