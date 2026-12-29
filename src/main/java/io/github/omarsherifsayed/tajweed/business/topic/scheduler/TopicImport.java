@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -55,6 +56,9 @@ public class TopicImport {
     /** The database. */
     private final JdbcTemplate jdbc;
 
+    /** Finds the chapters. */
+    private final ChapterKeys keys;
+
     /** Replaces the rows in one transaction. */
     private final TransactionTemplate transaction;
 
@@ -86,32 +90,6 @@ public class TopicImport {
          */
         boolean holds(Passage p) {
             return surah == p.surah && from <= p.from && to >= p.to;
-        }
-    }
-
-    /** The tables a chapter's book is in; the name begins its column in {@code topic_station_chapter}. */
-    private enum Shelf {
-
-        /** The collections of sunnah.com. */
-        SUNNAH,
-
-        /** The other books of hadith. */
-        HADITH,
-
-        /** The books of the scholars, kept with those of duas. */
-        DUA;
-
-        /**
-         * The tables a key points into.
-         *
-         * @param key a key of the list
-         * @return the tables
-         */
-        static Shelf of(String key) {
-            if (!Character.isUpperCase(key.charAt(0))) {
-                return SUNNAH;
-            }
-            return key.indexOf('/') == key.lastIndexOf('/') ? DUA : HADITH;
         }
     }
 
@@ -199,22 +177,21 @@ public class TopicImport {
         int position = 0;
         Set<Passage> all = new HashSet<>();
         for (Station s : t.stations()) {
-            List<Object[]> chapters = new ArrayList<>();
+            List<ChapterKeys.Found> chapters = new ArrayList<>();
             List<Passage> quoted = new ArrayList<>();
             if (s.quoted() != null) {
                 s.quoted().forEach(q -> quoted.add(Passage.of(q)));
             }
             for (String key : s.chapters()) {
-                Shelf shelf = Shelf.of(key);
-                List<Integer> found = chapter(key, shelf);
+                Optional<ChapterKeys.Found> found = keys.find(key);
                 if (found.isEmpty()) {
                     log.warn("Topic {}, «{}»: the chapter {} is not found", t.code(), s.title(), key);
                     continue;
                 }
-                chapters.add(new Object[] {found.getFirst(), shelf});
-                switch (shelf) {
-                    case SUNNAH -> quoted.addAll(theirs(found.getFirst(), marks.getOrDefault(key, Map.of())));
-                    case HADITH -> quoted.addAll(ours(found.getFirst()));
+                chapters.add(found.get());
+                switch (found.get().shelf()) {
+                    case SUNNAH -> quoted.addAll(theirs(found.get().id(), marks.getOrDefault(key, Map.of())));
+                    case HADITH -> quoted.addAll(ours(found.get().id()));
                     // a scholar's chapter is long and quotes in passing: its ayahs are read in their place there
                     case DUA -> { }
                 }
@@ -226,9 +203,9 @@ public class TopicImport {
             Integer station = jdbc.queryForObject("insert into topic_station (topic_id, position, title) values (?, ?, ?) "
                     + "returning pk_id", Integer.class, topic, ++position, s.title());
             int n = 0;
-            for (Object[] c : chapters) {
-                jdbc.update("insert into topic_station_chapter (station_id, position, " + ((Shelf) c[1]).name().toLowerCase(Locale.ROOT)
-                        + "_chapter_id) values (?, ?, ?)", station, ++n, c[0]);
+            for (ChapterKeys.Found c : chapters) {
+                jdbc.update("insert into topic_station_chapter (station_id, position, " + c.shelf().name().toLowerCase(Locale.ROOT)
+                        + "_chapter_id) values (?, ?, ?)", station, ++n, c.id());
             }
             List<Passage> kept = distinct(quoted);
             all.addAll(kept);
@@ -278,27 +255,6 @@ public class TopicImport {
             jdbc.update("insert into topic_link (topic_id, station_id, linked_topic_id, position) values (?, ?, ?, ?)", topic,
                     station, topics.get(code), ++n);
         }
-    }
-
-    /**
-     * Finds a chapter.
-     *
-     * @param key   its key in the list
-     * @param shelf the tables its book is in
-     * @return its row, or none
-     */
-    private List<Integer> chapter(String key, Shelf shelf) {
-        String[] k = key.split("/");
-        if (shelf == Shelf.DUA) {
-            return jdbc.queryForList("select c.pk_id from dua_chapter c join dua_book b on b.pk_id = c.book_id where b.code = ? "
-                    + "and c.position = ?", Integer.class, k[0], Integer.valueOf(k[1]));
-        }
-        return shelf == Shelf.HADITH ? jdbc.queryForList("select c.pk_id from hadith_chapter c join hadith_section s on s.pk_id = c.section_id "
-                + "join hadith_book b on b.pk_id = s.book_id where b.code = ? and s.number_in_book = ? and c.position = ?",
-                Integer.class, k[0], Integer.valueOf(k[1]), Integer.valueOf(k[2]))
-                : jdbc.queryForList("select c.pk_id from sunnah_chapter c join sunnah_book b on b.pk_id = c.book_id "
-                + "join sunnah_collection l on l.pk_id = b.collection_id where l.name = ? and b.book_number = ? "
-                + "and c.chapter_key = ?", Integer.class, k[0], k[1], k[2]);
     }
 
     /**

@@ -228,6 +228,22 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
     }
 
     /**
+     * {@inheritDoc}
+     *
+     * @param id its row
+     * @return the hadith, or empty when there is none
+     */
+    @Override
+    public Optional<DtoHadithSearchHit> getHadith(int id) {
+        return jdbc.queryForList("select h.book_id book, c.name from sunnah_hadith h join sunnah_collection c on c.pk_id = h.collection_id "
+                + "where h.pk_id = ?", id).stream().findFirst().map(row -> {
+                    DtoHadithCollection c = collection(findCollection((String) row.get("name")));
+                    DtoHadithBook b = book(jdbc.queryForMap(BOOK, row.get("book")));
+                    return new DtoHadithSearchHit(new DtoHadithPlace(c.name(), c.titleAr(), c.titleEn(), b), hadiths(List.of(id)).get(id));
+                });
+    }
+
+    /**
      * The Names one hadith lists.
      *
      * @param collection its collection's name

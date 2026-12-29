@@ -138,6 +138,11 @@
 > **Then three books on the Prophet ﷺ and the prophets** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-books-of-the-prophets.md)): `SIRA_IBN_HISHAM`, `ZAD_MAAD` (1,037 chapters; `part` is the volume), `QISAS_ANBIYA`, of the kind
 > `KNOWLEDGE`, from the private folder, and 42 of their chapters in the subjects. No table or endpoint changed.
 
+> **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
+> `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the
+> date words must stand in the chapter named. `ChapterKeys` (a key of a chapter → its row) and `PassageRetrievalService` (ayahs with their
+> explanation) are shared with `topic/`. The hadiths that touch what happened between the Companions are shown whole with their sources (the author, 2026-12-30).
+
 ## Read first
 
 This repository is one of five. The product's scope, the binding rules (correct data only, no advertisements, no
@@ -258,6 +263,8 @@ src/main/java/io/github/omarsherifsayed/tajweed/
     dua/                     F23, F38, F39: GET /v1/duas/books, …/books/{code}/chapters/{number}
     topic/                   F54: GET /v1/topics, …/{code}, …/{code}/stations/{position}, …/{code}/ayahs · scheduler/TopicImport
                              (the rows from content/reviewed/topics.json) · text/ExplanationWords
+    life/                    F20, F21, F22, F51, F55: GET /v1/lives, …/{part}, …/{part}/{code}, …/passages/{surah}/{from}/{to} ·
+                             scheduler/LifeImport (the rows from content/reviewed/lives.json)
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · client/QuranFoundationClient (OAuth2
                              client credentials, token cache) · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit

@@ -52,6 +52,9 @@ public enum ErrorCode {
     /** No subject has this code, or it has no station with this place. */
     NOT_FOUND_TOPIC(HttpStatus.NOT_FOUND, "error.not_found_topic"),
 
+    /** The Lives have no such part, or it holds no life with this code. */
+    NOT_FOUND_LIFE(HttpStatus.NOT_FOUND, "error.not_found_life"),
+
     /** No tafsir has this id. */
     NOT_FOUND_TAFSIR(HttpStatus.NOT_FOUND, "error.not_found_tafsir"),
 

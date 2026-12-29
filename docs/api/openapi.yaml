@@ -15,6 +15,9 @@ tags:
 - name: Duas
   description: "The duas, the ruqyah, the Names of Allah, al-Nawawi's adhkar, the\
     \ virtues of the Quran and the books of knowledge: books, chapters, search."
+- name: Lives
+  description: "The prophets, the Seerah, the Companions with the Caliphs, and the\
+    \ scholars: their ayahs, hadiths and books."
 - name: Hadith
   description: "HadeethEnc's encyclopedia: categories, hadiths, grades, explanations,\
     \ translations."
@@ -1340,6 +1343,228 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoMosqueCell"
+  /v1/lives:
+    get:
+      tags:
+      - Lives
+      summary: "Every life by its part, with what it holds counted"
+      operationId: getLives
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoLives"
+  /v1/lives/{part}:
+    get:
+      tags:
+      - Lives
+      summary: "A part (prophets, seerah, companions, scholars): its lives, the hadiths\
+        \ its groups open with, its kinships"
+      operationId: getLifePart
+      parameters:
+      - name: part
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoLifePartPage"
+  /v1/lives/{part}/{code}:
+    get:
+      tags:
+      - Lives
+      summary: "A life: its ayahs, then its chapters of hadith whole, then the scholars'\
+        \ chapters by title"
+      operationId: getLife
+      parameters:
+      - name: part
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoLife"
+  /v1/lives/passages/{surah}/{from}/{to}:
+    get:
+      tags:
+      - Lives
+      summary: "A place of the Quran a life names: its text with its explanation in\
+        \ «التفسير الميسر»"
+      operationId: getLifePassage
+      parameters:
+      - name: surah
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 114
+          minimum: 1
+      - name: from
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 286
+          minimum: 1
+      - name: to
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 286
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoLifePassage"
   /v1/juzs:
     get:
       tags:
@@ -4121,6 +4346,302 @@ components:
             $ref: "#/components/schemas/DtoMosque"
         credit:
           $ref: "#/components/schemas/DtoCredit"
+    BaseResponseDtoLives:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoLives"
+    DtoLifeBook:
+      type: object
+      description: "A book, by where it is read."
+      properties:
+        kind:
+          type: string
+        code:
+          type: string
+        titleAr:
+          type: string
+    DtoLifeDate:
+      type: object
+      description: A date in the words of a book.
+      properties:
+        book:
+          type: string
+        author:
+          type: string
+        words:
+          type: string
+    DtoLifeGroup:
+      type: object
+      description: A group of a part.
+      properties:
+        code:
+          type: string
+        nameAr:
+          type: string
+        chapterFrom:
+          type: integer
+          format: int32
+        chapterTo:
+          type: integer
+          format: int32
+    DtoLifePart:
+      type: object
+      description: A part of the Lives.
+      properties:
+        part:
+          type: string
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeGroup"
+        lives:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeSummary"
+    DtoLifeSummary:
+      type: object
+      description: "A life, counted."
+      properties:
+        code:
+          type: string
+        nameAr:
+          type: string
+        diedAh:
+          type: integer
+          format: int32
+        groups:
+          type: array
+          items:
+            type: string
+        hadiths:
+          type: integer
+          format: int32
+        chapters:
+          type: integer
+          format: int32
+        surahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicSurah"
+        dates:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeDate"
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeBook"
+    DtoLives:
+      type: object
+      description: "The Lives, in their parts."
+      properties:
+        parts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifePart"
+    BaseResponseDtoLifePartPage:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoLifePartPage"
+    DtoHadithSearchHit:
+      type: object
+      description: "A hadith found, whole, with its place."
+      properties:
+        place:
+          $ref: "#/components/schemas/DtoHadithPlace"
+        hadith:
+          $ref: "#/components/schemas/DtoCollectionHadith"
+    DtoLifeGroupHadith:
+      type: object
+      description: A hadith a group opens with.
+      properties:
+        group:
+          type: string
+        hadith:
+          $ref: "#/components/schemas/DtoHadithSearchHit"
+    DtoLifeLink:
+      type: object
+      description: "A kinship the Quran states, with its ayah."
+      properties:
+        life:
+          type: string
+        lifeName:
+          type: string
+        linked:
+          type: string
+        linkedName:
+          type: string
+        kind:
+          type: string
+        passage:
+          $ref: "#/components/schemas/DtoTopicPassage"
+    DtoLifePartPage:
+      type: object
+      description: A part of the Lives with what its page shows.
+      properties:
+        part:
+          $ref: "#/components/schemas/DtoLifePart"
+        hadiths:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeGroupHadith"
+        links:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeLink"
+        chapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicScholarChapter"
+    BaseResponseDtoLife:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoLife"
+    DtoLife:
+      type: object
+      description: "A life, whole."
+      properties:
+        part:
+          type: string
+        life:
+          $ref: "#/components/schemas/DtoLifeSummary"
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeGroup"
+        position:
+          type: integer
+          format: int32
+        total:
+          type: integer
+          format: int32
+        path:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeName"
+        previous:
+          $ref: "#/components/schemas/DtoLifeName"
+        next:
+          $ref: "#/components/schemas/DtoLifeName"
+        named:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicPassage"
+        quoted:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifePlace"
+        hadithChapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithChapter"
+        chapters:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeChapter"
+        links:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeLink"
+        tafsirName:
+          type: string
+        credits:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoCredit"
+    DtoLifeChapter:
+      type: object
+      description: "A chapter of a scholar's book, by its title and its opening words."
+      properties:
+        book:
+          type: string
+        bookTitle:
+          type: string
+        author:
+          type: string
+        number:
+          type: integer
+          format: int32
+        title:
+          type: string
+        opening:
+          type: string
+        words:
+          type: integer
+          format: int32
+    DtoLifeName:
+      type: object
+      description: "A life, by its name."
+      properties:
+        code:
+          type: string
+        nameAr:
+          type: string
+    DtoLifePlace:
+      type: object
+      description: A place of the Quran.
+      properties:
+        surah:
+          type: integer
+          format: int32
+        surahName:
+          type: string
+        ayahFrom:
+          type: integer
+          format: int32
+        ayahTo:
+          type: integer
+          format: int32
+    BaseResponseDtoLifePassage:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoLifePassage"
+    DtoLifePassage:
+      type: object
+      description: "A passage of the Quran, with its explanation."
+      properties:
+        tafsirName:
+          type: string
+        passage:
+          $ref: "#/components/schemas/DtoTopicPassage"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
     BaseResponseListDtoJuz:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -4430,14 +4951,6 @@ components:
         count:
           type: integer
           format: int32
-    DtoHadithSearchHit:
-      type: object
-      description: "A hadith found, whole, with its place."
-      properties:
-        place:
-          $ref: "#/components/schemas/DtoHadithPlace"
-        hadith:
-          $ref: "#/components/schemas/DtoCollectionHadith"
     BaseResponseDtoHadithNameLists:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

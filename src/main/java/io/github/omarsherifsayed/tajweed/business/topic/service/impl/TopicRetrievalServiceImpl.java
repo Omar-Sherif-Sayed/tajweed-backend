@@ -1,7 +1,5 @@
 package io.github.omarsherifsayed.tajweed.business.topic.service.impl;
 
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarAyah;
-import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookTexts;
 import io.github.omarsherifsayed.tajweed.business.hadith.mapper.HadithMapper;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithChapter;
 import io.github.omarsherifsayed.tajweed.business.hadith.service.HadithCollectionRetrievalService;
@@ -18,8 +16,8 @@ import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopic
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicSummary;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicSurah;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopics;
+import io.github.omarsherifsayed.tajweed.business.topic.service.PassageRetrievalService;
 import io.github.omarsherifsayed.tajweed.business.topic.service.TopicRetrievalService;
-import io.github.omarsherifsayed.tajweed.business.topic.text.ExplanationWords;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
@@ -68,6 +66,9 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
 
     /** Reads the chapters. */
     private final HadithCollectionRetrievalService hadiths;
+
+    /** Reads the passages of the Quran. */
+    private final PassageRetrievalService passages;
 
     /**
      * A subject's row.
@@ -296,31 +297,6 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
      * @return the passages
      */
     private List<DtoTopicPassage> passages(boolean explained, String sql, Object... args) {
-        return jdbc.query(sql, (rs, n) -> passage(rs.getInt(1), rs.getString(2), rs.getInt(3), rs.getInt(4), explained), args);
-    }
-
-    /**
-     * A passage from the Tanzil text; the basmala stored before a surah's first ayah is not part of the ayah.
-     *
-     * @param surah     the surah
-     * @param name      its name
-     * @param from      the first ayah
-     * @param to        the last ayah
-     * @param explained whether its explanation is asked for
-     * @return the passage
-     */
-    private DtoTopicPassage passage(int surah, String name, int from, int to, boolean explained) {
-        List<DtoAdhkarAyah> ayahs = jdbc.query("select number_in_surah, text_uthmani, basmala_word_count from ayah "
-                + "where surah_id = ? and number_in_surah between ? and ? order by number_in_surah", (rs, n) -> new DtoAdhkarAyah(
-                rs.getInt(1), rs.getInt(3) > 0 ? BookTexts.words(rs.getString(2), rs.getInt(3) + 1, null) : rs.getString(2), true, true),
-                surah, from, to);
-        Map<String, String> tafsir = new LinkedHashMap<>();
-        if (explained) {
-            jdbc.queryForList("select t.text from tafsir_text t join ayah a on a.pk_id = t.ayah_id join ayah z on z.pk_id = t.ayah_to_id "
-                    + "where t.tafsir_id = (select max(tafsir_id) from topic_ayah) and a.surah_id = ? and a.number_in_surah <= ? "
-                    + "and z.number_in_surah >= ? order by t.ayah_id", String.class, surah, to, from)
-                    .forEach(x -> tafsir.putIfAbsent(ExplanationWords.letters(x), x));
-        }
-        return new DtoTopicPassage(surah, name, from, to, ayahs, List.copyOf(tafsir.values()));
+        return jdbc.query(sql, (rs, n) -> passages.getPassage(rs.getInt(1), rs.getInt(3), rs.getInt(4), explained), args);
     }
 }

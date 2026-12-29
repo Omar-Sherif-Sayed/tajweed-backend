@@ -318,8 +318,8 @@ Rules:
 ## 14. What is not here yet
 
 Prayer times and the Qibla are calculated on the device (no API); the default method of each country is in the
-documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Dorar's encyclopedias, the books and the
-Lives come with their phases. A client never calls mp3quran's, EveryAyah's, HadeethEnc's or the Quran
+documentation repository (`docs/data-sources/prayer-methods.md`, `P2-D1`). Dorar's encyclopedias come with their phase.
+A client never calls mp3quran's, EveryAyah's, HadeethEnc's or the Quran
 Foundation's or sunnah.com's APIs itself — only the audio files and streams, through their addresses.
 
 ## 15. The topics — «أبواب العلم» (F54, since 1.21.0, 2026-12-29)
@@ -339,3 +339,23 @@ Foundation's or sunnah.com's APIs itself — only the audio files and streams, t
   `GET /v1/duas/books/{book}/chapters/{number}`.
 - `stations[].title` is Arabic, from the scholars' chapter titles; the names of the subjects in the 22 languages are texts of the client.
 - Unknown subject or station: `404` with `NOT_FOUND_TOPIC`.
+
+## 16. The Lives — «السير» (F20, F21, F22, F51, F55, since 1.23.0, 2026-12-30)
+
+| Need | Call |
+| --- | --- |
+| Every life by its name and counts, in the four parts | `GET /v1/lives` |
+| A part with what its page shows | `GET /v1/lives/{part}` — `prophets`, `seerah`, `companions`, `scholars` |
+| A life, whole | `GET /v1/lives/{part}/{code}` |
+| A place of the Quran with its explanation | `GET /v1/lives/passages/{surah}/{from}/{to}` |
+
+- The Rightly Guided Caliphs are the group `caliphs` of `companions`; `hadiths` of that part gives the hadith each group opens with.
+- **Two lists of ayahs, never joined**: `named` are the ayahs in which the prophet's name itself stands (`surahs[].ayahs` counts the times
+  the name stands), `quoted` the places the first scholar quotes in these chapters, without their text: ask for the one the visitor opens.
+- `hadithChapters` are whole, like a station's (§15), the two Sahihs first; a hadith its source grades weak is shown apart with its grade.
+- `chapters[]` give a chapter's first words and its number of words; it opens with `GET /v1/duas/books/{book}/chapters/{number}`.
+- `dates[]` are the words of each book, side by side; where two books differ both are shown, and none is preferred.
+- `links[]` are the kinships an ayah states, with that ayah. A scholar's `books[]` say where each is read: a collection of hadith, a
+  book of the scholars or a tafsir. `diedAh` is null when no source here records the year.
+- The names are Arabic. No picture of any prophet or Companion, and the honorifics are never left out.
+- Unknown part or life: `404` with `NOT_FOUND_LIFE`; an unknown place: `404` with `NOT_FOUND_AYAH`.

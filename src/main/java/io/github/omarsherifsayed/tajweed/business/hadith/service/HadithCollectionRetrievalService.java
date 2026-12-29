@@ -6,6 +6,7 @@ import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadi
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameLists;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearch;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearchHit;
 import java.util.Optional;
 
 /**
@@ -71,4 +72,12 @@ public interface HadithCollectionRetrievalService {
      * @return the chapter, or empty when there is none
      */
     Optional<DtoHadithChapter> getChapter(int id, boolean own);
+
+    /**
+     * A hadith of sunnah.com's collections, whole, with its place.
+     *
+     * @param id its row
+     * @return the hadith, or empty when there is none
+     */
+    Optional<DtoHadithSearchHit> getHadith(int id);
 }
