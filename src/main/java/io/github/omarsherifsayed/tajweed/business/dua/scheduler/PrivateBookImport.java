@@ -69,7 +69,7 @@ public class PrivateBookImport {
             new PrivateBook("YAWM_SUNNI", new Book("yawm-sunni.json",
                     "ba7940c301f4077f3b4ec84a987b9fc3efd3a7107e002c1886c775a284645534", 700, 772, 0, 63, 0), 0),
             new PrivateBook("WABIL_SAYYIB", new Book("wabil-sayyib.json",
-                    "c17a36d91bafda617f0cd744faf23e9ff6ac03aab95b6821859509f1e9ed348e", 160, 1033, 0, 142, 0), 0));
+                    "4d15a9410b60055db7ca501befe5b433a5dddd0631ebc8a34008b1ba8e1aaad5", 160, 1033, 0, 142, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(
