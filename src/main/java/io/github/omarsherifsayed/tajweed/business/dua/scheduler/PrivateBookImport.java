@@ -24,7 +24,7 @@ import tools.jackson.databind.json.JsonMapper;
  * al-Qayyim (F38), «فضائل القرآن» by al-Nasa'i and by Ibn Kathir and «التبيان في آداب حملة القرآن» by al-Nawawi (F29), and the books of knowledge on death and the hereafter (F54, 2026-12-29) — «البعث
  * والنشور» by al-Bayhaqi, «التذكرة» by al-Qurtubi, «حادي الأرواح» by Ibn al-Qayyim, «التخويف من النار» and «أهوال القبور» by Ibn Rajab — from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
  *
- * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela; the editor's notes and numbers
+ * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela, but «الجبر والمقابلة» by al-Khwarizmi (F51, 2026-12-30), which is from Wikisource; the editor's notes and numbers
  * are left out, the ayahs are shown from the Tanzil text, and each slip corrected is written inside its file
  * ({@code tajweed-docs/docs/plan/many-books-plan.md}). Each file is read after its SHA-256 and checked as the other books are; a
  * book is whole or absent, and one already there with the same checksum is not read again.
@@ -37,6 +37,9 @@ public class PrivateBookImport {
     /** What allows the texts to be used, and what was left out of them. */
     private static final String LICENCE =
             "OpenITI corpus 2025.1.9, CC BY-NC-SA 4.0; without the editor's notes, the ayahs from Tanzil";
+
+    /** The same for a book that is on Wikisource, its text corrected after the scanned pages of its edition. */
+    private static final String WIKISOURCE = "Arabic Wikisource, CC BY-SA 4.0; corrected after the scanned edition";
 
     /**
      * A private book.
@@ -123,7 +126,9 @@ public class PrivateBookImport {
             new PrivateBook("INBA_GHUMR", new Book("sel-inba.json",
                     "11bce6bed023d4647e4c3209dc1b37fc3b32f9e0b5d2f999c4e10c303f656ad5", 2, 2, 0, 0, 0), 0),
             new PrivateBook("DAW_LAMI", new Book("sel-daw.json",
-                    "b79270f3f1c2131bfee5ab5d18bc45c37f75a9d82d0657f9c91d021800d1f6f0", 1, 8, 0, 1, 0), 0));
+                    "b79270f3f1c2131bfee5ab5d18bc45c37f75a9d82d0657f9c91d021800d1f6f0", 1, 8, 0, 1, 0), 0),
+            new PrivateBook("JABR_KHWARIZMI", new Book("jabr-khwarizmi.json",
+                    "b0f93bde4058924a4d635390a230e0c6d283f57528a36aef7185cd2fe5c5aa2b", 17, 241, 0, 0, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(
@@ -210,7 +215,8 @@ public class PrivateBookImport {
             try {
                 DuaBooks.verify(b.book(), content, DuaBooks.ayahCounts(connection));
                 DuaBooks.verifyNames(content, b.names());
-                DuaBooks.write(connection, id, b.book(), content, LICENCE);
+                DuaBooks.write(connection, id, b.book(), content,
+                        content.get("source").asString().contains("wikisource.org") ? WIKISOURCE : LICENCE);
                 DuaBooks.writeParts(connection, id, content);
                 DuaBooks.writeNames(connection, id, content);
             } catch (Exception e) {

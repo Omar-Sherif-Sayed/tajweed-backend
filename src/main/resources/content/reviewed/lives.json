@@ -204,7 +204,7 @@
   {"part": "SCHOLAR", "code": "shafii", "nameAr": "الشافعي", "status": "REVIEWED", "groups": ["madhhabs"]},
   {"part": "SCHOLAR", "code": "ibnhisham", "nameAr": "ابن هشام", "diedAh": 213, "status": "REVIEWED", "groups": ["seerah-history"], "books": ["SIRA_IBN_HISHAM"]},
   {"part": "SCHOLAR", "code": "ibnsad", "nameAr": "ابن سعد", "status": "REVIEWED", "groups": ["seerah-history"]},
-  {"part": "SCHOLAR", "code": "khwarizmi", "nameAr": "الخوارزمي", "status": "REVIEWED", "groups": ["mathematics"], "chapters": ["FIHRIST_NADIM/4", "HUKAMA_QIFTI/2"]},
+  {"part": "SCHOLAR", "code": "khwarizmi", "nameAr": "الخوارزمي", "status": "REVIEWED", "groups": ["mathematics"], "chapters": ["FIHRIST_NADIM/4", "HUKAMA_QIFTI/2"], "books": ["JABR_KHWARIZMI"]},
   {"part": "SCHOLAR", "code": "ibnmain", "nameAr": "يحيى بن معين", "status": "REVIEWED", "groups": ["hadith-masters"]},
   {"part": "SCHOLAR", "code": "ibnmadini", "nameAr": "علي بن المديني", "status": "REVIEWED", "groups": ["hadith-masters"]},
   {"part": "SCHOLAR", "code": "ahmad", "nameAr": "أحمد بن حنبل", "status": "REVIEWED", "groups": ["madhhabs"], "books": ["ahmad"]},
