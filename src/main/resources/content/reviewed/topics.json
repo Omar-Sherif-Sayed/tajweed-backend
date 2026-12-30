@@ -2416,7 +2416,8 @@
             "nasai/24/112.00",
             "ibnmajah/25/103.00",
             "QISAS_ANBIYA/19",
-            "NUZHAT_IDRISI/16:18-19"
+            "NUZHAT_IDRISI/16:18-19",
+            "BULDAN_YAQUT/19"
           ]
         },
         {
@@ -2433,7 +2434,8 @@
             "ibnmajah/25/104.00",
             "MUWATTA_YAHYA/45/2",
             "MUWATTA_YAHYA/45/3",
-            "NUZHAT_IDRISI/16:31-32"
+            "NUZHAT_IDRISI/16:31-32",
+            "BULDAN_YAQUT/1"
           ]
         },
         {
@@ -2444,7 +2446,8 @@
             "nasai/8/6.00",
             "ibnmajah/5/196.00",
             "QISAS_ANBIYA/70",
-            "NUZHAT_IDRISI/26"
+            "NUZHAT_IDRISI/26",
+            "BULDAN_YAQUT/42"
           ]
         },
         {
@@ -2457,7 +2460,8 @@
             "TADHKIRA/256",
             "NUZHAT_IDRISI/26:83-84",
             "NUZHAT_IDRISI/26:87",
-            "NUZHAT_IDRISI/36"
+            "NUZHAT_IDRISI/36",
+            "BULDAN_YAQUT/29"
           ]
         },
         {
@@ -2470,7 +2474,9 @@
             "SIRA_IBN_HISHAM/3",
             "NUZHAT_IDRISI/7:12",
             "NUZHAT_IDRISI/7:14",
-            "NUZHAT_IDRISI/17:9-10"
+            "NUZHAT_IDRISI/17:9-10",
+            "BULDAN_YAQUT/60",
+            "BULDAN_YAQUT/34"
           ]
         },
         {
@@ -2479,7 +2485,8 @@
             "bukhari/64/73.00",
             "muslim/44/57.00",
             "NUZHAT_IDRISI/17:11-15",
-            "NUZHAT_IDRISI/27:19-23"
+            "NUZHAT_IDRISI/27:19-23",
+            "BULDAN_YAQUT/2"
           ]
         },
         {
@@ -2489,7 +2496,10 @@
             "muslim/44/56.00",
             "NUZHAT_IDRISI/15",
             "NUZHAT_IDRISI/25:4-10",
-            "NUZHAT_IDRISI/25:14"
+            "NUZHAT_IDRISI/25:14",
+            "BULDAN_YAQUT/41",
+            "BULDAN_YAQUT/3",
+            "BULDAN_YAQUT/43"
           ]
         },
         {
@@ -2501,7 +2511,9 @@
             "SIRA_IBN_HISHAM/73",
             "SIRA_IBN_HISHAM/75",
             "NUZHAT_IDRISI/5",
-            "NUZHAT_IDRISI/6"
+            "NUZHAT_IDRISI/6",
+            "BULDAN_YAQUT/27",
+            "BULDAN_YAQUT/56"
           ]
         },
         {
@@ -2512,7 +2524,8 @@
             "abudawud/39/10.00",
             "nasai/24/22.00",
             "NUZHAT_IDRISI/27",
-            "NUZHAT_IDRISI/37"
+            "NUZHAT_IDRISI/37",
+            "BULDAN_YAQUT/13"
           ]
         },
         {
@@ -2521,7 +2534,9 @@
           "chapters": [
             "muslim/44/59.00",
             "tirmidhi/49/71.00",
-            "NUZHAT_IDRISI/28"
+            "NUZHAT_IDRISI/28",
+            "BULDAN_YAQUT/39",
+            "BULDAN_YAQUT/30"
           ]
         },
         {
@@ -2529,7 +2544,19 @@
           "chapters": [
             "NUZHAT_IDRISI/29",
             "NUZHAT_IDRISI/38",
-            "NUZHAT_IDRISI/39"
+            "NUZHAT_IDRISI/39",
+            "BULDAN_YAQUT/20",
+            "BULDAN_YAQUT/51",
+            "BULDAN_YAQUT/12",
+            "BULDAN_YAQUT/14",
+            "BULDAN_YAQUT/17",
+            "BULDAN_YAQUT/21",
+            "BULDAN_YAQUT/25",
+            "BULDAN_YAQUT/38",
+            "BULDAN_YAQUT/40",
+            "BULDAN_YAQUT/53",
+            "BULDAN_YAQUT/58",
+            "BULDAN_YAQUT/59"
           ]
         },
         {
@@ -2538,7 +2565,10 @@
             "NUZHAT_IDRISI/18",
             "NUZHAT_IDRISI/19",
             "NUZHAT_IDRISI/20",
-            "NUZHAT_IDRISI/21"
+            "NUZHAT_IDRISI/21",
+            "BULDAN_YAQUT/28",
+            "BULDAN_YAQUT/22",
+            "BULDAN_YAQUT/57"
           ]
         },
         {
@@ -2548,7 +2578,11 @@
             "NUZHAT_IDRISI/3",
             "NUZHAT_IDRISI/4",
             "NUZHAT_IDRISI/12",
-            "NUZHAT_IDRISI/13"
+            "NUZHAT_IDRISI/13",
+            "BULDAN_YAQUT/36",
+            "BULDAN_YAQUT/16",
+            "BULDAN_YAQUT/48",
+            "BULDAN_YAQUT/49"
           ]
         },
         {
@@ -2556,27 +2590,53 @@
           "chapters": [
             "NUZHAT_IDRISI/22",
             "NUZHAT_IDRISI/23",
-            "NUZHAT_IDRISI/24"
+            "NUZHAT_IDRISI/24",
+            "BULDAN_YAQUT/55",
+            "BULDAN_YAQUT/6",
+            "BULDAN_YAQUT/11",
+            "BULDAN_YAQUT/18",
+            "BULDAN_YAQUT/23",
+            "BULDAN_YAQUT/24",
+            "BULDAN_YAQUT/33",
+            "BULDAN_YAQUT/47",
+            "BULDAN_YAQUT/52"
           ]
         },
         {
           "title": "الأندلس",
           "chapters": [
-            "NUZHAT_IDRISI/32"
+            "NUZHAT_IDRISI/32",
+            "BULDAN_YAQUT/8",
+            "BULDAN_YAQUT/4",
+            "BULDAN_YAQUT/32",
+            "BULDAN_YAQUT/37",
+            "BULDAN_YAQUT/45",
+            "BULDAN_YAQUT/50",
+            "BULDAN_YAQUT/54"
           ]
         },
         {
           "title": "صقلية وبلاد الروم",
           "chapters": [
             "NUZHAT_IDRISI/33",
-            "NUZHAT_IDRISI/45"
+            "NUZHAT_IDRISI/45",
+            "BULDAN_YAQUT/31",
+            "BULDAN_YAQUT/7",
+            "BULDAN_YAQUT/26",
+            "BULDAN_YAQUT/35",
+            "BULDAN_YAQUT/44",
+            "BULDAN_YAQUT/46"
           ]
         },
         {
           "title": "بلاد الإفرنج وجزيرة إنقلطارة",
           "chapters": [
             "NUZHAT_IDRISI/53",
-            "NUZHAT_IDRISI/63"
+            "NUZHAT_IDRISI/63",
+            "BULDAN_YAQUT/5",
+            "BULDAN_YAQUT/9",
+            "BULDAN_YAQUT/10",
+            "BULDAN_YAQUT/15"
           ]
         }
       ]

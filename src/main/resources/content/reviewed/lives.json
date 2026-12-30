@@ -246,7 +246,7 @@
   {"part": "SCHOLAR", "code": "shatibi", "nameAr": "الشاطبي", "status": "REVIEWED", "groups": ["readings"]},
   {"part": "SCHOLAR", "code": "ibnrushd", "nameAr": "ابن رشد", "status": "REVIEWED", "groups": ["philosophy", "medicine"], "chapters": ["MUJIB_MARRAKUSHI/2", "UYUN_ANBA/9", "SIYAR_NUBALA/13", "WAFI_SAFADI/9"]},
   {"part": "SCHOLAR", "code": "ibnqudamah", "nameAr": "ابن قدامة", "status": "REVIEWED", "groups": ["fiqh-aqidah"]},
-  {"part": "SCHOLAR", "code": "yaqut", "nameAr": "ياقوت الحموي", "diedAh": 626, "status": "REVIEWED", "groups": ["geography", "language"], "chapters": ["SIYAR_NUBALA/14"], "books": ["UDABA_YAQUT"]},
+  {"part": "SCHOLAR", "code": "yaqut", "nameAr": "ياقوت الحموي", "diedAh": 626, "status": "REVIEWED", "groups": ["geography", "language"], "chapters": ["SIYAR_NUBALA/14"], "books": ["BULDAN_YAQUT", "UDABA_YAQUT"]},
   {"part": "SCHOLAR", "code": "abdlatif", "nameAr": "عبد اللطيف البغدادي", "diedAh": 629, "status": "REVIEWED", "groups": ["medicine"], "chapters": ["SIYAR_NUBALA/15", "WAFI_SAFADI/10", "FAWAT_WAFAYAT/2", "HUSN_MUHADARA/2"]},
   {"part": "SCHOLAR", "code": "ibnathir", "nameAr": "ابن الأثير", "status": "REVIEWED", "groups": ["seerah-history"]},
   {"part": "SCHOLAR", "code": "ibnbaytar", "nameAr": "ابن البيطار", "diedAh": 646, "status": "REVIEWED", "groups": ["medicine"], "chapters": ["UYUN_ANBA/10", "SIYAR_NUBALA/16", "FAWAT_WAFAYAT/3", "HUSN_MUHADARA/3"]},

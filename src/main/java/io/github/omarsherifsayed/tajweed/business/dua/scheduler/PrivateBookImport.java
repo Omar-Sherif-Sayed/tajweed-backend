@@ -130,7 +130,9 @@ public class PrivateBookImport {
             new PrivateBook("NUZHAT_IDRISI", new Book("nuzhat-idrisi.json",
                     "3f87ae1c4370eeebaa32971f8a8c5281ebd41b3d23fe1a7e88903f46c9c2d097", 71, 2795, 0, 0, 0), 0),
             new PrivateBook("MANAZIR_HAYTHAM", new Book("manazir-haytham.json",
-                    "59a7888ee4b4b7e9466660950f5ea5f5fbd54c1146894dc9e716de71018774d5", 39, 1442, 0, 0, 0), 0));
+                    "59a7888ee4b4b7e9466660950f5ea5f5fbd54c1146894dc9e716de71018774d5", 39, 1442, 0, 0, 0), 0),
+            new PrivateBook("BULDAN_YAQUT", new Book("buldan-yaqut.json",
+                    "8542cc3bd08d84ddeec6c62bec3f7997f8603a2fb29d726c1909733e4858d6ee", 60, 231, 0, 4, 0), 0));
 
     /** The books that were taken out of the application: a database that still holds one loses it. */
     private static final List<String> GONE = List.of("FIHRIST_NADIM", "DAW_LAMI");
@@ -142,7 +144,7 @@ public class PrivateBookImport {
      * The only books that may hold it: books of science, geography and medicine, never one of the religion, whose words are shown whole or
      * not at all.
      */
-    private static final List<String> HIDES = List.of("NUZHAT_IDRISI");
+    private static final List<String> HIDES = List.of("NUZHAT_IDRISI", "BULDAN_YAQUT");
 
     /** What a book's rows are deleted with, when its file was corrected or the book was taken out. */
     private static final List<String> DELETES = List.of(
