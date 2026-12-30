@@ -136,7 +136,9 @@
 > `python -X utf8 tools/check-topic-marks.py` finds them. **Run it after every change of the subjects' chapters**; it ends with «0 left to correct».
 
 > **Then three books on the Prophet ﷺ and the prophets** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-books-of-the-prophets.md)): `SIRA_IBN_HISHAM`, `ZAD_MAAD` (1,037 chapters; `part` is the volume), `QISAS_ANBIYA`, of the kind
-> `KNOWLEDGE`, from the private folder, and 42 of their chapters in the subjects. No table or endpoint changed.
+> `KNOWLEDGE`, from the private folder, and 42 of their chapters in the subjects. No table or endpoint changed. **Then al-Suyuti's history**
+> (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-tarikh-khulafa.md)): `TARIKH_KHULAFA`, the same way; 68 of its chapters stand in `lives.json` under
+> the four caliphs, al-Hasan, Mu'awiyah and Ibn al-Zubayr. None of its chapters is about one of the five subjects.
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the
