@@ -144,7 +144,9 @@
 > **Their own books** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-khwarizmi-idrisi.md)): `JABR_KHWARIZMI`, from Wikisource, so its licence line is another one (`WIKISOURCE`), and `NUZHAT_IDRISI`. A scholar's
 > own books are the `books` of his line in `lives.json`. Figures and maps are not here: they are files of the web, beside the text's place.
 > **What left the application** (2026-12-30, the author, [session](../tajweed-docs/docs/sessions/2026-12-30-sunni-only-review.md)): no Shia author or scholar, nothing that encourages wine. A book removed from `PrivateBookImport.BOOKS` or from `dictionaries.json`
-> stays in a database until its code is in the `GONE` of `PrivateBookImport` or `DictionaryImport`: each start then deletes it. `NUZHAT_IDRISI` has 63 of its 71 parts, `HUSN_MUHADARA` joined, and the lives are now of 33 scholars.
+> stays in a database until its code is in the `GONE` of `PrivateBookImport` or `DictionaryImport`: each start then deletes it. `HUSN_MUHADARA` joined, and the lives are now of 33 scholars.
+> **A hidden passage** (R23, [session](../tajweed-docs/docs/sessions/2026-12-30-nuzhat-whole.md)): «[غير ظاهر لتعارضه مع سياسات الموقع]» stands in the text of a book's file in place of an ugly passage, only in the books of `HIDES` in `PrivateBookImport` (science, geography, medicine; now
+> `NUZHAT_IDRISI`). A file of any other book that holds it is refused: a religious book is whole or absent.
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the

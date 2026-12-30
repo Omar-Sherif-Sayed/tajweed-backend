@@ -266,6 +266,15 @@ class PrivateBookImportIntegrationTest {
                 .isZero();
     }
 
+    @Test
+    @DisplayName("A book of the religion with a passage hidden in it is refused")
+    void refusesHidden() throws Exception {
+        // when
+        privateBookImport.run(folder, List.of(book(CODE, "TEST ONLY [غير ظاهر لتعارضه مع سياسات الموقع]")));
+        // then
+        mockMvc.perform(get("/v1/duas/books/" + CODE + "/chapters/1")).andExpect(status().isNotFound());
+    }
+
     /**
      * Writes a made-up book of one Name.
      *

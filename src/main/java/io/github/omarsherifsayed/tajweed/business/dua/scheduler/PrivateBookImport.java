@@ -128,10 +128,19 @@ public class PrivateBookImport {
             new PrivateBook("JABR_KHWARIZMI", new Book("jabr-khwarizmi.json",
                     "b0f93bde4058924a4d635390a230e0c6d283f57528a36aef7185cd2fe5c5aa2b", 17, 241, 0, 0, 0), 0),
             new PrivateBook("NUZHAT_IDRISI", new Book("nuzhat-idrisi.json",
-                    "5849354da099948503a5d689a247173e0f114b26408aae4cf8fb7314ba9c913b", 63, 2350, 0, 0, 0), 0));
+                    "ff0c1d74fb57114e69abd9313cb81370780033bae01808471e0adfafb7e95f5c", 71, 2795, 0, 0, 0), 0));
 
     /** The books that were taken out of the application: a database that still holds one loses it. */
     private static final List<String> GONE = List.of("FIHRIST_NADIM", "DAW_LAMI");
+
+    /** What stands in place of a passage that does not suit the application (the author's words, 2026-12-30). */
+    private static final String HIDDEN = "[غير ظاهر لتعارضه مع سياسات الموقع]";
+
+    /**
+     * The only books that may hold it: books of science, geography and medicine, never one of the religion, whose words are shown whole or
+     * not at all.
+     */
+    private static final List<String> HIDES = List.of("NUZHAT_IDRISI");
 
     /** What a book's rows are deleted with, when its file was corrected or the book was taken out. */
     private static final List<String> DELETES = List.of(
@@ -187,6 +196,7 @@ public class PrivateBookImport {
                 ContentFiles.check(ContentFiles.sha256(bytes).equals(b.book().sha256()), "checksum of " + b.book().file());
                 JsonNode content = JsonMapper.builder().build().readTree(bytes);
                 ContentFiles.check(b.code().equals(content.get("code").asString()), "the code of " + b.book().file());
+                ContentFiles.check(HIDES.contains(b.code()) || !content.toString().contains(HIDDEN), "a passage hidden in " + b.book().file());
                 transaction.executeWithoutResult(status -> replace(b, content));
                 log.info("Private book read: {}", b.code());
             } catch (Exception e) {
