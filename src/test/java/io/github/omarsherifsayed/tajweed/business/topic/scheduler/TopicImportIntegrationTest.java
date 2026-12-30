@@ -201,7 +201,8 @@ class TopicImportIntegrationTest {
         TopicManifest manifest = TopicManifest.read();
         // then
         List<String> codes = manifest.topics().stream().map(Subject::code).toList();
-        assertThat(codes).doesNotHaveDuplicates().contains("day-of-judgement", "paradise", "fire", "prayer", "heavens");
+        assertThat(codes).doesNotHaveDuplicates().contains("day-of-judgement", "paradise", "fire", "prayer", "heavens",
+                "earth", "trade", "lands");
         assertThat(manifest.groups()).hasSize(11).extracting(Group::code).containsAll(manifest.topics().stream().map(Subject::group).toList());
         assertThat(manifest.marks()).allSatisfy((key, meant) -> {
             assertThat(manifest.topics()).anySatisfy(t -> assertThat(t.stations()).anySatisfy(s -> assertThat(s.chapters()).contains(key)));
@@ -212,7 +213,8 @@ class TopicImportIntegrationTest {
             assertThat(t.stations()).extracting(Station::title).doesNotHaveDuplicates().doesNotContainNull();
             assertThat(t.stations()).allSatisfy(s -> {
                 List<Integer> parts = s.chapters().stream().map(k -> k.split("/").length).toList();
-                assertThat(parts).containsOnly(parts.contains(2) ? new Integer[] {3, 2} : new Integer[] {3})
+                // a land no hadith is of has the scholars' chapters alone
+                assertThat(parts).isNotEmpty().isSubsetOf(3, 2)
                         .isSortedAccordingTo(java.util.Comparator.reverseOrder());
                 assertThat(s.chapters()).doesNotHaveDuplicates();
             });

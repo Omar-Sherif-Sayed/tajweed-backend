@@ -147,6 +147,8 @@
 > stays in a database until its code is in the `GONE` of `PrivateBookImport` or `DictionaryImport`: each start then deletes it. `HUSN_MUHADARA` joined, and the lives are now of 33 scholars.
 > **A hidden passage** (R23, [session](../tajweed-docs/docs/sessions/2026-12-30-nuzhat-whole.md)): «[غير ظاهر لتعارضه مع سياسات الموقع]» stands in the text of a book's file in place of an ugly passage, only in the books of `HIDES` in `PrivateBookImport` (science, geography, medicine; now
 > `NUZHAT_IDRISI`). A file of any other book that holds it is refused: a religious book is whole or absent.
+> **«المناظر» and three subjects** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-manazir-lands.md)): `MANAZIR_HAYTHAM` from the private folder; `earth`, `trade` and `lands` in `topics.json`. The texts of a book's file are numbered again in each
+> chapter. An ayah al-Bukhari quotes without a mark is given in the station's `quoted`; without it an `opening` is refused with a warning. A station may have scholars' chapters alone.
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the

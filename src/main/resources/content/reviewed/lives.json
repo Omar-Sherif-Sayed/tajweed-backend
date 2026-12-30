@@ -233,7 +233,7 @@
   {"part": "SCHOLAR", "code": "zahrawi", "nameAr": "الزهراوي", "status": "REVIEWED", "groups": ["medicine"], "chapters": ["UYUN_ANBA/4", "TARIKH_ISLAM/1"]},
   {"part": "SCHOLAR", "code": "hakim", "nameAr": "الحاكم", "status": "REVIEWED", "groups": ["hadith-masters"]},
   {"part": "SCHOLAR", "code": "ibnsina", "nameAr": "ابن سينا", "diedAh": 428, "status": "REVIEWED", "groups": ["medicine", "philosophy"], "chapters": ["WAFAYAT_AYAN/5", "SIYAR_NUBALA/10"]},
-  {"part": "SCHOLAR", "code": "ibnhaytham", "nameAr": "ابن الهيثم", "status": "REVIEWED", "groups": ["optics-chemistry", "mathematics"], "chapters": ["SIWAN_HIKMA/5", "HUKAMA_QIFTI/10", "UYUN_ANBA/2", "WAFI_SAFADI/6"]},
+  {"part": "SCHOLAR", "code": "ibnhaytham", "nameAr": "ابن الهيثم", "status": "REVIEWED", "groups": ["optics-chemistry", "mathematics"], "chapters": ["SIWAN_HIKMA/5", "HUKAMA_QIFTI/10", "UYUN_ANBA/2", "WAFI_SAFADI/6"], "books": ["MANAZIR_HAYTHAM"]},
   {"part": "SCHOLAR", "code": "biruni", "nameAr": "أبو الريحان البيروني", "status": "REVIEWED", "groups": ["mathematics", "geography"], "chapters": ["SIWAN_HIKMA/6", "UYUN_ANBA/3"]},
   {"part": "SCHOLAR", "code": "bayhaqi", "nameAr": "البيهقي", "diedAh": 458, "status": "REVIEWED", "groups": ["hadith-masters"], "books": ["DAWAT_KABIR", "BATH_NUSHUR"]},
   {"part": "SCHOLAR", "code": "ibnabdalbarr", "nameAr": "ابن عبد البر", "status": "REVIEWED", "groups": ["commentators"]},
