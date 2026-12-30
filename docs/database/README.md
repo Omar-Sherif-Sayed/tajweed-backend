@@ -591,7 +591,8 @@ their numbers and pages null; 117 Quran passages).
 
 The books of `KNOWLEDGE` (2026-12-29), all from the private folder: al-Bayhaqi's «البعث والنشور» (74 chapters, 3,014 items with the book's numbers 1 – 1192, 841 Quran passages), and without
 numbers al-Qurtubi's «التذكرة» (296, 6,144, 1,282), Ibn al-Qayyim's «حادي الأرواح» (137, 1,084, 571), Ibn Rajab's «التخويف من النار» (86, 1,870, 471) and «أهوال القبور» (30, 985, 90).
-Since 2026-12-30 also Ibn Hisham's «السيرة النبوية» (264, 5,844, 875), Ibn al-Qayyim's «زاد المعاد» (1,037 in the five volumes of `part`, 10,149, 1,012) and Ibn Kathir's «قصص الأنبياء» (86, 1,177, 867), then al-Suyuti's «تاريخ الخلفاء» (154, 2,953, 103; `part` is the caliph of the first four, then the dynasty).
+Since 2026-12-30 also Ibn Hisham's «السيرة النبوية» (264, 5,844, 875), Ibn al-Qayyim's «زاد المعاد» (1,037 in the five volumes of `part`, 10,149, 1,012) and Ibn Kathir's «قصص الأنبياء» (86, 1,177, 867), then al-Suyuti's «تاريخ الخلفاء» (154, 2,953, 103; `part` is the caliph of the first four, then the dynasty), then fifteen books of
+biographies with chosen lives only (111 chapters, 2,544 items, [the list](../../../tajweed-docs/docs/sessions/2026-12-30-sciences-scholars.md)).
 Their chapters are those `topic_station_chapter.dua_chapter_id` points to.
 
 A third book of `ADHKAR` beside «حصن المسلم» (2026-12-27): his «عمل اليوم والليلة», from the same work (380 chapters in no parts, 1,175 items, 71 Quran passages). Its numbers are
