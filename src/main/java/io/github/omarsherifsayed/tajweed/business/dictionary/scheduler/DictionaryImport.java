@@ -15,6 +15,8 @@ import java.util.List;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -35,6 +37,9 @@ public class DictionaryImport {
 
     /** The code of this import in {@code content_sync}. */
     public static final String CODE = "DICTIONARIES";
+
+    /** The books that were taken out of the application: a database that still holds one loses it. */
+    private static final List<String> GONE = List.of("muhit");
 
     /** How many rows are written at a time. */
     private static final int BATCH = 500;
@@ -72,6 +77,24 @@ public class DictionaryImport {
      */
     private record Entry(int number, String head, String text, int volume, Integer page, String chapter, boolean section,
                          boolean rootInferred, Set<String> roots) {
+    }
+
+    /**
+     * Takes out the books that left the application, at every start, whether the books are read then or not. The books after one that
+     * leaves move up by one place, as they stand in the list.
+     */
+    @EventListener(ApplicationReadyEvent.class)
+    public void onReady() {
+        for (String code : GONE) {
+            for (int position : jdbc.queryForList("select position from dictionary where code = ?", Integer.class, code)) {
+                transaction.executeWithoutResult(status -> {
+                    jdbc.update("delete from dictionary where code = ?", code);
+                    jdbc.queryForList("select pk_id from dictionary where position > ? order by position", Integer.class, position)
+                            .forEach(id -> jdbc.update("update dictionary set position = position - 1 where pk_id = ?", id));
+                });
+                log.info("Dictionary {} taken out", code);
+            }
+        }
     }
 
     /**

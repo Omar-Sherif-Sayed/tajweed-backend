@@ -399,7 +399,7 @@ riwayah 12 (al-Duri an al-Kisai) added for Alafasy's six surahs; four surahs' ti
 ## The Arabic dictionary — `dictionary`, `dictionary_entry`, `dictionary_entry_root` (module `dictionary`, F52, since 1.10.0)
 
 Approved by the author on 2026-12-25, with the changes of 1.11.0 (`tajweed-docs/docs/plan/dictionary-plan.md` §2). No migration writes the rows: `DictionaryImport` reads the
-112 files named in `content/reviewed/dictionaries.json` once, by a switch that is off by default. 53 books, 256,051 entries, about 620 MB with the indexes.
+110 files named in `content/reviewed/dictionaries.json` once, by a switch that is off by default. 52 books, 250,132 entries, about 620 MB with the indexes. A book that left the application is deleted at the start (`GONE` in `DictionaryImport`).
 
 | Table | Columns |
 | --- | --- |

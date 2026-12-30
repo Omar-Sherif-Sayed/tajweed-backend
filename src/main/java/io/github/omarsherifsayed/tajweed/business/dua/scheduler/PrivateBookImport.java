@@ -97,42 +97,43 @@ public class PrivateBookImport {
                     "c3763c02bf122a9571ca18e993449901b198d3370a2bf1042ffb446e648457fd", 86, 1177, 0, 867, 0), 0),
             new PrivateBook("TARIKH_KHULAFA", new Book("tarikh-khulafa.json",
                     "6852253d330614ab674970dd2c2498e14bcd46af56313a4a2d857d18da1dc322", 154, 2953, 0, 103, 0), 0),
-            new PrivateBook("FIHRIST_NADIM", new Book("sel-fihrist.json",
-                    "48fdac51c3aec86741adcb082de31573f9a70af767a36dd60c1a427fc323883e", 10, 56, 0, 0, 0), 0),
             new PrivateBook("SIWAN_HIKMA", new Book("sel-siwan.json",
-                    "b203b12931919b6328e862ca42160badb65dbe799c9c95fe9503e42c828be41d", 9, 95, 0, 1, 0), 0),
+                    "62e101072a1136c5f69d038c49e475ad6553595aa3c1a01ce6f04c4da5ed37e0", 7, 44, 0, 1, 0), 0),
             new PrivateBook("UDABA_YAQUT", new Book("sel-udaba.json",
-                    "6443f712ce2ebc5da34f70041171057ecddfe8fe8b3110099e792d0eae810327", 4, 105, 0, 0, 0), 0),
+                    "fddb042e49bbd1c8027f8ffcfad5a56bd616c5779d7ebea84b3adfbc2a8c0e72", 3, 94, 0, 0, 0), 0),
             new PrivateBook("HUKAMA_QIFTI", new Book("sel-qifti.json",
-                    "3f20fc08b91d6ac6f8135432d2fdf598f268c7c1a2eb490ad10bd5214ca58c42", 14, 56, 0, 0, 0), 0),
+                    "3fba6cfe757905ffcdce4285f5dc50e81776871e883ea5460f2e8dca1586ae8d", 12, 20, 0, 0, 0), 0),
             new PrivateBook("MUJIB_MARRAKUSHI", new Book("sel-mujib.json",
                     "72bdfe38ba61996b82c747213269b83226f2f1d98728e0f662c347088df39251", 2, 11, 0, 0, 0), 0),
             new PrivateBook("UYUN_ANBA", new Book("sel-uyun.json",
-                    "641da222c531659c92df5f273f70ec6b2e539afc682f987be51e2bc13946e47d", 14, 1627, 0, 4, 0), 0),
+                    "d4f76302995948ddf82eb23edfb5d1df88470ce01395ee05e7c0f3e8c32fe773", 10, 770, 0, 0, 0), 0),
             new PrivateBook("WAFAYAT_AYAN", new Book("sel-wafayat.json",
-                    "63d73b15ded3164010587176c9d848f200e759a8cfc716b054da2595b84981f4", 11, 171, 0, 7, 0), 0),
+                    "170f2a73da0249e1fcc186b8ca2ec9af8882d8fdb35cf094eaa04704a86adf7f", 6, 80, 0, 2, 0), 0),
             new PrivateBook("SIYAR_NUBALA", new Book("sel-siyar.json",
-                    "99e388a30a9dd0b4f907609c11658d4baf006b9789eb1ff6df864ceb1b90596e", 17, 241, 0, 2, 0), 0),
+                    "52912f9468f852361bec68ba6af9789cd0307362e0f615ee06ff65dbaa69ab90", 16, 235, 0, 2, 0), 0),
             new PrivateBook("TARIKH_ISLAM", new Book("sel-tarikh.json",
                     "a60ee9074f95ceac5129340754fe3bee60cb78cbcb848c0fbc2d3a3bf3b7251c", 2, 15, 0, 0, 0), 0),
             new PrivateBook("WAFI_SAFADI", new Book("sel-safadi.json",
-                    "2c80c3f0f8c0397a9ff3ef01dd474deb6ac53e83363835fd6d82b9d3776f49f8", 15, 117, 0, 5, 0), 0),
+                    "a2c24e67b7a0c01f23c31c3e5a6bcf024d04ac743bce8bc3ba9d5dffaa4ff1d1", 12, 97, 0, 2, 0), 0),
             new PrivateBook("FAWAT_WAFAYAT", new Book("sel-fawat.json",
-                    "dfb4e37075603bbfc0c39d48046b418d15cc55fb710ae392e2ace046704a9a37", 4, 25, 0, 0, 0), 0),
+                    "1d56dde63d1f258f821955fedda54ab3e72affee4a425dfc69a9504301885ef9", 3, 14, 0, 0, 0), 0),
             new PrivateBook("IHATA_GHARNATA", new Book("sel-ihata.json",
                     "6cf7b7da1af8d612a330c566ac11985ef873e24c58aa3b6caf2c2f11bf6824a3", 2, 13, 0, 0, 0), 0),
             new PrivateBook("DURAR_KAMINA", new Book("sel-durar.json",
                     "1905f7c58422711fe9848b6ec980c8346ece563bd075e63dace1f9bcb236abb9", 2, 2, 0, 0, 0), 0),
             new PrivateBook("INBA_GHUMR", new Book("sel-inba.json",
                     "11bce6bed023d4647e4c3209dc1b37fc3b32f9e0b5d2f999c4e10c303f656ad5", 2, 2, 0, 0, 0), 0),
-            new PrivateBook("DAW_LAMI", new Book("sel-daw.json",
-                    "b79270f3f1c2131bfee5ab5d18bc45c37f75a9d82d0657f9c91d021800d1f6f0", 1, 8, 0, 1, 0), 0),
+            new PrivateBook("HUSN_MUHADARA", new Book("sel-husn.json",
+                    "2e155c4ad93132665cd491818715d495754490f7f1b9d5172d53f06a319f2a77", 5, 5, 0, 0, 0), 0),
             new PrivateBook("JABR_KHWARIZMI", new Book("jabr-khwarizmi.json",
                     "b0f93bde4058924a4d635390a230e0c6d283f57528a36aef7185cd2fe5c5aa2b", 17, 241, 0, 0, 0), 0),
             new PrivateBook("NUZHAT_IDRISI", new Book("nuzhat-idrisi.json",
-                    "828a3e2a1991d4e1279ed98aa4c473864d20426ca32586f2bb22a0e9013d3447", 71, 2795, 0, 0, 0), 0));
+                    "5849354da099948503a5d689a247173e0f114b26408aae4cf8fb7314ba9c913b", 63, 2350, 0, 0, 0), 0));
 
-    /** What a book's rows are deleted with, when its file was corrected. */
+    /** The books that were taken out of the application: a database that still holds one loses it. */
+    private static final List<String> GONE = List.of("FIHRIST_NADIM", "DAW_LAMI");
+
+    /** What a book's rows are deleted with, when its file was corrected or the book was taken out. */
     private static final List<String> DELETES = List.of(
             "delete from dua_name where book_id = ?",
             "delete from dua_footnote where chapter_id in (select pk_id from dua_chapter where book_id = ?)",
@@ -156,11 +157,13 @@ public class PrivateBookImport {
     private final TransactionTemplate transaction;
 
     /**
-     * Reads the books once the application has started, when a folder is named; before the topics are gathered from them.
+     * Takes out the books that left the application, then reads the others once it has started, when a folder is named; before the topics
+     * are gathered from them.
      */
     @Order(0)
     @EventListener(ApplicationReadyEvent.class)
     public void onReady() {
+        GONE.forEach(code -> transaction.executeWithoutResult(status -> remove(code)));
         if (!properties.folder().isBlank()) {
             run(Path.of(properties.folder()), BOOKS);
         }

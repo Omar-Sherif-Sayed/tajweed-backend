@@ -114,6 +114,27 @@ class PrivateBookImportIntegrationTest {
     }
 
     @Test
+    @DisplayName("A book that left the application is taken out at the start")
+    void takesOut() throws Exception {
+        // given: a made-up book in the place of one that left
+        byte[] bytes = """
+                {"code": "DAW_LAMI", "kind": "KNOWLEDGE", "title": "TEST ONLY", "author": "TEST ONLY", "edition": "TEST ONLY",
+                 "source": "https://example.test/", "obtainedOn": "2026-12-30", "footnotes": [], "names": [], "quran": [],
+                 "chapters": [{"position": 1, "part": null, "title": "TEST ONLY", "page": 1, "text": null}],
+                 "items": [{"chapter": 1, "position": 1, "number": null, "text": "TEST ONLY", "repeatCount": null,
+                            "repeatText": null, "page": 1}]}
+                """.getBytes(StandardCharsets.UTF_8);
+        Files.write(folder.resolve("gone.json"), bytes);
+        privateBookImport.run(folder, List.of(new PrivateBook("DAW_LAMI",
+                new Book("gone.json", ContentFiles.sha256(bytes), 1, 1, 0, 0, 0), 0)));
+        mockMvc.perform(get("/v1/duas/books/DAW_LAMI/chapters/1")).andExpect(status().isOk());
+        // when
+        privateBookImport.onReady();
+        // then
+        mockMvc.perform(get("/v1/duas/books/DAW_LAMI/chapters/1")).andExpect(status().isNotFound());
+    }
+
+    @Test
     @DisplayName("An unnumbered treatise keeps its paragraphs in order and is searchable alone and with all adhkar")
     void unnumberedAdhkar() throws Exception {
         // given

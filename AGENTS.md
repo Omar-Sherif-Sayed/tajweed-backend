@@ -66,7 +66,7 @@
 > played: `SurahAudioReader` passes mp3quran's file to **ffmpeg** (a separate program) as it arrives and keeps one byte per tenth of a second, never
 > the sound; `WaveformQueue` reads one file at a time (`WAVEFORM_PARALLEL`). `GET /v1/recitations/{id}/surahs/{n}/waveform`: `READY`, `COMPUTING` (202) or `UNAVAILABLE`.
 > **2026-12-25 (the tables approved the same day): the Arabic dictionary (F52)** — module `dictionary`, `dictionary` / `dictionary_entry` /
-> `dictionary_entry_root` (1.10.0, 1.11.0): 53 books in five kinds (`DictionaryCategory`), 256,051 entries, read once from khizanat-almaajim's files at one commit
+> `dictionary_entry_root` (1.10.0, 1.11.0): 52 books in five kinds (`DictionaryCategory`), 250,132 entries, read once from khizanat-almaajim's files at one commit
 > (`content/reviewed/dictionaries.json`: names, counts, SHA-256, **never a text**) with `DICTIONARY_IMPORT_ON_START=true`. Inside the texts, entries of
 > the root a word may come from are first (`DictionaryWords.likelyRoots`: «غفار» → «غفر»), only where such an entry has the word. ⚠ The rights of the
 > modern editions' tashkeel are settled before the public release (`tajweed-docs/docs/plan/dictionary-plan.md`).
@@ -143,6 +143,8 @@
 > whole books; their titles say «تراجم مختارة». A life is taken whole or left out. The scholar's chapters in `lives.json` are in the order their authors died.
 > **Their own books** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-khwarizmi-idrisi.md)): `JABR_KHWARIZMI`, from Wikisource, so its licence line is another one (`WIKISOURCE`), and `NUZHAT_IDRISI`. A scholar's
 > own books are the `books` of his line in `lives.json`. Figures and maps are not here: they are files of the web, beside the text's place.
+> **What left the application** (2026-12-30, the author, [session](../tajweed-docs/docs/sessions/2026-12-30-sunni-only-review.md)): no Shia author or scholar, nothing that encourages wine. A book removed from `PrivateBookImport.BOOKS` or from `dictionaries.json`
+> stays in a database until its code is in the `GONE` of `PrivateBookImport` or `DictionaryImport`: each start then deletes it. `NUZHAT_IDRISI` has 63 of its 71 parts, `HUSN_MUHADARA` joined, and the lives are now of 33 scholars.
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the

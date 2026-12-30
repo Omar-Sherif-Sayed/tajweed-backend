@@ -173,6 +173,24 @@ class DictionaryIntegrationTest {
     }
 
     @Test
+    @DisplayName("A book that left the application is taken out at the start, and the one after it moves up")
+    void takesOut() {
+        // given
+        FILES.put("/c1/data/muhit/01.json", THIRD.replace("mufradat", "muhit"));
+        dictionaryImport.run(new DictionaryManifest("test", manifest("c1").source(),
+                List.of(book("aaa", 2, 3, FIRST), book("muhit", 1, 1, THIRD.replace("mufradat", "muhit")), book("bbb", 2, 2, SECOND))));
+        assertThat(importStatus()).isEqualTo("OK");
+
+        // when
+        dictionaryImport.onReady();
+
+        // then
+        assertThat(jdbcTemplate.queryForList("select code || position from dictionary order by position", String.class))
+                .containsExactly("aaa1", "bbb2");
+        assertThat(jdbcTemplate.queryForObject("select count(*) from dictionary_entry", Integer.class)).isEqualTo(4);
+    }
+
+    @Test
     @DisplayName("An answer is kept in the browser only when every book is there")
     void keepsOnlyWhatIsWhole() throws Exception {
         // then: no books yet
