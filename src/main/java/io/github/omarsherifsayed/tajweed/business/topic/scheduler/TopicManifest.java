@@ -55,7 +55,8 @@ public record TopicManifest(List<Group> groups, List<Subject> topics, Map<String
      *                     {@code null}
      * @param chapters     its chapters: {@code collection/book/chapter_key} of sunnah.com ({@code bukhari/81/42.00}), or
      *                     {@code CODE/section/position} of the other books of hadith ({@code SUNAN_DARIMI/20/79}), then
-     *                     {@code CODE/position} of the scholars' books ({@code TADHKIRA/114}), by the years their authors died in
+     *                     {@code CODE/position} of the scholars' books ({@code TADHKIRA/114}), by the years their authors died in;
+     *                     after a colon, the places of the texts meant when it is not the whole chapter ({@code NUZHAT_IDRISI/5:11-12})
      */
     public record Station(String title, String tafsir, List<String> tafsirExcept, List<String> links, List<String> quoted,
                           List<String> chapters) {

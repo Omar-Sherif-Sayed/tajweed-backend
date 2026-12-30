@@ -3314,9 +3314,9 @@ components:
           type: string
         book:
           $ref: "#/components/schemas/DtoHadithBook"
-    DtoTopicScholarChapter:
+    DtoTopicScholarPlace:
       type: object
-      description: "A chapter of a scholar's book, by its title."
+      description: "A chapter of a scholar's book, or some texts of one."
       properties:
         book:
           type: string
@@ -3328,6 +3328,14 @@ components:
           type: integer
           format: int32
         title:
+          type: string
+        itemFrom:
+          type: integer
+          format: int32
+        itemTo:
+          type: integer
+          format: int32
+        opening:
           type: string
     DtoTopicStation:
       type: object
@@ -3361,7 +3369,7 @@ components:
         scholars:
           type: array
           items:
-            $ref: "#/components/schemas/DtoTopicScholarChapter"
+            $ref: "#/components/schemas/DtoTopicScholarPlace"
         links:
           type: array
           items:
@@ -4511,6 +4519,21 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DtoTopicScholarChapter"
+    DtoTopicScholarChapter:
+      type: object
+      description: "A chapter of a scholar's book, by its title."
+      properties:
+        book:
+          type: string
+        bookTitle:
+          type: string
+        author:
+          type: string
+        number:
+          type: integer
+          format: int32
+        title:
+          type: string
     BaseResponseDtoLife:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

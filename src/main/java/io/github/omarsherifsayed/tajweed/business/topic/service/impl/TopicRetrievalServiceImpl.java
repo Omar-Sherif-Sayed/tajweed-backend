@@ -10,7 +10,7 @@ import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopic
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicGroup;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassage;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassagePage;
-import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicScholarChapter;
+import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicScholarPlace;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicStation;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicStationSummary;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicSummary;
@@ -18,6 +18,7 @@ import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopic
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopics;
 import io.github.omarsherifsayed.tajweed.business.topic.service.PassageRetrievalService;
 import io.github.omarsherifsayed.tajweed.business.topic.service.TopicRetrievalService;
+import io.github.omarsherifsayed.tajweed.business.topic.text.OpeningWords;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
@@ -160,10 +161,12 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
                 + "where station_id = ? and num_nonnulls(sunnah_chapter_id, hadith_chapter_id) = 1 order by position",
                 (rs, n) -> new Object[] {rs.getInt(1), rs.getBoolean(2)}, station)
                 .forEach(c -> hadiths.getChapter((Integer) c[0], (Boolean) c[1]).ifPresent(chapters::add));
-        List<DtoTopicScholarChapter> scholars = jdbc.query("select b.code, b.title, b.author, d.position, d.title from topic_station_chapter c "
-                + "join dua_chapter d on d.pk_id = c.dua_chapter_id join dua_book b on b.pk_id = d.book_id where c.station_id = ? "
-                + "order by c.position", (rs, n) -> new DtoTopicScholarChapter(rs.getString(1), rs.getString(2), rs.getString(3),
-                rs.getInt(4), rs.getString(5)), station);
+        List<DtoTopicScholarPlace> scholars = jdbc.query("select b.code, b.title, b.author, d.position, d.title, c.item_from, c.item_to, "
+                + "i.text from topic_station_chapter c join dua_chapter d on d.pk_id = c.dua_chapter_id join dua_book b on b.pk_id = d.book_id "
+                + "left join dua_item i on i.chapter_id = d.pk_id and i.position = c.item_from where c.station_id = ? order by c.position",
+                (rs, n) -> new DtoTopicScholarPlace(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getString(5),
+                        rs.getObject(6, Integer.class), rs.getObject(7, Integer.class),
+                        rs.getString(8) == null ? null : OpeningWords.of(rs.getString(8))), station);
         List<DtoCredit> credits = Stream.of(
                 Optional.of(TafsirMapper.QURAN_FOUNDATION).filter(c -> !quoted.isEmpty() || !explained.isEmpty()),
                 Optional.of(HadithMapper.SUNNAH_COM).filter(c -> !chapters.isEmpty())).flatMap(Optional::stream).toList();

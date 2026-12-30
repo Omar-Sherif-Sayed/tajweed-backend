@@ -16,12 +16,12 @@ import java.util.List;
  * @param tafsirName the book of explanation, or {@code null}
  * @param explained  the passages whose explanation names the station, without those of {@code quoted}
  * @param chapters   the chapters of the books of hadith, whole
- * @param scholars   the chapters of the scholars' books, by the years their authors died in
+ * @param scholars   the chapters of the scholars' books, or some texts of them, by the years their authors died in
  * @param links      the subjects this station leads to
  * @param credits    whose copies the texts are
  */
 @Schema(description = "A station whole.")
 public record DtoTopicStation(DtoTopicSummary topic, int position, String title, List<String> path, List<DtoTopicPassage> quoted,
         String tafsirName, List<DtoTopicPassage> explained, List<DtoHadithChapter> chapters,
-        List<DtoTopicScholarChapter> scholars, List<DtoTopicSummary> links, List<DtoCredit> credits) {
+        List<DtoTopicScholarPlace> scholars, List<DtoTopicSummary> links, List<DtoCredit> credits) {
 }

@@ -2225,7 +2225,9 @@
           "tafsir": "زينة (?:تلبسونها|هي اللؤلؤ)|من البحرين بقدرة",
           "chapters": [
             "bukhari/24/65.00",
-            "NUZHAT_IDRISI/27"
+            "NUZHAT_IDRISI/23:30-31",
+            "NUZHAT_IDRISI/27:24-28",
+            "NUZHAT_IDRISI/32:9"
           ]
         },
         {
@@ -2234,8 +2236,8 @@
           "chapters": [
             "muslim/53/10.00",
             "TIBB_NABAWI/182",
-            "NUZHAT_IDRISI/5",
-            "NUZHAT_IDRISI/25"
+            "NUZHAT_IDRISI/5:2-3",
+            "NUZHAT_IDRISI/25:10"
           ]
         },
         {
@@ -2308,8 +2310,13 @@
           ],
           "chapters": [
             "bukhari/34/10.00",
-            "NUZHAT_IDRISI/7",
-            "NUZHAT_IDRISI/18"
+            "NUZHAT_IDRISI/7:14",
+            "NUZHAT_IDRISI/8:7",
+            "NUZHAT_IDRISI/11:7",
+            "NUZHAT_IDRISI/16:10",
+            "NUZHAT_IDRISI/17:14",
+            "NUZHAT_IDRISI/18:5-6",
+            "NUZHAT_IDRISI/22:82"
           ]
         },
         {
@@ -2343,9 +2350,15 @@
             "bukhari/34/31.00",
             "bukhari/34/32.00",
             "ibnmajah/12/5.00",
-            "NUZHAT_IDRISI/27",
-            "NUZHAT_IDRISI/29",
-            "NUZHAT_IDRISI/32"
+            "NUZHAT_IDRISI/15:29",
+            "NUZHAT_IDRISI/16:34",
+            "NUZHAT_IDRISI/21:3",
+            "NUZHAT_IDRISI/26:81",
+            "NUZHAT_IDRISI/26:87",
+            "NUZHAT_IDRISI/27:41",
+            "NUZHAT_IDRISI/32:64",
+            "NUZHAT_IDRISI/32:90",
+            "NUZHAT_IDRISI/32:98"
           ]
         },
         {
@@ -2359,9 +2372,17 @@
             "abudawud/23/2.00",
             "nasai/23/28.00",
             "MUWATTA_YAHYA/17/3",
-            "NUZHAT_IDRISI/5",
-            "NUZHAT_IDRISI/9",
-            "NUZHAT_IDRISI/32"
+            "NUZHAT_IDRISI/5:11-12",
+            "NUZHAT_IDRISI/9:1",
+            "NUZHAT_IDRISI/9:3",
+            "NUZHAT_IDRISI/14:9-12",
+            "NUZHAT_IDRISI/17:9",
+            "NUZHAT_IDRISI/22:31",
+            "NUZHAT_IDRISI/29:42",
+            "NUZHAT_IDRISI/29:70",
+            "NUZHAT_IDRISI/32:76",
+            "NUZHAT_IDRISI/32:124",
+            "NUZHAT_IDRISI/58:5"
           ]
         }
       ]
@@ -2395,7 +2416,7 @@
             "nasai/24/112.00",
             "ibnmajah/25/103.00",
             "QISAS_ANBIYA/19",
-            "NUZHAT_IDRISI/16"
+            "NUZHAT_IDRISI/16:18-19"
           ]
         },
         {
@@ -2412,7 +2433,7 @@
             "ibnmajah/25/104.00",
             "MUWATTA_YAHYA/45/2",
             "MUWATTA_YAHYA/45/3",
-            "NUZHAT_IDRISI/16"
+            "NUZHAT_IDRISI/16:31-32"
           ]
         },
         {
@@ -2434,7 +2455,8 @@
             "tirmidhi/49/75.00",
             "abudawud/15/3.00",
             "TADHKIRA/256",
-            "NUZHAT_IDRISI/26",
+            "NUZHAT_IDRISI/26:83-84",
+            "NUZHAT_IDRISI/26:87",
             "NUZHAT_IDRISI/36"
           ]
         },
@@ -2446,8 +2468,9 @@
             "muslim/1/21.00",
             "tirmidhi/49/72.00",
             "SIRA_IBN_HISHAM/3",
-            "NUZHAT_IDRISI/7",
-            "NUZHAT_IDRISI/17"
+            "NUZHAT_IDRISI/7:12",
+            "NUZHAT_IDRISI/7:14",
+            "NUZHAT_IDRISI/17:9-10"
           ]
         },
         {
@@ -2455,8 +2478,8 @@
           "chapters": [
             "bukhari/64/73.00",
             "muslim/44/57.00",
-            "NUZHAT_IDRISI/17",
-            "NUZHAT_IDRISI/27"
+            "NUZHAT_IDRISI/17:11-15",
+            "NUZHAT_IDRISI/27:19-23"
           ]
         },
         {
@@ -2465,7 +2488,8 @@
           "chapters": [
             "muslim/44/56.00",
             "NUZHAT_IDRISI/15",
-            "NUZHAT_IDRISI/25"
+            "NUZHAT_IDRISI/25:4-10",
+            "NUZHAT_IDRISI/25:14"
           ]
         },
         {

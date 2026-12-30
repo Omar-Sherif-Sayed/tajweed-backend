@@ -27,7 +27,8 @@ import org.springframework.transaction.support.TransactionTemplate;
  * Writes the topics from {@link TopicManifest}: every row anew, in one transaction, at start and daily, as a book that is read
  * again or a sync may have changed the chapters they point to. The ayahs are found, never typed: those quoted in a station's
  * chapters by the marks of the texts themselves, and those whose explanation in «التفسير الميسر» names the subject or the station.
- * A station that finds none of its chapters is left out; a key that is not found is told in the log.
+ * A station that finds none of its chapters is left out; a key that is not found is told in the log, and so are texts that are not
+ * all in their chapter.
  */
 @Slf4j
 @Component
@@ -46,6 +47,9 @@ public class TopicImport {
     /** How sunnah.com marks a passage in a text, and how it links one in a title. */
     private static final Pattern QUOTED = Pattern.compile("\\[quran sura=\"(\\d+)\" aya_start=\"(\\d+)\" aya_end=\"(\\d+)\"]"
             + "|quran\\.com/(\\d+)/(\\d+)(?:-(\\d+))?");
+
+    /** The key of some texts of a scholar's chapter. */
+    private static final Pattern TEXTS = Pattern.compile("([A-Z_]+/\\d+):(\\d+)(?:-(\\d+))?");
 
     /** The texts of a chapter of sunnah.com in the order they are read: its title, its opening words, its hadiths. */
     private static final String THEIR_TEXTS = "select text from (select 0 a, 0 b, chapter_title text from sunnah_chapter_text "
@@ -91,6 +95,16 @@ public class TopicImport {
         boolean holds(Passage p) {
             return surah == p.surah && from <= p.from && to >= p.to;
         }
+    }
+
+    /**
+     * A chapter of a station.
+     *
+     * @param chapter the chapter
+     * @param from    the first of its texts meant, or {@code null} for the whole chapter
+     * @param to      the last of them, or {@code null}
+     */
+    private record Place(ChapterKeys.Found chapter, Integer from, Integer to) {
     }
 
     /**
@@ -177,21 +191,22 @@ public class TopicImport {
         int position = 0;
         Set<Passage> all = new HashSet<>();
         for (Station s : t.stations()) {
-            List<ChapterKeys.Found> chapters = new ArrayList<>();
+            List<Place> chapters = new ArrayList<>();
             List<Passage> quoted = new ArrayList<>();
             if (s.quoted() != null) {
                 s.quoted().forEach(q -> quoted.add(Passage.of(q)));
             }
             for (String key : s.chapters()) {
-                Optional<ChapterKeys.Found> found = keys.find(key);
+                Optional<Place> found = place(key);
                 if (found.isEmpty()) {
-                    log.warn("Topic {}, «{}»: the chapter {} is not found", t.code(), s.title(), key);
+                    log.warn("Topic {}, «{}»: {} is not found", t.code(), s.title(), key);
                     continue;
                 }
                 chapters.add(found.get());
-                switch (found.get().shelf()) {
-                    case SUNNAH -> quoted.addAll(theirs(found.get().id(), marks.getOrDefault(key, Map.of())));
-                    case HADITH -> quoted.addAll(ours(found.get().id()));
+                ChapterKeys.Found chapter = found.get().chapter();
+                switch (chapter.shelf()) {
+                    case SUNNAH -> quoted.addAll(theirs(chapter.id(), marks.getOrDefault(key, Map.of())));
+                    case HADITH -> quoted.addAll(ours(chapter.id()));
                     // a scholar's chapter is long and quotes in passing: its ayahs are read in their place there
                     case DUA -> { }
                 }
@@ -203,9 +218,10 @@ public class TopicImport {
             Integer station = jdbc.queryForObject("insert into topic_station (topic_id, position, title) values (?, ?, ?) "
                     + "returning pk_id", Integer.class, topic, ++position, s.title());
             int n = 0;
-            for (ChapterKeys.Found c : chapters) {
-                jdbc.update("insert into topic_station_chapter (station_id, position, " + c.shelf().name().toLowerCase(Locale.ROOT)
-                        + "_chapter_id) values (?, ?, ?)", station, ++n, c.id());
+            for (Place p : chapters) {
+                jdbc.update("insert into topic_station_chapter (station_id, position, item_from, item_to, "
+                        + p.chapter().shelf().name().toLowerCase(Locale.ROOT) + "_chapter_id) values (?, ?, ?, ?, ?)", station, ++n,
+                        p.from(), p.to(), p.chapter().id());
             }
             List<Passage> kept = distinct(quoted);
             all.addAll(kept);
@@ -223,6 +239,23 @@ public class TopicImport {
                 log.warn("Topic {}: its opening {} is not quoted in its chapters", t.code(), t.opening());
             }
         }
+    }
+
+    /**
+     * Finds a chapter of the list, or some texts of a scholar's chapter.
+     *
+     * @param key the chapter's key; for texts, their places after it ({@code NUZHAT_IDRISI/5:11-12}, or {@code NUZHAT_IDRISI/9:3})
+     * @return the place, or empty when the chapter is not stored or does not hold them all
+     */
+    private Optional<Place> place(String key) {
+        Matcher m = TEXTS.matcher(key);
+        if (!m.matches()) {
+            return keys.find(key).map(c -> new Place(c, null, null));
+        }
+        int from = Integer.parseInt(m.group(2));
+        int to = m.group(3) == null ? from : Integer.parseInt(m.group(3));
+        return keys.find(m.group(1)).filter(c -> to >= from && jdbc.queryForObject("select count(*) from dua_item where chapter_id = ? "
+                + "and position between ? and ?", Integer.class, c.id(), from, to) == to - from + 1).map(c -> new Place(c, from, to));
     }
 
     /**

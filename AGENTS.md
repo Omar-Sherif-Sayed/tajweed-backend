@@ -149,6 +149,9 @@
 > `NUZHAT_IDRISI`). A file of any other book that holds it is refused: a religious book is whole or absent.
 > **«المناظر» and three subjects** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-manazir-lands.md)): `MANAZIR_HAYTHAM` from the private folder; `earth`, `trade` and `lands` in `topics.json`. The texts of a book's file are numbered again in each
 > chapter. An ayah al-Bukhari quotes without a mark is given in the station's `quoted`; without it an `opening` is refused with a warning. A station may have scholars' chapters alone.
+> **Some texts of a chapter in a station** (2026-12-30, 1.24.0, approved by the author, [session](../tajweed-docs/docs/sessions/2026-12-30-topic-texts.md)): `topic_station_chapter.item_from`, `item_to`, both null for the whole chapter. In
+> `topics.json` they follow a colon: `NUZHAT_IDRISI/5:11-12`, or `NUZHAT_IDRISI/9:3` for one text; only for the scholars' books, and texts the chapter lacks are left out with a warning. A station answers with them and with the first words
+> (`DtoTopicScholarPlace`, `OpeningWords`). ⚠ A book read again with its texts numbered otherwise moves them: read the places again.
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the

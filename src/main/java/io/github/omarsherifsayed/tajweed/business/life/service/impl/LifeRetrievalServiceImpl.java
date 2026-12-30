@@ -25,6 +25,7 @@ import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopic
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicScholarChapter;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicSurah;
 import io.github.omarsherifsayed.tajweed.business.topic.service.PassageRetrievalService;
+import io.github.omarsherifsayed.tajweed.business.topic.text.OpeningWords;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
@@ -56,9 +57,6 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
 
     /** Its chapters that list Companions by name: those of al-Aqabah, of Badr, the martyrs of Uhud, and the Mothers of the Believers. */
     private static final List<Integer> LISTS = List.of(109, 147, 148, 163, 260);
-
-    /** How many letters of a chapter's beginning are given at most. */
-    private static final int OPENING = 260;
 
     /** The columns of a scholar's chapter by its title. */
     private static final String TITLE = "select b.code, b.title, b.author, d.position, d.title from dua_chapter d "
@@ -289,20 +287,9 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
                 + "from life_chapter c join dua_chapter d on d.pk_id = c.dua_chapter_id join dua_book b on b.pk_id = d.book_id "
                 + "where c.life_id = ? order by c.position", (rs, n) -> {
                     String text = rs.getString(6).strip();
-                    return new DtoLifeChapter(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getString(5), opening(text),
+                    return new DtoLifeChapter(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getString(5), OpeningWords.of(text),
                             text.isEmpty() ? 0 : text.split("\\s+").length);
                 }, life);
-    }
-
-    /**
-     * The first words of a text, none of them cut.
-     *
-     * @param text the text
-     * @return its words up to {@value #OPENING} letters, on one line
-     */
-    static String opening(String text) {
-        String line = text.replaceAll("\\s+", " ");
-        return line.length() <= OPENING ? line : line.substring(0, Math.max(line.lastIndexOf(' ', OPENING), 0));
     }
 
     /**
