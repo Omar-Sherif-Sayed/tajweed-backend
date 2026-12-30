@@ -242,7 +242,7 @@
   {"part": "SCHOLAR", "code": "khayyam", "nameAr": "عمر الخيام", "status": "REVIEWED", "groups": ["mathematics"], "chapters": ["SIWAN_HIKMA/9", "HUKAMA_QIFTI/13"]},
   {"part": "SCHOLAR", "code": "ibnbajja", "nameAr": "ابن باجه", "status": "REVIEWED", "groups": ["philosophy"], "chapters": ["HUKAMA_QIFTI/14", "UYUN_ANBA/8", "WAFAYAT_AYAN/9", "SIYAR_NUBALA/13"]},
   {"part": "SCHOLAR", "code": "ibnzuhr", "nameAr": "بنو زهر", "status": "REVIEWED", "groups": ["medicine"], "chapters": ["UYUN_ANBA/9", "UYUN_ANBA/10", "UYUN_ANBA/11", "UYUN_ANBA/12", "WAFAYAT_AYAN/10", "SIYAR_NUBALA/12", "SIYAR_NUBALA/15", "WAFI_SAFADI/9"]},
-  {"part": "SCHOLAR", "code": "idrisi", "nameAr": "الشريف الإدريسي", "status": "REVIEWED", "groups": ["geography"], "chapters": ["WAFI_SAFADI/10"]},
+  {"part": "SCHOLAR", "code": "idrisi", "nameAr": "الشريف الإدريسي", "status": "REVIEWED", "groups": ["geography"], "chapters": ["WAFI_SAFADI/10"], "books": ["NUZHAT_IDRISI"]},
   {"part": "SCHOLAR", "code": "ibntufayl", "nameAr": "ابن طفيل", "diedAh": 581, "status": "REVIEWED", "groups": ["philosophy", "medicine"], "chapters": ["MUJIB_MARRAKUSHI/1", "IHATA_GHARNATA/1"]},
   {"part": "SCHOLAR", "code": "shatibi", "nameAr": "الشاطبي", "status": "REVIEWED", "groups": ["readings"]},
   {"part": "SCHOLAR", "code": "ibnrushd", "nameAr": "ابن رشد", "status": "REVIEWED", "groups": ["philosophy", "medicine"], "chapters": ["MUJIB_MARRAKUSHI/2", "UYUN_ANBA/13", "SIYAR_NUBALA/14", "WAFI_SAFADI/11"]},

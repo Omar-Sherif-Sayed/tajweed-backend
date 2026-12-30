@@ -128,7 +128,9 @@ public class PrivateBookImport {
             new PrivateBook("DAW_LAMI", new Book("sel-daw.json",
                     "b79270f3f1c2131bfee5ab5d18bc45c37f75a9d82d0657f9c91d021800d1f6f0", 1, 8, 0, 1, 0), 0),
             new PrivateBook("JABR_KHWARIZMI", new Book("jabr-khwarizmi.json",
-                    "b0f93bde4058924a4d635390a230e0c6d283f57528a36aef7185cd2fe5c5aa2b", 17, 241, 0, 0, 0), 0));
+                    "b0f93bde4058924a4d635390a230e0c6d283f57528a36aef7185cd2fe5c5aa2b", 17, 241, 0, 0, 0), 0),
+            new PrivateBook("NUZHAT_IDRISI", new Book("nuzhat-idrisi.json",
+                    "828a3e2a1991d4e1279ed98aa4c473864d20426ca32586f2bb22a0e9013d3447", 71, 2795, 0, 0, 0), 0));
 
     /** What a book's rows are deleted with, when its file was corrected. */
     private static final List<String> DELETES = List.of(

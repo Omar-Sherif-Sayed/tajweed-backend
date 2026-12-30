@@ -141,6 +141,8 @@
 > the four caliphs, al-Hasan, Mu'awiyah and Ibn al-Zubayr. None of its chapters is about one of the five subjects.
 > **Then fifteen books of biographies** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-sciences-scholars.md)): the lives of 35 scholars of the other sciences, not the
 > whole books; their titles say «تراجم مختارة». A life is taken whole or left out. The scholar's chapters in `lives.json` are in the order their authors died.
+> **Their own books** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-khwarizmi-idrisi.md)): `JABR_KHWARIZMI`, from Wikisource, so its licence line is another one (`WIKISOURCE`), and `NUZHAT_IDRISI`. A scholar's
+> own books are the `books` of his line in `lives.json`. Figures and maps are not here: they are files of the web, beside the text's place.
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the
