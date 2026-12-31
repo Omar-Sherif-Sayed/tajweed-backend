@@ -2049,6 +2049,59 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoHadithNameLists"
+  /v1/hadith-collections/explanations/{id}:
+    get:
+      tags:
+      - Hadith collections
+      summary: "The explanations of a hadith: HadeethEnc's short one, and the scholars'\
+        \ commentaries on its book"
+      operationId: getExplanations
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoHadithExplanations"
   /v1/hadith-categories:
     get:
       tags:
@@ -3214,6 +3267,9 @@ components:
         sourceUrl:
           type: string
         page:
+          type: integer
+          format: int32
+        explained:
           type: integer
           format: int32
     DtoCollectionHadithText:
@@ -4848,8 +4904,30 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/DtoHadithCollection"
+        commentaries:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithCommentary"
         credit:
           $ref: "#/components/schemas/DtoCredit"
+    DtoHadithCommentary:
+      type: object
+      description: "A scholar's commentary on a collection, read under its hadiths."
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        authorDied:
+          type: integer
+          format: int32
+        collection:
+          type: string
+        hadiths:
+          type: integer
+          format: int32
     DtoHadithEdition:
       type: object
       description: The edition of a collection that is not sunnah.com's.
@@ -5011,6 +5089,65 @@ components:
             $ref: "#/components/schemas/DtoHadithNameList"
         credit:
           $ref: "#/components/schemas/DtoCredit"
+    BaseResponseDtoHadithExplanations:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoHadithExplanations"
+    DtoHadithExplanation:
+      type: object
+      description: What one book says of a hadith.
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        authorDied:
+          type: integer
+          format: int32
+        edition:
+          type: string
+        language:
+          type: string
+        sourceUrl:
+          type: string
+        passages:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithExplanationPassage"
+    DtoHadithExplanationPassage:
+      type: object
+      description: "A passage of an explanation, as its book has it."
+      properties:
+        number:
+          type: integer
+          format: int32
+        volume:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        text:
+          type: string
+    DtoHadithExplanations:
+      type: object
+      description: "The explanations of a hadith, each book apart."
+      properties:
+        explanations:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoHadithExplanation"
     BaseResponseDtoHadithCategories:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

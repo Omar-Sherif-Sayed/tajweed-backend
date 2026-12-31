@@ -4,9 +4,11 @@ import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoColl
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBooks;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithChapter;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithExplanations;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameLists;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearch;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearchHit;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -80,4 +82,14 @@ public interface HadithCollectionRetrievalService {
      * @return the hadith, or empty when there is none
      */
     Optional<DtoHadithSearchHit> getHadith(int id);
+
+    /**
+     * What the books say of a hadith, each book apart.
+     *
+     * @param id     its key, as the hadith gave it
+     * @param locale the request's language: HadeethEnc's explanation is in it when published, the commentaries in Arabic
+     * @return the explanations
+     * @throws io.github.omarsherifsayed.tajweed.general.exception.BaseException {@code NOT_FOUND_HADITH} when there is none
+     */
+    DtoHadithExplanations getExplanations(int id, Locale locale);
 }

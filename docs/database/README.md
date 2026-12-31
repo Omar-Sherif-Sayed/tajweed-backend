@@ -51,6 +51,8 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.21.0 | `V1_21_0__topics.sql` | «أبواب العلم»: `topic_group`, `topic`, `topic_station`, `topic_station_chapter`, `topic_ayah`, `topic_link`; keys and titles only, written again at every start from `content/reviewed/topics.json` ([the columns](../../../tajweed-docs/docs/plan/topics-plan.md)) (2026-12-29) |
 | 1.22.0 | `V1_22_0__books_of_knowledge.sql` | the kind `KNOWLEDGE` in `dua_book.kind`, for whole books of the scholars; no new table or column (2026-12-29) |
 | 1.23.0 | `V1_23_0__lives.sql` | «السير»: `life`, `life_group`, `life_group_member`, `life_group_hadith`, `life_chapter`, `life_ayah`, `life_link`, `life_book`; names and keys only, no text of any book (2026-12-30, approved by the author) |
+| 1.24.0 | `V1_24_0__topic_texts.sql` | `topic_station_chapter.item_from`, `item_to`: a station may point to some texts of a chapter (2026-12-30, approved by the author) |
+| 1.25.0 | `V1_25_0__hadith_commentary.sql` | the scholars' commentaries on the books of hadith: `hadith_commentary`, `hadith_commentary_passage`, `hadith_commentary_link` — filled at the start from the private folder (2026-12-31, approved by the author) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
 | repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
@@ -320,6 +322,22 @@ folder `NAME_BOOKS_FOLDER`; a corrected file replaces its book whole, under the 
   edition does not number it) · `text` (plain, a line break between paragraphs, the Quran between ﴿ ﴾) · `page`.
 - `hadith_quran_passage` — `item_id` · `occurrence` (its n-th ﴿ ﴾; unique in the item) · `surah_id` · `ayah_from` · `ayah_to` ·
   `word_from` · `word_to` (null when whole): shown from the Tanzil text, as in `dua_quran_passage`.
+
+### The commentaries on the books of hadith (F13, since 1.25.0 — approved by the author 2026-12-31)
+
+Ibn Hajar's «فتح الباري» on al-Bukhari and al-Nawawi's on Muslim, read by `HadithCommentaryImport` from the private folder
+`NAME_BOOKS_FOLDER`: a corrected file replaces its commentary whole. When sunnah.com's hadiths are not there yet, or some were
+taken out and came again, the links are written again at the next start and after every sync.
+
+- `hadith_commentary` — `pk_id` · `code` (unique: `FATH_BARI`) · `collection_id` (→ `sunnah_collection`) · `title` · `author` ·
+  `author_died` (hijri) · `edition` · `source_url` · `sha256` of its file · `created_at`, `updated_at`.
+- `hadith_commentary_passage` — `commentary_id` · `position` (unique in the commentary) · `number_in_book` (as the book prints it;
+  null for what it says of a whole chapter) · `volume` · `page` · `text` (a line break between paragraphs) · `created_at`,
+  `updated_at`.
+- `hadith_commentary_link` — `passage_id` · `hadith_id` (→ `sunnah_hadith`), the two its key: a passage may explain several
+  hadiths. It goes with either of them (cascade).
+
+HadeethEnc's short explanations need no table: `HadithExplanationIndex` joins them to the hadiths by their words, in memory.
 
 ### The tafsirs (F5, F26)
 

@@ -11,8 +11,10 @@ import java.util.List;
  * @param texts      its texts, Arabic first
  * @param sourceUrl  its page on sunnah.com, or its book's page when the book is not sunnah.com's
  * @param page       its page in the printed edition, or {@code null}
+ * @param explained  the key its explanations are asked for with ({@code /v1/hadith-collections/explanations/{key}}), or {@code null}
+ *                   when no book here explains it
  */
 @Schema(description = "A hadith of a collection.")
 public record DtoCollectionHadith(String number, String chapterKey, List<DtoCollectionHadithText> texts,
-                                  String sourceUrl, Integer page) {
+                                  String sourceUrl, Integer page, Integer explained) {
 }

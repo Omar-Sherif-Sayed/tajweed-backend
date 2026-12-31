@@ -3,6 +3,7 @@ package io.github.omarsherifsayed.tajweed.business.hadith.controller;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithPage;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBooks;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithExplanations;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameLists;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSearch;
 import io.github.omarsherifsayed.tajweed.business.hadith.service.HadithCollectionRetrievalService;
@@ -33,7 +34,7 @@ import org.springframework.web.bind.annotation.RestController;
  * without a grade; the books of a collection, and the hadiths of a book.
  *
  * <p>An unknown collection answers {@code 404 NOT_FOUND_HADITH_COLLECTION}, an unknown book
- * {@code 404 NOT_FOUND_HADITH_BOOK}. The content is refreshed from sunnah.com at most daily, so it is cached for a day.
+ * {@code 404 NOT_FOUND_HADITH_BOOK}, a hadith no book explains {@code 404 NOT_FOUND_HADITH}. The content is refreshed from sunnah.com at most daily, so it is cached for a day.
  */
 @Tag(name = "Hadith collections", description = "The collections, sunnah.com's and others: books, hadiths, grades, translations.")
 @RestController
@@ -94,6 +95,19 @@ public class HadithCollectionRetrievalController {
     @GetMapping(path = "/names-of-allah", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoHadithNameLists>> getNameLists(Locale locale) {
         return ok(locale, service.getNameLists());
+    }
+
+    /**
+     * What the books say of a hadith.
+     *
+     * @param id     the key a hadith gives as {@code explained}
+     * @param locale the request's language
+     * @return {@code 200} with the explanations, each book apart
+     */
+    @Operation(summary = "The explanations of a hadith: HadeethEnc's short one, and the scholars' commentaries on its book")
+    @GetMapping(path = "/explanations/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoHadithExplanations>> getExplanations(@PathVariable @Min(1) int id, Locale locale) {
+        return ok(locale, service.getExplanations(id, locale));
     }
 
     /**

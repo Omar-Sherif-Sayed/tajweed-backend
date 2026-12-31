@@ -161,6 +161,11 @@
 > followed ([session](../tajweed-docs/docs/sessions/2026-12-31-knowledge-kin-tv.md)). A book's introduction has no number: its key is 0 (`SUNAN_DARIMI/0/32`). A subject's opening ayah must be quoted in one of its chapters, or it is not shown (the log warns). «الذكر والدعاء»
 > (`remembrance`), 30 stations, and «الصيام ورمضان» (`fasting`), 39, followed ([session](../tajweed-docs/docs/sessions/2026-12-31-remembrance-explanations.md)). The passages on penalties and on greeting non-Muslims stand in no subject (R24).
 
+> **An explanation under every hadith** (F13, 1.25.0, 2026-12-31, [session](../tajweed-docs/docs/sessions/2026-12-31-hadith-explanations.md)): a hadith's `explained` is the key of
+> `GET /v1/hadith-collections/explanations/{key}`: HadeethEnc's short explanation, joined by the words alone (`SameHadith`: every three words that follow each other), then the scholars'
+> commentaries (`HadithCommentaryImport`), named in `commentaries` of the list of collections. ⚠ A new file of a commentary is made with the private tool `sharh_make.py`; the print puts a
+> number in the middle of a sentence at times, and the tool makes the sentence whole again. Never link a passage by its number alone: it must fit the hadith's words or its place.
+
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the
 > date words must stand in the chapter named. `ChapterKeys` (a key of a chapter → its row) and `PassageRetrievalService` (ayahs with their
@@ -279,7 +284,7 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (HTTP interface on RestClient) · scheduler/HadeethEncSync (one request a second, 30 days)
                              sunnah.com: GET /v1/hadith-collections, …/{name}/books, …/books/{book}/hadiths ·
                              client/SunnahComClient (X-API-Key) · scheduler/SunnahComSync (4 / s, 4,500 a day, 25 days)
-                             GET /v1/hadith-collections/search, …/names-of-allah, /v1/hadiths/search · search/
+                             GET /v1/hadith-collections/search, …/names-of-allah, …/explanations/{key}, /v1/hadiths/search · search/
     adhkar/                  F12, F29: GET /v1/adhkar/chapters, …/chapters/{number}, /v1/adhkar/virtues — «حصن المسلم»
                              (JdbcTemplate; the Quran passages from ayah.text_uthmani; sunnah.com's link and English) ·
                              text/ (BookTexts: a printed book's text with its marks and passages, shared with dua/)

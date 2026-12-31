@@ -19,6 +19,9 @@ public class SunnahComSyncScheduler {
     /** Does the work. */
     private final SunnahComSync sync;
 
+    /** Joins the commentaries to the hadiths that came. */
+    private final HadithCommentaryImport commentaries;
+
     /**
      * The hourly look.
      */
@@ -27,6 +30,7 @@ public class SunnahComSyncScheduler {
     public void run() {
         if (sync.isDue()) {
             sync.run();
+            commentaries.read();
         }
     }
 }

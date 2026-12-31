@@ -10,6 +10,8 @@ import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadi
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithChapterText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollection;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCollections;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithExplanation;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithExplanations;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithGrade;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameList;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithNameLists;
@@ -25,8 +27,10 @@ import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -70,6 +74,9 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
     /** The books that are not sunnah.com's. */
     private final HadithBookReader own;
 
+    /** What the books say of a hadith. */
+    private final HadithExplanationReader explanations;
+
     /**
      * {@inheritDoc}
      *
@@ -85,7 +92,7 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
             }
         }
         own.collections().forEach(c -> list.add(c.value()));
-        return new DtoHadithCollections(list, HadithMapper.SUNNAH_COM);
+        return new DtoHadithCollections(list, explanations.commentaries(), HadithMapper.SUNNAH_COM);
     }
 
     /**
@@ -244,6 +251,22 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
     }
 
     /**
+     * {@inheritDoc}
+     *
+     * @param id     its key, as the hadith gave it
+     * @param locale the request's language
+     * @return the explanations
+     */
+    @Override
+    public DtoHadithExplanations getExplanations(int id, Locale locale) {
+        List<DtoHadithExplanation> found = explanations.of(id, locale.getLanguage());
+        if (found.isEmpty()) {
+            throw new BaseException(ErrorCode.NOT_FOUND_HADITH);
+        }
+        return new DtoHadithExplanations(found);
+    }
+
+    /**
      * The Names one hadith lists.
      *
      * @param collection its collection's name
@@ -308,6 +331,7 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
                             rs.getObject(7) == null ? null : rs.getInt(7)});
                     });
         }
+        Set<Integer> explained = explanations.explained(ids);
         Map<Integer, DtoCollectionHadith> whole = new LinkedHashMap<>();
         for (Map.Entry<Integer, String[]> h : hadiths.entrySet()) {
             List<DtoCollectionHadithText> all = new ArrayList<>();
@@ -316,7 +340,8 @@ public class HadithCollectionRetrievalServiceImpl implements HadithCollectionRet
                         grades.getOrDefault((Integer) t[0], List.of()), (Integer) t[5], null));
             }
             whole.put(h.getKey(), new DtoCollectionHadith(h.getValue()[0], h.getValue()[1], all,
-                    HadithMapper.sunnahComUrl(h.getValue()[2], all), null));
+                    HadithMapper.sunnahComUrl(h.getValue()[2], all), null,
+                    explained.contains(h.getKey()) ? h.getKey() : null));
         }
         return whole;
     }

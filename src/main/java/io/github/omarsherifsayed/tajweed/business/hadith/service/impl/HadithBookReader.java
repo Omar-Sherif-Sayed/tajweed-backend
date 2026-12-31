@@ -155,7 +155,7 @@ class HadithBookReader {
                     whole.put(id, new DtoCollectionHadith(rs.getString(2), rs.getString(6),
                             List.of(new DtoCollectionHadithText("ar", null, rs.getString(5), text, List.of(), null,
                                     texts.text(text, List.of(), BookTexts.own(passages, null, id), 0).quran())),
-                            rs.getString(7), rs.getObject(4, Integer.class)));
+                            rs.getString(7), rs.getObject(4, Integer.class), null));
                 });
         return whole;
     }
