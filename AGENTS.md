@@ -154,6 +154,9 @@
 > (`DtoTopicScholarPlace`, `OpeningWords`). ⚠ A book read again with its texts numbered otherwise moves them: read the places again.
 > **Two more subjects** (2026-12-31, [session](../tajweed-docs/docs/sessions/2026-12-31-tashrih-human-medicine.md)): `human` and `medicine`. ⚠ In a key of al-Darimi or the Muwatta (`SUNAN_DARIMI/20/79`) the last number is
 > `hadith_section.number_in_book`, **not** `position`: with the other one the page opens another chapter and nothing warns. Six keys were wrong so; compare the title of every such key before a commit.
+>
+> **Then four subjects of the heart and of character** (2026-12-31, [session](../tajweed-docs/docs/sessions/2026-12-31-jami-ulum-heart.md)): `intention`, `repentance`, `zuhd`, `character`, and the private book `JAMI_ULUM`. ⚠ The opening
+> words of al-Bukhari's chapters quote ayahs that sunnah.com does not mark: search a new subject's chapters for them and list them in the station's `quoted`.
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the

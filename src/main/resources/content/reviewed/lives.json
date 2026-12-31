@@ -261,7 +261,7 @@
   {"part": "SCHOLAR", "code": "ibnkathir", "nameAr": "ابن كثير", "diedAh": 774, "status": "REVIEWED", "groups": ["mufassirun"], "books": ["14", "FADAIL_QURAN", "QISAS_ANBIYA"]},
   {"part": "SCHOLAR", "code": "ibnshatir", "nameAr": "ابن الشاطر", "status": "REVIEWED", "groups": ["mathematics"], "chapters": ["DURAR_KAMINA/1", "INBA_GHUMR/1"]},
   {"part": "SCHOLAR", "code": "ibnbattuta", "nameAr": "ابن بطوطة", "status": "REVIEWED", "groups": ["geography"], "chapters": ["IHATA_GHARNATA/2", "DURAR_KAMINA/2"]},
-  {"part": "SCHOLAR", "code": "ibnrajab", "nameAr": "ابن رجب", "diedAh": 795, "status": "REVIEWED", "groups": ["commentators"], "books": ["TAKHWIF_NAR", "AHWAL_QUBUR"]},
+  {"part": "SCHOLAR", "code": "ibnrajab", "nameAr": "ابن رجب", "diedAh": 795, "status": "REVIEWED", "groups": ["commentators"], "books": ["JAMI_ULUM", "TAKHWIF_NAR", "AHWAL_QUBUR"]},
   {"part": "SCHOLAR", "code": "ibnkhaldun", "nameAr": "ابن خلدون", "diedAh": 808, "status": "REVIEWED", "groups": ["seerah-history"], "chapters": ["INBA_GHUMR/2", "HUSN_MUHADARA/5"]},
   {"part": "SCHOLAR", "code": "ibnjazari", "nameAr": "ابن الجزري", "status": "REVIEWED", "groups": ["readings"]},
   {"part": "SCHOLAR", "code": "ibnhajar", "nameAr": "ابن حجر العسقلاني", "status": "REVIEWED", "groups": ["commentators"], "books": ["bulugh", "DURAR_KAMINA", "INBA_GHUMR"]},
