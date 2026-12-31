@@ -108,8 +108,10 @@ public final class DuaBooks {
                 int n = i.get("number").asInt();
                 // a list can be printed with its first point unnumbered: «المعنى الأول: … ٢ - والمعنى الثاني»
                 // al-Nawawi's hadiths are numbered through the whole book, and one number is printed twice
+                // the edition of «الكبائر» jumps over one number twice, 292 and 317, and no text is missing there
                 // a book taken from a larger one keeps that one's numbers: al-Nasa'i's begins at 7922
-                check(n == 1 || inBook == 0 || n == number.getOrDefault(chapter, 1) + 1 || n == inBook || n == inBook + 1,
+                check(n == 1 || inBook == 0 || n == number.getOrDefault(chapter, 1) + 1 || n == inBook || n == inBook + 1
+                                || n == inBook + 2,
                         "the book's number " + n + " in " + chapter);
                 // one text can stand under two numbers: «9775/ 9776» in al-Nasa'i
                 inBook = i.hasNonNull("numberTo") ? i.get("numberTo").asInt() : n;

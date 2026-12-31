@@ -108,11 +108,11 @@ public class PrivateBookImport {
             new PrivateBook("UYUN_ANBA", new Book("sel-uyun.json",
                     "d4f76302995948ddf82eb23edfb5d1df88470ce01395ee05e7c0f3e8c32fe773", 10, 770, 0, 0, 0), 0),
             new PrivateBook("WAFAYAT_AYAN", new Book("sel-wafayat.json",
-                    "170f2a73da0249e1fcc186b8ca2ec9af8882d8fdb35cf094eaa04704a86adf7f", 6, 80, 0, 2, 0), 0),
+                    "14db38d096f7434783cd78d5112608db67093b48e83f4e9cc7d32fec05223951", 7, 89, 0, 2, 0), 0),
             new PrivateBook("SIYAR_NUBALA", new Book("sel-siyar.json",
-                    "52912f9468f852361bec68ba6af9789cd0307362e0f615ee06ff65dbaa69ab90", 16, 235, 0, 2, 0), 0),
+                    "e135dd013d7e5e144bb612118026c15f067fe6f655923f5eee68b4d74cee202c", 34, 836, 0, 10, 0), 0),
             new PrivateBook("TARIKH_ISLAM", new Book("sel-tarikh.json",
-                    "a60ee9074f95ceac5129340754fe3bee60cb78cbcb848c0fbc2d3a3bf3b7251c", 2, 15, 0, 0, 0), 0),
+                    "97c9712911b0fe79e2506c89f0d4eaaf5b8ab8fd20b82d7996569b5f04e96142", 3, 35, 0, 0, 0), 0),
             new PrivateBook("WAFI_SAFADI", new Book("sel-safadi.json",
                     "a2c24e67b7a0c01f23c31c3e5a6bcf024d04ac743bce8bc3ba9d5dffaa4ff1d1", 12, 97, 0, 2, 0), 0),
             new PrivateBook("FAWAT_WAFAYAT", new Book("sel-fawat.json",
@@ -136,7 +136,9 @@ public class PrivateBookImport {
             new PrivateBook("TASHRIH_NAFIS", new Book("tashrih-nafis.json",
                     "5d2de7c8ec3eafb8d3305a78b32a3770cc1ae0e8b3034e7596a29372ed8bc008", 95, 1575, 0, 0, 0), 0),
             new PrivateBook("JAMI_ULUM", new Book("jami-ulum.json",
-                    "50f15d8adb4d828aea655e72570d628ab6b512f1600e5dd1a9379d644882b3ff", 51, 3673, 0, 742, 0), 0));
+                    "50f15d8adb4d828aea655e72570d628ab6b512f1600e5dd1a9379d644882b3ff", 51, 3673, 0, 742, 0), 0),
+            new PrivateBook("KABAIR_DHAHABI", new Book("kabair-dhahabi.json",
+                    "c0403b1fd66dbac418101b91e47cd931be337e9f734cb5bc0d9978f85054c447", 78, 732, 0, 145, 0), 0));
 
     /** The books that were taken out of the application: a database that still holds one loses it. */
     private static final List<String> GONE = List.of("FIHRIST_NADIM", "DAW_LAMI");

@@ -190,7 +190,7 @@ class LifeImportIntegrationTest {
         // when
         LifeManifest manifest = LifeManifest.read();
         // then
-        assertThat(manifest.lives()).extracting(l -> l.part() + "/" + l.code()).doesNotHaveDuplicates().hasSize(238)
+        assertThat(manifest.lives()).extracting(l -> l.part() + "/" + l.code()).doesNotHaveDuplicates().hasSize(321)
                 .contains("PROPHET/adam", "SEERAH/badr", "COMPANION/abu-bakr", "SCHOLAR/ibnqayyim");
         List<String> groups = manifest.groups().stream().map(g -> g.part() + "/" + g.code()).toList();
         assertThat(groups).doesNotHaveDuplicates().hasSize(32);

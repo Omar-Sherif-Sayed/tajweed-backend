@@ -2478,6 +2478,338 @@
       ]
     },
     {
+      "code": "recitation",
+      "group": "quran",
+      "nameAr": "تلاوة القرآن وتجويده",
+      "status": "REVIEWED",
+      "opening": "73:4",
+      "tafsir": "القران بلغة العرب|بلغة عربية واضحة المعنى|نتعهد بحفظه من ان يزاد|علينا جمعه في صدرك|القران بتؤدة وتمهل|على الناس في تؤدة وتمهل|وبيناه في تثبت ومهلة|مرتلين ايات القران|فاستعذ بالله من شر الشيطان|هؤلاء في القران، وما جاء به من الحق، نظر تامل|ليتفكروا في اياته|مواعظ القران ويتفكرون|يبكون تاثرا بمواعظ القران|تقشعر من سماعه|لتدبرهم لمعانيه|واذا قرئ القران فاستمعوا|طائفة من الجن يستمعون منك القران|قد استمعوا لتلاوتي|يقرؤون القران، ويعملون به|سهلنا لفظ القران للتلاوة",
+      "links": [
+        "prayer",
+        "intention"
+      ],
+      "stations": [
+        {
+          "title": "نزول القرآن بلسان عربي",
+          "tafsir": "القران بلغة العرب|بلغة عربية واضحة المعنى",
+          "chapters": [
+            "bukhari/66/1.00",
+            "bukhari/66/2.00",
+            "bukhari/66/7.00",
+            "FADAIL_NASAI/1",
+            "FADAIL_NASAI/4",
+            "FADAIL_NASAI/5",
+            "FADAIL_NASAI/6",
+            "FADAIL_NASAI/7",
+            "FADAIL_QURAN/1"
+          ]
+        },
+        {
+          "title": "جمع القرآن وكتابته",
+          "tafsir": "نتعهد بحفظه من ان يزاد|علينا جمعه في صدرك",
+          "chapters": [
+            "bukhari/66/3.00",
+            "bukhari/66/4.00",
+            "bukhari/66/6.00",
+            "FADAIL_NASAI/8",
+            "FADAIL_NASAI/11",
+            "FADAIL_NASAI/14",
+            "FADAIL_QURAN/2",
+            "FADAIL_QURAN/3",
+            "FADAIL_QURAN/5"
+          ]
+        },
+        {
+          "title": "الأحرف السبعة",
+          "chapters": [
+            "bukhari/66/5.00",
+            "muslim/6/48.00",
+            "abudawud/8/22.00",
+            "tirmidhi/46/11.00",
+            "MUWATTA_YAHYA/15/4",
+            "FADAIL_NASAI/2",
+            "FADAIL_NASAI/3",
+            "FADAIL_QURAN/4"
+          ]
+        },
+        {
+          "title": "القراءات",
+          "chapters": [
+            "muslim/6/50.00",
+            "abudawud/32/1.00",
+            "tirmidhi/46/1.00",
+            "tirmidhi/46/2.00",
+            "tirmidhi/46/3.00",
+            "tirmidhi/46/4.00",
+            "tirmidhi/46/5.00",
+            "tirmidhi/46/6.00",
+            "tirmidhi/46/7.00",
+            "tirmidhi/46/8.00",
+            "tirmidhi/46/9.00",
+            "TIBYAN_NAWAWI/47",
+            "TIBYAN_NAWAWI/48",
+            "TIBYAN_NAWAWI/96"
+          ]
+        },
+        {
+          "title": "القراء من الصحابة",
+          "chapters": [
+            "bukhari/66/8.00",
+            "FADAIL_NASAI/9",
+            "FADAIL_NASAI/10",
+            "FADAIL_QURAN/6"
+          ]
+        },
+        {
+          "title": "تعلم القرآن وتعليمه",
+          "chapters": [
+            "bukhari/66/21.00",
+            "bukhari/66/25.00",
+            "muslim/6/41.00",
+            "muslim/6/47.00",
+            "tirmidhi/45/15.00",
+            "ibnmajah/introduction/16.00",
+            "SUNAN_DARIMI/23/2",
+            "FADAIL_NASAI/27",
+            "FADAIL_NASAI/28",
+            "FADAIL_NASAI/29",
+            "FADAIL_NASAI/30",
+            "FADAIL_QURAN/13",
+            "FADAIL_QURAN/17",
+            "TIBYAN_NAWAWI/5",
+            "TIBYAN_NAWAWI/13",
+            "TIBYAN_NAWAWI/20",
+            "TIBYAN_NAWAWI/21"
+          ]
+        },
+        {
+          "title": "الترتيل",
+          "tafsir": "القران بتؤدة وتمهل|على الناس في تؤدة وتمهل|وبيناه في تثبت ومهلة|مرتلين ايات القران",
+          "quoted": [
+            "73:4",
+            "17:106"
+          ],
+          "chapters": [
+            "bukhari/66/28.00",
+            "muslim/6/49.00",
+            "abudawud/8/20.00",
+            "tirmidhi/45/23.00",
+            "FADAIL_NASAI/41",
+            "FADAIL_QURAN/20",
+            "TIBYAN_NAWAWI/43"
+          ]
+        },
+        {
+          "title": "مد القراءة",
+          "chapters": [
+            "bukhari/66/29.00",
+            "nasai/11/82.00",
+            "FADAIL_NASAI/43",
+            "FADAIL_QURAN/21"
+          ]
+        },
+        {
+          "title": "الترجيع",
+          "chapters": [
+            "bukhari/66/30.00",
+            "muslim/6/35.00",
+            "FADAIL_NASAI/40",
+            "FADAIL_QURAN/22"
+          ]
+        },
+        {
+          "title": "حسن الصوت والتغني بالقرآن",
+          "chapters": [
+            "bukhari/66/19.00",
+            "bukhari/66/31.00",
+            "muslim/6/34.00",
+            "nasai/11/83.00",
+            "ibnmajah/5/176.00",
+            "SUNAN_DARIMI/23/34",
+            "riyadussalihin/8/182.00",
+            "FADAIL_NASAI/37",
+            "FADAIL_NASAI/38",
+            "FADAIL_NASAI/39",
+            "FADAIL_NASAI/42",
+            "FADAIL_QURAN/11",
+            "FADAIL_QURAN/23",
+            "TIBYAN_NAWAWI/54",
+            "TIBYAN_NAWAWI/55"
+          ]
+        },
+        {
+          "title": "القراءة بالألحان",
+          "chapters": [
+            "SUNAN_DARIMI/23/35",
+            "ZAD_MAAD/99"
+          ]
+        },
+        {
+          "title": "الجهر والإسرار بالقراءة",
+          "chapters": [
+            "abudawud/5/26.00",
+            "nasai/11/81.00",
+            "tirmidhi/2/212.00",
+            "FADAIL_NASAI/60",
+            "TIBYAN_NAWAWI/53"
+          ]
+        },
+        {
+          "title": "آداب القارئ",
+          "tafsir": "فاستعذ بالله من شر الشيطان",
+          "chapters": [
+            "MUWATTA_YAHYA/15/1",
+            "MUWATTA_YAHYA/15/2",
+            "ADHKAR_NAWAWI/72",
+            "TIBYAN_NAWAWI/33",
+            "TIBYAN_NAWAWI/34",
+            "TIBYAN_NAWAWI/35",
+            "TIBYAN_NAWAWI/37",
+            "TIBYAN_NAWAWI/38",
+            "TIBYAN_NAWAWI/39",
+            "TIBYAN_NAWAWI/45",
+            "TIBYAN_NAWAWI/56",
+            "TIBYAN_NAWAWI/57",
+            "TIBYAN_NAWAWI/58"
+          ]
+        },
+        {
+          "title": "التدبر والخشوع والبكاء",
+          "tafsir": "هؤلاء في القران، وما جاء به من الحق، نظر تامل|ليتفكروا في اياته|مواعظ القران ويتفكرون|يبكون تاثرا بمواعظ القران|تقشعر من سماعه|لتدبرهم لمعانيه",
+          "chapters": [
+            "bukhari/66/35.00",
+            "FADAIL_NASAI/52",
+            "FADAIL_QURAN/27",
+            "TIBYAN_NAWAWI/40",
+            "TIBYAN_NAWAWI/41",
+            "TIBYAN_NAWAWI/42",
+            "TIBYAN_NAWAWI/44"
+          ]
+        },
+        {
+          "title": "استماع القرآن",
+          "tafsir": "واذا قرئ القران فاستمعوا|طائفة من الجن يستمعون منك القران|قد استمعوا لتلاوتي",
+          "chapters": [
+            "bukhari/66/32.00",
+            "bukhari/66/33.00",
+            "muslim/6/39.00",
+            "muslim/6/40.00",
+            "SUNAN_DARIMI/23/10",
+            "FADAIL_NASAI/51",
+            "FADAIL_NASAI/53",
+            "FADAIL_NASAI/54",
+            "FADAIL_NASAI/55",
+            "FADAIL_NASAI/56",
+            "FADAIL_QURAN/24",
+            "FADAIL_QURAN/25"
+          ]
+        },
+        {
+          "title": "في كم يقرأ القرآن",
+          "chapters": [
+            "bukhari/66/34.00",
+            "abudawud/6/8.00",
+            "abudawud/6/9.00",
+            "ibnmajah/5/178.00",
+            "MUWATTA_YAHYA/15/3",
+            "SUNAN_DARIMI/23/33",
+            "FADAIL_NASAI/48",
+            "FADAIL_QURAN/26",
+            "TIBYAN_NAWAWI/29",
+            "TIBYAN_NAWAWI/88"
+          ]
+        },
+        {
+          "title": "تعاهد القرآن ونسيانه",
+          "chapters": [
+            "bukhari/66/22.00",
+            "bukhari/66/23.00",
+            "bukhari/66/26.00",
+            "muslim/6/33.00",
+            "abudawud/8/21.00",
+            "SUNAN_DARIMI/23/3",
+            "SUNAN_DARIMI/23/4",
+            "riyadussalihin/8/181.00",
+            "FADAIL_NASAI/31",
+            "FADAIL_NASAI/33",
+            "FADAIL_NASAI/45",
+            "FADAIL_QURAN/14",
+            "FADAIL_QURAN/15",
+            "FADAIL_QURAN/18",
+            "TIBYAN_NAWAWI/31",
+            "TIBYAN_NAWAWI/94"
+          ]
+        },
+        {
+          "title": "فضل القرآن وأهله",
+          "tafsir": "يقرؤون القران، ويعملون به|سهلنا لفظ القران للتلاوة",
+          "chapters": [
+            "bukhari/66/15.00",
+            "bukhari/66/17.00",
+            "bukhari/66/18.00",
+            "bukhari/66/20.00",
+            "muslim/6/36.00",
+            "muslim/6/37.00",
+            "muslim/6/38.00",
+            "abudawud/8/14.00",
+            "tirmidhi/45/13.00",
+            "tirmidhi/45/16.00",
+            "ibnmajah/33/52.00",
+            "SUNAN_DARIMI/23/1",
+            "SUNAN_DARIMI/23/6",
+            "SUNAN_DARIMI/23/8",
+            "SUNAN_DARIMI/23/9",
+            "SUNAN_DARIMI/23/11",
+            "riyadussalihin/8/180.00",
+            "FADAIL_NASAI/26",
+            "FADAIL_NASAI/32",
+            "FADAIL_NASAI/35",
+            "FADAIL_NASAI/36",
+            "FADAIL_NASAI/50",
+            "FADAIL_NASAI/57",
+            "FADAIL_QURAN/7",
+            "FADAIL_QURAN/9",
+            "FADAIL_QURAN/10",
+            "FADAIL_QURAN/12",
+            "WABIL_SAYYIB/85",
+            "TIBYAN_NAWAWI/2",
+            "TIBYAN_NAWAWI/3",
+            "TIBYAN_NAWAWI/4"
+          ]
+        },
+        {
+          "title": "الإخلاص في القراءة",
+          "chapters": [
+            "bukhari/66/36.00",
+            "FADAIL_NASAI/58",
+            "FADAIL_QURAN/28",
+            "TIBYAN_NAWAWI/6",
+            "TIBYAN_NAWAWI/7",
+            "TIBYAN_NAWAWI/28"
+          ]
+        },
+        {
+          "title": "الاجتماع على القراءة",
+          "chapters": [
+            "riyadussalihin/8/184.00",
+            "TIBYAN_NAWAWI/51",
+            "TIBYAN_NAWAWI/52"
+          ]
+        },
+        {
+          "title": "إذا اختلفت القلوب",
+          "chapters": [
+            "bukhari/66/37.00",
+            "SUNAN_DARIMI/23/7",
+            "FADAIL_NASAI/61",
+            "FADAIL_NASAI/62",
+            "FADAIL_QURAN/29",
+            "TIBYAN_NAWAWI/92"
+          ]
+        }
+      ]
+    },
+    {
       "code": "trade",
       "group": "dealings",
       "nameAr": "التجارة والصناعات والمعادن",
@@ -4501,6 +4833,12 @@
     },
     "ibnmajah/37/35.00": {
       "74:55": "74:56"
+    },
+    "tirmidhi/46/4.00": {
+      "30:1": "30:1-2"
+    },
+    "ibnmajah/33/52.00": {
+      "1:6": "1:6-7"
     }
   }
 }
