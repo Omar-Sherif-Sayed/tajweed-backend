@@ -3729,7 +3729,8 @@
       "links": [
         "intention",
         "repentance",
-        "tongue"
+        "tongue",
+        "greeting"
       ],
       "stations": [
         {
@@ -4138,6 +4139,338 @@
             "tirmidhi/27/57.00",
             "SUNAN_DARIMI/19/65",
             "ADHKAR_NAWAWI/316"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "greeting",
+      "group": "manners",
+      "nameAr": "السلام والاستئذان",
+      "status": "REVIEWED",
+      "opening": "24:27",
+      "tafsir": "الذي سلم من كل عيب|فحيوه قائلين له|فردوا عليه بافضل|فليسلم بعضكم|تستاذنوا اهلها في الدخول|فلا تدخلوها حتى يوجد من ياذن لكم|يغضوا من ابصارهم|ان يستاذنوا عند الدخول عليكم|ان يستاذنوا اذا ارادوا الدخول|بغير استئذان بيوتا ليست مخصصة",
+      "links": [
+        "character",
+        "tongue"
+      ],
+      "stations": [
+        {
+          "title": "السلام اسم من أسماء الله",
+          "tafsir": "الذي سلم من كل عيب",
+          "quoted": [
+            "4:86"
+          ],
+          "chapters": [
+            "bukhari/79/3.00",
+            "adab/42/451.00"
+          ]
+        },
+        {
+          "title": "بدء السلام",
+          "tafsir": "فحيوه قائلين له",
+          "chapters": [
+            "bukhari/79/1.00",
+            "adab/42/447.00"
+          ]
+        },
+        {
+          "title": "فضل السلام وإفشاؤه",
+          "chapters": [
+            "bukhari/79/8.00",
+            "muslim/1/22.00",
+            "abudawud/43/143.00",
+            "tirmidhi/42/1.00",
+            "tirmidhi/42/2.00",
+            "adab/42/448.00",
+            "adab/42/450.00",
+            "SUNAN_DARIMI/19/4",
+            "SUNAN_DARIMI/19/12",
+            "ADHKAR_NAWAWI/219",
+            "KALIM_TAYYIB/43",
+            "ZAD_MAAD/281",
+            "WABIL_SAYYIB/127"
+          ]
+        },
+        {
+          "title": "كيف السلام وكيف رده",
+          "tafsir": "فردوا عليه بافضل",
+          "chapters": [
+            "bukhari/79/18.00",
+            "abudawud/43/144.00",
+            "abudawud/43/152.00",
+            "tirmidhi/42/4.00",
+            "tirmidhi/42/28.00",
+            "adab/42/458.00",
+            "adab/42/474.00",
+            "MUWATTA_YAHYA/53/1",
+            "SUNAN_DARIMI/19/11",
+            "ADHKAR_NAWAWI/220",
+            "ZAD_MAAD/287",
+            "ZAD_MAAD/288",
+            "ZAD_MAAD/289",
+            "ZAD_MAAD/290"
+          ]
+        },
+        {
+          "title": "حق المسلم في السلام",
+          "chapters": [
+            "muslim/39/3.00",
+            "adab/42/452.00",
+            "adab/42/475.00",
+            "SUNAN_DARIMI/19/5",
+            "ADHKAR_NAWAWI/222"
+          ]
+        },
+        {
+          "title": "من يبدأ بالسلام",
+          "chapters": [
+            "bukhari/79/4.00",
+            "bukhari/79/5.00",
+            "bukhari/79/6.00",
+            "bukhari/79/7.00",
+            "muslim/39/1.00",
+            "abudawud/43/145.00",
+            "abudawud/43/146.00",
+            "tirmidhi/42/6.00",
+            "tirmidhi/42/14.00",
+            "adab/42/449.00",
+            "adab/42/453.00",
+            "adab/42/456.00",
+            "adab/42/457.00",
+            "SUNAN_DARIMI/19/6",
+            "ADHKAR_NAWAWI/225",
+            "ZAD_MAAD/283"
+          ]
+        },
+        {
+          "title": "السلام على من عرفت ومن لم تعرف",
+          "chapters": [
+            "bukhari/79/9.00",
+            "adab/42/466.00",
+            "adab/42/480.00"
+          ]
+        },
+        {
+          "title": "السلام على الصبيان",
+          "chapters": [
+            "bukhari/79/15.00",
+            "muslim/39/5.00",
+            "abudawud/43/148.00",
+            "tirmidhi/42/8.00",
+            "adab/42/477.00",
+            "SUNAN_DARIMI/19/8",
+            "ZAD_MAAD/282"
+          ]
+        },
+        {
+          "title": "السلام بين الرجال والنساء",
+          "chapters": [
+            "bukhari/79/16.00",
+            "abudawud/43/149.00",
+            "tirmidhi/42/9.00",
+            "adab/42/478.00",
+            "adab/42/479.00",
+            "SUNAN_DARIMI/19/9"
+          ]
+        },
+        {
+          "title": "السلام عند اللقاء والفراق",
+          "chapters": [
+            "abudawud/43/147.00",
+            "abudawud/43/151.00",
+            "tirmidhi/42/15.00",
+            "adab/42/462.00",
+            "adab/42/463.00",
+            "adab/42/464.00"
+          ]
+        },
+        {
+          "title": "السلام عند دخول البيت",
+          "tafsir": "فليسلم بعضكم",
+          "quoted": [
+            "24:61"
+          ],
+          "chapters": [
+            "tirmidhi/42/10.00",
+            "adab/43/507.00",
+            "ADHKAR_NAWAWI/11",
+            "ZAD_MAAD/284"
+          ]
+        },
+        {
+          "title": "إبلاغ السلام ورده على من بلغه",
+          "chapters": [
+            "bukhari/79/19.00",
+            "abudawud/43/167.00",
+            "tirmidhi/42/5.00",
+            "adab/44/522.00",
+            "SUNAN_DARIMI/19/10",
+            "ZAD_MAAD/286"
+          ]
+        },
+        {
+          "title": "حق الطريق",
+          "chapters": [
+            "muslim/39/2.00",
+            "tirmidhi/42/30.00"
+          ]
+        },
+        {
+          "title": "المصافحة والمعانقة",
+          "chapters": [
+            "bukhari/79/27.00",
+            "bukhari/79/28.00",
+            "bukhari/79/29.00",
+            "abudawud/43/154.00",
+            "tirmidhi/42/31.00",
+            "adab/42/439.00",
+            "adab/42/440.00",
+            "adab/42/442.00",
+            "ADHKAR_NAWAWI/227"
+          ]
+        },
+        {
+          "title": "القيام للقادم",
+          "chapters": [
+            "bukhari/79/26.00",
+            "abudawud/43/156.00",
+            "tirmidhi/43/13.00",
+            "adab/40/428.00",
+            "adab/42/446.00"
+          ]
+        },
+        {
+          "title": "الاستئذان ثلاثا",
+          "tafsir": "تستاذنوا اهلها في الدخول|فلا تدخلوها حتى يوجد من ياذن لكم",
+          "quoted": [
+            "24:27",
+            "24:28",
+            "24:29",
+            "24:30",
+            "24:31"
+          ],
+          "chapters": [
+            "bukhari/79/2.00",
+            "bukhari/79/13.00",
+            "muslim/38/7.00",
+            "abudawud/43/139.00",
+            "tirmidhi/42/3.00",
+            "adab/43/492.00",
+            "MUWATTA_YAHYA/54/1",
+            "SUNAN_DARIMI/19/1",
+            "ADHKAR_NAWAWI/226",
+            "ZAD_MAAD/295"
+          ]
+        },
+        {
+          "title": "السلام قبل الاستئذان",
+          "chapters": [
+            "abudawud/43/138.00",
+            "tirmidhi/42/18.00",
+            "adab/43/493.00",
+            "adab/43/502.00",
+            "adab/43/503.00",
+            "YAWM_NASAI/128",
+            "ZAD_MAAD/285"
+          ]
+        },
+        {
+          "title": "إذا قيل: من هذا؟",
+          "chapters": [
+            "bukhari/79/17.00",
+            "muslim/38/8.00",
+            "abudawud/43/140.00",
+            "adab/43/504.00",
+            "SUNAN_DARIMI/19/2",
+            "ZAD_MAAD/296"
+          ]
+        },
+        {
+          "title": "الاستئذان من أجل البصر",
+          "tafsir": "يغضوا من ابصارهم",
+          "chapters": [
+            "bukhari/79/11.00",
+            "muslim/38/9.00",
+            "muslim/38/10.00",
+            "tirmidhi/42/17.00",
+            "adab/43/494.00",
+            "adab/43/495.00",
+            "adab/43/498.00"
+          ]
+        },
+        {
+          "title": "الاستئذان بين أهل البيت",
+          "tafsir": "ان يستاذنوا عند الدخول عليكم|ان يستاذنوا اذا ارادوا الدخول",
+          "quoted": [
+            "24:58",
+            "24:59"
+          ],
+          "chapters": [
+            "abudawud/43/142.00",
+            "adab/43/486.00",
+            "adab/43/487.00",
+            "adab/43/490.00",
+            "ZAD_MAAD/298"
+          ]
+        },
+        {
+          "title": "من دعي فجاء",
+          "chapters": [
+            "bukhari/79/14.00",
+            "abudawud/43/141.00",
+            "adab/43/497.00"
+          ]
+        },
+        {
+          "title": "ما يدخل بغير استئذان",
+          "tafsir": "بغير استئذان بيوتا ليست مخصصة",
+          "quoted": [
+            "24:27",
+            "24:29"
+          ],
+          "chapters": [
+            "adab/43/484.00",
+            "adab/43/510.00"
+          ]
+        },
+        {
+          "title": "تشميت العاطس",
+          "chapters": [
+            "bukhari/78/124.00",
+            "bukhari/78/126.00",
+            "bukhari/78/127.00",
+            "muslim/55/9.00",
+            "abudawud/43/101.00",
+            "abudawud/43/102.00",
+            "tirmidhi/43/1.00",
+            "tirmidhi/43/4.00",
+            "tirmidhi/43/6.00",
+            "adab/40/418.00",
+            "adab/40/419.00",
+            "adab/40/420.00",
+            "adab/40/423.00",
+            "MUWATTA_YAHYA/54/2",
+            "SUNAN_DARIMI/19/30",
+            "SUNAN_DARIMI/19/31",
+            "SUNAN_DARIMI/19/32",
+            "ADHKAR_NAWAWI/228",
+            "KALIM_TAYYIB/44",
+            "ZAD_MAAD/299",
+            "ZAD_MAAD/300",
+            "WABIL_SAYYIB/128"
+          ]
+        },
+        {
+          "title": "التثاؤب",
+          "chapters": [
+            "bukhari/78/125.00",
+            "bukhari/78/128.00",
+            "muslim/55/9.00",
+            "abudawud/43/97.00",
+            "tirmidhi/43/7.00",
+            "adab/40/426.00",
+            "adab/40/430.00"
           ]
         }
       ]
