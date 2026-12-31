@@ -58,9 +58,9 @@ public class HadithCommentaryImport {
     /** The commentaries. */
     static final List<CommentaryFile> BOOKS = List.of(
             new CommentaryFile("SHARH_NAWAWI", "sharh-muslim.json",
-                    "5b8d74eab35545e3cf4709660c19e936a8a694608e01e78e07ed1d47d2ad7528", "muslim", 2242, 7728),
+                    "8a8f0c1cb7b9427f5f90a65729f2ea5c9b624cc5cc5105a9cc30967cd81dfc8f", "muslim", 2296, 8647),
             new CommentaryFile("FATH_BARI", "sharh-bukhari.json",
-                    "a51ab843da6253ced3d9ef0a4660d460c1c36d3ad764a3f74a7e86efa789c51b", "bukhari", 8125, 11475));
+                    "d22f6af53ec17b2ae0642f6aaf2e2e09a35231e76fb7e71625752f11d4a72da9", "bukhari", 8421, 12001));
 
     /** The folder. */
     private final PrivateBookProperties properties;
