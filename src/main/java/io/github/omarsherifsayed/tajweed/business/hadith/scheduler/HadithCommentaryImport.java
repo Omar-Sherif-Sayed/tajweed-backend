@@ -23,8 +23,9 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Reads the scholars' commentaries on the books of hadith (F13) from the private folder {@link PrivateBookProperties#folder()} into the
- * tables of V1_25_0: Ibn Hajar's «فتح الباري» on al-Bukhari and al-Nawawi's on Muslim. No line of their text is in the
- * repository: only their counts and checksums are here.
+ * tables of V1_25_0: Ibn Hajar's «فتح الباري» on al-Bukhari, al-Nawawi's on Muslim, al-Mubarakfuri's on at-Tirmidhi, al-Azimabadi's on
+ * Abu Dawud, and al-Sindi's notes on Ibn Majah and an-Nasa'i. No line of their text is in the repository: only their counts and
+ * checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela.
  * Which hadith a passage explains was worked out from the book's own numbers and chapters, each number checked by its place and its
@@ -60,7 +61,15 @@ public class HadithCommentaryImport {
             new CommentaryFile("SHARH_NAWAWI", "sharh-muslim.json",
                     "8a8f0c1cb7b9427f5f90a65729f2ea5c9b624cc5cc5105a9cc30967cd81dfc8f", "muslim", 2296, 8647),
             new CommentaryFile("FATH_BARI", "sharh-bukhari.json",
-                    "d22f6af53ec17b2ae0642f6aaf2e2e09a35231e76fb7e71625752f11d4a72da9", "bukhari", 8421, 12001));
+                    "d22f6af53ec17b2ae0642f6aaf2e2e09a35231e76fb7e71625752f11d4a72da9", "bukhari", 8421, 12001),
+            new CommentaryFile("TUHFAT_AHWADHI", "sharh-tirmidhi.json",
+                    "b400f97304fa14fc98bc72edc6d78776b811d5ebf65754f04be1a5ec5120e623", "tirmidhi", 3998, 5041),
+            new CommentaryFile("AWN_MABUD", "sharh-abudawud.json",
+                    "87212506a88bb1d27a546792e2c6cfc2cf8abe20338b6b021332dc33649f300f", "abudawud", 4930, 5893),
+            new CommentaryFile("SINDI_IBN_MAJAH", "sharh-ibnmajah.json",
+                    "e25b07417ce1930a07e9b084c281faf68285491b75c60544ed11ac5a108b99e6", "ibnmajah", 3662, 3698),
+            new CommentaryFile("SINDI_NASAI", "sharh-nasai.json",
+                    "c80c95f12fde67659cde95b7e1d946c79b5d51627fd945e2dcda838be08dbbe4", "nasai", 2214, 2518));
 
     /** The folder. */
     private final PrivateBookProperties properties;
