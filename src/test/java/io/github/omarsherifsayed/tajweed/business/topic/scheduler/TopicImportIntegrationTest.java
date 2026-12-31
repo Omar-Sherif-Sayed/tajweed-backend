@@ -41,6 +41,10 @@ class TopicImportIntegrationTest {
     @Autowired
     private TopicImport topicImport;
 
+    /** Finds the chapters. */
+    @Autowired
+    private ChapterKeys chapterKeys;
+
     /** The API. */
     @Autowired
     private MockMvc mockMvc;
@@ -86,7 +90,26 @@ class TopicImportIntegrationTest {
         jdbc.update("delete from dua_item where chapter_id in (select pk_id from dua_chapter where book_id = 9000)");
         jdbc.update("delete from dua_chapter where book_id = 9000");
         jdbc.update("delete from dua_book where pk_id = 9000");
+        jdbc.update("delete from hadith_chapter where section_id in (select pk_id from hadith_section where book_id = 9000)");
+        jdbc.update("delete from hadith_section where book_id = 9000");
+        jdbc.update("delete from hadith_book where pk_id = 9000");
         topicImport.onReady();
+    }
+
+    @Test
+    @DisplayName("A chapter of an introduction, which has no number, is found by 0 and not by another number")
+    void introduction() {
+        // given
+        jdbc.update("insert into hadith_book (pk_id, code, title, author, edition, source_url, sha256) values (9000, 'TEST_HADITH', "
+                + "'TEST HADITH', 'TEST AUTHOR', 'TEST ONLY', 'https://example.test/', repeat('0', 64))");
+        int introduction = key("insert into hadith_section (book_id, position, title) values (9000, 1, 'TEST INTRODUCTION') returning pk_id");
+        int first = key("insert into hadith_section (book_id, position, number_in_book, title) values (9000, 2, 1, 'TEST 1') returning pk_id");
+        int inIntroduction = key("insert into hadith_chapter (section_id, position) values (?, 1) returning pk_id", introduction);
+        int inFirst = key("insert into hadith_chapter (section_id, position) values (?, 1) returning pk_id", first);
+        // when, then
+        assertThat(chapterKeys.find("TEST_HADITH/0/1")).get().extracting(ChapterKeys.Found::id).isEqualTo(inIntroduction);
+        assertThat(chapterKeys.find("TEST_HADITH/1/1")).get().extracting(ChapterKeys.Found::id).isEqualTo(inFirst);
+        assertThat(chapterKeys.find("TEST_HADITH/2/1")).isEmpty();
     }
 
     @Test

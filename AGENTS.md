@@ -157,7 +157,8 @@
 >
 > **Then four subjects of the heart and of character** (2026-12-31, [session](../tajweed-docs/docs/sessions/2026-12-31-jami-ulum-heart.md)): `intention`, `repentance`, `zuhd`, `character`, and the private book `JAMI_ULUM`. ⚠ The opening
 > words of al-Bukhari's chapters quote ayahs that sunnah.com does not mark: search a new subject's chapters for them and list them in the station's `quoted`. «الصبر والشكر» (`patience`) was added after them the same way. «حفظ اللسان» (`tongue`) then took six stations out of `character` and thirteen new ones ([session](../tajweed-docs/docs/sessions/2026-12-31-tongue-enemy.md)). «السلام والاستئذان» (`greeting`), 24 stations, followed ([session](../tajweed-docs/docs/sessions/2026-12-31-kabair-greeting.md)). «تلاوة القرآن وتجويده» (`recitation`), 21 stations, and the private book `KABAIR_DHAHABI` came next
-> ([session](../tajweed-docs/docs/sessions/2026-12-31-recitation-search.md)). `DuaBooks` accepts a book whose own numbers skip one: «الكبائر» has no 292 and no 317, in the print itself. ⚠ Its chapters on rulers stand in no subject (the author).
+> ([session](../tajweed-docs/docs/sessions/2026-12-31-recitation-search.md)). `DuaBooks` accepts a book whose own numbers skip one: «الكبائر» has no 292 and no 317, in the print itself. ⚠ Its chapters on rulers stand in no subject (the author). «العلم وفضله» (`learning`), 24 stations, and «بر الوالدين وصلة الرحم» (`kinship`), 23,
+> followed ([session](../tajweed-docs/docs/sessions/2026-12-31-knowledge-kin-tv.md)). A book's introduction has no number: its key is 0 (`SUNAN_DARIMI/0/32`). A subject's opening ayah must be quoted in one of its chapters, or it is not shown (the log warns).
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the

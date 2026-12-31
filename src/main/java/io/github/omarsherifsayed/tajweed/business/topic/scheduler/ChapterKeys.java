@@ -7,7 +7,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * Finds the chapters the lists of the topics and of the Lives name: {@code collection/book/chapter_key} of sunnah.com
- * ({@code bukhari/81/42.00}), {@code CODE/section/position} of the other books of hadith ({@code SUNAN_DARIMI/20/79}) and
+ * ({@code bukhari/81/42.00}), {@code CODE/section/position} of the other books of hadith ({@code SUNAN_DARIMI/20/79}, and
+ * {@code SUNAN_DARIMI/0/32} for an introduction, which has no number) and
  * {@code CODE/position} of the scholars' books ({@code TADHKIRA/114}).
  */
 @Component
@@ -65,7 +66,7 @@ public class ChapterKeys {
             case DUA -> jdbc.queryForList("select c.pk_id from dua_chapter c join dua_book b on b.pk_id = c.book_id where b.code = ? "
                     + "and c.position = ?", Integer.class, k[0], Integer.valueOf(k[1]));
             case HADITH -> jdbc.queryForList("select c.pk_id from hadith_chapter c join hadith_section s on s.pk_id = c.section_id "
-                    + "join hadith_book b on b.pk_id = s.book_id where b.code = ? and s.number_in_book = ? and c.position = ?",
+                    + "join hadith_book b on b.pk_id = s.book_id where b.code = ? and coalesce(s.number_in_book, 0) = ? and c.position = ?",
                     Integer.class, k[0], Integer.valueOf(k[1]), Integer.valueOf(k[2]));
             case SUNNAH -> jdbc.queryForList("select c.pk_id from sunnah_chapter c join sunnah_book b on b.pk_id = c.book_id "
                     + "join sunnah_collection l on l.pk_id = b.collection_id where l.name = ? and b.book_number = ? "
