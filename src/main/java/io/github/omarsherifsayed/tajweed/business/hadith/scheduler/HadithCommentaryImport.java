@@ -24,12 +24,13 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * Reads the scholars' commentaries on the books of hadith (F13) from the private folder {@link PrivateBookProperties#folder()} into the
  * tables of V1_25_0: Ibn Hajar's «فتح الباري» on al-Bukhari, al-Nawawi's on Muslim, al-Mubarakfuri's on at-Tirmidhi, al-Azimabadi's on
- * Abu Dawud, and al-Sindi's notes on Ibn Majah and an-Nasa'i. No line of their text is in the repository: only their counts and
- * checksums are here.
+ * Abu Dawud, and al-Sindi's notes on Ibn Majah and an-Nasa'i. Beside each stands a second one: al-Suyuti's «التوشيح», «الديباج»,
+ * «قوت المغتذي» and «زهر الربى», Ibn al-Qayyim's notes on Abu Dawud, and on Ibn Majah the notes of al-Suyuti, Abd al-Ghani
+ * al-Mujaddidi and Fakhr al-Hasan al-Kankuhi. No line of their text is in the repository: only their counts and checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela.
  * Which hadith a passage explains was worked out from the book's own numbers and chapters, each number checked by its place and its
- * words ({@code tajweed-docs/docs/sessions/2026-12-31-hadith-explanations.md}). The hadiths themselves are sunnah.com's: when they
+ * words ({@code tajweed-docs/docs/plan/hadith-explanations-plan.md}). The hadiths themselves are sunnah.com's: when they
  * are not there yet, or some were taken out and came again, the passages are joined to them at the next reading.
  */
 @Slf4j
@@ -69,7 +70,19 @@ public class HadithCommentaryImport {
             new CommentaryFile("SINDI_IBN_MAJAH", "sharh-ibnmajah.json",
                     "e25b07417ce1930a07e9b084c281faf68285491b75c60544ed11ac5a108b99e6", "ibnmajah", 3662, 3698),
             new CommentaryFile("SINDI_NASAI", "sharh-nasai.json",
-                    "c80c95f12fde67659cde95b7e1d946c79b5d51627fd945e2dcda838be08dbbe4", "nasai", 2214, 2518));
+                    "c80c95f12fde67659cde95b7e1d946c79b5d51627fd945e2dcda838be08dbbe4", "nasai", 2214, 2518),
+            new CommentaryFile("TAWSHIH", "sharh-bukhari2.json",
+                    "5bb6e6572572c41eaae34999c9437abb300061c36183674a6994300f6c5cd19a", "bukhari", 3649, 3733),
+            new CommentaryFile("DIBAJ", "sharh-muslim2.json",
+                    "30c2a7ad5eabeb55465dda50dfa0211061053f4b4876fa3f47bcb84df64fdf75", "muslim", 2110, 5824),
+            new CommentaryFile("QUT_MUGHTADHI", "sharh-tirmidhi2.json",
+                    "803b665a579d12e9df1ce7ae2dbeb8fef81920be3352982a94b8c0deeff28732", "tirmidhi", 1105, 1168),
+            new CommentaryFile("TAHDHIB_SUNAN", "sharh-abudawud2.json",
+                    "f73a5cc58579a03b8c682441a49f9834d71b3a6846cfe285a243870a3598313a", "abudawud", 431, 533),
+            new CommentaryFile("SHURUH_IBN_MAJAH", "sharh-ibnmajah2.json",
+                    "8df5f4be912847f4dd02ab81c212a1b4c2fc70d46d9805e92cd9b371afa6ae39", "ibnmajah", 2078, 2087),
+            new CommentaryFile("SUYUTI_NASAI", "sharh-nasai2.json",
+                    "123e21604934ddcc2b88318f6ec534c5d1b466704387ccf27b250c476b64ef3c", "nasai", 1010, 1013));
 
     /** The folder. */
     private final PrivateBookProperties properties;
