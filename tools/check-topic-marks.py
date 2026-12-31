@@ -18,6 +18,8 @@ import sys
 LIST = pathlib.Path(__file__).parent.parent / "src/main/resources/content/reviewed/topics.json"
 MARK = re.compile(r'\[quran sura="(\d+)" aya_start="(\d+)" aya_end="(\d+)"\]([^\[]{0,900})'
                   r'|quran\.com/(\d+)/(\d+)(?:-(\d+))?"?[^>]*>(.*?)</a>', re.S)
+# read by eye: the mark is right, and the word beside it is al-Bukhari's explanation of a word of the ayah
+RIGHT = {("bukhari/65/6.02", "6:65")}
 AYAHS = "select json_agg(x) from (select surah_id s, number_in_surah n, text_uthmani t from ayah) x"
 CHAPTERS = """select json_agg(x) from (select l.name || '/' || b.book_number || '/' || c.chapter_key k, concat_ws(' ',
     t.chapter_title, t.intro, (select string_agg(ht.body, ' ' order by h.position) from sunnah_hadith h join sunnah_hadith_text ht
@@ -54,10 +56,12 @@ def main():
             count += 1
             surah, first, last, after = m.groups()[:4] if m[1] else m.groups()[4:]
             surah, first, last = int(surah), int(first), int(last or first)
-            inside = re.search(r"[{(](.*?)[)}]", after, re.S)
+            inside = re.match(r"([^{()}]{1,300})[)}]", after) or re.search(r"[{(](.*?)[)}]", after, re.S)
             words = letters(inside[1] if inside else after[:80])
             held = {w for n in range(first, last + 1) for w in ayahs.get((surah, n), [])}
             if not words or sum(w in held for w in words) * 2 >= len(words):
+                continue
+            if (row["k"], f"{surah}:{first}") in RIGHT:
                 continue
             mark = f"{surah}:{first}" + (f"-{last}" if last > first else "")
             known = listed["marks"].get(row["k"], {}).get(mark)

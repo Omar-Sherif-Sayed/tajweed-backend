@@ -646,7 +646,8 @@
       "tafsir": "جهنم|عذاب النار|اهل النار|اصحاب النار|دخول النار|في النار يوم|الجحيم|سقر|خزنة النار|نار (موقدة|حامية)",
       "links": [
         "day-of-judgement",
-        "paradise"
+        "paradise",
+        "funerals"
       ],
       "stations": [
         {
@@ -799,6 +800,792 @@
             "TADHKIRA/149",
             "TAKHWIF_NAR/2",
             "TAKHWIF_NAR/13"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "funerals",
+      "group": "hereafter",
+      "nameAr": "الموت والجنائز",
+      "status": "REVIEWED",
+      "opening": "2:156",
+      "tafsir": "ذائقة الموت لا محالة|كل نفس لا بد ان تذوق الموت|كل نفس حية ذائقة الموت|اينما تكونوا يلحقكم الموت|ان الموت الذي تهربون منه|بلغت نفس احدكم الحلقوم|وصلت الروح الى اعالي الصدر|قتلوا في سبيل الله اموات لا يحسون|فيمن يقتلون مجاهدين|غرابا يحفر حفرة",
+      "links": [
+        "day-of-judgement",
+        "patience",
+        "sickness",
+        "charity"
+      ],
+      "stations": [
+        {
+          "title": "كثرة ذكر الموت",
+          "tafsir": "ذائقة الموت لا محالة|كل نفس لا بد ان تذوق الموت|كل نفس حية ذائقة الموت|اينما تكونوا يلحقكم الموت|ان الموت الذي تهربون منه",
+          "chapters": [
+            "nasai/21/3.00",
+            "riyadussalihin/introduction/65.00",
+            "ADHKAR_NAWAWI/101"
+          ]
+        },
+        {
+          "title": "كراهية تمني الموت",
+          "chapters": [
+            "bukhari/75/19.00",
+            "abudawud/21/13.00",
+            "nasai/21/1.00",
+            "nasai/21/2.00",
+            "tirmidhi/10/3.00",
+            "riyadussalihin/introduction/67.00",
+            "ADHKAR_NAWAWI/107"
+          ]
+        },
+        {
+          "title": "من أحب لقاء الله، وحسن الظن به عند الموت",
+          "chapters": [
+            "abudawud/21/17.00",
+            "nasai/21/9.00",
+            "nasai/21/10.00",
+            "tirmidhi/10/67.00"
+          ]
+        },
+        {
+          "title": "تلقين الموتى لا إله إلا الله",
+          "chapters": [
+            "bukhari/23/1.00",
+            "bukhari/23/80.00",
+            "muslim/11/1.00",
+            "abudawud/21/20.00",
+            "nasai/21/4.00",
+            "tirmidhi/10/7.00",
+            "ibnmajah/6/3.00"
+          ]
+        },
+        {
+          "title": "ما يقال عند الميت، وإغماضه",
+          "chapters": [
+            "muslim/11/3.00",
+            "muslim/11/4.00",
+            "muslim/11/5.00",
+            "abudawud/21/19.00",
+            "abudawud/21/21.00",
+            "ibnmajah/6/4.00",
+            "ibnmajah/6/6.00",
+            "riyadussalihin/6/151.00",
+            "riyadussalihin/6/152.00",
+            "ADHKAR_NAWAWI/115",
+            "ADHKAR_NAWAWI/116"
+          ]
+        },
+        {
+          "title": "شدة الموت، وعلامة موت المؤمن",
+          "tafsir": "بلغت نفس احدكم الحلقوم|وصلت الروح الى اعالي الصدر",
+          "chapters": [
+            "nasai/21/5.00",
+            "nasai/21/6.00",
+            "tirmidhi/10/8.00",
+            "tirmidhi/10/10.00",
+            "ibnmajah/6/5.00"
+          ]
+        },
+        {
+          "title": "مستريح ومستراح منه",
+          "chapters": [
+            "muslim/11/21.00",
+            "nasai/21/48.00",
+            "nasai/21/49.00"
+          ]
+        },
+        {
+          "title": "الدخول على الميت وتسجيته وتقبيله",
+          "chapters": [
+            "bukhari/23/3.00",
+            "muslim/11/14.00",
+            "abudawud/21/23.00",
+            "abudawud/21/40.00",
+            "nasai/21/11.00",
+            "nasai/21/12.00",
+            "ibnmajah/6/7.00"
+          ]
+        },
+        {
+          "title": "النعي والإذن بالجنازة",
+          "chapters": [
+            "bukhari/23/4.00",
+            "bukhari/23/5.00",
+            "nasai/21/27.00",
+            "nasai/21/43.00",
+            "ADHKAR_NAWAWI/122"
+          ]
+        },
+        {
+          "title": "الصبر والاسترجاع عند المصيبة",
+          "quoted": [
+            "2:156-157",
+            "2:45"
+          ],
+          "chapters": [
+            "bukhari/23/7.00",
+            "bukhari/23/42.00",
+            "muslim/11/2.00",
+            "muslim/11/8.00",
+            "abudawud/21/22.00",
+            "abudawud/21/27.00",
+            "nasai/21/22.00",
+            "nasai/21/23.00",
+            "tirmidhi/10/13.00",
+            "ibnmajah/6/55.00",
+            "MUWATTA_YAHYA/16/13",
+            "MUWATTA_YAHYA/16/14"
+          ]
+        },
+        {
+          "title": "فضل من مات له ولد فاحتسب",
+          "quoted": [
+            "2:155"
+          ],
+          "chapters": [
+            "bukhari/23/6.00",
+            "bukhari/23/91.00",
+            "nasai/21/24.00",
+            "nasai/21/25.00",
+            "nasai/21/26.00",
+            "tirmidhi/10/64.00",
+            "ibnmajah/6/57.00"
+          ]
+        },
+        {
+          "title": "البكاء على الميت",
+          "quoted": [
+            "66:6",
+            "35:18"
+          ],
+          "chapters": [
+            "bukhari/23/32.00",
+            "bukhari/23/43.00",
+            "bukhari/23/44.00",
+            "muslim/11/6.00",
+            "muslim/11/9.00",
+            "abudawud/21/28.00",
+            "nasai/21/13.00",
+            "nasai/21/14.00",
+            "tirmidhi/10/24.00",
+            "tirmidhi/10/25.00",
+            "ibnmajah/6/53.00",
+            "ibnmajah/6/54.00",
+            "MUWATTA_YAHYA/16/12",
+            "riyadussalihin/6/153.00"
+          ]
+        },
+        {
+          "title": "النهي عن النياحة",
+          "chapters": [
+            "bukhari/23/33.00",
+            "bukhari/23/34.00",
+            "bukhari/23/35.00",
+            "bukhari/23/37.00",
+            "bukhari/23/38.00",
+            "bukhari/23/39.00",
+            "bukhari/23/45.00",
+            "muslim/11/10.00",
+            "abudawud/21/29.00",
+            "nasai/21/15.00",
+            "nasai/21/17.00",
+            "nasai/21/18.00",
+            "nasai/21/19.00",
+            "nasai/21/20.00",
+            "nasai/21/21.00",
+            "tirmidhi/10/22.00",
+            "tirmidhi/10/23.00",
+            "ibnmajah/6/51.00",
+            "ibnmajah/6/52.00",
+            "riyadussalihin/17/302.00",
+            "ADHKAR_NAWAWI/120"
+          ]
+        },
+        {
+          "title": "من جلس عند المصيبة، ومن لم يظهر حزنه، والإحداد",
+          "quoted": [
+            "12:86"
+          ],
+          "chapters": [
+            "bukhari/23/30.00",
+            "bukhari/23/36.00",
+            "bukhari/23/40.00",
+            "bukhari/23/41.00",
+            "abudawud/21/25.00"
+          ]
+        },
+        {
+          "title": "التعزية، وصنعة الطعام لأهل الميت",
+          "chapters": [
+            "abudawud/21/30.00",
+            "nasai/21/120.00",
+            "nasai/21/121.00",
+            "tirmidhi/10/21.00",
+            "ibnmajah/6/59.00",
+            "ADHKAR_NAWAWI/121"
+          ]
+        },
+        {
+          "title": "غسل الميت",
+          "chapters": [
+            "bukhari/23/8.00",
+            "bukhari/23/9.00",
+            "bukhari/23/10.00",
+            "bukhari/23/11.00",
+            "bukhari/23/13.00",
+            "bukhari/23/14.00",
+            "bukhari/23/15.00",
+            "bukhari/23/16.00",
+            "bukhari/23/17.00",
+            "muslim/11/12.00",
+            "abudawud/21/32.00",
+            "abudawud/21/33.00",
+            "abudawud/21/39.00",
+            "nasai/21/28.00",
+            "nasai/21/30.00",
+            "nasai/21/31.00",
+            "nasai/21/32.00",
+            "nasai/21/33.00",
+            "nasai/21/34.00",
+            "nasai/21/35.00",
+            "nasai/21/36.00",
+            "tirmidhi/10/15.00",
+            "tirmidhi/10/17.00",
+            "ibnmajah/6/8.00",
+            "ibnmajah/6/9.00",
+            "MUWATTA_YAHYA/16/1"
+          ]
+        },
+        {
+          "title": "الكفن",
+          "chapters": [
+            "bukhari/23/12.00",
+            "bukhari/23/18.00",
+            "bukhari/23/19.00",
+            "bukhari/23/22.00",
+            "bukhari/23/23.00",
+            "bukhari/23/24.00",
+            "bukhari/23/25.00",
+            "bukhari/23/26.00",
+            "bukhari/23/27.00",
+            "bukhari/23/28.00",
+            "muslim/11/13.00",
+            "muslim/11/15.00",
+            "abudawud/21/34.00",
+            "abudawud/21/35.00",
+            "nasai/21/37.00",
+            "nasai/21/38.00",
+            "nasai/21/39.00",
+            "nasai/21/40.00",
+            "tirmidhi/10/18.00",
+            "tirmidhi/10/19.00",
+            "tirmidhi/10/20.00",
+            "ibnmajah/6/11.00",
+            "ibnmajah/6/12.00",
+            "MUWATTA_YAHYA/16/2"
+          ]
+        },
+        {
+          "title": "الحنوط والمسك وثياب الميت",
+          "chapters": [
+            "bukhari/23/20.00",
+            "abudawud/21/18.00",
+            "abudawud/21/37.00",
+            "nasai/21/42.00",
+            "tirmidhi/10/16.00"
+          ]
+        },
+        {
+          "title": "المحرم إذا مات",
+          "chapters": [
+            "bukhari/23/21.00",
+            "abudawud/21/84.00",
+            "nasai/21/41.00"
+          ]
+        },
+        {
+          "title": "فضل اتباع الجنائز والصلاة عليها",
+          "chapters": [
+            "bukhari/23/2.00",
+            "bukhari/23/57.00",
+            "bukhari/23/58.00",
+            "muslim/11/17.00",
+            "abudawud/21/45.00",
+            "nasai/21/53.00",
+            "nasai/21/54.00",
+            "nasai/21/79.00",
+            "tirmidhi/10/49.00",
+            "ibnmajah/6/15.00",
+            "ibnmajah/6/34.00",
+            "riyadussalihin/6/155.00"
+          ]
+        },
+        {
+          "title": "اتباع النساء الجنائز",
+          "chapters": [
+            "bukhari/23/29.00",
+            "muslim/11/11.00",
+            "abudawud/21/44.00",
+            "ibnmajah/6/50.00"
+          ]
+        },
+        {
+          "title": "الإسراع بالجنازة",
+          "chapters": [
+            "bukhari/23/50.00",
+            "bukhari/23/51.00",
+            "bukhari/23/52.00",
+            "muslim/11/16.00",
+            "abudawud/21/50.00",
+            "nasai/21/44.00",
+            "tirmidhi/10/30.00",
+            "tirmidhi/10/73.00",
+            "ibnmajah/6/18.00",
+            "MUWATTA_YAHYA/16/4",
+            "riyadussalihin/6/158.00",
+            "riyadussalihin/6/159.00"
+          ]
+        },
+        {
+          "title": "المشي والركوب مع الجنازة",
+          "chapters": [
+            "muslim/11/28.00",
+            "abudawud/21/48.00",
+            "abudawud/21/49.00",
+            "nasai/21/55.00",
+            "nasai/21/56.00",
+            "nasai/21/95.00",
+            "tirmidhi/10/26.00",
+            "tirmidhi/10/28.00",
+            "tirmidhi/10/29.00",
+            "ibnmajah/6/16.00",
+            "MUWATTA_YAHYA/16/3"
+          ]
+        },
+        {
+          "title": "القيام للجنازة، ونسخه",
+          "chapters": [
+            "bukhari/23/46.00",
+            "bukhari/23/47.00",
+            "bukhari/23/48.00",
+            "bukhari/23/49.00",
+            "muslim/11/24.00",
+            "muslim/11/25.00",
+            "abudawud/21/47.00",
+            "nasai/21/45.00",
+            "nasai/21/46.00",
+            "nasai/21/47.00",
+            "nasai/21/80.00",
+            "nasai/21/81.00",
+            "tirmidhi/10/51.00",
+            "tirmidhi/10/52.00",
+            "ibnmajah/6/35.00",
+            "MUWATTA_YAHYA/16/11"
+          ]
+        },
+        {
+          "title": "الصفوف على الجنازة، وكثرة المصلين",
+          "chapters": [
+            "bukhari/23/53.00",
+            "bukhari/23/54.00",
+            "bukhari/23/55.00",
+            "bukhari/23/56.00",
+            "bukhari/23/59.00",
+            "muslim/11/18.00",
+            "muslim/11/19.00",
+            "abudawud/21/43.00",
+            "nasai/21/72.00",
+            "nasai/21/78.00",
+            "tirmidhi/10/40.00",
+            "ibnmajah/6/19.00",
+            "riyadussalihin/6/156.00"
+          ]
+        },
+        {
+          "title": "التكبير على الجنازة",
+          "chapters": [
+            "bukhari/23/64.00",
+            "muslim/11/22.00",
+            "abudawud/21/58.00",
+            "nasai/21/76.00",
+            "tirmidhi/10/37.00",
+            "ibnmajah/6/24.00",
+            "ibnmajah/6/25.00",
+            "MUWATTA_YAHYA/16/5"
+          ]
+        },
+        {
+          "title": "القراءة والدعاء في صلاة الجنازة",
+          "chapters": [
+            "bukhari/23/65.00",
+            "muslim/11/26.00",
+            "abudawud/21/59.00",
+            "abudawud/21/60.00",
+            "nasai/21/77.00",
+            "tirmidhi/10/38.00",
+            "tirmidhi/10/39.00",
+            "ibnmajah/6/22.00",
+            "ibnmajah/6/23.00",
+            "MUWATTA_YAHYA/16/6",
+            "riyadussalihin/6/157.00",
+            "ADHKAR_NAWAWI/124"
+          ]
+        },
+        {
+          "title": "أين يقوم الإمام من الميت",
+          "chapters": [
+            "bukhari/23/62.00",
+            "bukhari/23/63.00",
+            "muslim/11/27.00",
+            "abudawud/21/56.00",
+            "abudawud/21/57.00",
+            "nasai/21/73.00",
+            "nasai/21/74.00",
+            "nasai/21/75.00",
+            "tirmidhi/10/45.00",
+            "ibnmajah/6/21.00"
+          ]
+        },
+        {
+          "title": "الصلاة على الجنازة في المسجد والمصلى، وأوقاتها",
+          "chapters": [
+            "bukhari/23/60.00",
+            "muslim/11/34.00",
+            "abudawud/21/54.00",
+            "abudawud/21/55.00",
+            "nasai/21/70.00",
+            "nasai/21/71.00",
+            "nasai/21/89.00",
+            "tirmidhi/10/41.00",
+            "tirmidhi/10/44.00",
+            "ibnmajah/6/29.00",
+            "ibnmajah/6/30.00",
+            "MUWATTA_YAHYA/16/7",
+            "MUWATTA_YAHYA/16/8"
+          ]
+        },
+        {
+          "title": "الصلاة على النجاشي",
+          "chapters": [
+            "abudawud/21/62.00",
+            "tirmidhi/10/48.00",
+            "ibnmajah/6/33.00"
+          ]
+        },
+        {
+          "title": "الصلاة على القبر بعد ما يدفن",
+          "chapters": [
+            "bukhari/23/66.00",
+            "muslim/11/23.00",
+            "abudawud/21/61.00",
+            "abudawud/21/75.00",
+            "nasai/21/94.00",
+            "tirmidhi/10/47.00",
+            "ibnmajah/6/32.00"
+          ]
+        },
+        {
+          "title": "الصلاة على الصبيان والأطفال",
+          "chapters": [
+            "bukhari/23/79.00",
+            "bukhari/23/92.00",
+            "abudawud/21/53.00",
+            "nasai/21/58.00",
+            "nasai/21/59.00",
+            "nasai/21/60.00",
+            "tirmidhi/10/42.00",
+            "ibnmajah/6/26.00",
+            "ibnmajah/6/27.00"
+          ]
+        },
+        {
+          "title": "الشهيد: غسله والصلاة عليه ودفنه",
+          "tafsir": "قتلوا في سبيل الله اموات لا يحسون|فيمن يقتلون مجاهدين",
+          "chapters": [
+            "bukhari/23/72.00",
+            "bukhari/23/74.00",
+            "abudawud/21/31.00",
+            "nasai/21/61.00",
+            "nasai/21/62.00",
+            "nasai/21/82.00",
+            "nasai/21/83.00",
+            "nasai/21/111.00",
+            "nasai/21/112.00",
+            "tirmidhi/10/46.00",
+            "tirmidhi/10/65.00",
+            "ibnmajah/6/28.00"
+          ]
+        },
+        {
+          "title": "الصلاة على من عليه دين، ومن قتل نفسه، والمنافقين",
+          "quoted": [
+            "9:84",
+            "9:113"
+          ],
+          "chapters": [
+            "bukhari/23/83.00",
+            "bukhari/23/84.00",
+            "muslim/11/37.00",
+            "abudawud/21/51.00",
+            "nasai/21/57.00",
+            "nasai/21/65.00",
+            "nasai/21/66.00",
+            "nasai/21/67.00",
+            "nasai/21/68.00",
+            "nasai/21/69.00",
+            "nasai/21/102.00",
+            "tirmidhi/10/68.00",
+            "tirmidhi/10/69.00",
+            "tirmidhi/10/76.00",
+            "ibnmajah/6/31.00",
+            "MUWATTA_YAHYA/16/9"
+          ]
+        },
+        {
+          "title": "ثناء الناس على الميت، والنهي عن سب الأموات",
+          "chapters": [
+            "bukhari/23/85.00",
+            "bukhari/23/97.00",
+            "bukhari/23/98.00",
+            "muslim/11/20.00",
+            "abudawud/21/80.00",
+            "nasai/21/50.00",
+            "nasai/21/51.00",
+            "nasai/21/52.00",
+            "tirmidhi/10/63.00",
+            "ibnmajah/6/20.00",
+            "riyadussalihin/6/154.00",
+            "riyadussalihin/6/163.00"
+          ]
+        },
+        {
+          "title": "اللحد والشق في القبر",
+          "chapters": [
+            "bukhari/23/78.00",
+            "muslim/11/29.00",
+            "muslim/11/30.00",
+            "abudawud/21/65.00",
+            "abudawud/21/71.00",
+            "nasai/21/85.00",
+            "nasai/21/86.00",
+            "nasai/21/87.00",
+            "nasai/21/88.00",
+            "tirmidhi/10/55.00",
+            "ibnmajah/6/39.00",
+            "ibnmajah/6/40.00",
+            "ibnmajah/6/41.00",
+            "MUWATTA_YAHYA/16/10"
+          ]
+        },
+        {
+          "title": "دفن الجماعة في القبر الواحد ومن يقدم",
+          "chapters": [
+            "bukhari/23/73.00",
+            "bukhari/23/75.00",
+            "abudawud/21/63.00",
+            "nasai/21/90.00",
+            "nasai/21/91.00"
+          ]
+        },
+        {
+          "title": "إدخال الميت القبر وما يقال",
+          "tafsir": "غرابا يحفر حفرة",
+          "chapters": [
+            "bukhari/23/71.00",
+            "bukhari/23/76.00",
+            "abudawud/21/66.00",
+            "abudawud/21/67.00",
+            "abudawud/21/69.00",
+            "tirmidhi/10/54.00",
+            "ibnmajah/6/38.00",
+            "ibnmajah/6/44.00",
+            "ADHKAR_NAWAWI/127"
+          ]
+        },
+        {
+          "title": "الدفن بالليل",
+          "chapters": [
+            "bukhari/23/69.00"
+          ]
+        },
+        {
+          "title": "الجلوس عند القبر، والموعظة، والاستغفار للميت",
+          "quoted": [
+            "70:43",
+            "82:4",
+            "36:51"
+          ],
+          "chapters": [
+            "bukhari/23/82.00",
+            "abudawud/21/68.00",
+            "abudawud/21/73.00",
+            "ibnmajah/6/37.00"
+          ]
+        },
+        {
+          "title": "إخراج الميت من القبر، وتحويله",
+          "chapters": [
+            "bukhari/23/68.00",
+            "bukhari/23/77.00",
+            "abudawud/21/42.00",
+            "abudawud/21/64.00",
+            "abudawud/21/79.00",
+            "nasai/21/92.00",
+            "nasai/21/93.00",
+            "ibnmajah/6/63.00",
+            "MUWATTA_YAHYA/16/15"
+          ]
+        },
+        {
+          "title": "تسوية القبور، والنهي عن البناء عليها",
+          "chapters": [
+            "muslim/11/31.00",
+            "muslim/11/32.00",
+            "abudawud/21/72.00",
+            "abudawud/21/76.00",
+            "nasai/21/96.00",
+            "nasai/21/97.00",
+            "nasai/21/98.00",
+            "nasai/21/99.00",
+            "tirmidhi/10/56.00",
+            "tirmidhi/10/58.00",
+            "ibnmajah/6/42.00",
+            "ibnmajah/6/43.00"
+          ]
+        },
+        {
+          "title": "ما يكره من اتخاذ المساجد على القبور، والذبح عندها",
+          "chapters": [
+            "bukhari/23/61.00",
+            "bukhari/23/70.00",
+            "abudawud/21/74.00",
+            "nasai/21/104.00",
+            "nasai/21/106.00",
+            "riyadussalihin/17/342.00"
+          ]
+        },
+        {
+          "title": "النهي عن الجلوس على القبور والمشي بينها في النعال",
+          "chapters": [
+            "muslim/11/33.00",
+            "abudawud/21/77.00",
+            "abudawud/21/78.00",
+            "nasai/21/105.00",
+            "nasai/21/107.00",
+            "nasai/21/108.00",
+            "tirmidhi/10/57.00",
+            "ibnmajah/6/45.00",
+            "ibnmajah/6/46.00"
+          ]
+        },
+        {
+          "title": "زيارة القبور، والسلام على أهلها",
+          "chapters": [
+            "bukhari/23/31.00",
+            "muslim/11/35.00",
+            "muslim/11/36.00",
+            "abudawud/21/81.00",
+            "abudawud/21/83.00",
+            "nasai/21/100.00",
+            "nasai/21/103.00",
+            "tirmidhi/10/60.00",
+            "tirmidhi/10/61.20",
+            "ibnmajah/6/36.00",
+            "ibnmajah/6/47.00",
+            "ibnmajah/6/49.00",
+            "riyadussalihin/introduction/66.00",
+            "ADHKAR_NAWAWI/132"
+          ]
+        },
+        {
+          "title": "القريب المشرك يموت، وقبره",
+          "chapters": [
+            "abudawud/21/70.00",
+            "nasai/21/84.00",
+            "nasai/21/101.00",
+            "ibnmajah/6/48.00"
+          ]
+        },
+        {
+          "title": "الميت يسمع خفق النعال، والمسألة في القبر",
+          "chapters": [
+            "bukhari/23/67.00",
+            "nasai/21/109.00",
+            "nasai/21/110.00"
+          ]
+        },
+        {
+          "title": "عذاب القبر والتعوذ منه",
+          "quoted": [
+            "14:27",
+            "6:93",
+            "9:101",
+            "40:45-46"
+          ],
+          "chapters": [
+            "bukhari/23/81.00",
+            "bukhari/23/86.00",
+            "bukhari/23/87.00",
+            "bukhari/23/88.00",
+            "bukhari/23/89.00",
+            "nasai/21/113.00",
+            "nasai/21/114.00",
+            "nasai/21/115.00",
+            "nasai/21/116.00",
+            "tirmidhi/10/70.00"
+          ]
+        },
+        {
+          "title": "كلام الميت على الجنازة، وأرواح المؤمنين",
+          "chapters": [
+            "bukhari/23/90.00",
+            "nasai/21/117.00"
+          ]
+        },
+        {
+          "title": "موت الفجأة، ويوم الاثنين ويوم الجمعة، ومن مات غريبا",
+          "chapters": [
+            "bukhari/23/94.00",
+            "bukhari/23/95.00",
+            "abudawud/21/14.00",
+            "nasai/21/7.00",
+            "nasai/21/8.00",
+            "tirmidhi/10/72.00",
+            "ibnmajah/6/61.00"
+          ]
+        },
+        {
+          "title": "مرض النبي صلى الله عليه وسلم ووفاته وقبره",
+          "quoted": [
+            "80:21",
+            "77:25-26"
+          ],
+          "chapters": [
+            "bukhari/23/96.00",
+            "ibnmajah/6/10.00",
+            "ibnmajah/6/64.00",
+            "ibnmajah/6/65.00"
+          ]
+        },
+        {
+          "title": "ما ينفع الميت: الصدقة والدعاء",
+          "chapters": [
+            "riyadussalihin/6/162.00",
+            "ADHKAR_NAWAWI/130"
+          ]
+        },
+        {
+          "title": "البكاء والخوف عند المرور بقبور الظالمين",
+          "chapters": [
+            "riyadussalihin/6/165.00",
+            "ADHKAR_NAWAWI/134"
+          ]
+        },
+        {
+          "title": "جامع الجنائز",
+          "chapters": [
+            "MUWATTA_YAHYA/16/16"
           ]
         }
       ]
@@ -2486,7 +3273,8 @@
       "tafsir": "امر تعالى المؤمنين بذكره|تسكن قلوبهم بتوحيد الله وذكره|اذكروا الله بقلوبكم والسنتكم|والذاكرين الله كثيرا|تلين قلوبهم عند ذكر الله|يذكرون الله في جميع احوالهم|فاديموا ذكر الله في جميع احوالكم|واذكروا الله كثيرا في جميع احوالكم|لا تشغلهم تجارة ولا بيع عن ذكر الله|لا تشغلكم اموالكم ولا اولادكم|ويدعونه في الصباح والمساء|واذكر -ايها الرسول- ربك في نفسك|سبحوا الله ونزهوه عن الشريك والصاحبة|يثني على النبي|ادعوني وحدي|اجيب دعوة الداعي|لولا دعاؤهم اياه|فاطلبوا منه باسمائه|فباي اسمائه دعوتموه|متذللين له خفية|وادعوه -سبحانه- مخلصين|ويدعو الانسان احيانا على نفسه|يجيب المكروب اذا دعاه|وخلصناه من غم هذه الشدة|ومن الناس فريق مؤمن يقول في دعائه|اعوذ واعتصم برب|رب استجير بك من اغواء|فاستجر بالله واعتصم به",
       "links": [
         "prayer",
-        "repentance"
+        "repentance",
+        "hajj"
       ],
       "stations": [
         {
@@ -2831,7 +3619,9 @@
       "links": [
         "prayer",
         "recitation",
-        "remembrance"
+        "remembrance",
+        "charity",
+        "travel"
       ],
       "stations": [
         {
@@ -3371,6 +4161,2264 @@
       ]
     },
     {
+      "code": "charity",
+      "group": "worship",
+      "nameAr": "الزكاة والصدقة",
+      "status": "REVIEWED",
+      "opening": "9:103",
+      "tafsir": "واعطاء الزكاة المفروضة|باداء زكاة اموالهم|اخرجوا الزكاة المفروضة|ما اعطيتم من زكاة وصدقة|واعطوا زكاته المفروضة عليكم يوم حصاده|واجعلوا نفقتكم للوالدين|قريبك حقه من الصلة والصدقة|فضل الصدقة وصلة الرحم|كمثل حبة زرعت|وينمي الصدقات ويكثرها|وياخذ الصدقات ويثيب عليها|انفاقا حسنا احتسابا للاجر|ان المتصدقين من اموالهم والمتصدقات|باخلاص وطيب نفس|حتى تتصدقوا مما تحبون|الواجبة والمستحبة سرا وجهرا|اموالهم رياء وسمعة|بذل المعروف من الصدقة|فهو يعوضه لكم في الدنيا بالبدل|مما رزقكم الله من المال واستخلفكم فيه|الذين يبخلون بما انعم الله به عليهم|يمتنعون عن الانفاق والعطاء|هذا البخل واختيار الرديء للصدقة|ولا تمسك يدك عن الانفاق|لم يتجاوزوا الحد في العطاء|ويمنعون اعارة ما لا تضر اعارته|حق واجب ومستحب للمحتاجين",
+      "links": [
+        "prayer",
+        "fasting",
+        "kinship",
+        "zuhd"
+      ],
+      "stations": [
+        {
+          "title": "وجوب الزكاة",
+          "tafsir": "واعطاء الزكاة المفروضة|باداء زكاة اموالهم|اخرجوا الزكاة المفروضة|ما اعطيتم من زكاة وصدقة",
+          "quoted": [
+            "2:43",
+            "9:11"
+          ],
+          "chapters": [
+            "bukhari/24/1.00",
+            "bukhari/24/2.00",
+            "abudawud/9/1.00",
+            "nasai/23/1.00",
+            "ibnmajah/8/1.00",
+            "SUNAN_DARIMI/3/1",
+            "riyadussalihin/8/216.00"
+          ]
+        },
+        {
+          "title": "إثم مانع الزكاة",
+          "quoted": [
+            "9:34-35"
+          ],
+          "chapters": [
+            "bukhari/24/3.00",
+            "muslim/12/6.00",
+            "muslim/12/8.00",
+            "nasai/23/2.00",
+            "nasai/23/3.00",
+            "nasai/23/4.00",
+            "tirmidhi/7/1.00",
+            "ibnmajah/8/2.00",
+            "SUNAN_DARIMI/3/3",
+            "KABAIR_DHAHABI/6"
+          ]
+        },
+        {
+          "title": "ما أدي زكاته فليس بكنز",
+          "chapters": [
+            "bukhari/24/4.00",
+            "tirmidhi/7/2.00",
+            "nasai/23/20.00",
+            "ibnmajah/8/3.00",
+            "muslim/12/10.00",
+            "MUWATTA_YAHYA/17/10"
+          ]
+        },
+        {
+          "title": "ما تجب فيه الزكاة",
+          "tafsir": "واعطوا زكاته المفروضة عليكم يوم حصاده",
+          "chapters": [
+            "bukhari/24/56.00",
+            "muslim/12/0.10",
+            "abudawud/9/2.00",
+            "nasai/23/24.00",
+            "ibnmajah/8/6.00",
+            "ibnmajah/8/16.00",
+            "MUWATTA_YAHYA/17/1",
+            "SUNAN_DARIMI/3/11"
+          ]
+        },
+        {
+          "title": "زكاة الذهب والورق",
+          "chapters": [
+            "bukhari/24/32.00",
+            "nasai/23/18.00",
+            "ibnmajah/8/4.00",
+            "MUWATTA_YAHYA/17/2",
+            "SUNAN_DARIMI/3/7"
+          ]
+        },
+        {
+          "title": "الكنز وزكاة الحلي",
+          "chapters": [
+            "abudawud/9/4.00",
+            "tirmidhi/7/12.00",
+            "nasai/23/19.00",
+            "MUWATTA_YAHYA/17/5"
+          ]
+        },
+        {
+          "title": "زكاة السائمة وصدقة الماشية",
+          "chapters": [
+            "abudawud/9/5.00",
+            "MUWATTA_YAHYA/17/11"
+          ]
+        },
+        {
+          "title": "زكاة الإبل",
+          "chapters": [
+            "bukhari/24/36.00",
+            "bukhari/24/37.00",
+            "bukhari/24/42.00",
+            "nasai/23/5.00",
+            "nasai/23/6.00",
+            "nasai/23/7.00",
+            "tirmidhi/7/4.00",
+            "ibnmajah/8/9.00",
+            "ibnmajah/8/10.00",
+            "ibnmajah/8/11.00",
+            "SUNAN_DARIMI/3/6",
+            "SUNAN_DARIMI/3/36"
+          ]
+        },
+        {
+          "title": "زكاة البقر",
+          "chapters": [
+            "bukhari/24/43.00",
+            "tirmidhi/7/5.00",
+            "nasai/23/8.00",
+            "nasai/23/9.00",
+            "MUWATTA_YAHYA/17/12",
+            "SUNAN_DARIMI/3/5"
+          ]
+        },
+        {
+          "title": "زكاة الغنم",
+          "chapters": [
+            "bukhari/24/38.00",
+            "nasai/23/10.00",
+            "nasai/23/11.00",
+            "ibnmajah/8/13.00",
+            "MUWATTA_YAHYA/17/14",
+            "SUNAN_DARIMI/3/4"
+          ]
+        },
+        {
+          "title": "لا يجمع بين متفرق ولا يفرق بين مجتمع",
+          "chapters": [
+            "bukhari/24/34.00",
+            "bukhari/24/35.00",
+            "nasai/23/12.00",
+            "MUWATTA_YAHYA/17/13",
+            "SUNAN_DARIMI/3/8"
+          ]
+        },
+        {
+          "title": "لا تؤخذ في الصدقة هرمة، ولا كرائم الأموال",
+          "chapters": [
+            "bukhari/24/39.00",
+            "bukhari/24/40.00",
+            "bukhari/24/41.00",
+            "tirmidhi/7/6.00",
+            "abudawud/9/17.00",
+            "nasai/23/27.00",
+            "ibnmajah/8/19.00",
+            "MUWATTA_YAHYA/17/16",
+            "SUNAN_DARIMI/3/9"
+          ]
+        },
+        {
+          "title": "ليس على المسلم في فرسه وعبده صدقة",
+          "chapters": [
+            "bukhari/24/45.00",
+            "bukhari/24/46.00",
+            "muslim/12/2.00",
+            "abudawud/9/11.00",
+            "tirmidhi/7/8.00",
+            "nasai/23/16.00",
+            "nasai/23/17.00",
+            "ibnmajah/8/15.00",
+            "MUWATTA_YAHYA/17/23",
+            "SUNAN_DARIMI/3/10"
+          ]
+        },
+        {
+          "title": "العشر فيما يسقى من ماء السماء",
+          "chapters": [
+            "bukhari/24/55.00",
+            "muslim/12/1.00",
+            "abudawud/9/12.00",
+            "tirmidhi/7/7.00",
+            "tirmidhi/7/14.00",
+            "nasai/23/25.00",
+            "nasai/23/21.00",
+            "nasai/23/22.00",
+            "nasai/23/23.00",
+            "ibnmajah/8/17.00",
+            "MUWATTA_YAHYA/17/20",
+            "MUWATTA_YAHYA/17/21",
+            "MUWATTA_YAHYA/17/22",
+            "SUNAN_DARIMI/3/29"
+          ]
+        },
+        {
+          "title": "خرص التمر، وأخذ صدقته عند صرام النخل",
+          "chapters": [
+            "bukhari/24/54.00",
+            "bukhari/24/57.00",
+            "bukhari/24/58.00",
+            "tirmidhi/7/17.00",
+            "nasai/23/26.00",
+            "ibnmajah/8/18.00",
+            "MUWATTA_YAHYA/17/19"
+          ]
+        },
+        {
+          "title": "زكاة العسل",
+          "chapters": [
+            "abudawud/9/13.00",
+            "tirmidhi/7/9.00",
+            "nasai/23/29.00",
+            "ibnmajah/8/20.00"
+          ]
+        },
+        {
+          "title": "الركاز والمعدن وما يستخرج من البحر",
+          "chapters": [
+            "bukhari/24/65.00",
+            "bukhari/24/66.00",
+            "tirmidhi/7/16.00",
+            "nasai/23/28.00",
+            "MUWATTA_YAHYA/17/3",
+            "MUWATTA_YAHYA/17/4",
+            "SUNAN_DARIMI/3/30"
+          ]
+        },
+        {
+          "title": "زكاة العروض، والعرض في الزكاة",
+          "chapters": [
+            "bukhari/24/33.00",
+            "MUWATTA_YAHYA/17/9"
+          ]
+        },
+        {
+          "title": "زكاة أموال اليتامى",
+          "chapters": [
+            "MUWATTA_YAHYA/17/6"
+          ]
+        },
+        {
+          "title": "زكاة الميراث والدين والمال المستفاد",
+          "chapters": [
+            "tirmidhi/7/10.00",
+            "ibnmajah/8/5.00",
+            "MUWATTA_YAHYA/17/7",
+            "MUWATTA_YAHYA/17/8",
+            "MUWATTA_YAHYA/17/15"
+          ]
+        },
+        {
+          "title": "تعجيل الزكاة",
+          "chapters": [
+            "muslim/12/3.00",
+            "abudawud/9/22.00",
+            "SUNAN_DARIMI/3/12"
+          ]
+        },
+        {
+          "title": "أخذ الصدقة من الأغنياء وردها في الفقراء",
+          "chapters": [
+            "bukhari/24/63.00",
+            "bukhari/24/31.00",
+            "abudawud/9/23.00",
+            "abudawud/9/26.00",
+            "nasai/23/46.00"
+          ]
+        },
+        {
+          "title": "العاملون عليها، وإرضاء المصدق",
+          "quoted": [
+            "9:60"
+          ],
+          "chapters": [
+            "bukhari/24/67.00",
+            "bukhari/24/68.00",
+            "bukhari/24/69.00",
+            "muslim/12/7.00",
+            "muslim/12/55.00",
+            "abudawud/9/6.00",
+            "abudawud/9/9.00",
+            "tirmidhi/7/18.00",
+            "tirmidhi/7/19.00",
+            "tirmidhi/7/20.00",
+            "nasai/23/14.00",
+            "nasai/23/15.00",
+            "ibnmajah/8/14.00",
+            "MUWATTA_YAHYA/17/18",
+            "SUNAN_DARIMI/3/28",
+            "SUNAN_DARIMI/3/31",
+            "SUNAN_DARIMI/3/32"
+          ]
+        },
+        {
+          "title": "الدعاء لصاحب الصدقة",
+          "quoted": [
+            "9:103"
+          ],
+          "chapters": [
+            "bukhari/24/64.00",
+            "muslim/12/54.00",
+            "abudawud/9/7.00",
+            "nasai/23/13.00",
+            "ADHKAR_NAWAWI/150",
+            "DUA_TABARANI/303",
+            "DUA_TABARANI/304",
+            "ZAD_MAAD/122"
+          ]
+        },
+        {
+          "title": "من تحل له الصدقة",
+          "quoted": [
+            "9:60"
+          ],
+          "chapters": [
+            "bukhari/24/49.00",
+            "abudawud/9/24.00",
+            "abudawud/9/25.00",
+            "tirmidhi/7/24.00",
+            "nasai/23/80.00",
+            "nasai/23/90.00",
+            "nasai/23/91.00",
+            "ibnmajah/8/27.00",
+            "MUWATTA_YAHYA/17/17",
+            "SUNAN_DARIMI/3/15",
+            "SUNAN_DARIMI/3/37",
+            "ZAD_MAAD/119"
+          ]
+        },
+        {
+          "title": "المسكين الذي يتصدق عليه",
+          "quoted": [
+            "2:273"
+          ],
+          "chapters": [
+            "bukhari/24/53.00",
+            "muslim/12/34.00",
+            "nasai/23/76.00",
+            "SUNAN_DARIMI/3/2"
+          ]
+        },
+        {
+          "title": "إعطاء المؤلفة قلوبهم",
+          "chapters": [
+            "muslim/12/45.00",
+            "muslim/12/46.00",
+            "tirmidhi/7/30.00",
+            "nasai/23/79.00"
+          ]
+        },
+        {
+          "title": "الصدقة للنبي صلى الله عليه وسلم وآله",
+          "chapters": [
+            "bukhari/24/60.00",
+            "bukhari/24/61.00",
+            "muslim/12/50.00",
+            "muslim/12/51.00",
+            "abudawud/9/30.00",
+            "tirmidhi/7/25.00",
+            "nasai/23/95.00",
+            "nasai/23/96.00",
+            "nasai/23/97.00",
+            "nasai/23/98.00",
+            "SUNAN_DARIMI/3/16"
+          ]
+        },
+        {
+          "title": "إذا تحولت الصدقة",
+          "chapters": [
+            "bukhari/24/62.00",
+            "muslim/12/52.00",
+            "muslim/12/53.00",
+            "abudawud/9/31.00",
+            "nasai/23/99.00"
+          ]
+        },
+        {
+          "title": "الزكاة على الأقارب والزوج",
+          "tafsir": "واجعلوا نفقتكم للوالدين|قريبك حقه من الصلة والصدقة|فضل الصدقة وصلة الرحم",
+          "chapters": [
+            "bukhari/24/44.00",
+            "bukhari/24/48.00",
+            "bukhari/24/15.00",
+            "muslim/12/12.00",
+            "muslim/12/13.00",
+            "muslim/12/14.00",
+            "tirmidhi/7/26.00",
+            "nasai/23/82.00",
+            "ibnmajah/8/24.00",
+            "SUNAN_DARIMI/3/38",
+            "riyadussalihin/introduction/36.00"
+          ]
+        },
+        {
+          "title": "الصدقة على اليتامى والأرملة",
+          "chapters": [
+            "bukhari/24/47.00",
+            "nasai/23/78.00",
+            "nasai/23/81.00"
+          ]
+        },
+        {
+          "title": "إذا تصدق على غني وهو لا يعلم",
+          "chapters": [
+            "bukhari/24/14.00",
+            "muslim/12/24.00",
+            "nasai/23/47.00",
+            "SUNAN_DARIMI/3/14"
+          ]
+        },
+        {
+          "title": "الصدقة على المشركين وأهل الذمة، ومن تصدق في الشرك ثم أسلم",
+          "chapters": [
+            "bukhari/24/24.00",
+            "abudawud/9/35.00"
+          ]
+        },
+        {
+          "title": "فرض زكاة الفطر",
+          "chapters": [
+            "bukhari/24/70.00",
+            "bukhari/24/71.00",
+            "bukhari/24/77.00",
+            "bukhari/24/78.00",
+            "muslim/12/4.00",
+            "abudawud/9/18.00",
+            "tirmidhi/7/35.00",
+            "nasai/23/30.00",
+            "nasai/23/31.00",
+            "nasai/23/32.00",
+            "nasai/23/33.00",
+            "nasai/23/35.00",
+            "ibnmajah/8/21.00",
+            "MUWATTA_YAHYA/17/27",
+            "MUWATTA_YAHYA/17/30",
+            "SUNAN_DARIMI/3/27",
+            "ZAD_MAAD/124"
+          ]
+        },
+        {
+          "title": "مكيلة زكاة الفطر",
+          "chapters": [
+            "bukhari/24/72.00",
+            "bukhari/24/73.00",
+            "bukhari/24/74.00",
+            "bukhari/24/75.00",
+            "abudawud/9/20.00",
+            "abudawud/9/21.00",
+            "nasai/23/34.00",
+            "nasai/23/36.00",
+            "nasai/23/37.00",
+            "nasai/23/38.00",
+            "nasai/23/39.00",
+            "nasai/23/41.00",
+            "nasai/23/42.00",
+            "nasai/23/43.00",
+            "nasai/23/44.00",
+            "MUWATTA_YAHYA/17/28"
+          ]
+        },
+        {
+          "title": "وقت زكاة الفطر",
+          "chapters": [
+            "bukhari/24/76.00",
+            "muslim/12/5.00",
+            "abudawud/9/19.00",
+            "tirmidhi/7/36.00",
+            "nasai/23/45.00",
+            "MUWATTA_YAHYA/17/29",
+            "ZAD_MAAD/125"
+          ]
+        },
+        {
+          "title": "فضل الصدقة",
+          "tafsir": "كمثل حبة زرعت|وينمي الصدقات ويكثرها|وياخذ الصدقات ويثيب عليها|انفاقا حسنا احتسابا للاجر|ان المتصدقين من اموالهم والمتصدقات|باخلاص وطيب نفس",
+          "chapters": [
+            "bukhari/24/20.00",
+            "bukhari/24/23.00",
+            "muslim/12/9.00",
+            "tirmidhi/7/28.00",
+            "nasai/23/59.00",
+            "ibnmajah/8/28.00",
+            "SUNAN_DARIMI/3/35",
+            "WABIL_SAYYIB/8",
+            "ZAD_MAAD/127"
+          ]
+        },
+        {
+          "title": "الصدقة من كسب طيب",
+          "tafsir": "حتى تتصدقوا مما تحبون",
+          "quoted": [
+            "2:263",
+            "2:276-277",
+            "2:267"
+          ],
+          "chapters": [
+            "bukhari/24/7.00",
+            "bukhari/24/8.00",
+            "bukhari/24/29.00",
+            "muslim/12/19.00",
+            "nasai/23/48.00",
+            "riyadussalihin/introduction/37.00"
+          ]
+        },
+        {
+          "title": "اتقوا النار ولو بشق تمرة",
+          "quoted": [
+            "2:265-266"
+          ],
+          "chapters": [
+            "bukhari/24/10.00",
+            "muslim/12/20.00",
+            "muslim/12/21.00",
+            "muslim/12/29.00",
+            "nasai/23/63.00"
+          ]
+        },
+        {
+          "title": "الصدقة قبل الرد",
+          "chapters": [
+            "bukhari/24/9.00",
+            "muslim/12/18.00"
+          ]
+        },
+        {
+          "title": "أي الصدقة أفضل",
+          "quoted": [
+            "63:10",
+            "2:254"
+          ],
+          "chapters": [
+            "bukhari/24/11.00",
+            "bukhari/24/11.10",
+            "muslim/12/31.00",
+            "nasai/23/49.00",
+            "nasai/23/60.00",
+            "SUNAN_DARIMI/3/21",
+            "SUNAN_DARIMI/3/23"
+          ]
+        },
+        {
+          "title": "لا صدقة إلا عن ظهر غنى، واليد العليا",
+          "chapters": [
+            "bukhari/24/18.00",
+            "muslim/12/32.00",
+            "abudawud/9/40.00",
+            "abudawud/9/41.00",
+            "nasai/23/50.00",
+            "nasai/23/51.00",
+            "nasai/23/52.00",
+            "nasai/23/53.00",
+            "nasai/23/54.00",
+            "nasai/23/55.00",
+            "SUNAN_DARIMI/3/22",
+            "SUNAN_DARIMI/3/25",
+            "SUNAN_DARIMI/3/26"
+          ]
+        },
+        {
+          "title": "صدقة السر والعلانية",
+          "tafsir": "الواجبة والمستحبة سرا وجهرا",
+          "quoted": [
+            "2:274",
+            "2:271"
+          ],
+          "chapters": [
+            "bukhari/24/12.00",
+            "bukhari/24/13.00",
+            "bukhari/24/16.00",
+            "muslim/12/30.00",
+            "nasai/23/68.00"
+          ]
+        },
+        {
+          "title": "الرياء والمن في الصدقة",
+          "tafsir": "اموالهم رياء وسمعة",
+          "quoted": [
+            "2:264",
+            "2:262"
+          ],
+          "chapters": [
+            "bukhari/24/6.00",
+            "bukhari/24/19.00",
+            "nasai/23/66.00",
+            "nasai/23/69.00"
+          ]
+        },
+        {
+          "title": "كل معروف صدقة",
+          "tafsir": "بذل المعروف من الصدقة",
+          "chapters": [
+            "bukhari/24/30.00",
+            "muslim/12/16.00",
+            "muslim/12/27.00",
+            "adab/11/115.00",
+            "riyadussalihin/introduction/13.00",
+            "JAMI_ULUM/26",
+            "JAMI_ULUM/27"
+          ]
+        },
+        {
+          "title": "الحث على الإنفاق وكراهة الإحصاء",
+          "tafsir": "فهو يعوضه لكم في الدنيا بالبدل|مما رزقكم الله من المال واستخلفكم فيه",
+          "chapters": [
+            "bukhari/24/5.00",
+            "bukhari/24/22.00",
+            "muslim/12/11.00",
+            "muslim/12/28.00",
+            "nasai/23/62.00",
+            "riyadussalihin/introduction/60.00",
+            "riyadussalihin/introduction/62.00"
+          ]
+        },
+        {
+          "title": "مثل المتصدق والبخيل",
+          "tafsir": "الذين يبخلون بما انعم الله به عليهم|يمتنعون عن الانفاق والعطاء|هذا البخل واختيار الرديء للصدقة|ولا تمسك يدك عن الانفاق|لم يتجاوزوا الحد في العطاء",
+          "quoted": [
+            "92:5-10"
+          ],
+          "chapters": [
+            "bukhari/24/27.00",
+            "bukhari/24/28.00",
+            "muslim/12/17.00",
+            "muslim/12/23.00",
+            "abudawud/9/47.00",
+            "nasai/23/61.00",
+            "riyadussalihin/introduction/61.00"
+          ]
+        },
+        {
+          "title": "التحريض على الصدقة والشفاعة فيها",
+          "chapters": [
+            "bukhari/24/21.00",
+            "bukhari/24/17.00",
+            "nasai/23/64.00",
+            "nasai/23/65.00",
+            "SUNAN_DARIMI/3/24"
+          ]
+        },
+        {
+          "title": "أجر الخادم والخازن والمرأة إذا تصدقوا",
+          "chapters": [
+            "bukhari/24/25.00",
+            "bukhari/24/26.00",
+            "muslim/12/25.00",
+            "muslim/12/26.00",
+            "abudawud/9/44.00",
+            "abudawud/9/45.00",
+            "tirmidhi/7/34.00",
+            "nasai/23/56.00",
+            "nasai/23/57.00",
+            "nasai/23/58.00",
+            "nasai/23/67.00"
+          ]
+        },
+        {
+          "title": "في حقوق المال، وفضل المنيحة وسقي الماء",
+          "tafsir": "ويمنعون اعارة ما لا تضر اعارته",
+          "chapters": [
+            "abudawud/9/33.00",
+            "abudawud/9/42.00",
+            "abudawud/9/43.00",
+            "muslim/12/22.00",
+            "SUNAN_DARIMI/3/13"
+          ]
+        },
+        {
+          "title": "الصدقة عن الميت",
+          "chapters": [
+            "muslim/12/15.00",
+            "tirmidhi/7/33.00",
+            "riyadussalihin/6/162.00"
+          ]
+        },
+        {
+          "title": "شراء الصدقة، وميراثها",
+          "chapters": [
+            "bukhari/24/59.00",
+            "abudawud/9/10.00",
+            "abudawud/9/32.00",
+            "tirmidhi/7/31.00",
+            "tirmidhi/7/32.00",
+            "nasai/23/100.00",
+            "MUWATTA_YAHYA/17/26",
+            "riyadussalihin/17/285.00"
+          ]
+        },
+        {
+          "title": "الاستعفاف عن المسألة",
+          "chapters": [
+            "bukhari/24/50.00",
+            "muslim/12/33.00",
+            "muslim/12/35.00",
+            "muslim/12/42.00",
+            "muslim/12/43.00",
+            "abudawud/9/28.00",
+            "abudawud/9/29.00",
+            "tirmidhi/7/38.00",
+            "nasai/23/83.00",
+            "nasai/23/85.00",
+            "nasai/23/86.00",
+            "ibnmajah/8/25.00",
+            "SUNAN_DARIMI/3/18",
+            "SUNAN_DARIMI/3/20",
+            "riyadussalihin/introduction/57.00"
+          ]
+        },
+        {
+          "title": "من سأل الناس تكثرا، وما تجوز فيه المسألة",
+          "chapters": [
+            "bukhari/24/52.00",
+            "muslim/12/36.00",
+            "abudawud/9/27.00",
+            "nasai/23/88.00",
+            "nasai/23/89.00",
+            "nasai/23/92.00",
+            "nasai/23/93.00",
+            "ibnmajah/8/26.00",
+            "SUNAN_DARIMI/3/17"
+          ]
+        },
+        {
+          "title": "من أعطاه الله شيئا من غير مسألة",
+          "chapters": [
+            "bukhari/24/51.00",
+            "muslim/12/37.00",
+            "nasai/23/94.00",
+            "SUNAN_DARIMI/3/19"
+          ]
+        },
+        {
+          "title": "حق السائل",
+          "tafsir": "حق واجب ومستحب للمحتاجين",
+          "chapters": [
+            "muslim/12/44.00",
+            "abudawud/9/34.00",
+            "abudawud/9/39.00",
+            "tirmidhi/7/29.00",
+            "nasai/23/70.00",
+            "nasai/23/71.00",
+            "nasai/23/73.00",
+            "nasai/23/74.00",
+            "nasai/23/75.00",
+            "SUNAN_DARIMI/3/33"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "hajj",
+      "group": "worship",
+      "nameAr": "الحج والعمرة",
+      "status": "REVIEWED",
+      "opening": "3:97",
+      "tafsir": "رزقا من ربكم بالربح من التجارة|وادوا الحج والعمرة تامين|ليبلونكم الله بشيء من الصيد|ومنعوا الهدي|بيت الله الحرام امنين|ان اول بيت بني لعبادة الله|وليطوفوا بالبيت العتيق القديم|فلا تمكنوهم من الاقتراب من الحرم|من سقي الحجيج|وليكن اندفاعكم من|ولا تستحلوا حرمة الهدي|لكم في هذه الهدايا منافع تنتفعون بها|جعلنا لها مناسك من الذبح|محلقين رؤوسكم ومقصرين|وانذار الى الناس يوم النحر|وهي ايام التشريق|وفرغتم من اعمال الحج",
+      "links": [
+        "prayer",
+        "charity",
+        "remembrance",
+        "lands"
+      ],
+      "stations": [
+        {
+          "title": "وجوب الحج وفضله",
+          "quoted": [
+            "3:97"
+          ],
+          "chapters": [
+            "bukhari/25/1.00",
+            "muslim/15/73.00",
+            "abudawud/11/1.00",
+            "nasai/24/1.00",
+            "ibnmajah/25/2.00",
+            "SUNAN_DARIMI/5/4",
+            "riyadussalihin/10/233.00"
+          ]
+        },
+        {
+          "title": "فضل الحج المبرور والعمرة",
+          "quoted": [
+            "22:27-28"
+          ],
+          "chapters": [
+            "bukhari/25/4.00",
+            "bukhari/25/2.00",
+            "muslim/15/79.00",
+            "tirmidhi/9/2.00",
+            "nasai/24/3.00",
+            "nasai/24/4.00",
+            "nasai/24/5.00",
+            "nasai/24/6.00",
+            "ibnmajah/25/3.00",
+            "ibnmajah/25/5.00",
+            "SUNAN_DARIMI/5/7"
+          ]
+        },
+        {
+          "title": "الخروج إلى الحج والتعجل به",
+          "chapters": [
+            "abudawud/11/6.00",
+            "ibnmajah/25/1.00",
+            "SUNAN_DARIMI/5/1"
+          ]
+        },
+        {
+          "title": "الحج على الرحل، والركوب والارتداف",
+          "chapters": [
+            "bukhari/25/3.00",
+            "bukhari/25/22.00",
+            "ibnmajah/25/4.00"
+          ]
+        },
+        {
+          "title": "التزود والتجارة في الحج",
+          "tafsir": "رزقا من ربكم بالربح من التجارة",
+          "quoted": [
+            "2:197"
+          ],
+          "chapters": [
+            "bukhari/25/6.00",
+            "bukhari/25/150.00",
+            "abudawud/11/4.00",
+            "abudawud/11/5.00",
+            "abudawud/11/7.00"
+          ]
+        },
+        {
+          "title": "حج النساء مع محرم",
+          "chapters": [
+            "bukhari/28/26.00",
+            "muslim/15/74.00",
+            "abudawud/11/2.00",
+            "ibnmajah/25/7.00",
+            "ibnmajah/25/8.00",
+            "MUWATTA_YAHYA/20/82"
+          ]
+        },
+        {
+          "title": "حج الصبيان",
+          "chapters": [
+            "bukhari/28/25.00",
+            "muslim/15/72.00",
+            "abudawud/11/8.00",
+            "tirmidhi/9/83.00",
+            "nasai/24/15.00",
+            "ibnmajah/25/11.00"
+          ]
+        },
+        {
+          "title": "الحج عمن لا يستطيع وعن الميت",
+          "chapters": [
+            "bukhari/28/22.00",
+            "bukhari/28/23.00",
+            "bukhari/28/24.00",
+            "muslim/15/71.00",
+            "abudawud/11/26.00",
+            "tirmidhi/9/85.00",
+            "tirmidhi/9/86.00",
+            "tirmidhi/9/87.00",
+            "nasai/24/7.00",
+            "nasai/24/8.00",
+            "nasai/24/9.00",
+            "nasai/24/10.00",
+            "nasai/24/11.00",
+            "nasai/24/12.00",
+            "nasai/24/13.00",
+            "ibnmajah/25/10.00",
+            "MUWATTA_YAHYA/20/30",
+            "SUNAN_DARIMI/5/23",
+            "SUNAN_DARIMI/5/24"
+          ]
+        },
+        {
+          "title": "مواقيت الحج والعمرة",
+          "chapters": [
+            "bukhari/25/5.00",
+            "bukhari/25/7.00",
+            "bukhari/25/8.00",
+            "bukhari/25/9.00",
+            "bukhari/25/10.00",
+            "bukhari/25/11.00",
+            "bukhari/25/12.00",
+            "bukhari/25/13.00",
+            "muslim/15/2.00",
+            "abudawud/11/9.00",
+            "tirmidhi/9/17.00",
+            "nasai/24/17.00",
+            "nasai/24/18.00",
+            "nasai/24/19.00",
+            "nasai/24/20.00",
+            "nasai/24/21.00",
+            "nasai/24/22.00",
+            "nasai/24/23.00",
+            "ibnmajah/25/13.00",
+            "MUWATTA_YAHYA/20/8",
+            "SUNAN_DARIMI/5/5"
+          ]
+        },
+        {
+          "title": "الإهلال من ذي الحليفة",
+          "chapters": [
+            "bukhari/25/14.00",
+            "bukhari/25/15.00",
+            "bukhari/25/16.00",
+            "bukhari/25/20.00",
+            "bukhari/25/24.00",
+            "bukhari/25/27.00",
+            "bukhari/25/28.00",
+            "bukhari/25/29.00",
+            "bukhari/25/30.00",
+            "muslim/15/4.00",
+            "muslim/15/5.00",
+            "muslim/15/6.00",
+            "abudawud/11/21.00",
+            "tirmidhi/9/8.00",
+            "nasai/24/16.00",
+            "nasai/24/24.00",
+            "nasai/24/25.00",
+            "nasai/24/56.00",
+            "ibnmajah/25/14.00",
+            "MUWATTA_YAHYA/20/9",
+            "SUNAN_DARIMI/5/12"
+          ]
+        },
+        {
+          "title": "الاغتسال للإحرام، وإهلال النفساء والحائض",
+          "chapters": [
+            "bukhari/25/31.00",
+            "muslim/15/16.00",
+            "abudawud/11/10.00",
+            "tirmidhi/9/16.00",
+            "nasai/24/26.00",
+            "nasai/24/57.00",
+            "ibnmajah/25/12.00",
+            "MUWATTA_YAHYA/20/1",
+            "SUNAN_DARIMI/5/6",
+            "SUNAN_DARIMI/5/11"
+          ]
+        },
+        {
+          "title": "الطيب عند الإحرام",
+          "chapters": [
+            "bukhari/25/17.00",
+            "bukhari/25/18.00",
+            "bukhari/28/13.00",
+            "muslim/15/7.00",
+            "abudawud/11/11.00",
+            "nasai/24/41.00",
+            "nasai/24/42.00",
+            "nasai/24/43.00",
+            "nasai/24/44.00",
+            "ibnmajah/25/18.00",
+            "MUWATTA_YAHYA/20/7",
+            "SUNAN_DARIMI/5/10"
+          ]
+        },
+        {
+          "title": "ما يلبس المحرم من الثياب",
+          "chapters": [
+            "bukhari/25/21.00",
+            "bukhari/25/23.00",
+            "bukhari/28/15.00",
+            "bukhari/28/16.00",
+            "bukhari/28/19.00",
+            "muslim/15/1.00",
+            "abudawud/11/31.00",
+            "abudawud/11/32.00",
+            "tirmidhi/9/18.00",
+            "tirmidhi/9/19.00",
+            "tirmidhi/9/20.00",
+            "nasai/24/28.00",
+            "nasai/24/29.00",
+            "nasai/24/30.00",
+            "nasai/24/31.00",
+            "nasai/24/32.00",
+            "nasai/24/33.00",
+            "nasai/24/34.00",
+            "nasai/24/35.00",
+            "nasai/24/36.00",
+            "nasai/24/37.00",
+            "nasai/24/38.00",
+            "nasai/24/39.00",
+            "nasai/24/46.00",
+            "ibnmajah/25/19.00",
+            "ibnmajah/25/20.00",
+            "MUWATTA_YAHYA/20/3",
+            "MUWATTA_YAHYA/20/4",
+            "MUWATTA_YAHYA/20/5",
+            "SUNAN_DARIMI/5/9"
+          ]
+        },
+        {
+          "title": "التلبيد",
+          "chapters": [
+            "bukhari/25/19.00",
+            "bukhari/25/126.00",
+            "abudawud/11/12.00",
+            "nasai/24/40.00",
+            "ibnmajah/25/72.00",
+            "MUWATTA_YAHYA/20/62"
+          ]
+        },
+        {
+          "title": "التلبية ورفع الصوت بها",
+          "chapters": [
+            "bukhari/25/25.00",
+            "bukhari/25/26.00",
+            "muslim/15/3.00",
+            "abudawud/11/27.00",
+            "tirmidhi/9/13.00",
+            "tirmidhi/9/14.00",
+            "tirmidhi/9/15.00",
+            "nasai/24/54.00",
+            "nasai/24/55.00",
+            "ibnmajah/25/15.00",
+            "ibnmajah/25/16.00",
+            "MUWATTA_YAHYA/20/10",
+            "SUNAN_DARIMI/5/13",
+            "SUNAN_DARIMI/5/14"
+          ]
+        },
+        {
+          "title": "التمتع والإقران والإفراد",
+          "tafsir": "وادوا الحج والعمرة تامين",
+          "chapters": [
+            "bukhari/25/32.00",
+            "bukhari/25/34.00",
+            "bukhari/25/35.00",
+            "bukhari/25/36.00",
+            "muslim/15/17.00",
+            "muslim/15/18.00",
+            "muslim/15/23.00",
+            "muslim/15/25.00",
+            "muslim/15/27.00",
+            "muslim/15/30.00",
+            "muslim/15/34.00",
+            "abudawud/11/23.00",
+            "abudawud/11/24.00",
+            "tirmidhi/9/10.00",
+            "tirmidhi/9/11.00",
+            "tirmidhi/9/12.00",
+            "nasai/24/48.00",
+            "nasai/24/49.00",
+            "nasai/24/50.00",
+            "nasai/24/51.00",
+            "nasai/24/52.00",
+            "nasai/24/53.00",
+            "ibnmajah/25/37.00",
+            "ibnmajah/25/38.00",
+            "ibnmajah/25/40.00",
+            "MUWATTA_YAHYA/20/11",
+            "MUWATTA_YAHYA/20/12",
+            "MUWATTA_YAHYA/20/19",
+            "MUWATTA_YAHYA/20/20",
+            "SUNAN_DARIMI/5/16",
+            "SUNAN_DARIMI/5/17",
+            "SUNAN_DARIMI/5/18",
+            "SUNAN_DARIMI/5/78"
+          ]
+        },
+        {
+          "title": "فسخ الحج إلى العمرة",
+          "chapters": [
+            "muslim/15/22.00",
+            "abudawud/11/25.00",
+            "nasai/24/77.00",
+            "ibnmajah/25/41.00",
+            "ibnmajah/25/42.00",
+            "SUNAN_DARIMI/5/37"
+          ]
+        },
+        {
+          "title": "هدي المتمتع وصيامه",
+          "quoted": [
+            "2:196"
+          ],
+          "chapters": [
+            "bukhari/25/37.00",
+            "bukhari/25/102.00",
+            "muslim/15/24.00",
+            "MUWATTA_YAHYA/20/83",
+            "MUWATTA_YAHYA/20/51"
+          ]
+        },
+        {
+          "title": "الحج أشهر معلومات، والعمرة فيها",
+          "quoted": [
+            "2:197",
+            "2:189"
+          ],
+          "chapters": [
+            "bukhari/25/33.00",
+            "muslim/15/31.00",
+            "abudawud/11/68.00",
+            "MUWATTA_YAHYA/20/17",
+            "SUNAN_DARIMI/5/38"
+          ]
+        },
+        {
+          "title": "لا رفث ولا فسوق ولا جدال في الحج",
+          "quoted": [
+            "2:197"
+          ],
+          "chapters": [
+            "bukhari/27/9.00",
+            "bukhari/27/10.00",
+            "MUWATTA_YAHYA/20/48",
+            "MUWATTA_YAHYA/20/50"
+          ]
+        },
+        {
+          "title": "الاشتراط في الحج",
+          "chapters": [
+            "muslim/15/15.00",
+            "abudawud/11/22.00",
+            "tirmidhi/9/97.00",
+            "tirmidhi/9/98.00",
+            "nasai/24/59.00",
+            "nasai/24/60.00",
+            "ibnmajah/25/24.00",
+            "SUNAN_DARIMI/5/15"
+          ]
+        },
+        {
+          "title": "الاغتسال والتظلل للمحرم",
+          "chapters": [
+            "bukhari/28/14.00",
+            "muslim/15/13.00",
+            "abudawud/11/35.00",
+            "abudawud/11/38.00",
+            "nasai/24/27.00",
+            "nasai/24/47.00",
+            "ibnmajah/25/22.00",
+            "MUWATTA_YAHYA/20/2",
+            "MUWATTA_YAHYA/20/6"
+          ]
+        },
+        {
+          "title": "الحجامة ومداواة العين للمحرم",
+          "chapters": [
+            "bukhari/28/11.00",
+            "muslim/15/11.00",
+            "muslim/15/12.00",
+            "abudawud/11/36.00",
+            "abudawud/11/37.00",
+            "tirmidhi/9/22.00",
+            "tirmidhi/9/106.00",
+            "nasai/24/45.00",
+            "nasai/24/92.00",
+            "nasai/24/93.00",
+            "nasai/24/94.00",
+            "nasai/24/95.00",
+            "ibnmajah/25/87.00",
+            "MUWATTA_YAHYA/20/23",
+            "MUWATTA_YAHYA/20/29",
+            "SUNAN_DARIMI/5/20",
+            "SUNAN_DARIMI/5/83"
+          ]
+        },
+        {
+          "title": "تزويج المحرم",
+          "chapters": [
+            "bukhari/28/12.00",
+            "abudawud/11/39.00",
+            "tirmidhi/9/23.00",
+            "tirmidhi/9/24.00",
+            "nasai/24/90.00",
+            "nasai/24/91.00",
+            "MUWATTA_YAHYA/20/22",
+            "SUNAN_DARIMI/5/21"
+          ]
+        },
+        {
+          "title": "الصيد للمحرم وجزاؤه",
+          "tafsir": "ليبلونكم الله بشيء من الصيد",
+          "quoted": [
+            "5:95-96"
+          ],
+          "chapters": [
+            "bukhari/28/1.00",
+            "bukhari/28/2.00",
+            "bukhari/28/3.00",
+            "bukhari/28/4.00",
+            "bukhari/28/5.00",
+            "bukhari/28/6.00",
+            "muslim/15/8.00",
+            "abudawud/11/41.00",
+            "tirmidhi/9/25.00",
+            "tirmidhi/9/26.00",
+            "tirmidhi/9/28.00",
+            "nasai/24/78.00",
+            "nasai/24/79.00",
+            "nasai/24/80.00",
+            "nasai/24/81.00",
+            "ibnmajah/25/90.00",
+            "ibnmajah/25/92.00",
+            "ibnmajah/25/93.00",
+            "MUWATTA_YAHYA/20/24",
+            "MUWATTA_YAHYA/20/25",
+            "MUWATTA_YAHYA/20/27",
+            "MUWATTA_YAHYA/20/76",
+            "MUWATTA_YAHYA/20/77",
+            "SUNAN_DARIMI/5/22",
+            "SUNAN_DARIMI/5/90"
+          ]
+        },
+        {
+          "title": "ما يقتل المحرم من الدواب",
+          "chapters": [
+            "bukhari/28/7.00",
+            "muslim/15/9.00",
+            "abudawud/11/40.00",
+            "tirmidhi/9/21.00",
+            "nasai/24/82.00",
+            "nasai/24/83.00",
+            "nasai/24/84.00",
+            "nasai/24/85.00",
+            "nasai/24/86.00",
+            "nasai/24/87.00",
+            "nasai/24/88.00",
+            "nasai/24/89.00",
+            "ibnmajah/25/91.00",
+            "MUWATTA_YAHYA/20/28",
+            "SUNAN_DARIMI/5/19"
+          ]
+        },
+        {
+          "title": "الفدية",
+          "quoted": [
+            "2:196"
+          ],
+          "chapters": [
+            "bukhari/27/5.00",
+            "bukhari/27/6.00",
+            "bukhari/27/7.00",
+            "bukhari/27/8.00",
+            "muslim/15/10.00",
+            "abudawud/11/43.00",
+            "tirmidhi/9/107.00",
+            "nasai/24/96.00",
+            "ibnmajah/25/86.00",
+            "MUWATTA_YAHYA/20/78",
+            "MUWATTA_YAHYA/20/79",
+            "MUWATTA_YAHYA/20/80"
+          ]
+        },
+        {
+          "title": "الإحصار",
+          "tafsir": "ومنعوا الهدي",
+          "chapters": [
+            "bukhari/27/1.00",
+            "bukhari/27/2.00",
+            "bukhari/27/3.00",
+            "bukhari/27/4.00",
+            "muslim/15/26.00",
+            "abudawud/11/44.00",
+            "tirmidhi/9/96.00",
+            "nasai/24/61.00",
+            "nasai/24/102.00",
+            "ibnmajah/25/85.00",
+            "MUWATTA_YAHYA/20/31",
+            "MUWATTA_YAHYA/20/32",
+            "SUNAN_DARIMI/5/57"
+          ]
+        },
+        {
+          "title": "المحرم يموت",
+          "chapters": [
+            "bukhari/28/20.00",
+            "bukhari/28/21.00",
+            "muslim/15/14.00",
+            "tirmidhi/9/105.00",
+            "nasai/24/97.00",
+            "nasai/24/98.00",
+            "nasai/24/99.00",
+            "nasai/24/100.00",
+            "nasai/24/101.00",
+            "ibnmajah/25/89.00",
+            "SUNAN_DARIMI/5/35"
+          ]
+        },
+        {
+          "title": "السلاح للمحرم، وتأديبه غلامه",
+          "chapters": [
+            "bukhari/28/17.00",
+            "abudawud/11/30.00",
+            "abudawud/11/33.00",
+            "muslim/15/83.00"
+          ]
+        },
+        {
+          "title": "دخول مكة",
+          "tafsir": "بيت الله الحرام امنين",
+          "chapters": [
+            "bukhari/25/38.00",
+            "bukhari/25/39.00",
+            "bukhari/25/40.00",
+            "bukhari/25/41.00",
+            "bukhari/25/45.00",
+            "bukhari/25/148.00",
+            "bukhari/25/149.00",
+            "muslim/15/37.00",
+            "muslim/15/38.00",
+            "abudawud/11/45.00",
+            "tirmidhi/9/30.00",
+            "tirmidhi/9/31.00",
+            "nasai/24/103.00",
+            "nasai/24/104.00",
+            "nasai/24/105.00",
+            "nasai/24/106.00",
+            "nasai/24/108.00",
+            "nasai/24/109.00",
+            "ibnmajah/25/26.00",
+            "MUWATTA_YAHYA/20/74",
+            "SUNAN_DARIMI/5/81"
+          ]
+        },
+        {
+          "title": "دخول مكة بغير إحرام",
+          "chapters": [
+            "bukhari/28/18.00",
+            "muslim/15/84.00",
+            "nasai/24/107.00",
+            "SUNAN_DARIMI/5/88"
+          ]
+        },
+        {
+          "title": "فضل مكة وحرمها",
+          "tafsir": "ان اول بيت بني لعبادة الله",
+          "quoted": [
+            "2:125-128",
+            "27:91",
+            "28:57",
+            "14:35-37"
+          ],
+          "chapters": [
+            "bukhari/25/42.00",
+            "bukhari/25/43.00",
+            "bukhari/25/46.00",
+            "bukhari/28/8.00",
+            "bukhari/28/9.00",
+            "bukhari/28/10.00",
+            "muslim/15/82.00",
+            "abudawud/11/90.00",
+            "tirmidhi/9/1.00",
+            "nasai/24/110.00",
+            "nasai/24/111.00",
+            "nasai/24/112.00",
+            "nasai/24/113.00",
+            "nasai/24/114.00",
+            "nasai/24/115.00",
+            "nasai/24/116.00",
+            "nasai/24/117.00",
+            "nasai/24/118.00",
+            "nasai/24/119.00",
+            "nasai/24/120.00",
+            "ibnmajah/25/103.00",
+            "MUWATTA_YAHYA/20/26"
+          ]
+        },
+        {
+          "title": "الكعبة: بنيانها وكسوتها والحجر",
+          "quoted": [
+            "5:97"
+          ],
+          "chapters": [
+            "bukhari/25/47.00",
+            "bukhari/25/48.00",
+            "bukhari/25/49.00",
+            "muslim/15/69.00",
+            "muslim/15/70.00",
+            "abudawud/11/96.00",
+            "tirmidhi/9/47.00",
+            "nasai/24/125.00",
+            "nasai/24/128.00",
+            "MUWATTA_YAHYA/20/33",
+            "SUNAN_DARIMI/5/44"
+          ]
+        },
+        {
+          "title": "دخول الكعبة والصلاة فيها",
+          "chapters": [
+            "bukhari/25/51.00",
+            "bukhari/25/52.00",
+            "bukhari/25/53.00",
+            "bukhari/25/54.00",
+            "muslim/15/68.00",
+            "abudawud/11/93.00",
+            "abudawud/11/94.00",
+            "abudawud/11/95.00",
+            "tirmidhi/9/46.00",
+            "tirmidhi/9/48.00",
+            "nasai/24/126.00",
+            "nasai/24/127.00",
+            "nasai/24/129.00",
+            "nasai/24/130.00",
+            "nasai/24/131.00",
+            "nasai/24/132.00",
+            "ibnmajah/25/79.00",
+            "MUWATTA_YAHYA/20/63",
+            "SUNAN_DARIMI/5/43",
+            "SUNAN_DARIMI/5/80"
+          ]
+        },
+        {
+          "title": "رؤية البيت والدعاء عندها",
+          "chapters": [
+            "abudawud/11/46.00",
+            "nasai/24/122.00",
+            "nasai/24/123.00",
+            "SUNAN_DARIMI/5/75"
+          ]
+        },
+        {
+          "title": "الحجر الأسود: استلامه وتقبيله",
+          "chapters": [
+            "bukhari/25/50.00",
+            "bukhari/25/60.00",
+            "bukhari/25/61.00",
+            "bukhari/25/62.00",
+            "muslim/15/41.00",
+            "abudawud/11/47.00",
+            "tirmidhi/9/37.00",
+            "tirmidhi/9/49.00",
+            "tirmidhi/9/113.00",
+            "nasai/24/145.00",
+            "nasai/24/146.00",
+            "nasai/24/147.00",
+            "nasai/24/148.00",
+            "nasai/24/160.00",
+            "ibnmajah/25/27.00",
+            "MUWATTA_YAHYA/20/36",
+            "SUNAN_DARIMI/5/25",
+            "SUNAN_DARIMI/5/26",
+            "SUNAN_DARIMI/5/42"
+          ]
+        },
+        {
+          "title": "استلام الركنين اليمانيين",
+          "chapters": [
+            "bukhari/25/58.00",
+            "bukhari/25/59.00",
+            "muslim/15/40.00",
+            "abudawud/11/48.00",
+            "tirmidhi/9/35.00",
+            "tirmidhi/9/111.00",
+            "nasai/24/156.00",
+            "nasai/24/157.00",
+            "nasai/24/158.00",
+            "nasai/24/159.00",
+            "ibnmajah/25/28.00",
+            "MUWATTA_YAHYA/20/35"
+          ]
+        },
+        {
+          "title": "كيف الطواف والرمل والاضطباع",
+          "tafsir": "وليطوفوا بالبيت العتيق القديم",
+          "chapters": [
+            "bukhari/25/55.00",
+            "bukhari/25/56.00",
+            "bukhari/25/57.00",
+            "muslim/15/39.00",
+            "abudawud/11/50.00",
+            "abudawud/11/51.00",
+            "tirmidhi/9/33.00",
+            "tirmidhi/9/34.00",
+            "nasai/24/149.00",
+            "nasai/24/150.00",
+            "nasai/24/151.00",
+            "nasai/24/152.00",
+            "nasai/24/153.00",
+            "nasai/24/154.00",
+            "nasai/24/155.00",
+            "ibnmajah/25/29.00",
+            "ibnmajah/25/31.00",
+            "MUWATTA_YAHYA/20/34",
+            "SUNAN_DARIMI/5/27",
+            "SUNAN_DARIMI/5/28"
+          ]
+        },
+        {
+          "title": "الطواف إذا قدم مكة",
+          "chapters": [
+            "bukhari/25/63.00",
+            "bukhari/25/70.00",
+            "muslim/15/28.00",
+            "muslim/15/29.00"
+          ]
+        },
+        {
+          "title": "طواف النساء والمريض والراكب",
+          "chapters": [
+            "bukhari/25/64.00",
+            "bukhari/25/74.00",
+            "muslim/15/42.00",
+            "abudawud/11/49.00",
+            "tirmidhi/9/40.00",
+            "nasai/24/138.00",
+            "nasai/24/139.00",
+            "nasai/24/140.00",
+            "ibnmajah/25/34.00",
+            "MUWATTA_YAHYA/20/40",
+            "SUNAN_DARIMI/5/30"
+          ]
+        },
+        {
+          "title": "الكلام والدعاء في الطواف، وفضله",
+          "chapters": [
+            "bukhari/25/65.00",
+            "bukhari/25/66.00",
+            "bukhari/25/68.00",
+            "abudawud/11/52.00",
+            "tirmidhi/9/112.00",
+            "nasai/24/134.00",
+            "nasai/24/135.00",
+            "nasai/24/136.00",
+            "ibnmajah/25/32.00",
+            "SUNAN_DARIMI/5/32",
+            "SUNAN_DARIMI/5/36"
+          ]
+        },
+        {
+          "title": "لا يطوف بالبيت عريان ولا يحج مشرك",
+          "tafsir": "فلا تمكنوهم من الاقتراب من الحرم",
+          "chapters": [
+            "bukhari/25/67.00",
+            "muslim/15/78.00",
+            "tirmidhi/9/44.00",
+            "nasai/24/161.00",
+            "SUNAN_DARIMI/5/74"
+          ]
+        },
+        {
+          "title": "الطواف على وضوء، والحائض تقضي المناسك إلا الطواف",
+          "chapters": [
+            "bukhari/25/78.00",
+            "bukhari/25/81.00",
+            "tirmidhi/9/100.00",
+            "ibnmajah/25/36.00",
+            "MUWATTA_YAHYA/20/16",
+            "SUNAN_DARIMI/5/31"
+          ]
+        },
+        {
+          "title": "الطواف بعد الصبح والعصر",
+          "chapters": [
+            "bukhari/25/73.00",
+            "abudawud/11/53.00",
+            "tirmidhi/9/42.00",
+            "nasai/24/137.00",
+            "MUWATTA_YAHYA/20/38",
+            "SUNAN_DARIMI/5/79"
+          ]
+        },
+        {
+          "title": "ركعتا الطواف خلف المقام",
+          "chapters": [
+            "bukhari/25/69.00",
+            "bukhari/25/71.00",
+            "bukhari/25/72.00",
+            "tirmidhi/9/43.00",
+            "nasai/24/162.00",
+            "nasai/24/163.00",
+            "nasai/24/164.00",
+            "ibnmajah/25/33.00",
+            "MUWATTA_YAHYA/20/37",
+            "SUNAN_DARIMI/5/33",
+            "SUNAN_DARIMI/5/84"
+          ]
+        },
+        {
+          "title": "السقاية وزمزم",
+          "tafsir": "من سقي الحجيج",
+          "chapters": [
+            "bukhari/25/75.00",
+            "bukhari/25/76.00",
+            "abudawud/11/91.00",
+            "tirmidhi/9/115.00",
+            "nasai/24/165.00",
+            "nasai/24/166.00",
+            "ibnmajah/25/78.00"
+          ]
+        },
+        {
+          "title": "الصفا والمروة",
+          "quoted": [
+            "2:158"
+          ],
+          "chapters": [
+            "bukhari/25/79.00",
+            "bukhari/25/80.00",
+            "muslim/15/43.00",
+            "muslim/15/44.00",
+            "abudawud/11/56.00",
+            "tirmidhi/9/38.00",
+            "tirmidhi/9/39.00",
+            "nasai/24/167.00",
+            "nasai/24/168.00",
+            "nasai/24/169.00",
+            "nasai/24/170.00",
+            "nasai/24/171.00",
+            "nasai/24/172.00",
+            "nasai/24/173.00",
+            "nasai/24/174.00",
+            "nasai/24/175.00",
+            "nasai/24/176.00",
+            "nasai/24/177.00",
+            "nasai/24/178.00",
+            "nasai/24/179.00",
+            "nasai/24/180.00",
+            "nasai/24/181.00",
+            "ibnmajah/25/43.00",
+            "MUWATTA_YAHYA/20/41",
+            "MUWATTA_YAHYA/20/42",
+            "SUNAN_DARIMI/5/77"
+          ]
+        },
+        {
+          "title": "طواف القارن",
+          "chapters": [
+            "bukhari/25/77.00",
+            "abudawud/11/54.00",
+            "tirmidhi/9/102.00",
+            "nasai/24/141.00",
+            "nasai/24/142.00",
+            "nasai/24/143.00",
+            "nasai/24/144.00",
+            "nasai/24/182.00",
+            "nasai/24/185.00",
+            "nasai/24/186.00",
+            "ibnmajah/25/39.00",
+            "SUNAN_DARIMI/5/29"
+          ]
+        },
+        {
+          "title": "تقصير المعتمر ومتى يحل",
+          "chapters": [
+            "bukhari/25/128.00",
+            "bukhari/26/11.00",
+            "muslim/15/33.00",
+            "nasai/24/183.00",
+            "nasai/24/184.00"
+          ]
+        },
+        {
+          "title": "حجة النبي صلى الله عليه وسلم",
+          "chapters": [
+            "muslim/15/19.00",
+            "abudawud/11/57.00",
+            "ibnmajah/25/84.00",
+            "SUNAN_DARIMI/5/3",
+            "SUNAN_DARIMI/5/34",
+            "ZAD_MAAD/153",
+            "ZAD_MAAD/198"
+          ]
+        },
+        {
+          "title": "يوم التروية والخروج إلى منى",
+          "chapters": [
+            "bukhari/25/82.00",
+            "bukhari/25/83.00",
+            "bukhari/25/84.00",
+            "abudawud/11/59.00",
+            "abudawud/11/70.00",
+            "tirmidhi/9/50.00",
+            "tirmidhi/9/51.00",
+            "nasai/24/187.00",
+            "nasai/24/188.00",
+            "nasai/24/189.00",
+            "nasai/24/190.00",
+            "ibnmajah/25/51.00",
+            "ibnmajah/25/52.00",
+            "MUWATTA_YAHYA/20/14",
+            "MUWATTA_YAHYA/20/64",
+            "SUNAN_DARIMI/5/46"
+          ]
+        },
+        {
+          "title": "الغدو من منى إلى عرفة",
+          "chapters": [
+            "bukhari/25/85.00",
+            "bukhari/25/86.00",
+            "bukhari/25/87.00",
+            "muslim/15/46.00",
+            "abudawud/11/60.00",
+            "abudawud/11/61.00",
+            "nasai/24/191.00",
+            "nasai/24/192.00",
+            "nasai/24/193.00",
+            "nasai/24/194.00",
+            "nasai/24/195.00",
+            "nasai/24/196.00",
+            "nasai/24/197.00",
+            "ibnmajah/25/53.00",
+            "MUWATTA_YAHYA/20/43",
+            "SUNAN_DARIMI/5/48"
+          ]
+        },
+        {
+          "title": "الوقوف بعرفة والدعاء بها",
+          "chapters": [
+            "bukhari/25/88.00",
+            "bukhari/25/89.00",
+            "bukhari/25/90.00",
+            "bukhari/25/91.00",
+            "bukhari/25/90.10",
+            "muslim/15/20.00",
+            "muslim/15/21.00",
+            "abudawud/11/58.00",
+            "abudawud/11/62.00",
+            "abudawud/11/63.00",
+            "tirmidhi/9/53.00",
+            "nasai/24/198.00",
+            "nasai/24/199.00",
+            "nasai/24/200.00",
+            "nasai/24/201.00",
+            "nasai/24/202.00",
+            "nasai/24/203.00",
+            "ibnmajah/25/56.00",
+            "MUWATTA_YAHYA/20/53",
+            "MUWATTA_YAHYA/20/54",
+            "SUNAN_DARIMI/5/49",
+            "SUNAN_DARIMI/5/50"
+          ]
+        },
+        {
+          "title": "من أدرك عرفة فقد أدرك الحج",
+          "chapters": [
+            "abudawud/11/69.00",
+            "tirmidhi/9/57.00",
+            "ibnmajah/25/57.00",
+            "nasai/24/211.00",
+            "MUWATTA_YAHYA/20/49",
+            "MUWATTA_YAHYA/20/55",
+            "SUNAN_DARIMI/5/54"
+          ]
+        },
+        {
+          "title": "الإفاضة من عرفة بالسكينة",
+          "tafsir": "وليكن اندفاعكم من",
+          "chapters": [
+            "bukhari/25/92.00",
+            "bukhari/25/93.00",
+            "bukhari/25/94.00",
+            "muslim/15/47.00",
+            "abudawud/11/64.00",
+            "tirmidhi/9/55.00",
+            "nasai/24/204.00",
+            "nasai/24/205.00",
+            "nasai/24/206.00",
+            "ibnmajah/25/58.00",
+            "ibnmajah/25/59.00",
+            "MUWATTA_YAHYA/20/57",
+            "SUNAN_DARIMI/5/51"
+          ]
+        },
+        {
+          "title": "الجمع بين الصلاتين بالمزدلفة",
+          "chapters": [
+            "bukhari/25/95.00",
+            "bukhari/25/96.00",
+            "bukhari/25/97.00",
+            "bukhari/25/99.00",
+            "muslim/15/48.00",
+            "abudawud/11/65.00",
+            "tirmidhi/9/56.00",
+            "nasai/24/207.00",
+            "nasai/24/210.00",
+            "ibnmajah/25/60.00",
+            "MUWATTA_YAHYA/20/65",
+            "SUNAN_DARIMI/5/52"
+          ]
+        },
+        {
+          "title": "تقديم الضعفة من جمع",
+          "chapters": [
+            "bukhari/25/98.00",
+            "muslim/15/49.00",
+            "abudawud/11/66.00",
+            "tirmidhi/9/58.00",
+            "nasai/24/208.00",
+            "nasai/24/209.00",
+            "nasai/24/214.00",
+            "nasai/24/223.00",
+            "ibnmajah/25/62.00",
+            "MUWATTA_YAHYA/20/56",
+            "SUNAN_DARIMI/5/53"
+          ]
+        },
+        {
+          "title": "متى يدفع من جمع",
+          "chapters": [
+            "bukhari/25/100.00",
+            "tirmidhi/9/60.00",
+            "nasai/24/213.00",
+            "nasai/24/215.00",
+            "ibnmajah/25/61.00",
+            "SUNAN_DARIMI/5/55",
+            "SUNAN_DARIMI/5/56"
+          ]
+        },
+        {
+          "title": "متى يقطع التلبية",
+          "chapters": [
+            "bukhari/25/101.00",
+            "muslim/15/45.00",
+            "abudawud/11/28.00",
+            "tirmidhi/9/78.00",
+            "nasai/24/212.00",
+            "nasai/24/216.00",
+            "nasai/24/229.00",
+            "ibnmajah/25/69.00",
+            "MUWATTA_YAHYA/20/13",
+            "MUWATTA_YAHYA/20/18"
+          ]
+        },
+        {
+          "title": "رمي جمرة العقبة يوم النحر",
+          "chapters": [
+            "bukhari/25/135.00",
+            "bukhari/25/137.00",
+            "bukhari/25/138.00",
+            "muslim/15/50.00",
+            "muslim/15/51.00",
+            "muslim/15/53.00",
+            "tirmidhi/9/59.00",
+            "tirmidhi/9/64.00",
+            "tirmidhi/9/65.00",
+            "nasai/24/221.00",
+            "nasai/24/222.00",
+            "nasai/24/224.00",
+            "nasai/24/226.00",
+            "nasai/24/228.00",
+            "nasai/24/230.00",
+            "ibnmajah/25/64.00",
+            "ibnmajah/25/65.00",
+            "ibnmajah/25/66.00",
+            "SUNAN_DARIMI/5/58",
+            "SUNAN_DARIMI/5/60",
+            "SUNAN_DARIMI/5/61"
+          ]
+        },
+        {
+          "title": "رمي الجمار",
+          "chapters": [
+            "bukhari/25/134.00",
+            "bukhari/25/136.00",
+            "bukhari/25/139.00",
+            "bukhari/25/140.00",
+            "bukhari/25/141.00",
+            "bukhari/25/142.00",
+            "muslim/15/52.00",
+            "muslim/15/54.00",
+            "abudawud/11/78.00",
+            "tirmidhi/9/61.00",
+            "tirmidhi/9/62.00",
+            "tirmidhi/9/63.00",
+            "tirmidhi/9/108.00",
+            "nasai/24/217.00",
+            "nasai/24/218.00",
+            "nasai/24/219.00",
+            "nasai/24/220.00",
+            "nasai/24/225.00",
+            "nasai/24/227.00",
+            "ibnmajah/25/63.00",
+            "ibnmajah/25/67.00",
+            "ibnmajah/25/75.00",
+            "MUWATTA_YAHYA/20/71",
+            "MUWATTA_YAHYA/20/72",
+            "SUNAN_DARIMI/5/59"
+          ]
+        },
+        {
+          "title": "سوق الهدي وتقليده وإشعاره",
+          "tafsir": "ولا تستحلوا حرمة الهدي",
+          "chapters": [
+            "bukhari/25/104.00",
+            "bukhari/25/105.00",
+            "bukhari/25/106.00",
+            "bukhari/25/107.00",
+            "bukhari/25/108.00",
+            "bukhari/25/109.00",
+            "bukhari/25/110.00",
+            "bukhari/25/111.00",
+            "bukhari/25/112.00",
+            "bukhari/25/114.00",
+            "muslim/15/32.00",
+            "muslim/15/64.00",
+            "abudawud/11/13.00",
+            "abudawud/11/15.00",
+            "abudawud/11/17.00",
+            "tirmidhi/9/67.00",
+            "tirmidhi/9/69.00",
+            "tirmidhi/9/70.00",
+            "nasai/24/62.00",
+            "nasai/24/63.00",
+            "nasai/24/64.00",
+            "nasai/24/65.00",
+            "nasai/24/66.00",
+            "nasai/24/67.00",
+            "nasai/24/68.00",
+            "nasai/24/69.00",
+            "nasai/24/70.00",
+            "nasai/24/71.00",
+            "nasai/24/72.00",
+            "nasai/24/73.00",
+            "ibnmajah/25/94.00",
+            "ibnmajah/25/95.00",
+            "ibnmajah/25/96.00",
+            "MUWATTA_YAHYA/20/15",
+            "MUWATTA_YAHYA/20/46",
+            "SUNAN_DARIMI/5/68",
+            "SUNAN_DARIMI/5/86"
+          ]
+        },
+        {
+          "title": "ركوب البدن",
+          "tafsir": "لكم في هذه الهدايا منافع تنتفعون بها",
+          "quoted": [
+            "22:36-37"
+          ],
+          "chapters": [
+            "bukhari/25/103.00",
+            "muslim/15/65.00",
+            "abudawud/11/18.00",
+            "tirmidhi/9/72.00",
+            "nasai/24/74.00",
+            "nasai/24/75.00",
+            "nasai/24/76.00",
+            "ibnmajah/25/100.00",
+            "SUNAN_DARIMI/5/69"
+          ]
+        },
+        {
+          "title": "الهدي إذا عطب",
+          "chapters": [
+            "muslim/15/66.00",
+            "abudawud/11/19.00",
+            "tirmidhi/9/71.00",
+            "ibnmajah/25/101.00",
+            "MUWATTA_YAHYA/20/47",
+            "SUNAN_DARIMI/5/66"
+          ]
+        },
+        {
+          "title": "نحر البدن",
+          "tafsir": "جعلنا لها مناسك من الذبح",
+          "chapters": [
+            "bukhari/25/115.00",
+            "bukhari/25/116.00",
+            "bukhari/25/117.00",
+            "bukhari/25/118.00",
+            "bukhari/25/119.00",
+            "muslim/15/63.00",
+            "abudawud/11/14.00",
+            "abudawud/11/20.00",
+            "ibnmajah/25/73.00",
+            "MUWATTA_YAHYA/20/58",
+            "MUWATTA_YAHYA/20/59",
+            "SUNAN_DARIMI/5/70"
+          ]
+        },
+        {
+          "title": "ما يؤكل من البدن وما يتصدق به",
+          "quoted": [
+            "22:26-30"
+          ],
+          "chapters": [
+            "bukhari/25/113.00",
+            "bukhari/25/120.00",
+            "bukhari/25/121.00",
+            "bukhari/25/122.00",
+            "bukhari/25/123.00",
+            "bukhari/25/124.00",
+            "muslim/15/61.00",
+            "ibnmajah/25/97.00",
+            "SUNAN_DARIMI/5/89"
+          ]
+        },
+        {
+          "title": "الاشتراك في الهدي وما يجزئ منه",
+          "chapters": [
+            "muslim/15/62.00",
+            "tirmidhi/9/66.00",
+            "ibnmajah/25/98.00",
+            "MUWATTA_YAHYA/20/45",
+            "MUWATTA_YAHYA/20/52",
+            "SUNAN_DARIMI/5/62",
+            "SUNAN_DARIMI/5/67"
+          ]
+        },
+        {
+          "title": "الحلق والتقصير",
+          "tafsir": "محلقين رؤوسكم ومقصرين",
+          "chapters": [
+            "bukhari/25/127.00",
+            "muslim/15/55.00",
+            "muslim/15/56.00",
+            "abudawud/11/79.00",
+            "tirmidhi/9/73.00",
+            "tirmidhi/9/74.00",
+            "tirmidhi/9/75.00",
+            "ibnmajah/25/71.00",
+            "MUWATTA_YAHYA/20/60",
+            "MUWATTA_YAHYA/20/61",
+            "SUNAN_DARIMI/5/63",
+            "SUNAN_DARIMI/5/64"
+          ]
+        },
+        {
+          "title": "من قدم نسكا قبل نسك",
+          "chapters": [
+            "bukhari/25/125.00",
+            "bukhari/25/130.00",
+            "bukhari/25/131.00",
+            "muslim/15/57.00",
+            "abudawud/11/88.00",
+            "tirmidhi/9/76.00",
+            "ibnmajah/25/74.00",
+            "SUNAN_DARIMI/5/65"
+          ]
+        },
+        {
+          "title": "الخطبة أيام منى، ويوم الحج الأكبر",
+          "tafsir": "وانذار الى الناس يوم النحر",
+          "chapters": [
+            "bukhari/25/132.00",
+            "abudawud/11/67.00",
+            "abudawud/11/71.00",
+            "abudawud/11/72.00",
+            "abudawud/11/73.00",
+            "abudawud/11/74.00",
+            "tirmidhi/9/110.00",
+            "ibnmajah/25/76.00",
+            "SUNAN_DARIMI/5/71",
+            "SUNAN_DARIMI/5/72",
+            "SUNAN_DARIMI/5/76"
+          ]
+        },
+        {
+          "title": "طواف الإفاضة، وما يحل بعد الرمي",
+          "chapters": [
+            "bukhari/25/129.00",
+            "bukhari/25/143.00",
+            "muslim/15/58.00",
+            "abudawud/11/83.00",
+            "tirmidhi/9/77.00",
+            "nasai/24/231.00",
+            "ibnmajah/25/70.00",
+            "ibnmajah/25/77.00",
+            "MUWATTA_YAHYA/20/73"
+          ]
+        },
+        {
+          "title": "ليالي منى وأيام التشريق",
+          "tafsir": "وهي ايام التشريق",
+          "chapters": [
+            "bukhari/25/133.00",
+            "muslim/15/60.00",
+            "abudawud/11/75.00",
+            "abudawud/11/76.00",
+            "abudawud/11/77.00",
+            "tirmidhi/9/52.00",
+            "ibnmajah/25/80.00",
+            "MUWATTA_YAHYA/20/44",
+            "MUWATTA_YAHYA/20/66",
+            "MUWATTA_YAHYA/20/67",
+            "MUWATTA_YAHYA/20/68",
+            "MUWATTA_YAHYA/20/70",
+            "SUNAN_DARIMI/5/47",
+            "SUNAN_DARIMI/5/87",
+            "SUNAN_DARIMI/5/91"
+          ]
+        },
+        {
+          "title": "المحصب",
+          "chapters": [
+            "bukhari/25/146.00",
+            "bukhari/25/147.00",
+            "bukhari/25/151.00",
+            "muslim/15/59.00",
+            "abudawud/11/87.00",
+            "tirmidhi/9/81.00",
+            "tirmidhi/9/82.00",
+            "ibnmajah/25/81.00",
+            "MUWATTA_YAHYA/20/69",
+            "SUNAN_DARIMI/5/45"
+          ]
+        },
+        {
+          "title": "طواف الوداع",
+          "chapters": [
+            "bukhari/25/144.00",
+            "bukhari/25/145.00",
+            "muslim/15/67.00",
+            "abudawud/11/84.00",
+            "abudawud/11/85.00",
+            "abudawud/11/86.00",
+            "tirmidhi/9/99.00",
+            "ibnmajah/25/82.00",
+            "ibnmajah/25/83.00",
+            "MUWATTA_YAHYA/20/39",
+            "MUWATTA_YAHYA/20/75",
+            "SUNAN_DARIMI/5/73",
+            "SUNAN_DARIMI/5/85"
+          ]
+        },
+        {
+          "title": "الإقامة بمكة، وبيع دورها",
+          "quoted": [
+            "22:25"
+          ],
+          "chapters": [
+            "bukhari/25/44.00",
+            "muslim/15/80.00",
+            "muslim/15/81.00",
+            "abudawud/11/92.00",
+            "tirmidhi/9/103.00"
+          ]
+        },
+        {
+          "title": "الرجوع من الحج والعمرة",
+          "tafsir": "وفرغتم من اعمال الحج",
+          "quoted": [
+            "2:189"
+          ],
+          "chapters": [
+            "bukhari/26/12.00",
+            "bukhari/26/13.00",
+            "bukhari/26/14.00",
+            "bukhari/26/15.00",
+            "bukhari/26/16.00",
+            "bukhari/26/17.00",
+            "bukhari/26/18.00",
+            "bukhari/26/19.00",
+            "bukhari/26/20.00",
+            "muslim/15/75.00",
+            "muslim/15/76.00",
+            "muslim/15/77.00",
+            "tirmidhi/9/104.00",
+            "nasai/24/121.00"
+          ]
+        },
+        {
+          "title": "أذكار الحج، وجامعه",
+          "chapters": [
+            "MUWATTA_YAHYA/20/81",
+            "ADHKAR_NAWAWI/157"
+          ]
+        },
+        {
+          "title": "وجوب العمرة وفضلها",
+          "quoted": [
+            "2:196"
+          ],
+          "chapters": [
+            "bukhari/26/1.00",
+            "bukhari/26/8.00",
+            "abudawud/11/80.00",
+            "tirmidhi/9/89.00",
+            "tirmidhi/9/90.00",
+            "nasai/24/2.00",
+            "ibnmajah/25/44.00",
+            "MUWATTA_YAHYA/20/21"
+          ]
+        },
+        {
+          "title": "كم اعتمر النبي صلى الله عليه وسلم",
+          "chapters": [
+            "bukhari/26/3.00",
+            "muslim/15/35.00",
+            "tirmidhi/9/7.00",
+            "tirmidhi/9/92.00",
+            "tirmidhi/9/93.00",
+            "tirmidhi/9/94.00",
+            "ibnmajah/25/46.00",
+            "ibnmajah/25/47.00",
+            "ibnmajah/25/50.00",
+            "SUNAN_DARIMI/5/39"
+          ]
+        },
+        {
+          "title": "عمرة رمضان",
+          "chapters": [
+            "bukhari/26/4.00",
+            "muslim/15/36.00",
+            "tirmidhi/9/95.00",
+            "ibnmajah/25/45.00",
+            "SUNAN_DARIMI/5/40"
+          ]
+        },
+        {
+          "title": "عمرة التنعيم، والعمرة قبل الحج وبعده",
+          "chapters": [
+            "bukhari/26/2.00",
+            "bukhari/26/5.00",
+            "bukhari/26/6.00",
+            "bukhari/26/7.00",
+            "bukhari/26/9.00",
+            "bukhari/26/10.00",
+            "abudawud/11/81.00",
+            "abudawud/11/82.00",
+            "tirmidhi/9/91.00",
+            "nasai/24/58.00",
+            "ibnmajah/25/48.00",
+            "SUNAN_DARIMI/5/41"
+          ]
+        },
+        {
+          "title": "من نذر المشي إلى الكعبة",
+          "chapters": [
+            "bukhari/28/27.00"
+          ]
+        },
+        {
+          "title": "فضل المدينة وحرمها",
+          "chapters": [
+            "bukhari/29/1.00",
+            "bukhari/29/2.00",
+            "bukhari/29/3.00",
+            "bukhari/29/4.00",
+            "bukhari/29/5.00",
+            "bukhari/29/6.00",
+            "bukhari/29/7.00",
+            "bukhari/29/8.00",
+            "bukhari/29/9.00",
+            "bukhari/29/10.00",
+            "bukhari/29/10.10",
+            "bukhari/29/11.00",
+            "bukhari/29/12.00",
+            "muslim/15/85.00",
+            "muslim/15/86.00",
+            "muslim/15/87.00",
+            "muslim/15/88.00",
+            "muslim/15/89.00",
+            "muslim/15/90.00",
+            "muslim/15/91.00",
+            "abudawud/11/97.00",
+            "abudawud/11/98.00",
+            "ibnmajah/25/104.00"
+          ]
+        },
+        {
+          "title": "مسجد النبي صلى الله عليه وسلم ومسجد قباء",
+          "chapters": [
+            "muslim/15/92.00",
+            "muslim/15/94.00",
+            "muslim/15/95.00",
+            "muslim/15/96.00",
+            "muslim/15/97.00",
+            "nasai/24/124.00"
+          ]
+        }
+      ]
+    },
+    {
       "code": "recitation",
       "group": "quran",
       "nameAr": "تلاوة القرآن وتجويده",
@@ -3380,7 +6428,8 @@
       "links": [
         "prayer",
         "intention",
-        "learning"
+        "learning",
+        "revelation"
       ],
       "stations": [
         {
@@ -3704,6 +6753,316 @@
       ]
     },
     {
+      "code": "revelation",
+      "group": "quran",
+      "nameAr": "أسباب النزول وعلوم القرآن",
+      "status": "REVIEWED",
+      "opening": "75:17",
+      "tafsir": "نتعهد بحفظه من ان يزاد",
+      "links": [
+        "recitation",
+        "learning"
+      ],
+      "stations": [
+        {
+          "title": "كيف كان بدء الوحي",
+          "quoted": [
+            "4:163"
+          ],
+          "chapters": [
+            "bukhari/1/1.00",
+            "bukhari/1/2.00",
+            "bukhari/1/3.00",
+            "bukhari/1/4.00",
+            "bukhari/1/5.00",
+            "bukhari/66/1.00",
+            "bukhari/91/1.00",
+            "muslim/1/73.00",
+            "muslim/43/23.00",
+            "tirmidhi/49/7.00",
+            "bukhari/65/96.01",
+            "bukhari/65/74.01",
+            "FADAIL_NASAI/1",
+            "ZAD_MAAD/11"
+          ]
+        },
+        {
+          "title": "أول ما نزل وآخر ما نزل",
+          "chapters": [
+            "muslim/23/3.00",
+            "bukhari/65/2.53",
+            "FADAIL_NASAI/6"
+          ]
+        },
+        {
+          "title": "حفظ الله القرآن وجمعه في صدر النبي صلى الله عليه وسلم",
+          "tafsir": "نتعهد بحفظه من ان يزاد",
+          "quoted": [
+            "75:16-19"
+          ],
+          "chapters": [
+            "bukhari/66/7.00",
+            "bukhari/65/75.01",
+            "bukhari/65/75.03",
+            "FADAIL_NASAI/7"
+          ]
+        },
+        {
+          "title": "جمع القرآن وكتابته وتأليفه",
+          "chapters": [
+            "bukhari/66/3.00",
+            "bukhari/66/4.00",
+            "bukhari/66/6.00",
+            "FADAIL_NASAI/8",
+            "FADAIL_NASAI/11",
+            "FADAIL_NASAI/14",
+            "FADAIL_QURAN/2",
+            "FADAIL_QURAN/3",
+            "FADAIL_QURAN/5"
+          ]
+        },
+        {
+          "title": "أنزل القرآن على سبعة أحرف",
+          "chapters": [
+            "bukhari/66/2.00",
+            "bukhari/66/5.00",
+            "muslim/6/48.00",
+            "abudawud/8/22.00",
+            "tirmidhi/46/11.00",
+            "MUWATTA_YAHYA/15/4",
+            "FADAIL_NASAI/2",
+            "FADAIL_NASAI/3"
+          ]
+        },
+        {
+          "title": "ما ننسخ من آية",
+          "quoted": [
+            "2:106"
+          ],
+          "chapters": [
+            "muslim/13/25.00",
+            "abudawud/14/2.00",
+            "abudawud/18/5.00",
+            "abudawud/19/16.00",
+            "abudawud/5/17.00",
+            "abudawud/13/42.00",
+            "abudawud/28/6.00",
+            "nasai/27/69.00",
+            "bukhari/65/2.07"
+          ]
+        },
+        {
+          "title": "المحكم والمتشابه، ومن قال في القرآن بغير علم",
+          "quoted": [
+            "3:7"
+          ],
+          "chapters": [
+            "muslim/47/1.00",
+            "abudawud/42/2.00",
+            "bukhari/65/3.01",
+            "FADAIL_NASAI/59",
+            "FADAIL_NASAI/61"
+          ]
+        },
+        {
+          "title": "سورة البقرة",
+          "chapters": [
+            "tirmidhi/47/3.00",
+            "bukhari/65/2.09",
+            "bukhari/65/2.12",
+            "bukhari/65/2.14",
+            "bukhari/65/2.21",
+            "bukhari/65/2.27",
+            "bukhari/65/2.28",
+            "bukhari/65/2.29",
+            "bukhari/65/2.31",
+            "bukhari/65/2.32",
+            "bukhari/65/2.34",
+            "bukhari/65/2.39",
+            "bukhari/65/2.40",
+            "bukhari/65/2.43"
+          ]
+        },
+        {
+          "title": "سورة آل عمران",
+          "chapters": [
+            "tirmidhi/47/4.00",
+            "bukhari/65/3.03",
+            "bukhari/65/3.09",
+            "bukhari/65/3.15",
+            "bukhari/65/3.16",
+            "SIRA_IBN_HISHAM/162"
+          ]
+        },
+        {
+          "title": "سورة النساء",
+          "chapters": [
+            "tirmidhi/47/5.00",
+            "bukhari/65/4.01",
+            "bukhari/65/4.02",
+            "bukhari/65/4.04",
+            "bukhari/65/4.06",
+            "bukhari/65/4.10",
+            "bukhari/65/4.11",
+            "bukhari/65/4.12",
+            "bukhari/65/4.15",
+            "bukhari/65/4.18",
+            "bukhari/65/4.19",
+            "bukhari/65/4.20",
+            "bukhari/65/4.24",
+            "bukhari/65/4.25"
+          ]
+        },
+        {
+          "title": "سورة المائدة والأنعام",
+          "chapters": [
+            "tirmidhi/47/6.00",
+            "tirmidhi/47/7.00",
+            "bukhari/65/5.02",
+            "bukhari/65/5.03",
+            "bukhari/65/5.08",
+            "bukhari/65/5.11",
+            "bukhari/65/5.12",
+            "bukhari/65/6.02",
+            "bukhari/65/6.03"
+          ]
+        },
+        {
+          "title": "سورة الأعراف والأنفال والتوبة",
+          "chapters": [
+            "tirmidhi/47/9.00",
+            "tirmidhi/47/10.00",
+            "muslim/56/2.00",
+            "muslim/56/5.00",
+            "bukhari/65/7.06",
+            "bukhari/65/8.01",
+            "bukhari/65/8.04",
+            "bukhari/65/8.05",
+            "bukhari/65/9.11",
+            "bukhari/65/9.12",
+            "bukhari/65/9.13",
+            "bukhari/65/9.16",
+            "bukhari/65/9.18",
+            "bukhari/65/9.19",
+            "SIRA_IBN_HISHAM/146"
+          ]
+        },
+        {
+          "title": "السور من هود إلى مريم",
+          "chapters": [
+            "tirmidhi/47/12.00",
+            "tirmidhi/47/17.00",
+            "tirmidhi/47/18.00",
+            "tirmidhi/47/20.00",
+            "muslim/56/4.00",
+            "bukhari/65/11.01",
+            "bukhari/65/11.06",
+            "bukhari/65/17.10",
+            "bukhari/65/17.13",
+            "bukhari/65/17.14"
+          ]
+        },
+        {
+          "title": "السور من الحج إلى الفرقان",
+          "chapters": [
+            "tirmidhi/47/23.00",
+            "tirmidhi/47/25.00",
+            "muslim/56/3.00",
+            "muslim/56/7.00",
+            "bukhari/65/22.02",
+            "bukhari/65/22.03",
+            "bukhari/65/24.01",
+            "bukhari/65/24.02",
+            "bukhari/65/24.03",
+            "bukhari/65/24.06",
+            "bukhari/65/24.11",
+            "bukhari/65/24.12",
+            "bukhari/65/24.13",
+            "bukhari/65/25.02",
+            "bukhari/65/25.03",
+            "bukhari/65/25.04"
+          ]
+        },
+        {
+          "title": "السور من الشعراء إلى الأحزاب",
+          "chapters": [
+            "tirmidhi/47/27.00",
+            "tirmidhi/47/29.00",
+            "tirmidhi/47/30.00",
+            "tirmidhi/47/31.00",
+            "tirmidhi/47/34.00",
+            "muslim/16/15.00",
+            "adab/43/481.00",
+            "bukhari/65/26.02",
+            "bukhari/65/28.01",
+            "bukhari/65/31.01",
+            "bukhari/65/33.03",
+            "bukhari/65/33.06",
+            "bukhari/65/33.07",
+            "bukhari/65/33.08"
+          ]
+        },
+        {
+          "title": "السور من سبأ إلى الحجرات",
+          "chapters": [
+            "tirmidhi/47/37.00",
+            "tirmidhi/47/39.00",
+            "tirmidhi/47/42.00",
+            "tirmidhi/47/48.00",
+            "tirmidhi/47/49.00",
+            "bukhari/65/39.01",
+            "bukhari/65/41.01",
+            "bukhari/65/41.02",
+            "bukhari/65/44.02",
+            "bukhari/65/48.01",
+            "bukhari/65/48.05",
+            "bukhari/65/49.01",
+            "bukhari/65/49.02",
+            "SIRA_IBN_HISHAM/212"
+          ]
+        },
+        {
+          "title": "السور من ق إلى التحريم",
+          "chapters": [
+            "tirmidhi/47/58.00",
+            "tirmidhi/47/59.00",
+            "tirmidhi/47/60.00",
+            "tirmidhi/47/61.00",
+            "tirmidhi/47/63.00",
+            "bukhari/65/59.02",
+            "bukhari/65/59.06",
+            "bukhari/65/60.01",
+            "bukhari/65/62.02",
+            "bukhari/65/63.01",
+            "bukhari/65/63.02",
+            "bukhari/65/63.05",
+            "bukhari/65/66.02",
+            "bukhari/65/66.05"
+          ]
+        },
+        {
+          "title": "السور من الجن إلى الناس",
+          "chapters": [
+            "tirmidhi/47/69.00",
+            "tirmidhi/47/70.00",
+            "tirmidhi/47/71.00",
+            "tirmidhi/47/81.00",
+            "tirmidhi/47/91.00",
+            "tirmidhi/47/93.00",
+            "bukhari/65/72.01",
+            "bukhari/65/74.04",
+            "bukhari/65/74.05",
+            "bukhari/65/93.01",
+            "bukhari/65/93.02",
+            "bukhari/65/111.01",
+            "bukhari/65/111.02",
+            "bukhari/65/111.03",
+            "SIRA_IBN_HISHAM/91"
+          ]
+        }
+      ]
+    },
+    {
       "code": "trade",
       "group": "dealings",
       "nameAr": "التجارة والصناعات والمعادن",
@@ -3834,7 +7193,8 @@
       "tafsir": "الكعبة|البيت العتيق|البلد (?:الحرام|الامين)|بيت الله الحرام الذي|مكة.{0,4}(?:بلدا? امن|كانت في امان|لهم حرما)|(?:وهو|وهي) .مكة|يثرب|مهاجرا الى .المدينة|استوطنوا .المدينة|هاجروا الى .المدينة|تاوون اليه وهو .المدينة|من اهل .المدينة. وممن|بيت المقدس|الارض المقدسة|الشام[»\"]|(?:[«\" ]|«ب)سبا[»\" ]|اليمن[»\"]|مصر[»\"]|وفد الحبشة|العراق[»\"]|على الفرس|الى [«\"]فارس",
       "links": [
         "earth",
-        "trade"
+        "trade",
+        "hajj"
       ],
       "stations": [
         {
@@ -4111,7 +7471,8 @@
       "opening": "16:69",
       "tafsir": "الذي يشفيني|فيه شفاء للناس|يشبه الصمغ|ما يشفي القلوب|وشفاء لما في الصدور|دواء لما في القلوب",
       "links": [
-        "human"
+        "human",
+        "sickness"
       ],
       "stations": [
         {
@@ -4766,7 +8127,9 @@
         "zuhd",
         "repentance",
         "medicine",
-        "character"
+        "character",
+        "funerals",
+        "sickness"
       ],
       "stations": [
         {
@@ -5390,7 +8753,8 @@
       "tafsir": "الذي سلم من كل عيب|فحيوه قائلين له|فردوا عليه بافضل|فليسلم بعضكم|تستاذنوا اهلها في الدخول|فلا تدخلوها حتى يوجد من ياذن لكم|يغضوا من ابصارهم|ان يستاذنوا عند الدخول عليكم|ان يستاذنوا اذا ارادوا الدخول|بغير استئذان بيوتا ليست مخصصة",
       "links": [
         "character",
-        "tongue"
+        "tongue",
+        "food"
       ],
       "stations": [
         {
@@ -5714,6 +9078,1145 @@
       ]
     },
     {
+      "code": "food",
+      "group": "manners",
+      "nameAr": "الطعام والشراب",
+      "status": "REVIEWED",
+      "opening": "2:172",
+      "tafsir": "كلوا من رزق الله الذي اباحه|ولا تتجاوزوا حدود الاعتدال|ضيف ابراهيم الذين اكرمهم|ويطعمون الطعام مع حبهم|ماء عذبا",
+      "links": [
+        "fasting",
+        "medicine",
+        "zuhd",
+        "sleep"
+      ],
+      "stations": [
+        {
+          "title": "كلوا من طيبات ما رزقناكم",
+          "tafsir": "كلوا من رزق الله الذي اباحه",
+          "quoted": [
+            "2:172",
+            "23:51"
+          ],
+          "chapters": [
+            "bukhari/70/1.00",
+            "abudawud/28/31.00"
+          ]
+        },
+        {
+          "title": "التسمية على الطعام والأكل باليمين",
+          "chapters": [
+            "bukhari/70/2.00",
+            "bukhari/70/5.00",
+            "muslim/36/13.00",
+            "abudawud/28/16.00",
+            "abudawud/28/20.00",
+            "tirmidhi/25/9.00",
+            "tirmidhi/25/47.00",
+            "ibnmajah/29/7.00",
+            "ibnmajah/29/8.00",
+            "SUNAN_DARIMI/8/1",
+            "SUNAN_DARIMI/8/9",
+            "MUWATTA_YAHYA/49/4",
+            "riyadussalihin/2/100.00",
+            "ADHKAR_NAWAWI/200"
+          ]
+        },
+        {
+          "title": "الأكل مما يليه، لا من وسط الطعام",
+          "chapters": [
+            "bukhari/70/3.00",
+            "bukhari/70/4.00",
+            "abudawud/28/18.00",
+            "tirmidhi/25/12.00",
+            "ibnmajah/29/12.00",
+            "SUNAN_DARIMI/8/15",
+            "SUNAN_DARIMI/8/16",
+            "riyadussalihin/2/104.00",
+            "riyadussalihin/2/107.00"
+          ]
+        },
+        {
+          "title": "غسل اليد والمضمضة والوضوء عند الطعام",
+          "chapters": [
+            "bukhari/70/51.00",
+            "abudawud/28/11.00",
+            "abudawud/28/54.00",
+            "tirmidhi/25/40.00",
+            "tirmidhi/25/48.00",
+            "ibnmajah/29/5.00",
+            "ibnmajah/29/22.00",
+            "SUNAN_DARIMI/8/27",
+            "SUNAN_DARIMI/8/35",
+            "SUNAN_DARIMI/8/36"
+          ]
+        },
+        {
+          "title": "الأكل متكئا، وكيف يقعد الآكل",
+          "chapters": [
+            "bukhari/70/13.00",
+            "muslim/36/24.00",
+            "abudawud/28/17.00",
+            "tirmidhi/25/28.00",
+            "ibnmajah/29/6.00",
+            "SUNAN_DARIMI/8/31",
+            "SUNAN_DARIMI/8/38",
+            "riyadussalihin/2/108.00"
+          ]
+        },
+        {
+          "title": "لعق الأصابع، واللقمة إذا سقطت، والمنديل",
+          "chapters": [
+            "bukhari/70/52.00",
+            "bukhari/70/53.00",
+            "muslim/36/18.00",
+            "abudawud/28/50.00",
+            "abudawud/28/52.00",
+            "tirmidhi/25/10.00",
+            "tirmidhi/25/11.00",
+            "ibnmajah/29/9.00",
+            "ibnmajah/29/13.00",
+            "ibnmajah/29/15.00",
+            "SUNAN_DARIMI/8/5",
+            "SUNAN_DARIMI/8/6",
+            "SUNAN_DARIMI/8/7",
+            "SUNAN_DARIMI/8/8",
+            "SUNAN_DARIMI/8/10",
+            "riyadussalihin/2/109.00"
+          ]
+        },
+        {
+          "title": "ما يقول إذا فرغ من طعامه",
+          "chapters": [
+            "bukhari/70/54.00",
+            "abudawud/28/53.00",
+            "tirmidhi/25/18.00",
+            "ibnmajah/29/16.00",
+            "SUNAN_DARIMI/8/3",
+            "SUNAN_DARIMI/8/4",
+            "ADHKAR_NAWAWI/211"
+          ]
+        },
+        {
+          "title": "الدعاء لصاحب الطعام",
+          "chapters": [
+            "muslim/36/22.00",
+            "abudawud/28/55.00",
+            "SUNAN_DARIMI/8/2",
+            "ADHKAR_NAWAWI/212"
+          ]
+        },
+        {
+          "title": "لا يعاب الطعام",
+          "chapters": [
+            "bukhari/70/21.00",
+            "muslim/36/35.00",
+            "abudawud/28/14.00",
+            "abudawud/28/24.00",
+            "ibnmajah/29/4.00",
+            "riyadussalihin/2/101.00",
+            "ADHKAR_NAWAWI/201",
+            "ADHKAR_NAWAWI/203"
+          ]
+        },
+        {
+          "title": "المؤمن يأكل في معى واحد، ومن أكل حتى شبع",
+          "tafsir": "ولا تتجاوزوا حدود الاعتدال",
+          "chapters": [
+            "bukhari/70/6.00",
+            "bukhari/70/12.00",
+            "muslim/36/34.00",
+            "tirmidhi/25/20.00",
+            "ibnmajah/29/3.00",
+            "ibnmajah/29/50.00",
+            "SUNAN_DARIMI/8/13",
+            "MUWATTA_YAHYA/49/6"
+          ]
+        },
+        {
+          "title": "طعام الواحد يكفي الاثنين، والاجتماع على الطعام",
+          "chapters": [
+            "bukhari/70/11.00",
+            "bukhari/70/48.00",
+            "muslim/36/33.00",
+            "abudawud/28/15.00",
+            "tirmidhi/25/21.00",
+            "ibnmajah/29/2.00",
+            "ibnmajah/29/17.00",
+            "SUNAN_DARIMI/8/14",
+            "riyadussalihin/2/106.00",
+            "riyadussalihin/2/110.00"
+          ]
+        },
+        {
+          "title": "ما كان النبي صلى الله عليه وسلم وأصحابه يأكلون",
+          "chapters": [
+            "bukhari/70/8.00",
+            "bukhari/70/10.00",
+            "bukhari/70/22.00",
+            "bukhari/70/23.00",
+            "bukhari/70/27.00",
+            "bukhari/70/30.00",
+            "tirmidhi/25/1.00",
+            "ibnmajah/29/20.00",
+            "ibnmajah/29/44.00",
+            "ibnmajah/29/45.00",
+            "ibnmajah/29/48.00",
+            "ibnmajah/29/49.00"
+          ]
+        },
+        {
+          "title": "إكرام الضيف",
+          "tafsir": "ضيف ابراهيم الذين اكرمهم",
+          "chapters": [
+            "muslim/36/32.00",
+            "abudawud/28/5.00",
+            "abudawud/28/6.00",
+            "abudawud/28/8.00",
+            "SUNAN_DARIMI/8/11",
+            "bukhari/70/34.00",
+            "bukhari/70/35.00",
+            "ibnmajah/29/56.00",
+            "adab/32/310.00",
+            "adab/32/311.00",
+            "adab/32/312.00",
+            "adab/32/313.00",
+            "adab/32/314.00",
+            "adab/32/315.00",
+            "adab/32/316.00",
+            "riyadussalihin/1/94.00"
+          ]
+        },
+        {
+          "title": "إجابة الدعوة والوليمة",
+          "chapters": [
+            "bukhari/70/57.00",
+            "muslim/36/19.00",
+            "muslim/36/20.00",
+            "abudawud/28/1.00",
+            "abudawud/28/2.00",
+            "abudawud/28/4.00",
+            "abudawud/28/7.00",
+            "SUNAN_DARIMI/8/28",
+            "SUNAN_DARIMI/8/40",
+            "riyadussalihin/2/103.00"
+          ]
+        },
+        {
+          "title": "فضل إطعام الطعام",
+          "tafsir": "ويطعمون الطعام مع حبهم",
+          "chapters": [
+            "tirmidhi/25/45.00",
+            "ibnmajah/29/1.00",
+            "SUNAN_DARIMI/8/39"
+          ]
+        },
+        {
+          "title": "الأكل مع الخادم",
+          "chapters": [
+            "bukhari/70/55.00",
+            "abudawud/28/51.00",
+            "tirmidhi/25/44.00",
+            "ibnmajah/29/19.00",
+            "SUNAN_DARIMI/8/33"
+          ]
+        },
+        {
+          "title": "إذا حضر العشاء والصلاة",
+          "chapters": [
+            "bukhari/70/58.00",
+            "abudawud/28/10.00",
+            "riyadussalihin/17/339.00"
+          ]
+        },
+        {
+          "title": "الأكل في بيوت الأقارب، والانتشار بعد الطعام",
+          "quoted": [
+            "24:61",
+            "33:53"
+          ],
+          "chapters": [
+            "bukhari/70/7.00",
+            "bukhari/70/59.00"
+          ]
+        },
+        {
+          "title": "اللحم والشواء والمرق والثريد",
+          "quoted": [
+            "11:69"
+          ],
+          "chapters": [
+            "bukhari/70/14.00",
+            "bukhari/70/15.00",
+            "bukhari/70/18.00",
+            "bukhari/70/19.00",
+            "bukhari/70/20.00",
+            "bukhari/70/25.00",
+            "bukhari/70/26.00",
+            "bukhari/70/36.00",
+            "bukhari/70/37.00",
+            "muslim/36/21.00",
+            "abudawud/28/21.00",
+            "tirmidhi/25/27.00",
+            "tirmidhi/25/30.00",
+            "tirmidhi/25/31.00",
+            "tirmidhi/25/33.00",
+            "tirmidhi/25/34.00",
+            "ibnmajah/29/14.00",
+            "ibnmajah/29/28.00",
+            "ibnmajah/29/29.00",
+            "ibnmajah/29/30.00",
+            "ibnmajah/29/58.00",
+            "SUNAN_DARIMI/8/29",
+            "SUNAN_DARIMI/8/30",
+            "SUNAN_DARIMI/8/37",
+            "MUWATTA_YAHYA/49/11"
+          ]
+        },
+        {
+          "title": "الخبز والشعير والسويق والتلبينة",
+          "chapters": [
+            "bukhari/70/9.00",
+            "bukhari/70/16.00",
+            "bukhari/70/17.00",
+            "bukhari/70/24.00",
+            "bukhari/70/28.00",
+            "ibnmajah/29/47.00"
+          ]
+        },
+        {
+          "title": "الإدام: الخل والزيت",
+          "chapters": [
+            "bukhari/70/31.00",
+            "muslim/36/30.00",
+            "abudawud/28/40.00",
+            "tirmidhi/25/35.00",
+            "tirmidhi/25/43.00",
+            "ibnmajah/29/33.00",
+            "ibnmajah/29/34.00",
+            "SUNAN_DARIMI/8/18",
+            "SUNAN_DARIMI/8/20"
+          ]
+        },
+        {
+          "title": "الحلواء والعسل والجبن",
+          "chapters": [
+            "bukhari/70/32.00",
+            "bukhari/74/15.00",
+            "abudawud/28/39.00",
+            "tirmidhi/25/29.00",
+            "ibnmajah/29/36.00",
+            "ibnmajah/29/60.00",
+            "SUNAN_DARIMI/8/34"
+          ]
+        },
+        {
+          "title": "الدباء",
+          "chapters": [
+            "bukhari/70/33.00",
+            "abudawud/28/22.00",
+            "tirmidhi/25/42.00",
+            "ibnmajah/29/26.00",
+            "SUNAN_DARIMI/8/19"
+          ]
+        },
+        {
+          "title": "التمر والرطب والقثاء",
+          "quoted": [
+            "19:25"
+          ],
+          "chapters": [
+            "bukhari/70/39.00",
+            "bukhari/70/40.00",
+            "bukhari/70/41.00",
+            "bukhari/70/42.00",
+            "bukhari/70/43.00",
+            "bukhari/70/44.00",
+            "bukhari/70/45.00",
+            "bukhari/70/46.00",
+            "bukhari/70/47.00",
+            "bukhari/70/50.00",
+            "muslim/36/23.00",
+            "muslim/36/25.00",
+            "muslim/36/26.00",
+            "muslim/36/27.00",
+            "muslim/36/29.00",
+            "abudawud/28/42.00",
+            "abudawud/28/43.00",
+            "abudawud/28/44.00",
+            "abudawud/28/45.00",
+            "tirmidhi/25/16.00",
+            "tirmidhi/25/17.00",
+            "tirmidhi/25/36.00",
+            "tirmidhi/25/37.00",
+            "ibnmajah/29/37.00",
+            "ibnmajah/29/38.00",
+            "ibnmajah/29/39.00",
+            "ibnmajah/29/41.00",
+            "ibnmajah/29/43.00",
+            "ibnmajah/29/57.00",
+            "SUNAN_DARIMI/8/24",
+            "SUNAN_DARIMI/8/25",
+            "SUNAN_DARIMI/8/26",
+            "SUNAN_DARIMI/8/32",
+            "riyadussalihin/2/105.00"
+          ]
+        },
+        {
+          "title": "ما يكره من الثوم والبقول",
+          "chapters": [
+            "bukhari/70/49.00",
+            "muslim/36/31.00",
+            "abudawud/28/41.00",
+            "tirmidhi/25/13.00",
+            "tirmidhi/25/14.00",
+            "ibnmajah/29/59.00",
+            "SUNAN_DARIMI/8/21"
+          ]
+        },
+        {
+          "title": "الضب والأرنب والدجاج والخيل، وما نهي عنه",
+          "chapters": [
+            "abudawud/28/25.00",
+            "abudawud/28/26.00",
+            "abudawud/28/27.00",
+            "abudawud/28/28.00",
+            "abudawud/28/32.00",
+            "abudawud/28/33.00",
+            "abudawud/28/34.00",
+            "abudawud/28/47.00",
+            "tirmidhi/25/2.00",
+            "tirmidhi/25/3.00",
+            "tirmidhi/25/4.00",
+            "tirmidhi/25/5.00",
+            "tirmidhi/25/6.00",
+            "tirmidhi/25/22.00",
+            "tirmidhi/25/24.00",
+            "tirmidhi/25/25.00",
+            "ibnmajah/29/31.00",
+            "SUNAN_DARIMI/8/22",
+            "MUWATTA_YAHYA/54/4"
+          ]
+        },
+        {
+          "title": "آنية الذهب والفضة، وآنية أهل الكتاب",
+          "chapters": [
+            "bukhari/70/29.00",
+            "bukhari/74/27.00",
+            "bukhari/74/28.00",
+            "bukhari/74/29.00",
+            "bukhari/74/30.00",
+            "abudawud/28/46.00",
+            "abudawud/27/17.00",
+            "tirmidhi/25/7.00",
+            "tirmidhi/26/10.00",
+            "ibnmajah/30/17.00",
+            "SUNAN_DARIMI/9/25",
+            "MUWATTA_YAHYA/49/7",
+            "riyadussalihin/2/116.00",
+            "riyadussalihin/17/364.00"
+          ]
+        },
+        {
+          "title": "الذباب والفأرة يقعان في الطعام",
+          "chapters": [
+            "abudawud/28/48.00",
+            "abudawud/28/49.00",
+            "tirmidhi/25/8.00",
+            "SUNAN_DARIMI/8/12",
+            "SUNAN_DARIMI/8/41",
+            "MUWATTA_YAHYA/54/7"
+          ]
+        },
+        {
+          "title": "الطعام الحار، والنفخ في الطعام",
+          "chapters": [
+            "ibnmajah/29/18.00",
+            "SUNAN_DARIMI/8/17"
+          ]
+        },
+        {
+          "title": "تحريم الخمر وكل مسكر",
+          "quoted": [
+            "5:90"
+          ],
+          "chapters": [
+            "bukhari/74/1.00",
+            "bukhari/74/2.00",
+            "bukhari/74/3.00",
+            "bukhari/74/4.00",
+            "bukhari/74/5.00",
+            "bukhari/74/6.00",
+            "bukhari/74/10.00",
+            "muslim/36/1.00",
+            "muslim/36/2.00",
+            "muslim/36/3.00",
+            "muslim/36/7.00",
+            "muslim/36/8.00",
+            "abudawud/28/19.00",
+            "abudawud/27/1.00",
+            "abudawud/27/2.00",
+            "abudawud/27/3.00",
+            "abudawud/27/4.00",
+            "abudawud/27/5.00",
+            "tirmidhi/26/1.00",
+            "tirmidhi/26/2.00",
+            "tirmidhi/26/3.00",
+            "tirmidhi/26/8.00",
+            "ibnmajah/30/1.00",
+            "ibnmajah/30/2.00",
+            "ibnmajah/30/3.00",
+            "ibnmajah/30/4.00",
+            "ibnmajah/30/5.00",
+            "ibnmajah/30/6.00",
+            "ibnmajah/30/7.00",
+            "ibnmajah/30/8.00",
+            "ibnmajah/30/9.00",
+            "ibnmajah/30/10.00",
+            "SUNAN_DARIMI/9/1",
+            "SUNAN_DARIMI/9/2",
+            "SUNAN_DARIMI/9/3",
+            "SUNAN_DARIMI/9/4",
+            "SUNAN_DARIMI/9/5",
+            "SUNAN_DARIMI/9/6",
+            "SUNAN_DARIMI/9/7",
+            "SUNAN_DARIMI/9/8",
+            "SUNAN_DARIMI/9/9",
+            "SUNAN_DARIMI/9/11",
+            "SUNAN_DARIMI/9/17",
+            "MUWATTA_YAHYA/42/4",
+            "MUWATTA_YAHYA/42/5"
+          ]
+        },
+        {
+          "title": "شرب اللبن",
+          "quoted": [
+            "16:66"
+          ],
+          "chapters": [
+            "bukhari/74/12.00",
+            "bukhari/74/14.00",
+            "muslim/36/10.00",
+            "abudawud/27/21.00"
+          ]
+        },
+        {
+          "title": "استعذاب الماء، وشرب الماء المبارك",
+          "tafsir": "ماء عذبا",
+          "chapters": [
+            "bukhari/74/13.00",
+            "bukhari/74/31.00"
+          ]
+        },
+        {
+          "title": "الشرب قائما",
+          "chapters": [
+            "bukhari/74/16.00",
+            "bukhari/74/17.00",
+            "muslim/36/14.00",
+            "muslim/36/15.00",
+            "abudawud/27/13.00",
+            "tirmidhi/26/11.00",
+            "tirmidhi/26/12.00",
+            "ibnmajah/29/25.00",
+            "ibnmajah/30/21.00",
+            "SUNAN_DARIMI/9/23",
+            "SUNAN_DARIMI/9/24",
+            "MUWATTA_YAHYA/49/8",
+            "riyadussalihin/2/114.00"
+          ]
+        },
+        {
+          "title": "التنفس في الإناء والنفخ في الشراب",
+          "chapters": [
+            "bukhari/74/25.00",
+            "bukhari/74/26.00",
+            "muslim/36/16.00",
+            "abudawud/27/20.00",
+            "tirmidhi/26/13.00",
+            "tirmidhi/26/15.00",
+            "tirmidhi/26/16.00",
+            "ibnmajah/30/18.00",
+            "ibnmajah/30/23.00",
+            "ibnmajah/30/24.00",
+            "SUNAN_DARIMI/9/18",
+            "SUNAN_DARIMI/9/20",
+            "SUNAN_DARIMI/9/21",
+            "SUNAN_DARIMI/9/27",
+            "riyadussalihin/2/111.00",
+            "riyadussalihin/2/113.00"
+          ]
+        },
+        {
+          "title": "الأيمن فالأيمن في الشرب",
+          "chapters": [
+            "bukhari/74/18.00",
+            "bukhari/74/19.00",
+            "bukhari/74/21.00",
+            "muslim/36/17.00",
+            "tirmidhi/26/19.00",
+            "ibnmajah/30/22.00",
+            "MUWATTA_YAHYA/49/9"
+          ]
+        },
+        {
+          "title": "ساقي القوم آخرهم شربا",
+          "chapters": [
+            "abudawud/27/19.00",
+            "tirmidhi/26/20.00",
+            "ibnmajah/30/26.00",
+            "SUNAN_DARIMI/9/28",
+            "riyadussalihin/2/115.00"
+          ]
+        },
+        {
+          "title": "الشرب من فم السقاء",
+          "chapters": [
+            "bukhari/74/23.00",
+            "bukhari/74/24.00",
+            "abudawud/27/14.00",
+            "abudawud/27/15.00",
+            "abudawud/27/16.00",
+            "tirmidhi/26/17.00",
+            "tirmidhi/26/18.00",
+            "ibnmajah/30/19.00",
+            "ibnmajah/30/20.00",
+            "SUNAN_DARIMI/9/19",
+            "riyadussalihin/2/112.00"
+          ]
+        },
+        {
+          "title": "الكرع في الحوض والشرب بالأكف",
+          "chapters": [
+            "bukhari/74/20.00",
+            "abudawud/27/18.00",
+            "ibnmajah/30/25.00",
+            "SUNAN_DARIMI/9/22"
+          ]
+        },
+        {
+          "title": "تغطية الإناء وإيكاء السقاء",
+          "chapters": [
+            "bukhari/74/22.00",
+            "muslim/36/12.00",
+            "abudawud/27/22.00",
+            "tirmidhi/25/15.00",
+            "ibnmajah/30/16.00",
+            "SUNAN_DARIMI/9/26"
+          ]
+        },
+        {
+          "title": "جامع الطعام والشراب",
+          "chapters": [
+            "MUWATTA_YAHYA/49/10"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sleep",
+      "group": "manners",
+      "nameAr": "النوم",
+      "status": "REVIEWED",
+      "tafsir": "جعل الله النوم راحة|يقبض ارواحكم بالليل|ويقبض التي لم تمت في منامها|وجعل النوم راحة لابدانكم|وجعلنا نومكم راحة",
+      "links": [
+        "remembrance",
+        "prayer",
+        "food"
+      ],
+      "stations": [
+        {
+          "title": "النوم على الشق الأيمن",
+          "chapters": [
+            "bukhari/80/5.00",
+            "bukhari/80/9.00"
+          ]
+        },
+        {
+          "title": "النوم على طهارة",
+          "chapters": [
+            "abudawud/43/105.00",
+            "bukhari/5/26.00",
+            "bukhari/5/27.00",
+            "muslim/3/6.00",
+            "nasai/1/166.00",
+            "tirmidhi/1/88.00",
+            "ibnmajah/1/71.00",
+            "ibnmajah/1/99.00"
+          ]
+        },
+        {
+          "title": "ما يقول إذا نام",
+          "tafsir": "جعل الله النوم راحة|يقبض ارواحكم بالليل|ويقبض التي لم تمت في منامها",
+          "chapters": [
+            "bukhari/80/7.00",
+            "muslim/48/17.00",
+            "abudawud/43/107.00",
+            "tirmidhi/48/16.00",
+            "ibnmajah/34/15.00",
+            "riyadussalihin/4/127.00",
+            "riyadussalihin/15/249.00",
+            "SUNAN_DARIMI/19/51",
+            "ADHKAR_NAWAWI/62"
+          ]
+        },
+        {
+          "title": "التكبير والتسبيح عند المنام",
+          "chapters": [
+            "bukhari/80/11.00",
+            "muslim/48/19.00",
+            "abudawud/43/109.00",
+            "tirmidhi/48/24.00",
+            "SUNAN_DARIMI/19/52"
+          ]
+        },
+        {
+          "title": "التعوذ والقراءة عند المنام",
+          "chapters": [
+            "bukhari/80/12.00",
+            "tirmidhi/48/21.00"
+          ]
+        },
+        {
+          "title": "كراهية النوم من غير ذكر الله",
+          "chapters": [
+            "adab/48/568.00",
+            "ADHKAR_NAWAWI/63"
+          ]
+        },
+        {
+          "title": "ما يقول إذا استيقظ من منامه",
+          "chapters": [
+            "bukhari/80/10.00",
+            "tirmidhi/48/26.00",
+            "ibnmajah/34/16.00",
+            "SUNAN_DARIMI/19/53",
+            "ADHKAR_NAWAWI/4",
+            "ADHKAR_NAWAWI/64"
+          ]
+        },
+        {
+          "title": "إطفاء النار وإغلاق الأبواب عند النوم",
+          "chapters": [
+            "bukhari/79/49.00",
+            "abudawud/43/174.00",
+            "ibnmajah/33/46.00",
+            "riyadussalihin/17/300.00"
+          ]
+        },
+        {
+          "title": "الاستلقاء ووضع الرجل على الأخرى",
+          "chapters": [
+            "bukhari/79/44.00",
+            "bukhari/77/103.00",
+            "muslim/37/21.00",
+            "muslim/37/22.00",
+            "riyadussalihin/4/128.00",
+            "adab/48/564.00",
+            "SUNAN_DARIMI/19/27"
+          ]
+        },
+        {
+          "title": "النهي عن النوم على البطن وعلى سطح غير محجر",
+          "chapters": [
+            "abudawud/43/104.00",
+            "adab/48/565.00",
+            "adab/48/569.00"
+          ]
+        },
+        {
+          "title": "القائلة",
+          "tafsir": "وجعل النوم راحة لابدانكم|وجعلنا نومكم راحة",
+          "chapters": [
+            "bukhari/79/39.00",
+            "bukhari/79/40.00",
+            "adab/52/592.00",
+            "adab/52/593.00"
+          ]
+        },
+        {
+          "title": "كراهية النوم قبل العشاء والسمر بعدها",
+          "chapters": [
+            "bukhari/9/23.00",
+            "bukhari/9/24.00",
+            "bukhari/9/39.00",
+            "bukhari/9/40.00",
+            "bukhari/9/41.00",
+            "tirmidhi/2/11.00",
+            "nasai/6/16.00",
+            "ibnmajah/2/12.00",
+            "abudawud/43/27.00"
+          ]
+        },
+        {
+          "title": "من نام أول الليل وأحيا آخره",
+          "chapters": [
+            "bukhari/19/7.00",
+            "bukhari/19/11.00",
+            "bukhari/19/15.00"
+          ]
+        },
+        {
+          "title": "إذا نام ولم يصل بال الشيطان في أذنه",
+          "chapters": [
+            "bukhari/19/13.00",
+            "muslim/6/28.00"
+          ]
+        },
+        {
+          "title": "من نوى القيام فنام، ومن نام عن حزبه",
+          "chapters": [
+            "abudawud/5/20.00",
+            "abudawud/5/21.00",
+            "nasai/20/61.00",
+            "nasai/20/63.00",
+            "nasai/20/65.00",
+            "ibnmajah/5/177.00"
+          ]
+        },
+        {
+          "title": "من نام عن الصلاة",
+          "chapters": [
+            "nasai/6/53.00",
+            "abudawud/2/11.00",
+            "tirmidhi/2/16.00",
+            "ibnmajah/2/10.00"
+          ]
+        },
+        {
+          "title": "النوم في المسجد",
+          "chapters": [
+            "bukhari/8/57.00",
+            "bukhari/8/58.00",
+            "nasai/8/29.00",
+            "tirmidhi/2/122.00",
+            "ibnmajah/4/6.00"
+          ]
+        },
+        {
+          "title": "الضجعة بعد ركعتي الفجر",
+          "chapters": [
+            "bukhari/19/23.00",
+            "ibnmajah/5/126.00"
+          ]
+        },
+        {
+          "title": "غسل اليدين والاستنثار إذا استيقظ",
+          "chapters": [
+            "muslim/3/5.00",
+            "nasai/1/73.00",
+            "tirmidhi/1/19.00"
+          ]
+        },
+        {
+          "title": "كان النبي صلى الله عليه وسلم تنام عينه ولا ينام قلبه",
+          "chapters": [
+            "bukhari/61/24.00"
+          ]
+        },
+        {
+          "title": "ما يقول إذا كان يفزع في منامه",
+          "chapters": [
+            "ADHKAR_NAWAWI/66"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "travel",
+      "group": "manners",
+      "nameAr": "السفر",
+      "status": "REVIEWED",
+      "opening": "43:13",
+      "tafsir": "يسيركم -ايها الناس- في البر|وجعل لكم في سفركم خياما|وتحمل هذه الانعام",
+      "links": [
+        "prayer",
+        "fasting",
+        "hajj",
+        "remembrance"
+      ],
+      "stations": [
+        {
+          "title": "السفر يوم الخميس والابتكار فيه",
+          "chapters": [
+            "abudawud/15/84.00",
+            "abudawud/15/85.00",
+            "riyadussalihin/7/166.00"
+          ]
+        },
+        {
+          "title": "كراهية أن يسافر الرجل وحده، والرفقة",
+          "chapters": [
+            "bukhari/56/42.00",
+            "bukhari/56/135.00",
+            "abudawud/15/86.00",
+            "abudawud/15/87.00",
+            "tirmidhi/23/4.00",
+            "riyadussalihin/7/167.00",
+            "MUWATTA_YAHYA/54/14",
+            "SUNAN_DARIMI/19/47"
+          ]
+        },
+        {
+          "title": "سفر المرأة مع محرم",
+          "chapters": [
+            "muslim/15/74.00",
+            "tirmidhi/12/15.00",
+            "riyadussalihin/7/179.00",
+            "SUNAN_DARIMI/19/46"
+          ]
+        },
+        {
+          "title": "الوداع والوصية عند السفر",
+          "chapters": [
+            "abudawud/15/80.00",
+            "tirmidhi/48/44.00",
+            "riyadussalihin/1/96.00",
+            "SUNAN_DARIMI/19/41",
+            "ADHKAR_NAWAWI/174"
+          ]
+        },
+        {
+          "title": "ما يقول إذا سافر وركب",
+          "tafsir": "يسيركم -ايها الناس- في البر",
+          "quoted": [
+            "43:13-14"
+          ],
+          "chapters": [
+            "muslim/15/75.00",
+            "abudawud/15/79.00",
+            "tirmidhi/48/42.00",
+            "ibnmajah/34/20.00",
+            "riyadussalihin/7/170.00",
+            "SUNAN_DARIMI/19/42",
+            "MUWATTA_YAHYA/54/13"
+          ]
+        },
+        {
+          "title": "التكبير إذا صعد والتسبيح إذا هبط",
+          "chapters": [
+            "riyadussalihin/7/171.00",
+            "SUNAN_DARIMI/19/43",
+            "ADHKAR_NAWAWI/182"
+          ]
+        },
+        {
+          "title": "الدعاء في السفر، ودعوة المسافر",
+          "chapters": [
+            "tirmidhi/48/48.00",
+            "riyadussalihin/7/172.00",
+            "ADHKAR_NAWAWI/181"
+          ]
+        },
+        {
+          "title": "ما يقول إذا نزل منزلا، وإذا خاف ناسا",
+          "chapters": [
+            "riyadussalihin/7/173.00",
+            "riyadussalihin/7/174.00",
+            "SUNAN_DARIMI/19/48",
+            "SUNAN_DARIMI/19/49"
+          ]
+        },
+        {
+          "title": "نزول المنازل والمبيت، والسرعة في السير",
+          "tafsir": "وجعل لكم في سفركم خياما",
+          "chapters": [
+            "bukhari/56/84.00",
+            "bukhari/56/136.00",
+            "abudawud/15/48.00",
+            "abudawud/15/63.00",
+            "abudawud/15/64.00",
+            "abudawud/15/83.00",
+            "muslim/33/54.00",
+            "riyadussalihin/7/168.00",
+            "MUWATTA_YAHYA/54/15",
+            "ADHKAR_NAWAWI/192"
+          ]
+        },
+        {
+          "title": "الرفق بالدواب، والارتداف عليها",
+          "tafsir": "وتحمل هذه الانعام",
+          "chapters": [
+            "abudawud/15/47.00",
+            "abudawud/15/61.00",
+            "abudawud/15/65.00",
+            "bukhari/77/98.00",
+            "bukhari/77/99.00",
+            "bukhari/77/100.00",
+            "riyadussalihin/17/282.00",
+            "SUNAN_DARIMI/19/36",
+            "SUNAN_DARIMI/19/37",
+            "SUNAN_DARIMI/19/38",
+            "SUNAN_DARIMI/19/39",
+            "SUNAN_DARIMI/19/45"
+          ]
+        },
+        {
+          "title": "النهي عن الجرس والكلب في السفر",
+          "chapters": [
+            "muslim/37/27.00",
+            "riyadussalihin/17/307.00",
+            "SUNAN_DARIMI/19/44"
+          ]
+        },
+        {
+          "title": "إعانة الرفيق، وحمل متاعه",
+          "chapters": [
+            "bukhari/56/72.00",
+            "riyadussalihin/7/169.00"
+          ]
+        },
+        {
+          "title": "النهي عن السفر بالمصحف إلى أرض العدو",
+          "chapters": [
+            "bukhari/56/129.00",
+            "muslim/33/24.00",
+            "abudawud/15/88.00",
+            "ibnmajah/24/45.00",
+            "riyadussalihin/17/363.00"
+          ]
+        },
+        {
+          "title": "قصر الصلاة في السفر",
+          "quoted": [
+            "4:101"
+          ],
+          "chapters": [
+            "abudawud/4/1.00",
+            "abudawud/4/2.00",
+            "abudawud/4/10.00",
+            "muslim/6/1.00",
+            "bukhari/18/6.00",
+            "tirmidhi/6/39.00",
+            "ibnmajah/5/73.00",
+            "ibnmajah/5/76.00",
+            "MUWATTA_YAHYA/9/2",
+            "MUWATTA_YAHYA/9/3",
+            "MUWATTA_YAHYA/9/4",
+            "MUWATTA_YAHYA/9/5",
+            "MUWATTA_YAHYA/9/6"
+          ]
+        },
+        {
+          "title": "الجمع بين الصلاتين في السفر",
+          "chapters": [
+            "bukhari/18/13.00",
+            "muslim/6/5.00",
+            "nasai/6/42.00",
+            "nasai/6/45.00",
+            "ibnmajah/5/74.00",
+            "MUWATTA_YAHYA/9/1"
+          ]
+        },
+        {
+          "title": "التطوع في السفر، والصلاة على الدابة",
+          "chapters": [
+            "bukhari/18/7.00",
+            "bukhari/18/8.00",
+            "bukhari/18/11.00",
+            "bukhari/18/12.00",
+            "bukhari/19/31.00",
+            "bukhari/14/5.00",
+            "bukhari/14/6.00",
+            "muslim/6/4.00",
+            "abudawud/4/7.00",
+            "abudawud/4/8.00",
+            "nasai/15/4.00",
+            "nasai/20/7.00",
+            "tirmidhi/2/143.00",
+            "tirmidhi/6/41.00",
+            "ibnmajah/5/75.00",
+            "ibnmajah/5/127.00",
+            "MUWATTA_YAHYA/9/7"
+          ]
+        },
+        {
+          "title": "الأذان في السفر، والقراءة",
+          "chapters": [
+            "bukhari/10/17.00",
+            "bukhari/10/18.00",
+            "abudawud/4/3.00",
+            "abudawud/4/6.00",
+            "nasai/7/6.00",
+            "nasai/7/7.00",
+            "tirmidhi/2/37.00"
+          ]
+        },
+        {
+          "title": "المسح على الخفين والتيمم للمسافر",
+          "chapters": [
+            "nasai/1/97.00",
+            "nasai/1/98.00",
+            "nasai/1/196.00",
+            "tirmidhi/1/71.00",
+            "ibnmajah/1/86.00"
+          ]
+        },
+        {
+          "title": "الصوم والفطر في السفر",
+          "chapters": [
+            "bukhari/30/33.00",
+            "bukhari/30/36.00",
+            "muslim/13/15.00",
+            "muslim/13/16.00",
+            "muslim/13/17.00",
+            "abudawud/14/42.00",
+            "nasai/22/46.00",
+            "nasai/22/54.00",
+            "tirmidhi/8/18.00",
+            "tirmidhi/8/19.00",
+            "ibnmajah/7/10.00"
+          ]
+        },
+        {
+          "title": "يكتب للمسافر ما كان يعمل مقيما",
+          "chapters": [
+            "bukhari/56/134.00"
+          ]
+        },
+        {
+          "title": "السفر قطعة من العذاب، وتعجيل الرجوع",
+          "chapters": [
+            "bukhari/26/19.00",
+            "muslim/33/55.00",
+            "riyadussalihin/7/175.00",
+            "SUNAN_DARIMI/19/40"
+          ]
+        },
+        {
+          "title": "ما يقول إذا رجع من السفر",
+          "chapters": [
+            "bukhari/80/52.00",
+            "tirmidhi/48/43.00",
+            "riyadussalihin/7/177.00",
+            "SUNAN_DARIMI/19/50"
+          ]
+        },
+        {
+          "title": "كراهية الطروق ليلا",
+          "chapters": [
+            "bukhari/67/120.00",
+            "muslim/33/56.00",
+            "abudawud/15/175.00",
+            "tirmidhi/42/19.00",
+            "riyadussalihin/7/176.00",
+            "SUNAN_DARIMI/19/3"
+          ]
+        },
+        {
+          "title": "الصلاة إذا قدم من سفر، والإطعام",
+          "chapters": [
+            "bukhari/56/198.00",
+            "bukhari/8/59.00",
+            "muslim/6/12.00",
+            "abudawud/15/178.00",
+            "riyadussalihin/7/178.00",
+            "abudawud/28/4.00"
+          ]
+        }
+      ]
+    },
+    {
       "code": "kinship",
       "group": "family",
       "nameAr": "بر الوالدين وصلة الرحم",
@@ -5947,6 +10450,169 @@
           "chapters": [
             "tirmidhi/27/49.00",
             "adab/2/38.00"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sickness",
+      "group": "family",
+      "nameAr": "عيادة المريض",
+      "status": "REVIEWED",
+      "opening": "4:123",
+      "tafsir": "واذا اصابني مرض فهو الذي يشفيني",
+      "links": [
+        "medicine",
+        "patience",
+        "funerals",
+        "remembrance"
+      ],
+      "stations": [
+        {
+          "title": "فضل عيادة المريض ووجوبها",
+          "chapters": [
+            "bukhari/75/4.00",
+            "muslim/11/7.00",
+            "abudawud/21/7.00",
+            "tirmidhi/10/2.00",
+            "ibnmajah/6/1.00",
+            "ibnmajah/6/2.00",
+            "adab/29/234.00",
+            "adab/29/236.00",
+            "riyadussalihin/6/144.00"
+          ]
+        },
+        {
+          "title": "عيادة الصبيان والنساء والأعراب",
+          "chapters": [
+            "bukhari/75/8.00",
+            "bukhari/75/9.00",
+            "bukhari/75/10.00",
+            "abudawud/21/3.00",
+            "adab/29/231.00",
+            "adab/29/233.00"
+          ]
+        },
+        {
+          "title": "عيادة المشرك والذمي",
+          "chapters": [
+            "bukhari/75/11.00",
+            "abudawud/21/5.00",
+            "adab/29/239.00"
+          ]
+        },
+        {
+          "title": "عيادة المغمى عليه",
+          "chapters": [
+            "bukhari/75/5.00",
+            "adab/29/230.00"
+          ]
+        },
+        {
+          "title": "العيادة ماشيا وراكبا، ومرارا، وفي جوف الليل",
+          "chapters": [
+            "bukhari/75/15.00",
+            "abudawud/21/6.00",
+            "abudawud/21/8.00",
+            "abudawud/21/9.00",
+            "adab/29/227.00"
+          ]
+        },
+        {
+          "title": "وضع اليد على المريض والدعاء له",
+          "tafsir": "واذا اصابني مرض فهو الذي يشفيني",
+          "chapters": [
+            "bukhari/75/13.00",
+            "bukhari/75/18.00",
+            "bukhari/75/20.00",
+            "bukhari/75/21.00",
+            "abudawud/21/11.00",
+            "abudawud/21/12.00",
+            "tirmidhi/10/4.00",
+            "ADHKAR_NAWAWI/103"
+          ]
+        },
+        {
+          "title": "ما يقال للمريض وما يجيب",
+          "chapters": [
+            "bukhari/75/14.00",
+            "adab/29/241.00",
+            "ADHKAR_NAWAWI/109",
+            "ADHKAR_NAWAWI/110"
+          ]
+        },
+        {
+          "title": "قول المريض إني وجع",
+          "quoted": [
+            "21:83"
+          ],
+          "chapters": [
+            "bukhari/75/16.00",
+            "adab/29/229.00",
+            "riyadussalihin/6/149.00",
+            "ADHKAR_NAWAWI/106"
+          ]
+        },
+        {
+          "title": "سؤال أهل المريض عن حاله، والوصية به",
+          "chapters": [
+            "riyadussalihin/6/146.00",
+            "riyadussalihin/6/148.00",
+            "ADHKAR_NAWAWI/102",
+            "ADHKAR_NAWAWI/104"
+          ]
+        },
+        {
+          "title": "من صلى عند المريض، وقول المريض قوموا عني",
+          "chapters": [
+            "bukhari/75/12.00",
+            "bukhari/75/17.00",
+            "adab/29/238.00"
+          ]
+        },
+        {
+          "title": "كفارة المرض وثواب المريض",
+          "quoted": [
+            "4:123"
+          ],
+          "chapters": [
+            "bukhari/75/1.00",
+            "bukhari/75/2.00",
+            "bukhari/75/3.00",
+            "abudawud/21/1.00",
+            "tirmidhi/10/1.00",
+            "adab/29/226.00"
+          ]
+        },
+        {
+          "title": "فضل من يصرع، ومن ذهب بصره",
+          "chapters": [
+            "bukhari/75/6.00",
+            "bukhari/75/7.00"
+          ]
+        },
+        {
+          "title": "إذا شغل المرض عن العمل الصالح",
+          "chapters": [
+            "abudawud/21/2.00"
+          ]
+        },
+        {
+          "title": "تمني المريض الموت",
+          "chapters": [
+            "bukhari/75/19.00"
+          ]
+        },
+        {
+          "title": "الدعاء برفع الوباء والحمى",
+          "chapters": [
+            "bukhari/75/22.00"
+          ]
+        },
+        {
+          "title": "وعظ المريض بعد عافيته",
+          "chapters": [
+            "ADHKAR_NAWAWI/113"
           ]
         }
       ]
@@ -6239,6 +10905,68 @@
     }
   ],
   "marks": {
+    "bukhari/65/2.39": {
+      "2:221": "2:223"
+    },
+    "bukhari/65/3.01": {
+      "3:6": "3:7"
+    },
+    "bukhari/65/4.11": {
+      "4:45": "4:59"
+    },
+    "bukhari/65/4.20": {
+      "4:45": "4:97"
+    },
+    "bukhari/65/25.03": {
+      "25:69": "25:69-70"
+    },
+    "bukhari/65/48.05": {
+      "48:1": "48:18"
+    },
+    "bukhari/91/1.00": {
+      "96:3": "96:5"
+    },
+    "abudawud/19/16.00": {
+      "4:31": "4:33"
+    },
+    "tirmidhi/47/3.00": {
+      "2:284": "2:284-286"
+    },
+    "tirmidhi/47/4.00": {
+      "3:59": "3:61"
+    },
+    "tirmidhi/47/5.00": {
+      "4:100": "4:101",
+      "4:105": "4:106-108"
+    },
+    "tirmidhi/47/10.00": {
+      "9:128": "9:128-129"
+    },
+    "tirmidhi/47/18.00": {
+      "17:83": "17:85"
+    },
+    "tirmidhi/47/30.00": {
+      "29:27": "29:29"
+    },
+    "tirmidhi/47/31.00": {
+      "30:1": "30:1-4",
+      "30:4": "30:4-5"
+    },
+    "tirmidhi/47/34.00": {
+      "33:22": "33:33",
+      "33:36": "33:37",
+      "33:35": "33:35-37",
+      "33:11": "33:50"
+    },
+    "tirmidhi/47/69.00": {
+      "71:5": "72:1-2"
+    },
+    "nasai/24/138.00": {
+      "52:1": "52:1-2"
+    },
+    "ibnmajah/25/34.00": {
+      "52:1": "52:1-2"
+    },
     "abudawud/4/1.00": {
       "4:100": "4:101"
     },
