@@ -19,13 +19,15 @@ public interface QfMushafWordRepository extends JpaRepository<QfMushafWord, Inte
     List<QfMushafWord> findByMushafIdAndPageOrderByPositionAsc(Short mushafId, Short page);
 
     /**
-     * The glyphs of an ayah on a page, in their order — the basmala is ayah 1:1 on page 1.
+     * The glyphs of an ayah on a page, in their order — the basmala is ayah 1:1 on page 1. The page is asked for because the
+     * table is ordered by it: without it all of its 83,665 rows are read.
      *
      * @param mushafId the Quran Foundation's mushaf id
+     * @param page     the ayah's page
      * @param ayahId   the ayah
      * @param charType {@code word} or {@code end}
      * @return its glyphs
      */
-    List<QfMushafWord> findByMushafIdAndAyahIdAndCharTypeOrderByPositionAsc(Short mushafId, Short ayahId,
-                                                                             String charType);
+    List<QfMushafWord> findByMushafIdAndPageAndAyahIdAndCharTypeOrderByPositionAsc(Short mushafId, Short page, Short ayahId,
+                                                                                    String charType);
 }

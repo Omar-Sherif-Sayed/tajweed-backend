@@ -92,8 +92,8 @@ public class PageRetrievalServiceImpl implements PageRetrievalService {
                     .add(new DtoQcfPage.DtoQcfGlyph(w.getGlyph(), w.getAyahId(), "end".equals(w.getCharType())));
         }
         StringBuilder basmala = new StringBuilder();
-        for (QfMushafWord w : qfMushafWordRepository.findByMushafIdAndAyahIdAndCharTypeOrderByPositionAsc(
-                QfMushafSync.MUSHAF_ID, (short) 1, "word")) {
+        for (QfMushafWord w : qfMushafWordRepository.findByMushafIdAndPageAndAyahIdAndCharTypeOrderByPositionAsc(
+                QfMushafSync.MUSHAF_ID, (short) 1, (short) 1, "word")) {
             basmala.append(basmala.isEmpty() ? "" : " ").append(w.getGlyph());
         }
         return new DtoQcfPage(lines.entrySet().stream()
