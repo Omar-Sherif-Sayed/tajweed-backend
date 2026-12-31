@@ -2478,6 +2478,899 @@
       ]
     },
     {
+      "code": "remembrance",
+      "group": "worship",
+      "nameAr": "الذكر والدعاء",
+      "status": "REVIEWED",
+      "opening": "40:60",
+      "tafsir": "امر تعالى المؤمنين بذكره|تسكن قلوبهم بتوحيد الله وذكره|اذكروا الله بقلوبكم والسنتكم|والذاكرين الله كثيرا|تلين قلوبهم عند ذكر الله|يذكرون الله في جميع احوالهم|فاديموا ذكر الله في جميع احوالكم|واذكروا الله كثيرا في جميع احوالكم|لا تشغلهم تجارة ولا بيع عن ذكر الله|لا تشغلكم اموالكم ولا اولادكم|ويدعونه في الصباح والمساء|واذكر -ايها الرسول- ربك في نفسك|سبحوا الله ونزهوه عن الشريك والصاحبة|يثني على النبي|ادعوني وحدي|اجيب دعوة الداعي|لولا دعاؤهم اياه|فاطلبوا منه باسمائه|فباي اسمائه دعوتموه|متذللين له خفية|وادعوه -سبحانه- مخلصين|ويدعو الانسان احيانا على نفسه|يجيب المكروب اذا دعاه|وخلصناه من غم هذه الشدة|ومن الناس فريق مؤمن يقول في دعائه|اعوذ واعتصم برب|رب استجير بك من اغواء|فاستجر بالله واعتصم به",
+      "links": [
+        "prayer",
+        "repentance"
+      ],
+      "stations": [
+        {
+          "title": "فضل ذكر الله",
+          "tafsir": "امر تعالى المؤمنين بذكره|تسكن قلوبهم بتوحيد الله وذكره|اذكروا الله بقلوبكم والسنتكم|والذاكرين الله كثيرا|تلين قلوبهم عند ذكر الله",
+          "chapters": [
+            "bukhari/80/66.00",
+            "muslim/48/1.00",
+            "muslim/48/6.00",
+            "tirmidhi/48/4.00",
+            "ibnmajah/33/53.00",
+            "riyadussalihin/15/244.00",
+            "MUWATTA_YAHYA/15/7",
+            "KALIM_TAYYIB/1",
+            "KALIM_TAYYIB/2",
+            "DAWAT_KABIR/2",
+            "ADHKAR_NAWAWI/3",
+            "WABIL_SAYYIB/9"
+          ]
+        },
+        {
+          "title": "الذكر في كل الأحوال",
+          "tafsir": "يذكرون الله في جميع احوالهم|فاديموا ذكر الله في جميع احوالكم|واذكروا الله كثيرا في جميع احوالكم|لا تشغلهم تجارة ولا بيع عن ذكر الله|لا تشغلكم اموالكم ولا اولادكم",
+          "chapters": [
+            "muslim/3/30.00",
+            "riyadussalihin/15/245.00",
+            "muslim/50/3.00"
+          ]
+        },
+        {
+          "title": "فضل مجالس الذكر",
+          "tafsir": "ويدعونه في الصباح والمساء",
+          "chapters": [
+            "muslim/48/8.00",
+            "tirmidhi/48/7.00",
+            "riyadussalihin/15/247.00",
+            "muslim/48/11.00"
+          ]
+        },
+        {
+          "title": "من قام من مجلسه ولم يذكر الله",
+          "chapters": [
+            "abudawud/43/31.00",
+            "tirmidhi/48/8.00",
+            "YAWM_NASAI/148",
+            "ADHKAR_NAWAWI/270"
+          ]
+        },
+        {
+          "title": "فضل التهليل",
+          "chapters": [
+            "bukhari/80/64.00",
+            "muslim/48/10.00",
+            "ibnmajah/33/54.00",
+            "YAWM_NASAI/18",
+            "YAWM_NASAI/277"
+          ]
+        },
+        {
+          "title": "فضل التسبيح",
+          "chapters": [
+            "bukhari/80/65.00",
+            "muslim/48/22.00",
+            "tirmidhi/48/58.00",
+            "ibnmajah/33/56.00",
+            "KALIM_TAYYIB/3",
+            "DAWAT_KABIR/23"
+          ]
+        },
+        {
+          "title": "فضل حمد الله",
+          "chapters": [
+            "ibnmajah/33/55.00",
+            "ADHKAR_NAWAWI/73"
+          ]
+        },
+        {
+          "title": "فضل لا حول ولا قوة إلا بالله",
+          "chapters": [
+            "bukhari/80/67.00",
+            "bukhari/82/7.00",
+            "tirmidhi/48/120.00",
+            "tirmidhi/48/131.00",
+            "ibnmajah/33/59.00",
+            "YAWM_NASAI/21"
+          ]
+        },
+        {
+          "title": "عقد التسبيح باليد",
+          "chapters": [
+            "tirmidhi/48/72.00",
+            "abudawud/8/24.00",
+            "DAWAT_KABIR/38"
+          ]
+        },
+        {
+          "title": "خفض الصوت بالذكر",
+          "tafsir": "واذكر -ايها الرسول- ربك في نفسك",
+          "chapters": [
+            "bukhari/56/131.00",
+            "muslim/48/13.00"
+          ]
+        },
+        {
+          "title": "الذكر عند الصباح والمساء",
+          "tafsir": "سبحوا الله ونزهوه عن الشريك والصاحبة",
+          "chapters": [
+            "bukhari/80/16.00",
+            "tirmidhi/48/13.00",
+            "abudawud/43/110.00",
+            "ibnmajah/34/14.00",
+            "riyadussalihin/15/248.00",
+            "KALIM_TAYYIB/4",
+            "DAWAT_KABIR/3",
+            "ADHKAR_NAWAWI/53"
+          ]
+        },
+        {
+          "title": "ما يقول إذا خرج من بيته وإذا دخله",
+          "chapters": [
+            "abudawud/43/112.00",
+            "ibnmajah/34/19.00",
+            "YAWM_NASAI/37",
+            "YAWM_NASAI/73",
+            "DAWAT_KABIR/61",
+            "ADHKAR_NAWAWI/10",
+            "ADHKAR_NAWAWI/11"
+          ]
+        },
+        {
+          "title": "الصلاة على النبي ﷺ",
+          "tafsir": "يثني على النبي",
+          "chapters": [
+            "bukhari/80/32.00",
+            "tirmidhi/3/21.00",
+            "ibnmajah/5/25.00",
+            "adab/31/280.00",
+            "adab/31/281.00",
+            "riyadussalihin/14/243.00",
+            "ADHKAR_NAWAWI/75",
+            "ADHKAR_NAWAWI/76",
+            "ADHKAR_NAWAWI/77"
+          ]
+        },
+        {
+          "title": "فضل الدعاء",
+          "tafsir": "ادعوني وحدي|اجيب دعوة الداعي|لولا دعاؤهم اياه",
+          "chapters": [
+            "abudawud/8/23.00",
+            "ibnmajah/34/1.00",
+            "adab/31/296.00",
+            "riyadussalihin/16/250.00",
+            "MUWATTA_YAHYA/15/8"
+          ]
+        },
+        {
+          "title": "أسماء الله الحسنى",
+          "tafsir": "فاطلبوا منه باسمائه|فباي اسمائه دعوتموه",
+          "chapters": [
+            "bukhari/80/68.00",
+            "bukhari/97/12.00",
+            "muslim/48/2.00",
+            "ibnmajah/34/10.00",
+            "ADHKAR_NAWAWI/71"
+          ]
+        },
+        {
+          "title": "اسم الله الأعظم",
+          "chapters": [
+            "ibnmajah/34/9.00"
+          ]
+        },
+        {
+          "title": "رفع الأيدي في الدعاء",
+          "chapters": [
+            "bukhari/80/23.00",
+            "ibnmajah/34/13.00",
+            "adab/31/276.00",
+            "DAWAT_KABIR/33"
+          ]
+        },
+        {
+          "title": "الدعاء مستقبل القبلة وغير مستقبلها",
+          "chapters": [
+            "bukhari/80/24.00",
+            "bukhari/80/25.00",
+            "DAWAT_KABIR/36"
+          ]
+        },
+        {
+          "title": "العزم في الدعاء",
+          "chapters": [
+            "bukhari/80/21.00",
+            "muslim/48/3.00",
+            "ibnmajah/34/8.00",
+            "adab/31/275.00",
+            "DAWAT_KABIR/44"
+          ]
+        },
+        {
+          "title": "يستجاب للعبد ما لم يعجل",
+          "chapters": [
+            "bukhari/80/22.00",
+            "muslim/48/25.00",
+            "tirmidhi/48/12.00",
+            "ibnmajah/34/7.00",
+            "adab/31/284.00",
+            "ADHKAR_NAWAWI/355"
+          ]
+        },
+        {
+          "title": "تكرير الدعاء",
+          "chapters": [
+            "bukhari/80/57.00",
+            "DAWAT_KABIR/34",
+            "ADHKAR_NAWAWI/349"
+          ]
+        },
+        {
+          "title": "آداب الدعاء",
+          "tafsir": "متذللين له خفية|وادعوه -سبحانه- مخلصين",
+          "chapters": [
+            "bukhari/80/20.00",
+            "ibnmajah/34/12.00",
+            "MUWATTA_YAHYA/15/9",
+            "riyadussalihin/16/252.00",
+            "ADHKAR_NAWAWI/346"
+          ]
+        },
+        {
+          "title": "ساعات يستجاب فيها الدعاء",
+          "quoted": [
+            "51:17-18"
+          ],
+          "chapters": [
+            "bukhari/80/14.00",
+            "bukhari/80/61.00",
+            "bukhari/19/14.00",
+            "muslim/6/23.00",
+            "muslim/6/24.00",
+            "abudawud/2/35.00",
+            "tirmidhi/2/44.00",
+            "YAWM_NASAI/31",
+            "ADHKAR_NAWAWI/69",
+            "ADHKAR_NAWAWI/70"
+          ]
+        },
+        {
+          "title": "الدعاء بظهر الغيب",
+          "chapters": [
+            "muslim/48/23.00",
+            "abudawud/8/29.00",
+            "adab/31/278.00",
+            "riyadussalihin/16/251.00",
+            "DAWAT_KABIR/132",
+            "ADHKAR_NAWAWI/351"
+          ]
+        },
+        {
+          "title": "النهي عن الدعاء على النفس والأهل والمال",
+          "tafsir": "ويدعو الانسان احيانا على نفسه",
+          "chapters": [
+            "abudawud/8/27.00",
+            "muslim/48/7.00"
+          ]
+        },
+        {
+          "title": "الدعاء عند الكرب",
+          "tafsir": "يجيب المكروب اذا دعاه|وخلصناه من غم هذه الشدة",
+          "chapters": [
+            "bukhari/80/27.00",
+            "muslim/48/21.00",
+            "tirmidhi/48/40.00",
+            "ibnmajah/34/17.00",
+            "adab/31/292.00",
+            "DAWAT_KABIR/25",
+            "ADHKAR_NAWAWI/82"
+          ]
+        },
+        {
+          "title": "الاستخارة",
+          "chapters": [
+            "bukhari/80/48.00",
+            "abudawud/8/31.00",
+            "adab/31/293.00",
+            "DAWAT_KABIR/58",
+            "ADHKAR_NAWAWI/81"
+          ]
+        },
+        {
+          "title": "جوامع الدعاء",
+          "tafsir": "ومن الناس فريق مؤمن يقول في دعائه",
+          "chapters": [
+            "bukhari/80/55.00",
+            "muslim/48/9.00",
+            "ibnmajah/34/2.00",
+            "ibnmajah/34/4.00",
+            "DAWAT_KABIR/37"
+          ]
+        },
+        {
+          "title": "سؤال العفو والعافية",
+          "chapters": [
+            "tirmidhi/48/129.00",
+            "ibnmajah/34/5.00",
+            "DAWAT_KABIR/28"
+          ]
+        },
+        {
+          "title": "ما يتعوذ منه",
+          "tafsir": "اعوذ واعتصم برب|رب استجير بك من اغواء|فاستجر بالله واعتصم به",
+          "chapters": [
+            "bukhari/80/28.00",
+            "bukhari/80/35.00",
+            "bukhari/80/36.00",
+            "bukhari/80/39.00",
+            "bukhari/80/40.00",
+            "bukhari/80/41.00",
+            "muslim/48/14.00",
+            "muslim/48/15.00",
+            "muslim/48/16.00",
+            "muslim/48/18.00",
+            "abudawud/8/32.00",
+            "ibnmajah/34/3.00",
+            "nasai/50/2.00",
+            "nasai/50/6.00",
+            "nasai/50/7.00",
+            "nasai/50/9.00",
+            "nasai/50/13.00",
+            "DAWAT_KABIR/39"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "fasting",
+      "group": "worship",
+      "nameAr": "الصيام ورمضان",
+      "status": "REVIEWED",
+      "opening": "2:183",
+      "tafsir": "فرض الله عليكم الصيام كما فرضه|فمن حضر منكم الشهر وكان صحيحا|شهر رمضان الذي ابتدا الله فيه|والصائمين في الفرض والنفل|حتى يتبين ضياء الصباح|او مسافرا فله ان يفطر|انزلنا القران في ليلة الشرف|ما ليلة القدر والشرف|ليلة القدر ليلة مباركة|انزلناه في ليلة القدر",
+      "links": [
+        "prayer",
+        "recitation",
+        "remembrance"
+      ],
+      "stations": [
+        {
+          "title": "وجوب صوم رمضان",
+          "tafsir": "فرض الله عليكم الصيام كما فرضه|فمن حضر منكم الشهر وكان صحيحا",
+          "chapters": [
+            "bukhari/30/1.00",
+            "abudawud/14/1.00",
+            "nasai/22/1.00",
+            "riyadussalihin/8/217.00"
+          ]
+        },
+        {
+          "title": "فضل شهر رمضان",
+          "tafsir": "شهر رمضان الذي ابتدا الله فيه",
+          "chapters": [
+            "bukhari/30/5.00",
+            "muslim/13/1.00",
+            "tirmidhi/8/1.00",
+            "nasai/22/3.00",
+            "ibnmajah/7/2.00",
+            "SUNAN_DARIMI/4/53"
+          ]
+        },
+        {
+          "title": "فضل الصوم",
+          "tafsir": "والصائمين في الفرض والنفل",
+          "chapters": [
+            "bukhari/30/2.00",
+            "bukhari/30/3.00",
+            "bukhari/30/4.00",
+            "muslim/13/30.00",
+            "tirmidhi/8/55.00",
+            "ibnmajah/7/1.00",
+            "SUNAN_DARIMI/4/50",
+            "MUWATTA_YAHYA/18/22",
+            "ZAD_MAAD/129",
+            "WABIL_SAYYIB/7"
+          ]
+        },
+        {
+          "title": "من صام رمضان إيمانا واحتسابا",
+          "chapters": [
+            "bukhari/30/6.00"
+          ]
+        },
+        {
+          "title": "أجود ما كان النبي ﷺ يكون في رمضان",
+          "chapters": [
+            "bukhari/30/7.00",
+            "nasai/22/2.00",
+            "riyadussalihin/8/218.00",
+            "ZAD_MAAD/130"
+          ]
+        },
+        {
+          "title": "الصوم لرؤية الهلال",
+          "chapters": [
+            "bukhari/30/11.00",
+            "muslim/13/2.00",
+            "muslim/13/5.00",
+            "abudawud/14/7.00",
+            "abudawud/14/9.00",
+            "tirmidhi/8/5.00",
+            "tirmidhi/8/9.00",
+            "ibnmajah/7/7.00",
+            "SUNAN_DARIMI/4/2",
+            "SUNAN_DARIMI/4/6",
+            "MUWATTA_YAHYA/18/1"
+          ]
+        },
+        {
+          "title": "الشهر يكون تسعا وعشرين",
+          "chapters": [
+            "bukhari/30/13.00",
+            "muslim/13/4.00",
+            "abudawud/14/4.00",
+            "tirmidhi/8/6.00",
+            "ibnmajah/7/8.00",
+            "SUNAN_DARIMI/4/5"
+          ]
+        },
+        {
+          "title": "لا يتقدمن رمضان بصوم يوم ولا يومين",
+          "chapters": [
+            "bukhari/30/14.00",
+            "muslim/13/3.00",
+            "abudawud/14/8.00",
+            "abudawud/14/10.00",
+            "tirmidhi/8/2.00",
+            "ibnmajah/7/5.00",
+            "riyadussalihin/8/219.00",
+            "SUNAN_DARIMI/4/1",
+            "SUNAN_DARIMI/4/4",
+            "MUWATTA_YAHYA/18/21"
+          ]
+        },
+        {
+          "title": "النية في الصيام",
+          "chapters": [
+            "bukhari/30/21.00",
+            "muslim/13/32.00",
+            "abudawud/14/72.00",
+            "abudawud/14/73.00",
+            "tirmidhi/8/35.00",
+            "ibnmajah/7/26.00",
+            "SUNAN_DARIMI/4/10",
+            "MUWATTA_YAHYA/18/2"
+          ]
+        },
+        {
+          "title": "بركة السحور وتأخيره",
+          "chapters": [
+            "bukhari/30/18.00",
+            "bukhari/30/19.00",
+            "bukhari/30/20.00",
+            "muslim/13/9.00",
+            "nasai/22/18.00",
+            "nasai/22/21.00",
+            "nasai/22/24.00",
+            "abudawud/14/15.00",
+            "abudawud/14/16.00",
+            "tirmidhi/8/14.00",
+            "tirmidhi/8/17.00",
+            "ibnmajah/7/22.00",
+            "ibnmajah/7/23.00",
+            "riyadussalihin/8/221.00",
+            "SUNAN_DARIMI/4/8",
+            "SUNAN_DARIMI/4/9"
+          ]
+        },
+        {
+          "title": "حتى يتبين لكم الخيط الأبيض من الخيط الأسود",
+          "tafsir": "حتى يتبين ضياء الصباح",
+          "chapters": [
+            "bukhari/30/16.00",
+            "bukhari/30/17.00",
+            "muslim/13/8.00",
+            "nasai/22/29.00",
+            "nasai/22/30.00",
+            "abudawud/14/17.00",
+            "tirmidhi/8/15.00",
+            "SUNAN_DARIMI/4/7"
+          ]
+        },
+        {
+          "title": "تعجيل الإفطار",
+          "chapters": [
+            "bukhari/30/43.00",
+            "bukhari/30/45.00",
+            "muslim/13/10.00",
+            "abudawud/14/19.00",
+            "abudawud/14/20.00",
+            "tirmidhi/8/12.00",
+            "tirmidhi/8/13.00",
+            "ibnmajah/7/24.00",
+            "riyadussalihin/8/222.00",
+            "SUNAN_DARIMI/4/11",
+            "MUWATTA_YAHYA/18/3"
+          ]
+        },
+        {
+          "title": "ما يفطر عليه وما يقول عند الإفطار",
+          "chapters": [
+            "bukhari/30/44.00",
+            "abudawud/14/21.00",
+            "abudawud/14/22.00",
+            "tirmidhi/8/10.00",
+            "ibnmajah/7/25.00",
+            "SUNAN_DARIMI/4/12",
+            "DAWAT_KABIR/80",
+            "ADHKAR_NAWAWI/153"
+          ]
+        },
+        {
+          "title": "حفظ اللسان للصائم",
+          "chapters": [
+            "bukhari/30/8.00",
+            "bukhari/30/9.00",
+            "muslim/13/29.00",
+            "abudawud/14/25.00",
+            "tirmidhi/8/16.00",
+            "ibnmajah/7/21.00",
+            "riyadussalihin/8/223.00"
+          ]
+        },
+        {
+          "title": "الصائم إذا أكل أو شرب ناسيا",
+          "chapters": [
+            "bukhari/30/26.00",
+            "muslim/13/33.00",
+            "abudawud/14/39.00",
+            "tirmidhi/8/26.00",
+            "ibnmajah/7/15.00",
+            "SUNAN_DARIMI/4/23"
+          ]
+        },
+        {
+          "title": "السواك والاغتسال والاستنشاق للصائم",
+          "chapters": [
+            "bukhari/30/25.00",
+            "bukhari/30/27.00",
+            "abudawud/14/27.00",
+            "tirmidhi/8/69.00"
+          ]
+        },
+        {
+          "title": "الحجامة والقيء للصائم",
+          "chapters": [
+            "bukhari/30/32.00",
+            "abudawud/14/28.00",
+            "abudawud/14/29.00",
+            "abudawud/14/32.00",
+            "tirmidhi/8/60.00",
+            "tirmidhi/8/61.00",
+            "ibnmajah/7/16.00",
+            "ibnmajah/7/18.00",
+            "SUNAN_DARIMI/4/24",
+            "SUNAN_DARIMI/4/25",
+            "SUNAN_DARIMI/4/26",
+            "MUWATTA_YAHYA/18/10"
+          ]
+        },
+        {
+          "title": "كفارة من أفطر في رمضان",
+          "chapters": [
+            "bukhari/30/29.00",
+            "bukhari/30/30.00",
+            "bukhari/30/31.00",
+            "muslim/13/14.00",
+            "abudawud/14/37.00",
+            "tirmidhi/8/28.00",
+            "ibnmajah/7/14.00",
+            "SUNAN_DARIMI/4/19",
+            "MUWATTA_YAHYA/18/9"
+          ]
+        },
+        {
+          "title": "الصوم في السفر والإفطار",
+          "tafsir": "او مسافرا فله ان يفطر",
+          "chapters": [
+            "bukhari/30/33.00",
+            "bukhari/30/34.00",
+            "bukhari/30/36.00",
+            "bukhari/30/37.00",
+            "bukhari/30/38.00",
+            "muslim/13/15.00",
+            "muslim/13/16.00",
+            "muslim/13/17.00",
+            "abudawud/14/42.00",
+            "abudawud/14/43.00",
+            "abudawud/14/44.00",
+            "tirmidhi/8/18.00",
+            "tirmidhi/8/19.00",
+            "ibnmajah/7/10.00",
+            "ibnmajah/7/11.00",
+            "SUNAN_DARIMI/4/15",
+            "SUNAN_DARIMI/4/16",
+            "MUWATTA_YAHYA/18/7",
+            "ZAD_MAAD/134"
+          ]
+        },
+        {
+          "title": "وعلى الذين يطيقونه فدية",
+          "chapters": [
+            "bukhari/30/39.00",
+            "muslim/13/25.00",
+            "nasai/22/62.00",
+            "nasai/22/63.00",
+            "abudawud/14/2.00",
+            "abudawud/14/3.00",
+            "tirmidhi/8/21.00",
+            "tirmidhi/8/75.00",
+            "ibnmajah/7/12.00",
+            "MUWATTA_YAHYA/18/15",
+            "MUWATTA_YAHYA/18/19"
+          ]
+        },
+        {
+          "title": "قضاء رمضان",
+          "quoted": [
+            "2:184-185"
+          ],
+          "chapters": [
+            "bukhari/30/40.00",
+            "bukhari/30/41.00",
+            "muslim/13/26.00",
+            "nasai/22/64.00",
+            "abudawud/14/40.00",
+            "tirmidhi/8/66.00",
+            "tirmidhi/8/68.00",
+            "ibnmajah/7/13.00",
+            "MUWATTA_YAHYA/18/17"
+          ]
+        },
+        {
+          "title": "من مات وعليه صوم",
+          "chapters": [
+            "bukhari/30/42.00",
+            "muslim/13/27.00",
+            "abudawud/14/41.00",
+            "tirmidhi/8/22.00",
+            "ibnmajah/7/51.00",
+            "SUNAN_DARIMI/4/49",
+            "MUWATTA_YAHYA/18/16"
+          ]
+        },
+        {
+          "title": "صوم الصبيان",
+          "chapters": [
+            "bukhari/30/47.00"
+          ]
+        },
+        {
+          "title": "النهي عن الوصال",
+          "quoted": [
+            "2:187"
+          ],
+          "chapters": [
+            "bukhari/30/48.00",
+            "bukhari/30/49.00",
+            "bukhari/30/50.00",
+            "muslim/13/11.00",
+            "abudawud/14/24.00",
+            "tirmidhi/8/62.00",
+            "SUNAN_DARIMI/4/14",
+            "MUWATTA_YAHYA/18/13"
+          ]
+        },
+        {
+          "title": "فضل قيام رمضان",
+          "chapters": [
+            "bukhari/31/1.00",
+            "tirmidhi/8/81.00",
+            "tirmidhi/8/83.00",
+            "riyadussalihin/8/213.00",
+            "SUNAN_DARIMI/4/54"
+          ]
+        },
+        {
+          "title": "فضل ليلة القدر",
+          "tafsir": "انزلنا القران في ليلة الشرف|ما ليلة القدر والشرف|ليلة القدر ليلة مباركة|انزلناه في ليلة القدر",
+          "quoted": [
+            "97:1-5"
+          ],
+          "chapters": [
+            "bukhari/32/1.00",
+            "bukhari/32/2.00",
+            "bukhari/32/3.00",
+            "bukhari/32/4.00",
+            "muslim/13/40.00",
+            "tirmidhi/8/72.00",
+            "tirmidhi/8/73.00",
+            "ibnmajah/7/56.00",
+            "riyadussalihin/8/214.00",
+            "SUNAN_DARIMI/4/56",
+            "MUWATTA_YAHYA/19/6",
+            "ADHKAR_NAWAWI/155"
+          ]
+        },
+        {
+          "title": "العمل في العشر الأواخر من رمضان",
+          "chapters": [
+            "bukhari/32/5.00",
+            "muslim/14/3.00",
+            "ibnmajah/7/57.00"
+          ]
+        },
+        {
+          "title": "الاعتكاف",
+          "chapters": [
+            "bukhari/33/1.00",
+            "bukhari/33/3.00",
+            "bukhari/33/6.00",
+            "bukhari/33/8.00",
+            "bukhari/33/11.00",
+            "bukhari/33/15.00",
+            "muslim/14/1.00",
+            "muslim/14/2.00",
+            "abudawud/14/78.00",
+            "abudawud/14/80.00",
+            "tirmidhi/8/71.00",
+            "tirmidhi/8/80.00",
+            "ibnmajah/7/58.00",
+            "ibnmajah/7/59.00",
+            "riyadussalihin/9/232.00",
+            "SUNAN_DARIMI/4/55",
+            "MUWATTA_YAHYA/19/1"
+          ]
+        },
+        {
+          "title": "صوم النبي ﷺ وإفطاره",
+          "chapters": [
+            "bukhari/30/52.00",
+            "bukhari/30/53.00",
+            "muslim/13/34.00",
+            "abudawud/14/60.00",
+            "ibnmajah/7/30.00",
+            "SUNAN_DARIMI/4/36",
+            "ZAD_MAAD/144"
+          ]
+        },
+        {
+          "title": "صوم ستة أيام من شوال",
+          "chapters": [
+            "muslim/13/39.00",
+            "abudawud/14/59.00",
+            "tirmidhi/8/53.00",
+            "ibnmajah/7/33.00",
+            "riyadussalihin/8/228.00",
+            "SUNAN_DARIMI/4/44"
+          ]
+        },
+        {
+          "title": "صوم يوم عرفة",
+          "chapters": [
+            "bukhari/30/65.00",
+            "muslim/13/18.00",
+            "abudawud/14/64.00",
+            "tirmidhi/8/47.00",
+            "ibnmajah/7/40.00",
+            "riyadussalihin/8/227.00",
+            "SUNAN_DARIMI/4/47"
+          ]
+        },
+        {
+          "title": "صوم المحرم ويوم عاشوراء",
+          "chapters": [
+            "bukhari/30/69.00",
+            "muslim/13/19.00",
+            "muslim/13/20.00",
+            "muslim/13/21.00",
+            "muslim/13/38.00",
+            "abudawud/14/55.00",
+            "abudawud/14/65.00",
+            "abudawud/14/66.00",
+            "tirmidhi/8/48.00",
+            "tirmidhi/8/50.00",
+            "ibnmajah/7/41.00",
+            "riyadussalihin/8/225.00",
+            "SUNAN_DARIMI/4/45",
+            "SUNAN_DARIMI/4/46",
+            "MUWATTA_YAHYA/18/11"
+          ]
+        },
+        {
+          "title": "صوم الاثنين والخميس",
+          "chapters": [
+            "abudawud/14/61.00",
+            "tirmidhi/8/44.00",
+            "ibnmajah/7/42.00",
+            "riyadussalihin/8/229.00",
+            "SUNAN_DARIMI/4/41"
+          ]
+        },
+        {
+          "title": "صوم ثلاثة أيام من كل شهر",
+          "chapters": [
+            "bukhari/30/60.00",
+            "muslim/13/36.00",
+            "nasai/22/81.00",
+            "abudawud/14/69.00",
+            "abudawud/14/71.00",
+            "tirmidhi/8/54.00",
+            "ibnmajah/7/29.00",
+            "riyadussalihin/8/230.00",
+            "SUNAN_DARIMI/4/38"
+          ]
+        },
+        {
+          "title": "صوم داود عليه السلام",
+          "chapters": [
+            "bukhari/30/58.00",
+            "bukhari/30/59.00",
+            "nasai/22/69.00",
+            "abudawud/14/68.00",
+            "ibnmajah/7/31.00",
+            "SUNAN_DARIMI/4/42"
+          ]
+        },
+        {
+          "title": "صوم الدهر وحق الجسم والأهل",
+          "chapters": [
+            "bukhari/30/54.00",
+            "bukhari/30/55.00",
+            "bukhari/30/56.00",
+            "bukhari/30/57.00",
+            "muslim/13/35.00",
+            "abudawud/14/53.00",
+            "tirmidhi/8/56.00",
+            "ibnmajah/7/28.00",
+            "SUNAN_DARIMI/4/37"
+          ]
+        },
+        {
+          "title": "الأيام التي نهي عن صومها",
+          "chapters": [
+            "bukhari/30/63.00",
+            "bukhari/30/66.00",
+            "bukhari/30/67.00",
+            "bukhari/30/68.00",
+            "muslim/13/22.00",
+            "muslim/13/23.00",
+            "muslim/13/24.00",
+            "abudawud/14/48.00",
+            "abudawud/14/49.00",
+            "abudawud/14/50.00",
+            "tirmidhi/8/42.00",
+            "tirmidhi/8/58.00",
+            "tirmidhi/8/59.00",
+            "ibnmajah/7/35.00",
+            "ibnmajah/7/36.00",
+            "ibnmajah/7/37.00",
+            "SUNAN_DARIMI/4/39",
+            "SUNAN_DARIMI/4/43",
+            "SUNAN_DARIMI/4/48",
+            "MUWATTA_YAHYA/18/12"
+          ]
+        },
+        {
+          "title": "الصيام في سبيل الله",
+          "chapters": [
+            "muslim/13/31.00",
+            "nasai/22/44.00",
+            "ibnmajah/7/34.00"
+          ]
+        },
+        {
+          "title": "فضل من فطر صائما",
+          "chapters": [
+            "tirmidhi/8/82.00",
+            "ibnmajah/7/45.00",
+            "riyadussalihin/8/231.00",
+            "SUNAN_DARIMI/4/13"
+          ]
+        }
+      ]
+    },
+    {
       "code": "recitation",
       "group": "quran",
       "nameAr": "تلاوة القرآن وتجويده",
