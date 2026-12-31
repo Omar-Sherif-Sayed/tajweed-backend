@@ -146,12 +146,14 @@
 > **What left the application** (2026-12-30, the author, [session](../tajweed-docs/docs/sessions/2026-12-30-sunni-only-review.md)): no Shia author or scholar, nothing that encourages wine. A book removed from `PrivateBookImport.BOOKS` or from `dictionaries.json`
 > stays in a database until its code is in the `GONE` of `PrivateBookImport` or `DictionaryImport`: each start then deletes it. `HUSN_MUHADARA` joined, and the lives are now of 33 scholars.
 > **A hidden passage** (R23, [session](../tajweed-docs/docs/sessions/2026-12-30-nuzhat-whole.md)): «[غير ظاهر لتعارضه مع سياسات الموقع]» stands in the text of a book's file in place of an ugly passage, only in the books of `HIDES` in `PrivateBookImport` (science, geography, medicine; now
-> `NUZHAT_IDRISI` and `BULDAN_YAQUT`, 84 chosen entries of «معجم البلدان», [session](../tajweed-docs/docs/sessions/2026-12-31-buldan-cleaned.md)). A file of any other book that holds it is refused: a religious book is whole or absent.
+> `NUZHAT_IDRISI`, `TASHRIH_NAFIS` and `BULDAN_YAQUT`, 84 chosen entries of «معجم البلدان», [session](../tajweed-docs/docs/sessions/2026-12-31-buldan-cleaned.md)). A file of any other book that holds it is refused: a religious book is whole or absent.
 > **«المناظر» and three subjects** (2026-12-30, [session](../tajweed-docs/docs/sessions/2026-12-30-manazir-lands.md)): `MANAZIR_HAYTHAM` from the private folder; `earth`, `trade` and `lands` in `topics.json`. The texts of a book's file are numbered again in each
 > chapter. An ayah al-Bukhari quotes without a mark is given in the station's `quoted`; without it an `opening` is refused with a warning. A station may have scholars' chapters alone.
 > **Some texts of a chapter in a station** (2026-12-30, 1.24.0, approved by the author, [session](../tajweed-docs/docs/sessions/2026-12-30-topic-texts.md)): `topic_station_chapter.item_from`, `item_to`, both null for the whole chapter. In
 > `topics.json` they follow a colon: `NUZHAT_IDRISI/5:11-12`, or `NUZHAT_IDRISI/9:3` for one text; only for the scholars' books, and texts the chapter lacks are left out with a warning. A station answers with them and with the first words
 > (`DtoTopicScholarPlace`, `OpeningWords`). ⚠ A book read again with its texts numbered otherwise moves them: read the places again.
+> **Two more subjects** (2026-12-31, [session](../tajweed-docs/docs/sessions/2026-12-31-tashrih-human-medicine.md)): `human` and `medicine`. ⚠ In a key of al-Darimi or the Muwatta (`SUNAN_DARIMI/20/79`) the last number is
+> `hadith_section.number_in_book`, **not** `position`: with the other one the page opens another chapter and nothing warns. Six keys were wrong so; compare the title of every such key before a commit.
 
 > **Then «السير»** (F20, F55, F22, F21, F51; 1.23.0, 2026-12-30): `business/life/`, eight tables written from `content/reviewed/lives.json` by
 > `LifeImport` at the start and every day, like the subjects. The file holds names, keys and the few words of a date, never a text; the

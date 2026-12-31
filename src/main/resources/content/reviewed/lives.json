@@ -253,7 +253,7 @@
   {"part": "SCHOLAR", "code": "usaybia", "nameAr": "ابن أبي أصيبعة", "diedAh": 668, "status": "REVIEWED", "groups": ["medicine"], "chapters": ["WAFI_SAFADI/11"], "books": ["UYUN_ANBA"]},
   {"part": "SCHOLAR", "code": "qurtubi", "nameAr": "القرطبي", "diedAh": 671, "status": "REVIEWED", "groups": ["mufassirun"], "books": ["90", "TADHKIRA"]},
   {"part": "SCHOLAR", "code": "nawawi", "nameAr": "النووي", "diedAh": 676, "status": "REVIEWED", "groups": ["commentators"], "books": ["ADHKAR_NAWAWI", "TIBYAN_NAWAWI", "riyadussalihin", "nawawi40"]},
-  {"part": "SCHOLAR", "code": "ibnnafis", "nameAr": "ابن النفيس", "diedAh": 687, "status": "REVIEWED", "groups": ["medicine"], "chapters": ["TARIKH_ISLAM/2", "WAFI_SAFADI/12", "HUSN_MUHADARA/4"]},
+  {"part": "SCHOLAR", "code": "ibnnafis", "nameAr": "ابن النفيس", "diedAh": 687, "status": "REVIEWED", "groups": ["medicine"], "chapters": ["TARIKH_ISLAM/2", "WAFI_SAFADI/12", "HUSN_MUHADARA/4"], "books": ["TASHRIH_NAFIS"]},
   {"part": "SCHOLAR", "code": "ibntaymiyyah", "nameAr": "ابن تيمية", "diedAh": 728, "status": "REVIEWED", "groups": ["fiqh-aqidah"], "books": ["KALIM_TAYYIB"]},
   {"part": "SCHOLAR", "code": "mizzi", "nameAr": "المزي", "status": "REVIEWED", "groups": ["commentators"]},
   {"part": "SCHOLAR", "code": "dhahabi", "nameAr": "الذهبي", "status": "REVIEWED", "groups": ["commentators"], "books": ["SIYAR_NUBALA", "TARIKH_ISLAM"]},

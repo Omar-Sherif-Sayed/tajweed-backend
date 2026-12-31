@@ -2190,7 +2190,7 @@
             "tirmidhi/1/52.00",
             "nasai/1/47.00",
             "ibnmajah/1/38.00",
-            "SUNAN_DARIMI/2/53",
+            "SUNAN_DARIMI/1/53",
             "TIBB_NABAWI/183"
           ]
         },
@@ -2217,7 +2217,7 @@
             "nasai/42/35.00",
             "ibnmajah/28/18.00",
             "MUWATTA_YAHYA/25/3",
-            "SUNAN_DARIMI/8/6"
+            "SUNAN_DARIMI/7/6"
           ]
         },
         {
@@ -2250,7 +2250,7 @@
             "bukhari/41/1.00",
             "muslim/22/2.00",
             "tirmidhi/15/40.00",
-            "SUNAN_DARIMI/19/67"
+            "SUNAN_DARIMI/18/67"
           ]
         },
         {
@@ -2260,7 +2260,218 @@
             "abudawud/20/37.00",
             "tirmidhi/15/38.00",
             "MUWATTA_YAHYA/36/24",
-            "SUNAN_DARIMI/19/65"
+            "SUNAN_DARIMI/18/65"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "human",
+      "group": "creation",
+      "nameAr": "خلق الإنسان",
+      "status": "REVIEWED",
+      "opening": "95:4",
+      "tafsir": "خلق(?:نا|ت|ه)? (?:اباكم |اباهم |ابيكم )?ادم من|خلقكم من نفس واحدة|الناس من ادم|خلق الانسان، وهو ادم|خلق ابا الانسان|بخلق ابيكم ادم|شان خلق ادم|من نفس واحدة، وهي ادم|خالق (?:بشرا|انسانا) من طين|نطف(?:ة|ا) |نطفة:|النطف التي|علقة|بطون امهاتكم|ماء الرجل وماء المراة|اناثا لا ذكور|الذكر والانثى من الانسان|ام واحدة|فطرة الله|في فطرهم|(?:خلقكم|الانسان) في احسن صورة|اكمل هيئة|سواك بشرا معتدل|وفي خلق انفسكم|فسوى خلقك|حواس السمع|السمع والبصر والقلوب|نعمة السمع|السمع لتسمعوا|عينين يبصر|لكم السمع لادراك|لغاتكم|ولسانا وشفتين|علمه البيان|قلبين في صدره|العمى المهلك|العظام لحما|احكمنا خلقهم|يحيي العظام|عظاما متفرقة|عظاما ولحما|نجعل اصابعه|خلقتم ضعفاء|بطبعه عجولا|خلق الانسان عجولا|جبل على الجزع|في شدة وعناء|اردا العمر|سن الهرم|ضعف الكبر|حتى يهرم|حقيقة الروح|ونفخ فيه من روحه|نفخت فيه (?:من روحي|الروح)|بنفخ الروح|يحييها الذي خلقها|(?:يبدا|بدا) الخلق من العدم|خلقنا لهم اول مرة|النشاة (?:الاخر|الاولى)|اعادة خلق الانسان|خلقناه اول مرة|انشاكم من العدم",
+      "links": [
+        "medicine",
+        "earth",
+        "day-of-judgement"
+      ],
+      "stations": [
+        {
+          "title": "خلق آدم",
+          "tafsir": "خلق(?:نا|ت|ه)? (?:اباكم |اباهم |ابيكم )?ادم من|خلقكم من نفس واحدة|الناس من ادم|خلق الانسان، وهو ادم|خلق ابا الانسان|بخلق ابيكم ادم|شان خلق ادم|من نفس واحدة، وهي ادم|خالق (?:بشرا|انسانا) من طين",
+          "tafsirExcept": [
+            "15:27",
+            "53:31"
+          ],
+          "chapters": [
+            "bukhari/60/1.00",
+            "muslim/52/1.00",
+            "QISAS_ANBIYA/1",
+            "QISAS_ANBIYA/3"
+          ],
+          "quoted": [
+            "2:30",
+            "95:4"
+          ]
+        },
+        {
+          "title": "كيفية خلق الآدمي في بطن أمه",
+          "tafsir": "نطف(?:ة|ا) |نطفة:|النطف التي|علقة|بطون امهاتكم",
+          "tafsirExcept": [
+            "2:223",
+            "6:95",
+            "30:19",
+            "53:31",
+            "40:11",
+            "71:11",
+            "75:36",
+            "76:3",
+            "84:16"
+          ],
+          "chapters": [
+            "bukhari/6/17.00",
+            "bukhari/82/1.00",
+            "muslim/46/1.00",
+            "tirmidhi/32/4.00"
+          ],
+          "quoted": [
+            "22:5"
+          ]
+        },
+        {
+          "title": "الولد مخلوق من ماء الرجل والمرأة",
+          "tafsir": "ماء الرجل وماء المراة|اناثا لا ذكور|الذكر والانثى من الانسان|ام واحدة",
+          "tafsirExcept": [
+            "76:3"
+          ],
+          "chapters": [
+            "bukhari/68/26.00",
+            "muslim/3/8.00"
+          ]
+        },
+        {
+          "title": "كل مولود يولد على الفطرة",
+          "tafsir": "فطرة الله|في فطرهم",
+          "chapters": [
+            "bukhari/65/30.01",
+            "bukhari/82/3.00",
+            "muslim/46/6.00",
+            "tirmidhi/32/5.00"
+          ]
+        },
+        {
+          "title": "منافع الأعضاء",
+          "tafsir": "(?:خلقكم|الانسان) في احسن صورة|اكمل هيئة|سواك بشرا معتدل|وفي خلق انفسكم|فسوى خلقك",
+          "tafsirExcept": [
+            "95:1"
+          ],
+          "chapters": [
+            "muslim/45/32.00",
+            "TASHRIH_NAFIS/2",
+            "TASHRIH_NAFIS/3",
+            "TASHRIH_NAFIS/4",
+            "TASHRIH_NAFIS/5"
+          ]
+        },
+        {
+          "title": "السمع والبصر",
+          "tafsir": "حواس السمع|السمع والبصر والقلوب|نعمة السمع|السمع لتسمعوا|عينين يبصر|لكم السمع لادراك",
+          "tafsirExcept": [
+            "67:24"
+          ],
+          "chapters": [
+            "bukhari/75/7.00",
+            "tirmidhi/36/57.00",
+            "MANAZIR_HAYTHAM/5",
+            "MANAZIR_HAYTHAM/7",
+            "TASHRIH_NAFIS/81",
+            "TASHRIH_NAFIS/82"
+          ]
+        },
+        {
+          "title": "اللسان والأسنان",
+          "tafsir": "لغاتكم|ولسانا وشفتين|علمه البيان",
+          "chapters": [
+            "TASHRIH_NAFIS/11",
+            "TASHRIH_NAFIS/49",
+            "TASHRIH_NAFIS/84",
+            "TASHRIH_NAFIS/86"
+          ]
+        },
+        {
+          "title": "القلب",
+          "tafsir": "قلبين في صدره|العمى المهلك",
+          "chapters": [
+            "bukhari/2/39.00",
+            "muslim/22/20.00",
+            "adab/30/250.00",
+            "TASHRIH_NAFIS/71",
+            "TASHRIH_NAFIS/87"
+          ]
+        },
+        {
+          "title": "الدماغ والأعصاب",
+          "chapters": [
+            "TASHRIH_NAFIS/64",
+            "TASHRIH_NAFIS/65",
+            "TASHRIH_NAFIS/80"
+          ]
+        },
+        {
+          "title": "العظام والمفاصل",
+          "tafsir": "العظام لحما|احكمنا خلقهم|يحيي العظام|عظاما متفرقة|عظاما ولحما",
+          "tafsirExcept": [
+            "16:4",
+            "71:11"
+          ],
+          "chapters": [
+            "bukhari/53/11.00",
+            "bukhari/56/72.00",
+            "muslim/12/16.00",
+            "TASHRIH_NAFIS/7",
+            "TASHRIH_NAFIS/8",
+            "TASHRIH_NAFIS/13"
+          ]
+        },
+        {
+          "title": "الأصابع والأظفار",
+          "tafsir": "نجعل اصابعه",
+          "tafsirExcept": [
+            "75:1"
+          ],
+          "chapters": [
+            "TASHRIH_NAFIS/27",
+            "TASHRIH_NAFIS/28",
+            "TASHRIH_NAFIS/29",
+            "TASHRIH_NAFIS/30"
+          ]
+        },
+        {
+          "title": "خلق الإنسان خلقا لا يتمالك",
+          "tafsir": "خلقتم ضعفاء|بطبعه عجولا|خلق الانسان عجولا|جبل على الجزع|في شدة وعناء",
+          "tafsirExcept": [
+            "90:1"
+          ],
+          "chapters": [
+            "bukhari/97/49.00",
+            "muslim/45/31.00"
+          ]
+        },
+        {
+          "title": "أرذل العمر",
+          "tafsir": "اردا العمر|سن الهرم|ضعف الكبر|حتى يهرم",
+          "chapters": [
+            "bukhari/65/16.01",
+            "bukhari/80/42.00",
+            "bukhari/80/44.00",
+            "bukhari/81/5.00",
+            "nasai/50/33.00",
+            "nasai/50/39.00"
+          ]
+        },
+        {
+          "title": "ويسألونك عن الروح",
+          "tafsir": "حقيقة الروح|ونفخ فيه من روحه|نفخت فيه (?:من روحي|الروح)|بنفخ الروح",
+          "chapters": [
+            "bukhari/65/17.14",
+            "bukhari/3/47.00",
+            "muslim/52/4.00"
+          ]
+        },
+        {
+          "title": "ما بين النفختين",
+          "tafsir": "يحييها الذي خلقها|(?:يبدا|بدا) الخلق من العدم|خلقنا لهم اول مرة|النشاة (?:الاخر|الاولى)|اعادة خلق الانسان|خلقناه اول مرة|انشاكم من العدم",
+          "tafsirExcept": [
+            "56:35"
+          ],
+          "links": [
+            "day-of-judgement"
+          ],
+          "chapters": [
+            "bukhari/65/78.01",
+            "muslim/54/28.00"
           ]
         }
       ]
@@ -2299,7 +2510,7 @@
             "tirmidhi/14/4.00",
             "nasai/44/4.00",
             "ibnmajah/12/3.00",
-            "SUNAN_DARIMI/19/7"
+            "SUNAN_DARIMI/18/7"
           ]
         },
         {
@@ -2336,7 +2547,7 @@
             "bukhari/34/15.00",
             "nasai/44/1.00",
             "ibnmajah/12/1.00",
-            "SUNAN_DARIMI/19/6"
+            "SUNAN_DARIMI/18/6"
           ]
         },
         {
@@ -2661,6 +2872,224 @@
             "BULDAN_YAQUT/12",
             "BULDAN_YAQUT/13",
             "BULDAN_YAQUT/22"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "medicine",
+      "group": "knowledge",
+      "nameAr": "الطب والمرض",
+      "status": "REVIEWED",
+      "opening": "16:69",
+      "tafsir": "الذي يشفيني|فيه شفاء للناس|يشبه الصمغ|ما يشفي القلوب|وشفاء لما في الصدور|دواء لما في القلوب",
+      "links": [
+        "human"
+      ],
+      "stations": [
+        {
+          "title": "ما أنزل الله داء إلا أنزل له شفاء",
+          "tafsir": "الذي يشفيني",
+          "chapters": [
+            "bukhari/76/1.00",
+            "muslim/39/26.00",
+            "abudawud/29/1.00",
+            "tirmidhi/28/2.00",
+            "tirmidhi/28/21.00",
+            "ibnmajah/31/1.00",
+            "MUWATTA_YAHYA/50/5",
+            "TIBB_NABAWI/1"
+          ]
+        },
+        {
+          "title": "كفارة المرض",
+          "chapters": [
+            "bukhari/75/1.00",
+            "bukhari/75/2.00",
+            "bukhari/75/3.00",
+            "muslim/45/14.00",
+            "tirmidhi/10/1.00",
+            "adab/29/226.00",
+            "MUWATTA_YAHYA/50/3",
+            "SUNAN_DARIMI/20/56",
+            "SUNAN_DARIMI/20/57"
+          ]
+        },
+        {
+          "title": "عيادة المريض",
+          "chapters": [
+            "bukhari/75/4.00",
+            "muslim/45/13.00",
+            "muslim/11/7.00",
+            "abudawud/21/7.00",
+            "tirmidhi/10/2.00",
+            "adab/29/236.00",
+            "MUWATTA_YAHYA/50/7"
+          ]
+        },
+        {
+          "title": "دعاء العائد للمريض",
+          "chapters": [
+            "bukhari/75/20.00",
+            "muslim/39/19.00",
+            "abudawud/21/11.00",
+            "abudawud/21/12.00",
+            "tirmidhi/48/112.00",
+            "adab/29/235.00"
+          ]
+        },
+        {
+          "title": "الحمية",
+          "chapters": [
+            "abudawud/29/2.00",
+            "tirmidhi/28/1.00",
+            "ibnmajah/31/3.00",
+            "TIBB_NABAWI/21"
+          ]
+        },
+        {
+          "title": "الدواء بالعسل",
+          "tafsir": "فيه شفاء للناس",
+          "quoted": [
+            "16:69"
+          ],
+          "chapters": [
+            "bukhari/76/4.00",
+            "muslim/39/31.00",
+            "tirmidhi/28/31.00",
+            "ibnmajah/31/7.00",
+            "TIBB_NABAWI/4",
+            "TIBB_NABAWI/8"
+          ]
+        },
+        {
+          "title": "الحبة السوداء",
+          "chapters": [
+            "bukhari/76/7.00",
+            "muslim/39/29.00",
+            "tirmidhi/28/5.00",
+            "ibnmajah/31/6.00",
+            "TIBB_NABAWI/79"
+          ]
+        },
+        {
+          "title": "التلبينة للمريض",
+          "chapters": [
+            "bukhari/76/8.00",
+            "muslim/39/30.00",
+            "ibnmajah/31/5.00",
+            "TIBB_NABAWI/29"
+          ]
+        },
+        {
+          "title": "الكمأة والعجوة",
+          "tafsir": "يشبه الصمغ",
+          "chapters": [
+            "bukhari/76/20.00",
+            "muslim/36/28.00",
+            "abudawud/29/12.00",
+            "tirmidhi/28/22.00",
+            "ibnmajah/31/8.00",
+            "SUNAN_DARIMI/20/115"
+          ]
+        },
+        {
+          "title": "الحجامة",
+          "chapters": [
+            "bukhari/76/13.00",
+            "bukhari/76/14.00",
+            "abudawud/29/3.00",
+            "abudawud/29/4.00",
+            "abudawud/29/5.00",
+            "tirmidhi/28/12.00",
+            "ibnmajah/31/20.00",
+            "ibnmajah/31/21.00",
+            "ibnmajah/31/22.00",
+            "MUWATTA_YAHYA/54/10",
+            "TIBB_NABAWI/9"
+          ]
+        },
+        {
+          "title": "الكي",
+          "chapters": [
+            "bukhari/76/17.00",
+            "abudawud/29/7.00",
+            "tirmidhi/28/10.00",
+            "tirmidhi/28/11.00",
+            "ibnmajah/31/23.00",
+            "ibnmajah/31/24.00",
+            "TIBB_NABAWI/10"
+          ]
+        },
+        {
+          "title": "الحمى من فيح جهنم",
+          "chapters": [
+            "bukhari/76/28.00",
+            "tirmidhi/28/25.00",
+            "ibnmajah/31/18.00",
+            "ibnmajah/31/19.00",
+            "MUWATTA_YAHYA/50/6",
+            "SUNAN_DARIMI/20/55",
+            "TIBB_NABAWI/3"
+          ]
+        },
+        {
+          "title": "الطاعون",
+          "chapters": [
+            "bukhari/76/30.00",
+            "bukhari/76/31.00",
+            "muslim/39/32.00",
+            "abudawud/21/10.00",
+            "tirmidhi/10/66.00",
+            "MUWATTA_YAHYA/45/7",
+            "TIBB_NABAWI/5"
+          ]
+        },
+        {
+          "title": "لا عدوى",
+          "chapters": [
+            "bukhari/76/54.00",
+            "bukhari/76/19.00",
+            "muslim/39/33.00",
+            "tirmidhi/32/9.00",
+            "ibnmajah/31/44.00",
+            "TIBB_NABAWI/35"
+          ]
+        },
+        {
+          "title": "كراهية التداوي بالمسكر",
+          "chapters": [
+            "muslim/36/3.00",
+            "abudawud/29/11.00",
+            "tirmidhi/28/8.00",
+            "ibnmajah/31/11.00",
+            "ibnmajah/31/27.00",
+            "SUNAN_DARIMI/9/6",
+            "TIBB_NABAWI/36"
+          ]
+        },
+        {
+          "title": "الرقى",
+          "tafsir": "ما يشفي القلوب|وشفاء لما في الصدور|دواء لما في القلوب",
+          "chapters": [
+            "bukhari/76/38.00",
+            "bukhari/76/42.00",
+            "muslim/39/22.00",
+            "abudawud/29/18.00",
+            "tirmidhi/28/14.00",
+            "tirmidhi/28/15.00",
+            "ibnmajah/31/34.00",
+            "MUWATTA_YAHYA/50/4",
+            "TIBB_NABAWI/39"
+          ]
+        },
+        {
+          "title": "من تطبب ولم يعلم منه طب",
+          "chapters": [
+            "abudawud/41/25.00",
+            "ibnmajah/31/16.00",
+            "TIBB_NABAWI/33",
+            "TIBB_NABAWI/34"
           ]
         }
       ]
