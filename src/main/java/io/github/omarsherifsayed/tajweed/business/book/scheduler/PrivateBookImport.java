@@ -142,7 +142,11 @@ public class PrivateBookImport {
             new PrivateBook("ITIQAD_BAYHAQI", new Book("itiqad-bayhaqi.json",
                     "42e3bc3e58b08baa41b8a963c006722df8fb195c0d89e633d5f66bf96b243e4c", 41, 1149, 0, 429, 0), 0),
             new PrivateBook("ISABA_IBN_HAJAR", new Book("isaba-ibn-hajar.json",
-                    "305c416f0cc9a4278db6b250168ffb4dc3ad3d3e0ef38bd4d66ce34f26a487df", 75, 1581, 0, 28, 0), 0));
+                    "305c416f0cc9a4278db6b250168ffb4dc3ad3d3e0ef38bd4d66ce34f26a487df", 75, 1581, 0, 28, 0), 0),
+            new PrivateBook("LUBAB_SUYUTI", new Book("lubab-suyuti.json",
+                    "59348e6769bfe9a96df00e14e798c1f5fc436a868c8e6df750f349ca8f98b4a8", 103, 993, 0, 1497, 0), 0),
+            new PrivateBook("ASBAB_WAHIDI", new Book("asbab-wahidi.json",
+                    "eee180807d583a0240caad5fbea487ea3a47f35f04b3233146400b506ed71966", 86, 1499, 0, 1304, 0), 0));
 
     /** The books that were taken out of the application: a database that still holds one loses it. */
     private static final List<String> GONE = List.of("FIHRIST_NADIM", "DAW_LAMI");

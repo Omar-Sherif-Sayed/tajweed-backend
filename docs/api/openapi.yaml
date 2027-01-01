@@ -26,6 +26,8 @@ tags:
 - name: Dictionary
   description: "Classical Arabic dictionaries: search by root, word or sentence; the\
     \ texts as the books have them, with volume and page."
+- name: Causes of revelation
+  description: "Why an ayah was revealed, as the scholars' books report it."
 - name: Word meanings
   description: "What helps to understand an ayah: the meanings of its difficult words."
 - name: Topics
@@ -792,6 +794,67 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoAyahMeanings"
+  /v1/surahs/{surahNumber}/ayahs/{ayahNumber}/causes:
+    get:
+      tags:
+      - Causes of revelation
+      summary: "Why an ayah was revealed, book by book, in Arabic"
+      operationId: getAyahCauses
+      parameters:
+      - name: surahNumber
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 114
+          minimum: 1
+      - name: ayahNumber
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+          maximum: 286
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoAyahCauses"
   /v1/reciters:
     get:
       tags:
@@ -3866,6 +3929,84 @@ components:
         entry:
           type: integer
           format: int32
+    BaseResponseDtoAyahCauses:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoAyahCauses"
+    DtoAyahCauses:
+      type: object
+      description: "Why an ayah was revealed, as the scholars' books report it."
+      properties:
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoCauseBook"
+    DtoBookFootnote:
+      type: object
+      description: "A footnote of the book, by its mark."
+      properties:
+        mark:
+          type: string
+        text:
+          type: string
+    DtoBookSource:
+      type: object
+      description: The printed book a text comes from.
+      properties:
+        code:
+          type: string
+        kind:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        edition:
+          type: string
+        sourceUrl:
+          type: string
+        notice:
+          type: string
+    DtoBookText:
+      type: object
+      description: A text of the book with its footnotes and Quran passages.
+      properties:
+        text:
+          type: string
+        footnotes:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoBookFootnote"
+        quran:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoQuranPassage"
+        quranWording:
+          type: boolean
+    DtoCauseBook:
+      type: object
+      description: What one book reports of an ayah's revelation.
+      properties:
+        source:
+          $ref: "#/components/schemas/DtoBookSource"
+        chapter:
+          type: integer
+          format: int32
+        chapterTitle:
+          type: string
+        texts:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoBookText"
     BaseResponseListDtoReciter:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -5588,24 +5729,6 @@ components:
         itemCount:
           type: integer
           format: int32
-    DtoBookSource:
-      type: object
-      description: The printed book a text comes from.
-      properties:
-        code:
-          type: string
-        kind:
-          type: string
-        title:
-          type: string
-        author:
-          type: string
-        edition:
-          type: string
-        sourceUrl:
-          type: string
-        notice:
-          type: string
     DtoBooks:
       type: object
       description: "The books of duas, ruqyah and adhkar and of the Names of Allah."
@@ -5667,14 +5790,6 @@ components:
           format: int32
         source:
           $ref: "#/components/schemas/DtoBookSource"
-    DtoBookFootnote:
-      type: object
-      description: "A footnote of the book, by its mark."
-      properties:
-        mark:
-          type: string
-        text:
-          type: string
     DtoBookItem:
       type: object
       description: "A dua, a point, a paragraph or a heading of a chapter."
@@ -5697,22 +5812,6 @@ components:
           format: int32
         repeatText:
           type: string
-    DtoBookText:
-      type: object
-      description: A text of the book with its footnotes and Quran passages.
-      properties:
-        text:
-          type: string
-        footnotes:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoBookFootnote"
-        quran:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoQuranPassage"
-        quranWording:
-          type: boolean
     BaseResponseDtoBookSearch:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

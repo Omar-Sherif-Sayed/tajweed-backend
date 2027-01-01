@@ -72,6 +72,18 @@ public class BookRepository {
     }
 
     /**
+     * Whether a book is there in one state.
+     *
+     * @param code   its code
+     * @param sha256 the checksum of its file
+     * @return {@code true} when it was read from that file
+     */
+    public boolean holds(String code, String sha256) {
+        return Boolean.TRUE.equals(jdbc.queryForObject("select exists (select 1 from book where code = ? and sha256 = ?)", Boolean.class,
+                code, sha256));
+    }
+
+    /**
      * The chapters of the books of one kind or of every kind.
      *
      * @param kind the kind, or {@code null} for every book
