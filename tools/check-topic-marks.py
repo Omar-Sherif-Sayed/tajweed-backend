@@ -5,6 +5,9 @@ ayah of the number, so a wrong one is written into "marks" of content/reviewed/t
 
     python -X utf8 tools/check-topic-marks.py
 
+Some ayahs begin with the same words («إن في خلق السموات والأرض» in 2:164 and 3:190), and a wrong mark between two such ayahs
+is not seen by the comparison. "--twins" lists the marks whose words stand in another ayah too, to be read by eye in their hadith.
+
 It only reads the database of the container tajweed-postgres, compares the written words with the marked ayah's letters, and
 prints the marks with less than half of their words in it, with the ayahs nearby that hold them all. It ends with 1 when it
 finds a mark that "marks" does not correct.
@@ -44,6 +47,25 @@ def letters(text):
     return [w for w in (re.sub("[اأإآءٱوىيئؤ]", "", w) for w in words) if w]
 
 
+def twins(listed, ayahs, rows):
+    """Prints the marks, not corrected yet, whose words stand one after the other in another ayah too."""
+    joined, seen = {key: f" {' '.join(words)} " for key, words in ayahs.items()}, set()
+    for row in rows:
+        for m in MARK.finditer(row["t"]):
+            surah, first, last, after = m.groups()[:4] if m[1] else m.groups()[4:]
+            surah, first, last = int(surah), int(first), int(last or first)
+            inside = re.match(r"([^{()}]{1,300})[)}]", after) or re.search(r"[{(](.*?)[)}]", after, re.S)
+            words = letters(inside[1]) if inside else []
+            mark = f"{surah}:{first}" + (f"-{last}" if last > first else "")
+            if len(words) < 2 or (row["k"], mark) in seen or mark in listed["marks"].get(row["k"], {}):
+                continue
+            seen.add((row["k"], mark))
+            others = [f"{s}:{n}" for (s, n), a in joined.items()
+                      if f" {' '.join(words)} " in a and not (s == surah and first <= n <= last)]
+            if others:
+                print(row["k"], mark, "its words are also in", " ".join(others[:6]), "|", " ".join(inside[1].split()))
+
+
 def main():
     """Compares every mark, prints those that differ and gives the exit code."""
     sys.stdout.reconfigure(encoding="utf-8")
@@ -51,7 +73,11 @@ def main():
     keys = {c for t in listed["topics"] for s in t["stations"] for c in s["chapters"] if c[0].islower()}
     ayahs = {(a["s"], a["n"]): letters(a["t"]) for a in query(AYAHS)}
     count, left = 0, 0
-    for row in query(CHAPTERS % "','".join(sorted(keys))):
+    rows = query(CHAPTERS % "','".join(sorted(keys)))
+    if "--twins" in sys.argv[1:]:
+        twins(listed, ayahs, rows)
+        return 0
+    for row in rows:
         for m in MARK.finditer(row["t"]):
             count += 1
             surah, first, last, after = m.groups()[:4] if m[1] else m.groups()[4:]

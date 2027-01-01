@@ -162,6 +162,8 @@
 > (`remembrance`), 30 stations, and «الصيام ورمضان» (`fasting`), 39, followed ([session](../tajweed-docs/docs/sessions/2026-12-31-remembrance-explanations.md)). The passages on penalties and on greeting non-Muslims stand in no subject (R24).
 > **Then the last eight approved** (2027-01-01, [session](../tajweed-docs/docs/sessions/2027-01-01-second-commentaries-subjects.md)): `charity`, `hajj`, `funerals`, `sickness`, `food`, `sleep`, `travel`, `revelation`; thirty subjects, 742 stations.
 > A subject may have no opening ayah (`sleep`). The chapters on nabidh and its vessels stand in no subject (R22).
+> `purification`, `friday` and `night-prayer` followed ([session](../tajweed-docs/docs/sessions/2027-01-01-purity-friday-night.md)); thirty-three subjects, 923 stations. ⚠ The check of the marks does not see a
+> wrong one between two ayahs that begin alike (2:164, 3:190): run it with `--twins` too and read what it lists.
 
 > **An explanation under every hadith** (F13, 1.25.0, 2026-12-31, [session](../tajweed-docs/docs/sessions/2026-12-31-hadith-explanations.md)): a hadith's `explained` is the key of
 > `GET /v1/hadith-collections/explanations/{key}`: HadeethEnc's short explanation, joined by the words alone (`SameHadith`: every three words that follow each other), then the scholars'
