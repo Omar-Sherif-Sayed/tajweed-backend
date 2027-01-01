@@ -5,7 +5,7 @@ a free Islamic application for the web, Android and iPhone. No login, no account
 It serves verified content to the three clients in 22 languages.
 
 The whole product — its rules, decisions, design and plan — is described in the documentation repository:
-<https://github.com/Omar-Sherif-Sayed/tajweed-docs>.
+<https://github.com/tajweedforall/tajweed-docs>.
 
 ## What it does today
 
@@ -73,7 +73,7 @@ the documentation repository's `docs/plan/backend-plan.md`.
 ## Run it on your computer — step by step
 
 1. Install **JDK 25** and **Docker Desktop**, and start Docker Desktop. Optional: **ffmpeg**, for the wave of the seek bar.
-2. Get the code: `git clone git@github.com:Omar-Sherif-Sayed/tajweed-backend.git` and open the folder.
+2. Get the code: `git clone git@github.com:tajweedforall/tajweed-backend.git` and open the folder.
 3. Start the application: `./gradlew bootRun` (on Windows `gradlew.bat bootRun`). The first time, Gradle downloads
    itself and the libraries. Spring Boot then starts a local PostgreSQL 18 in Docker (from `compose.yaml`), creates
    the tables with Flyway and listens on port 8080.
@@ -122,7 +122,7 @@ No secret is ever written in this repository; it is public.
 
 ## Found a mistake?
 
-Open an issue: <https://github.com/Omar-Sherif-Sayed/tajweed-backend/issues>. The texts in the 21 languages other than
+Open an issue: <https://github.com/tajweedforall/tajweed-backend/issues>. The texts in the 21 languages other than
 Arabic are translated by the project; corrections from readers are welcome.
 
 ## Licence

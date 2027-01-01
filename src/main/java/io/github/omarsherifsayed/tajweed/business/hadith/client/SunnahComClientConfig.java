@@ -39,7 +39,7 @@ public class SunnahComClientConfig {
         RestClient.Builder builder = RestClient.builder()
                 .baseUrl(properties.baseUrl())
                 .requestFactory(factory)
-                .defaultHeader("User-Agent", "tajweed-backend (github.com/Omar-Sherif-Sayed/tajweed-backend)");
+                .defaultHeader("User-Agent", "tajweed-backend (github.com/tajweedforall/tajweed-backend)");
         if (properties.hasKey()) {
             builder.defaultHeader("X-API-Key", properties.apiKey());
         }

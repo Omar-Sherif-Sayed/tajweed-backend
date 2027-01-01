@@ -1,7 +1,7 @@
 # Documents of tajweed-backend
 
 Only what concerns this codebase. Everything about the product as a whole (rules, decisions, sources, permissions,
-design, the plan) is in the documentation repository: <https://github.com/Omar-Sherif-Sayed/tajweed-docs>.
+design, the plan) is in the documentation repository: <https://github.com/tajweedforall/tajweed-docs>.
 
 | Path | What | Since |
 | --- | --- | --- |

@@ -39,7 +39,7 @@ public class HadeethEncClientConfig {
         RestClient restClient = RestClient.builder()
                 .baseUrl(properties.baseUrl())
                 .requestFactory(factory)
-                .defaultHeader("User-Agent", "tajweed-backend (github.com/Omar-Sherif-Sayed/tajweed-backend)")
+                .defaultHeader("User-Agent", "tajweed-backend (github.com/tajweedforall/tajweed-backend)")
                 .build();
         return HttpServiceProxyFactory.builderFor(RestClientAdapter.create(restClient)).build()
                 .createClient(HadeethEncClient.class);

@@ -13,7 +13,7 @@ import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 public class OverpassClientConfig {
 
     /** The User-Agent: the app and where it is published — no person's details. */
-    static final String USER_AGENT = "tajweed-backend (github.com/Omar-Sherif-Sayed/tajweed-backend)";
+    static final String USER_AGENT = "tajweed-backend (github.com/tajweedforall/tajweed-backend)";
 
     /** Creates the configuration. */
     public OverpassClientConfig() {

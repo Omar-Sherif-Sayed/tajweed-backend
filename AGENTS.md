@@ -187,7 +187,7 @@ login, 22 languages), the decisions and the task list live in the **parent `AGEN
 repository:
 
 - in the working folder: `../tajweed-docs/AGENTS.md` (the five repositories sit side by side in the working folder);
-- on GitHub: <https://github.com/Omar-Sherif-Sayed/tajweed-docs/blob/main/AGENTS.md>.
+- on GitHub: <https://github.com/tajweedforall/tajweed-docs/blob/main/AGENTS.md>.
 
 Read the parent file's §0 (state and next task), §1 (working agreement), §6 (data integrity rules), §8.14 (Dorar's
 binding rules) and §9 (backend conventions) before any work here. The plan this scaffold follows, with the reason for
