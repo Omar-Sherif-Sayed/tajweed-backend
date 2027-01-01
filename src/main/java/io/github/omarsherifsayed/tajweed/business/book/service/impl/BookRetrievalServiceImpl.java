@@ -40,14 +40,18 @@ public class BookRetrievalServiceImpl implements BookRetrievalService {
     private static final String BOOKS = "select code, kind, title, author, edition, source_url, pk_id, "
             + "(select licence from content_source s where s.code = book.code) from book";
 
-    /** The chapters of every book, each with its numbered items; the items are counted once for all the chapters. */
-    private static final String CHAPTERS = "select c.book_id, c.position, c.title, c.part, c.page, coalesce(n.items, 0) "
-            + "from book_chapter c left join (select chapter_id, count(number_in_book) items from book_item group by chapter_id) n "
-            + "on n.chapter_id = c.pk_id order by c.book_id, c.position";
+    /** The books of one kind, or every book when the kind is {@code null}; the kind is given twice. */
+    private static final String OF_KIND = "(select pk_id from book where ?::text is null or kind = ?::text) ";
 
-    /** The Names of every book that explains them, each with its chapter. */
+    /** The chapters of the books, each with its numbered items; the items are counted once for all the chapters. */
+    private static final String CHAPTERS = "select c.book_id, c.position, c.title, c.part, c.page, coalesce(n.items, 0) "
+            + "from book_chapter c left join (select i.chapter_id, count(i.number_in_book) items from book_item i "
+            + "join book_chapter o on o.pk_id = i.chapter_id where o.book_id in " + OF_KIND + "group by i.chapter_id) n "
+            + "on n.chapter_id = c.pk_id where c.book_id in " + OF_KIND + "order by c.book_id, c.position";
+
+    /** The Names of the books that explain them, each with its chapter. */
     private static final String NAMES = "select a.book_id, a.number, a.name, c.position from book_name_of_allah a "
-            + "join book_chapter c on c.pk_id = a.chapter_id order by a.book_id, a.number";
+            + "join book_chapter c on c.pk_id = a.chapter_id where a.book_id in " + OF_KIND + "order by a.book_id, a.number";
 
     /** The items of one chapter. */
     private static final String OF_CHAPTER = " in (select pk_id from book_item where chapter_id = ?)";
@@ -61,22 +65,23 @@ public class BookRetrievalServiceImpl implements BookRetrievalService {
     /**
      * {@inheritDoc}
      *
+     * @param kind the kind of the books, or {@code null} for every book
      * @return the books
      */
     @Override
-    public DtoBooks getBooks() {
+    public DtoBooks getBooks(String kind) {
         Map<Integer, List<DtoBookChapterSummary>> chapters = new HashMap<>();
         jdbc.query(CHAPTERS, rs -> {
             chapters.computeIfAbsent(rs.getInt(1), k -> new ArrayList<>()).add(new DtoBookChapterSummary(rs.getInt(2),
                     rs.getString(3), rs.getString(4), rs.getObject(5, Integer.class), rs.getInt(6)));
-        });
+        }, kind, kind, kind, kind);
         Map<Integer, List<DtoNameOfAllah>> names = new HashMap<>();
         jdbc.query(NAMES, rs -> {
             names.computeIfAbsent(rs.getInt(1), k -> new ArrayList<>())
                     .add(new DtoNameOfAllah(rs.getInt(2), rs.getString(3), rs.getInt(4)));
-        });
-        return new DtoBooks(jdbc.query(BOOKS + " order by pk_id", (rs, n) -> new DtoBook(source(rs),
-                chapters.getOrDefault(rs.getInt(7), List.of()), names.getOrDefault(rs.getInt(7), List.of()))));
+        }, kind, kind);
+        return new DtoBooks(jdbc.query(BOOKS + " where pk_id in " + OF_KIND + "order by pk_id", (rs, n) -> new DtoBook(source(rs),
+                chapters.getOrDefault(rs.getInt(7), List.of()), names.getOrDefault(rs.getInt(7), List.of())), kind, kind));
     }
 
     /**

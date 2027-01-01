@@ -9,11 +9,12 @@ import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBookCh
 public interface BookRetrievalService {
 
     /**
-     * The books, each with the list of its chapters and, for the Names of Allah, the 99 Names.
+     * The books of one kind or of every kind, each with the list of its chapters and, for the Names of Allah, the 99 Names.
      *
+     * @param kind the kind of the books, or {@code null} for every book
      * @return the books, in order
      */
-    DtoBooks getBooks();
+    DtoBooks getBooks(String kind);
 
     /**
      * One chapter with all it holds.

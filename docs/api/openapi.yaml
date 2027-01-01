@@ -2596,6 +2596,13 @@ paths:
         \ of Allah, each with its chapters, and the Names"
       operationId: getBooks_1
       parameters:
+      - name: kind
+        in: query
+        description: The kind of the books; none for every book
+        required: false
+        schema:
+          type: string
+          pattern: DUA|RUQYAH|NAMES|ADHKAR|VIRTUES|KNOWLEDGE
       - name: Accept-Language
         in: header
         description: The language of the texts in the answer; Arabic when absent or

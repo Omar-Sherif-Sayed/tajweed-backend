@@ -40,6 +40,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class BookRetrievalController {
 
+    /** The kinds of books: the section each is shown in. */
+    private static final String KINDS = "DUA|RUQYAH|NAMES|ADHKAR|VIRTUES|KNOWLEDGE";
+
     /** Builds the answers. */
     private final BookRetrievalService service;
 
@@ -50,15 +53,19 @@ public class BookRetrievalController {
     private final MessageService messages;
 
     /**
-     * The books.
+     * The books of one kind, or every book: a section asks for its own, the library (F14) for all.
      *
+     * @param kind   the kind of the books; none for every book
      * @param locale the request's language (for the message)
      * @return {@code 200} with the books and their chapters
      */
     @Operation(summary = "The books of duas, ruqyah, adhkar, virtues, knowledge and the Names of Allah, each with its chapters, and the Names")
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<BaseResponse<DtoBooks>> getBooks(Locale locale) {
-        return ok(locale, service.getBooks());
+    public ResponseEntity<BaseResponse<DtoBooks>> getBooks(
+            @Parameter(description = "The kind of the books; none for every book")
+            @RequestParam(required = false) @Pattern(regexp = KINDS) String kind,
+            Locale locale) {
+        return ok(locale, service.getBooks(kind));
     }
 
     /**
@@ -92,7 +99,7 @@ public class BookRetrievalController {
     public ResponseEntity<BaseResponse<DtoAdhkarSearch>> searchBooks(
             @Parameter(description = "Words, with or without tashkeel") @RequestParam @NotBlank @Size(max = 200) String q,
             @Parameter(description = "The kind of the books; none for every book")
-            @RequestParam(required = false) @Pattern(regexp = "DUA|RUQYAH|NAMES|ADHKAR|VIRTUES|KNOWLEDGE") String kind,
+            @RequestParam(required = false) @Pattern(regexp = KINDS) String kind,
             @Parameter(description = "The code of the book searched in; none for all of them")
             @RequestParam(required = false) @Size(max = 30) String book,
             @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,

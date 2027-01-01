@@ -69,6 +69,23 @@ class BookIntegrationTest {
     }
 
     @Test
+    @DisplayName("The books of one kind are those of the whole list, unchanged; an unknown kind is refused")
+    void booksOfOneKind() throws Exception {
+        // given
+        JsonNode all = data("/v1/books").get("books");
+        String[] kinds = {"DUA", "RUQYAH", "NAMES"};
+        for (int i = 0; i < kinds.length; i++) {
+            // when
+            JsonNode own = data("/v1/books?kind=" + kinds[i]).get("books");
+            // then
+            assertThat(own).hasSize(1);
+            assertThat(own.get(0)).isEqualTo(all.get(i));
+        }
+        assertThat(data("/v1/books?kind=VIRTUES").get("books")).isEmpty();
+        mockMvc.perform(get("/v1/books").param("kind", "OTHER")).andExpect(status().isBadRequest());
+    }
+
+    @Test
     @DisplayName("Every chapter of the three books: each mark with its footnote, each ﴿ ﴾ with its passage")
     void everyChapter() throws Exception {
         // given

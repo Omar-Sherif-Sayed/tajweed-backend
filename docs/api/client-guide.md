@@ -294,6 +294,7 @@ Rules:
 | Need | Call |
 | --- | --- |
 | The three books, each with its chapters, and the 99 Names | `GET /v1/books` |
+| The books of one section only: what its page needs, without the index of the other books (since 2027-01-01) | `GET /v1/books?kind=DUA` |
 | One chapter: its own text, its items, the previous and next chapter | `GET /v1/books/{code}/chapters/{number}` |
 | A search in the texts of the books of one kind, in one of them or in all (since 1.20.0) | `GET /v1/books/search?kind=RUQYAH&q=…&book=…&page=0&size=20` |
 
