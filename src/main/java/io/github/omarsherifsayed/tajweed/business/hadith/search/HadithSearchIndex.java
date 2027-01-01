@@ -1,6 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.search;
 
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBook;
+import io.github.omarsherifsayed.tajweed.business.text.search.SearchWords;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -16,7 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 /**
- * The hadiths in memory, tidied for the search ({@link HadithWords}): sunnah.com's in Arabic and in English, then those of the
+ * The hadiths in memory, tidied for the search ({@link SearchWords}): sunnah.com's in Arabic and in English, then those of the
  * other books in Arabic, in the order of the collections and of each book. A search reads them all, which takes a few hundredths of a second; the
  * same search in the database takes four seconds. About 45 MB. Read from the database when the application starts, and
  * again after a sync has finished or a book was read.
@@ -117,14 +118,14 @@ public class HadithSearchIndex {
      * @return what was found
      */
     public Found search(String query, String collection, String book, int page, int size) {
-        List<String> words = HadithWords.words(query);
+        List<String> words = SearchWords.words(query);
         Map<String, Integer> counts = new LinkedHashMap<>();
         if (words.isEmpty()) {
             return new Found(List.of(), 0, counts, List.of());
         }
         Snapshot now = current();
         boolean number = words.size() == 1 && words.getFirst().matches(DIGITS);
-        boolean arabic = HadithWords.isArabic(String.join(" ", words));
+        boolean arabic = SearchWords.isArabic(String.join(" ", words));
         String digits = " " + words.getFirst() + " ";
         List<Hit> together = new ArrayList<>();
         List<Hit> others = new ArrayList<>();
@@ -134,20 +135,20 @@ public class HadithSearchIndex {
                 continue;
             }
             int match = number
-                    ? e.numbers().contains(digits) ? HadithWords.TOGETHER : HadithWords.NONE
-                    : HadithWords.match(arabic ? e.arabic() : e.english(), words);
-            if (match == HadithWords.NONE) {
+                    ? e.numbers().contains(digits) ? SearchWords.TOGETHER : SearchWords.NONE
+                    : SearchWords.match(arabic ? e.arabic() : e.english(), words);
+            if (match == SearchWords.NONE) {
                 continue;
             }
             counts.merge(e.place().collection(), 1, Integer::sum);
             if (chosen) {
-                (match == HadithWords.TOGETHER ? together : others).add(new Hit(e.id(), e.place()));
+                (match == SearchWords.TOGETHER ? together : others).add(new Hit(e.id(), e.place()));
             }
         }
         together.addAll(others);
         List<Place> books = book != null || number ? List.of() : now.places().stream()
                 .filter(p -> collection == null || p.collection().equals(collection))
-                .filter(p -> p.names().stream().anyMatch(n -> HadithWords.match(n, words) != HadithWords.NONE)).toList();
+                .filter(p -> p.names().stream().anyMatch(n -> SearchWords.match(n, words) != SearchWords.NONE)).toList();
         return new Found(together.stream().skip((long) page * size).limit(size).toList(), together.size(), counts, books);
     }
 
@@ -206,7 +207,7 @@ public class HadithSearchIndex {
                     if (book.hadithCount() > 0) {
                         places.put(rs.getInt(1), new Place(rs.getString(2), rs.getString(3), rs.getString(4), book,
                                 Arrays.asList(book.nameAr(), book.nameEn()).stream().filter(Objects::nonNull)
-                                        .map(HadithWords::plain).toList(), false));
+                                        .map(SearchWords::plain).toList(), false));
                     }
                 });
         List<Entry> entries = new ArrayList<>();
@@ -216,7 +217,7 @@ public class HadithSearchIndex {
                     + "join sunnah_hadith h on h.pk_id = t.hadith_id where h.book_id = ? and t.language in ('ar', 'en')",
                     rs -> {
                         texts.computeIfAbsent(rs.getInt(1), k -> new String[] {"", ""})["ar".equals(rs.getString(2)) ? 0 : 1]
-                                = HadithWords.plain(rs.getString(3));
+                                = SearchWords.plain(rs.getString(3));
                     }, p.getKey());
             jdbc.query("select pk_id, hadith_number from sunnah_hadith where book_id = ? order by position", rs -> {
                 String[] bodies = texts.getOrDefault(rs.getInt(1), new String[] {"", ""});
@@ -245,13 +246,13 @@ public class HadithSearchIndex {
                 + "order by b.pk_id, s.position", rs -> {
                     own.put(rs.getInt(1), new Place(rs.getString(2), rs.getString(3), null, new DtoHadithBook(
                             rs.getString(4), rs.getString(5), null, null, null, rs.getInt(6)),
-                            List.of(HadithWords.plain(rs.getString(5))), true));
+                            List.of(SearchWords.plain(rs.getString(5))), true));
                 });
         jdbc.query("select i.pk_id, c.section_id, coalesce(i.number_in_book, ''), i.text from hadith_item i "
                 + "join hadith_chapter c on c.pk_id = i.chapter_id join hadith_section s on s.pk_id = c.section_id "
                 + "order by s.book_id, s.position, c.position, i.position", rs -> {
                     entries.add(new Entry(rs.getInt(1), own.get(rs.getInt(2)),
-                            " " + rs.getString(3).replaceAll("[^0-9]+", " ").strip() + " ", HadithWords.plain(rs.getString(4)), ""));
+                            " " + rs.getString(3).replaceAll("[^0-9]+", " ").strip() + " ", SearchWords.plain(rs.getString(4)), ""));
                 });
         places.addAll(own.values());
     }

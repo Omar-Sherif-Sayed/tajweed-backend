@@ -1,8 +1,8 @@
 package db.migration;
 
-import db.migration.support.ContentFiles;
-import db.migration.support.BookContent;
-import db.migration.support.BookContent.Book;
+import io.github.omarsherifsayed.tajweed.business.book.content.BookContent;
+import io.github.omarsherifsayed.tajweed.business.book.content.BookContent.Book;
+import io.github.omarsherifsayed.tajweed.general.content.ContentFiles;
 import java.sql.Connection;
 import org.flywaydb.core.api.migration.BaseJavaMigration;
 import org.flywaydb.core.api.migration.Context;
@@ -20,7 +20,7 @@ import tools.jackson.databind.json.JsonMapper;
 public class V1_9_2__ImportNames extends BaseJavaMigration {
 
     /** The book and what it must hold. */
-    static final Book BOOK = new Book("content/duas/names-sharh.json",
+    static final Book BOOK = new Book("content/books/names-sharh.json",
             "a26266a27b9bc1261887646545d3205afcfb3d0bb9a7f707b33390e6c3c17bf4", 83, 564, 592, 373, 0);
 
     /** Its key, after the duas and the ruqyah. */

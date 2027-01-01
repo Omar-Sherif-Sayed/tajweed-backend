@@ -3,7 +3,7 @@ package io.github.omarsherifsayed.tajweed.business.hadith.mapper;
 import io.github.omarsherifsayed.tajweed.business.hadith.entity.HadeethEncHadithText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithText;
-import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoWordMeaning;
+import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithWordMeaning;
 import io.github.omarsherifsayed.tajweed.business.source.schema.response.DtoCredit;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,10 +64,10 @@ public final class HadithMapper {
                 hints.add(h.asString());
             }
         }
-        List<DtoWordMeaning> words = new ArrayList<>();
+        List<DtoHadithWordMeaning> words = new ArrayList<>();
         if (text.getWordsMeanings() != null) {
             for (JsonNode w : JSON.readTree(text.getWordsMeanings())) {
-                words.add(new DtoWordMeaning(w.path("word").asString(""), w.path("meaning").asString("")));
+                words.add(new DtoHadithWordMeaning(w.path("word").asString(""), w.path("meaning").asString("")));
             }
         }
         return new DtoHadithText(text.getLanguage(), text.getTitle(), text.getHadeeth(), text.getHadeethIntro(),

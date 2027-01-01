@@ -17,8 +17,8 @@ import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadi
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSummary;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithSummaryPage;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithText;
-import io.github.omarsherifsayed.tajweed.business.hadith.search.HadithWords;
 import io.github.omarsherifsayed.tajweed.business.hadith.service.HadithRetrievalService;
+import io.github.omarsherifsayed.tajweed.business.text.search.SearchWords;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
@@ -145,7 +145,7 @@ public class HadithRetrievalServiceImpl implements HadithRetrievalService {
                 }
             }
         }
-        List<String> words = HadithWords.words(query);
+        List<String> words = SearchWords.words(query);
         TreeSet<Integer> together = new TreeSet<>();
         TreeSet<Integer> others = new TreeSet<>();
         if (!words.isEmpty()) {
@@ -153,9 +153,9 @@ public class HadithRetrievalServiceImpl implements HadithRetrievalService {
             jdbc.query("select hadith_id, title, hadeeth from hadeethenc_hadith_text where language in ('ar', ?)", rs -> {
                 int id = rs.getInt(1);
                 if (searched == null || searched.contains(id)) {
-                    int match = HadithWords.match(HadithWords.plain(rs.getString(2) + " \u00b7 " + rs.getString(3)), words);
-                    if (match != HadithWords.NONE) {
-                        (match == HadithWords.TOGETHER ? together : others).add(id);
+                    int match = SearchWords.match(SearchWords.plain(rs.getString(2) + " \u00b7 " + rs.getString(3)), words);
+                    if (match != SearchWords.NONE) {
+                        (match == SearchWords.TOGETHER ? together : others).add(id);
                     }
                 }
             }, locale.getLanguage());

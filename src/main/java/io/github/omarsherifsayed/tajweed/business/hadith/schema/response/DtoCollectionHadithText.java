@@ -1,6 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.schema.response;
 
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarQuran;
+import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoQuranPassage;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 
@@ -18,5 +18,5 @@ import java.util.List;
 @Schema(description = "A hadith in one language, with its grades.")
 public record DtoCollectionHadithText(String language, String chapterNumber, String chapterTitle, String body,
                                       List<DtoHadithGrade> grades, Integer urn,
-                                      List<DtoAdhkarQuran> quran) {
+                                      List<DtoQuranPassage> quran) {
 }

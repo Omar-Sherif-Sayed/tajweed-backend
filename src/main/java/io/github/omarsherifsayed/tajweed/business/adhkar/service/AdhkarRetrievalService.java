@@ -2,7 +2,6 @@ package io.github.omarsherifsayed.tajweed.business.adhkar.service;
 
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapter;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapters;
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarSearch;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarVirtues;
 
 /**
@@ -33,16 +32,4 @@ public interface AdhkarRetrievalService {
      * @return the 52 virtues, in order
      */
     DtoAdhkarVirtues getVirtues();
-
-    /**
-     * Searches the texts of the books of one kind, or of every kind; «حصن المسلم» is of the kind {@code ADHKAR}.
-     *
-     * @param query words, with or without tashkeel
-     * @param kind  the kind of the books, as in {@code book.kind}, or {@code null} for every book
-     * @param book  the code of the book searched in, or {@code null} for all
-     * @param page  the page, from 0
-     * @param size  the page's size
-     * @return the page
-     */
-    DtoAdhkarSearch search(String query, String kind, String book, int page, int size);
 }

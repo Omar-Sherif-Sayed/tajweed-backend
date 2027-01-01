@@ -1,6 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.book.schema.response;
 
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarText;
+import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoBookText;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
@@ -15,6 +15,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * @param repeatText  the book's own words for that count, quoted from the text
  */
 @Schema(description = "A dua, a point, a paragraph or a heading of a chapter.")
-public record DtoBookItem(int position, Integer number, boolean heading, Integer page, DtoAdhkarText body,
+public record DtoBookItem(int position, Integer number, boolean heading, Integer page, DtoBookText body,
         Integer repeatCount, String repeatText) {
 }

@@ -19,6 +19,6 @@ import java.util.List;
  */
 @Schema(description = "A hadith in one language: text, attribution, grade, explanation, benefits, word meanings, references.")
 public record DtoHadithText(String language, String title, String hadeeth, String hadeethIntro, String attribution,
-                            String grade, String explanation, List<String> hints, List<DtoWordMeaning> wordsMeanings,
+                            String grade, String explanation, List<String> hints, List<DtoHadithWordMeaning> wordsMeanings,
                             String reference) {
 }

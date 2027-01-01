@@ -1,10 +1,12 @@
 package io.github.omarsherifsayed.tajweed.business.book.service;
 
-import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBooks;
 import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBookChapter;
+import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBookSearch;
+import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBooks;
 
 /**
- * Reads the books of duas, ruqyah and the Names of Allah as the import stored them.
+ * Reads the books as the imports stored them: duas, ruqyah, adhkar, virtues, the Names of Allah and knowledge; and searches them,
+ * «حصن المسلم» among them.
  */
 public interface BookRetrievalService {
 
@@ -25,4 +27,16 @@ public interface BookRetrievalService {
      * @throws io.github.omarsherifsayed.tajweed.general.exception.BaseException {@code NOT_FOUND_BOOK_CHAPTER}
      */
     DtoBookChapter getChapter(String code, int number);
+
+    /**
+     * Searches the texts of the books of one kind, or of every kind; «حصن المسلم» is of the kind {@code ADHKAR}.
+     *
+     * @param query words, with or without tashkeel
+     * @param kind  the kind of the books, as in {@code book.kind}, or {@code null} for every book
+     * @param book  the code of the book searched in, or {@code null} for all
+     * @param page  the page, from 0
+     * @param size  the page's size
+     * @return the page
+     */
+    DtoBookSearch search(String query, String kind, String book, int page, int size);
 }

@@ -1,8 +1,8 @@
 package db.migration;
 
-import static db.migration.support.ContentFiles.check;
+import static io.github.omarsherifsayed.tajweed.general.content.ContentFiles.check;
 
-import db.migration.support.ContentFiles;
+import io.github.omarsherifsayed.tajweed.general.content.ContentFiles;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;

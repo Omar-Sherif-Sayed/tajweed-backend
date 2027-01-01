@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.search;
 
+import io.github.omarsherifsayed.tajweed.business.text.search.SearchWords;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -9,7 +10,7 @@ import java.util.Set;
 
 /**
  * Tells which of some explained hadiths a text is, by the words alone: every three words that follow each other are compared, as
- * {@link HadithWords} tidies them. Those that many hadiths share («said the Messenger of Allah») do not count. A short
+ * {@link SearchWords} tidies them. Those that many hadiths share («said the Messenger of Allah») do not count. A short
  * hadith needs nearly all of its words, since the names of its narrators alone may be a large part of it.
  */
 final class SameHadith {
@@ -38,7 +39,7 @@ final class SameHadith {
     /**
      * Reads the explained hadiths.
      *
-     * @param explained key → its text, as {@link HadithWords#plain} gives it
+     * @param explained key → its text, as {@link SearchWords#plain} gives it
      */
     SameHadith(Map<Integer, String> explained) {
         explained.forEach((id, text) -> threes(text).forEach(t -> holders.computeIfAbsent(t, k -> new ArrayList<>()).add(id)));
@@ -49,7 +50,7 @@ final class SameHadith {
     /**
      * The explained hadiths a text holds.
      *
-     * @param text the text, as {@link HadithWords#plain} gives it
+     * @param text the text, as {@link SearchWords#plain} gives it
      * @return their keys, the nearest first
      */
     List<Integer> in(String text) {

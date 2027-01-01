@@ -1,9 +1,8 @@
 package io.github.omarsherifsayed.tajweed.business.book.controller;
 
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarSearch;
-import io.github.omarsherifsayed.tajweed.business.adhkar.service.AdhkarRetrievalService;
-import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBooks;
 import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBookChapter;
+import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBookSearch;
+import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBooks;
 import io.github.omarsherifsayed.tajweed.business.book.service.BookRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
@@ -45,9 +44,6 @@ public class BookRetrievalController {
 
     /** Builds the answers. */
     private final BookRetrievalService service;
-
-    /** Searches the texts of the books. */
-    private final AdhkarRetrievalService texts;
 
     /** Reads the success message in the request's language. */
     private final MessageService messages;
@@ -96,7 +92,7 @@ public class BookRetrievalController {
      */
     @Operation(summary = "Search the texts of the books of one kind or of every kind, in one of them or in all")
     @GetMapping(path = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<BaseResponse<DtoAdhkarSearch>> searchBooks(
+    public ResponseEntity<BaseResponse<DtoBookSearch>> searchBooks(
             @Parameter(description = "Words, with or without tashkeel") @RequestParam @NotBlank @Size(max = 200) String q,
             @Parameter(description = "The kind of the books; none for every book")
             @RequestParam(required = false) @Pattern(regexp = KINDS) String kind,
@@ -104,7 +100,7 @@ public class BookRetrievalController {
             @RequestParam(required = false) @Size(max = 30) String book,
             @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
-        return ok(locale, texts.search(q, kind, book, page, size));
+        return ok(locale, service.search(q, kind, book, page, size));
     }
 
     /**

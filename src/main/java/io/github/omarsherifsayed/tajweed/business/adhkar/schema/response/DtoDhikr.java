@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.adhkar.schema.response;
 
+import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoBookText;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
@@ -14,6 +15,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * @param sunnah          the dhikr on sunnah.com
  */
 @Schema(description = "One dhikr of Hisn al-Muslim.")
-public record DtoDhikr(int number, Integer numberInChapter, int page, DtoAdhkarText body, Integer repeatCount,
+public record DtoDhikr(int number, Integer numberInChapter, int page, DtoBookText body, Integer repeatCount,
         String repeatText, DtoDhikrSunnah sunnah) {
 }

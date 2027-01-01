@@ -2,10 +2,11 @@ package io.github.omarsherifsayed.tajweed.business.adhkar.controller;
 
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapter;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarChapters;
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarSearch;
 import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarVirtues;
-import io.github.omarsherifsayed.tajweed.business.adhkar.search.AdhkarSearchIndex;
 import io.github.omarsherifsayed.tajweed.business.adhkar.service.AdhkarRetrievalService;
+import io.github.omarsherifsayed.tajweed.business.book.HisnBook;
+import io.github.omarsherifsayed.tajweed.business.book.schema.response.DtoBookSearch;
+import io.github.omarsherifsayed.tajweed.business.book.service.BookRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
 import io.github.omarsherifsayed.tajweed.general.schema.BaseResponse;
@@ -43,6 +44,9 @@ public class AdhkarRetrievalController {
 
     /** Builds the answers. */
     private final AdhkarRetrievalService service;
+
+    /** Searches the texts of the books. */
+    private final BookRetrievalService books;
 
     /** Reads the success message in the request's language. */
     private final MessageService messages;
@@ -96,13 +100,13 @@ public class AdhkarRetrievalController {
      */
     @Operation(summary = "Search the texts of Hisn al-Muslim and of the other books of adhkar, in one or in all")
     @GetMapping(path = "/search", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<BaseResponse<DtoAdhkarSearch>> search(
+    public ResponseEntity<BaseResponse<DtoBookSearch>> search(
             @Parameter(description = "Words, with or without tashkeel") @RequestParam @NotBlank @Size(max = 200) String q,
             @Parameter(description = "The book searched in: HISN_ALMUSLIM or a code of /v1/books; none for all")
             @RequestParam(required = false) @Size(max = 30) String book,
             @RequestParam(defaultValue = "0") @Min(0) @Max(5000) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size, Locale locale) {
-        return ok(locale, HttpCaching.REVISED, service.search(q, AdhkarSearchIndex.ADHKAR, book, page, size));
+        return ok(locale, HttpCaching.REVISED, books.search(q, HisnBook.KIND, book, page, size));
     }
 
     /**

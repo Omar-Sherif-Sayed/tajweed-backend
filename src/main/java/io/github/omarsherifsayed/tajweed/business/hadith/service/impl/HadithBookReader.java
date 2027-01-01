@@ -1,7 +1,5 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.service.impl;
 
-import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookPassage;
-import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookTexts;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadith;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoCollectionHadithText;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBook;
@@ -11,6 +9,8 @@ import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadi
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithEdition;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithPlace;
 import io.github.omarsherifsayed.tajweed.business.source.schema.response.DtoCredit;
+import io.github.omarsherifsayed.tajweed.business.text.BookPassage;
+import io.github.omarsherifsayed.tajweed.business.text.BookTexts;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;

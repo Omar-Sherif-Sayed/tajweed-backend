@@ -1,4 +1,4 @@
 /**
- * The public endpoints of the duas and the ruqyah.
+ * The public endpoints of the books.
  */
 package io.github.omarsherifsayed.tajweed.business.book.controller;

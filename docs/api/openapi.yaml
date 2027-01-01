@@ -26,6 +26,8 @@ tags:
 - name: Dictionary
   description: "Classical Arabic dictionaries: search by root, word or sentence; the\
     \ texts as the books have them, with volume and page."
+- name: Word meanings
+  description: "What helps to understand an ayah: the meanings of its difficult words."
 - name: Topics
   description: "The subjects: the ayahs and the chapters of the books that speak of\
     \ each, gathered."
@@ -41,8 +43,6 @@ tags:
 - name: Hadith collections
   description: "The collections, sunnah.com's and others: books, hadiths, grades,\
     \ translations."
-- name: Study
-  description: "What helps to understand an ayah: the meanings of its difficult words."
 - name: Tafsir
   description: "Tafsirs synced from the Quran Foundation: the list, and every tafsir\
     \ of an ayah."
@@ -734,7 +734,7 @@ paths:
   /v1/surahs/{surahNumber}/ayahs/{ayahNumber}/meanings:
     get:
       tags:
-      - Study
+      - Word meanings
       summary: "The meanings of an ayah's difficult words, book by book, in Arabic"
       operationId: getAyahMeanings
       parameters:
@@ -2783,7 +2783,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BaseResponseDtoAdhkarSearch"
+                $ref: "#/components/schemas/BaseResponseDtoBookSearch"
   /v1/app-info:
     get:
       tags:
@@ -2954,7 +2954,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/BaseResponseDtoAdhkarSearch"
+                $ref: "#/components/schemas/BaseResponseDtoBookSearch"
   /v1/adhkar/chapters:
     get:
       tags:
@@ -3068,7 +3068,7 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoTopics"
-    DtoAdhkarAyah:
+    DtoPassageAyah:
       type: object
       description: "An ayah, or the quoted part of it, from the Tanzil text."
       properties:
@@ -3111,7 +3111,7 @@ components:
         ayahs:
           type: array
           items:
-            $ref: "#/components/schemas/DtoAdhkarAyah"
+            $ref: "#/components/schemas/DtoPassageAyah"
         tafsir:
           type: array
           items:
@@ -3237,28 +3237,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoTopicStation"
-    DtoAdhkarQuran:
-      type: object
-      description: "A Quran passage of the book, from the Tanzil text."
-      properties:
-        occurrence:
-          type: integer
-          format: int32
-        surah:
-          type: integer
-          format: int32
-        surahName:
-          type: string
-        ayahFrom:
-          type: integer
-          format: int32
-        ayahTo:
-          type: integer
-          format: int32
-        ayahs:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarAyah"
     DtoCollectionHadith:
       type: object
       description: A hadith of a collection.
@@ -3301,7 +3279,7 @@ components:
         quran:
           type: array
           items:
-            $ref: "#/components/schemas/DtoAdhkarQuran"
+            $ref: "#/components/schemas/DtoQuranPassage"
     DtoCredit:
       type: object
       description: "The credit of content fetched from its owner: name, link and terms."
@@ -3377,6 +3355,28 @@ components:
           type: string
         book:
           $ref: "#/components/schemas/DtoHadithBook"
+    DtoQuranPassage:
+      type: object
+      description: "A Quran passage of the book, from the Tanzil text."
+      properties:
+        occurrence:
+          type: integer
+          format: int32
+        surah:
+          type: integer
+          format: int32
+        surahName:
+          type: string
+        ayahFrom:
+          type: integer
+          format: int32
+        ayahTo:
+          type: integer
+          format: int32
+        ayahs:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoPassageAyah"
     DtoTopicScholarPlace:
       type: object
       description: "A chapter of a scholar's book, or some texts of one."
@@ -4819,8 +4819,16 @@ components:
         wordsMeanings:
           type: array
           items:
-            $ref: "#/components/schemas/DtoWordMeaning"
+            $ref: "#/components/schemas/DtoHadithWordMeaning"
         reference:
+          type: string
+    DtoHadithWordMeaning:
+      type: object
+      description: A word of the hadith and its meaning.
+      properties:
+        word:
+          type: string
+        meaning:
           type: string
     BaseResponseDtoHadithSummaryPage:
       type: object
@@ -5631,30 +5639,6 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoBookChapter"
-    DtoAdhkarFootnote:
-      type: object
-      description: "A footnote of the book, by its mark."
-      properties:
-        mark:
-          type: string
-        text:
-          type: string
-    DtoAdhkarText:
-      type: object
-      description: A text of the book with its footnotes and Quran passages.
-      properties:
-        text:
-          type: string
-        footnotes:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarFootnote"
-        quran:
-          type: array
-          items:
-            $ref: "#/components/schemas/DtoAdhkarQuran"
-        quranWording:
-          type: boolean
     DtoBookChapter:
       type: object
       description: One chapter with all it holds.
@@ -5670,7 +5654,7 @@ components:
           type: integer
           format: int32
         intro:
-          $ref: "#/components/schemas/DtoAdhkarText"
+          $ref: "#/components/schemas/DtoBookText"
         items:
           type: array
           items:
@@ -5683,6 +5667,14 @@ components:
           format: int32
         source:
           $ref: "#/components/schemas/DtoBookSource"
+    DtoBookFootnote:
+      type: object
+      description: "A footnote of the book, by its mark."
+      properties:
+        mark:
+          type: string
+        text:
+          type: string
     DtoBookItem:
       type: object
       description: "A dua, a point, a paragraph or a heading of a chapter."
@@ -5699,13 +5691,29 @@ components:
           type: integer
           format: int32
         body:
-          $ref: "#/components/schemas/DtoAdhkarText"
+          $ref: "#/components/schemas/DtoBookText"
         repeatCount:
           type: integer
           format: int32
         repeatText:
           type: string
-    BaseResponseDtoAdhkarSearch:
+    DtoBookText:
+      type: object
+      description: A text of the book with its footnotes and Quran passages.
+      properties:
+        text:
+          type: string
+        footnotes:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoBookFootnote"
+        quran:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoQuranPassage"
+        quranWording:
+          type: boolean
+    BaseResponseDtoBookSearch:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
         \ request's language, data."
@@ -5717,28 +5725,15 @@ components:
         message:
           type: string
         data:
-          $ref: "#/components/schemas/DtoAdhkarSearch"
-    DtoAdhkarBookCount:
+          $ref: "#/components/schemas/DtoBookSearch"
+    DtoBookSearch:
       type: object
-      description: How many adhkar of a book answer a search.
-      properties:
-        book:
-          type: string
-        title:
-          type: string
-        author:
-          type: string
-        count:
-          type: integer
-          format: int32
-    DtoAdhkarSearch:
-      type: object
-      description: A page of what a search found in the books of adhkar.
+      description: A page of what a search found in the books.
       properties:
         hits:
           type: array
           items:
-            $ref: "#/components/schemas/DtoAdhkarSearchHit"
+            $ref: "#/components/schemas/DtoBookSearchHit"
         page:
           type: integer
           format: int32
@@ -5751,8 +5746,21 @@ components:
         counts:
           type: array
           items:
-            $ref: "#/components/schemas/DtoAdhkarBookCount"
-    DtoAdhkarSearchHit:
+            $ref: "#/components/schemas/DtoBookSearchCount"
+    DtoBookSearchCount:
+      type: object
+      description: How many texts of a book answer a search.
+      properties:
+        book:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        count:
+          type: integer
+          format: int32
+    DtoBookSearchHit:
       type: object
       description: "A dhikr, a hadith or a paragraph found, whole."
       properties:
@@ -5770,7 +5778,7 @@ components:
           type: integer
           format: int32
         body:
-          $ref: "#/components/schemas/DtoAdhkarText"
+          $ref: "#/components/schemas/DtoBookText"
     BaseResponseDtoAppInfo:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -5855,7 +5863,7 @@ components:
           type: integer
           format: int32
         body:
-          $ref: "#/components/schemas/DtoAdhkarText"
+          $ref: "#/components/schemas/DtoBookText"
     DtoAdhkarVirtues:
       type: object
       description: The virtues stated by Hisn al-Muslim.
@@ -5930,7 +5938,7 @@ components:
           type: integer
           format: int32
         intro:
-          $ref: "#/components/schemas/DtoAdhkarText"
+          $ref: "#/components/schemas/DtoBookText"
         items:
           type: array
           items:
@@ -5957,7 +5965,7 @@ components:
           type: integer
           format: int32
         body:
-          $ref: "#/components/schemas/DtoAdhkarText"
+          $ref: "#/components/schemas/DtoBookText"
         repeatCount:
           type: integer
           format: int32

@@ -1,7 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.topic.service.impl;
 
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarAyah;
-import io.github.omarsherifsayed.tajweed.business.adhkar.text.BookTexts;
+import io.github.omarsherifsayed.tajweed.business.text.BookTexts;
+import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoPassageAyah;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassage;
 import io.github.omarsherifsayed.tajweed.business.topic.service.PassageRetrievalService;
 import io.github.omarsherifsayed.tajweed.business.topic.text.ExplanationWords;
@@ -37,8 +37,8 @@ public class PassageRetrievalServiceImpl implements PassageRetrievalService {
      */
     @Override
     public DtoTopicPassage getPassage(int surah, int from, int to, boolean explained) {
-        List<DtoAdhkarAyah> ayahs = jdbc.query("select number_in_surah, text_uthmani, basmala_word_count from ayah "
-                + "where surah_id = ? and number_in_surah between ? and ? order by number_in_surah", (rs, n) -> new DtoAdhkarAyah(
+        List<DtoPassageAyah> ayahs = jdbc.query("select number_in_surah, text_uthmani, basmala_word_count from ayah "
+                + "where surah_id = ? and number_in_surah between ? and ? order by number_in_surah", (rs, n) -> new DtoPassageAyah(
                 rs.getInt(1), rs.getInt(3) > 0 ? BookTexts.words(rs.getString(2), rs.getInt(3) + 1, null) : rs.getString(2), true, true),
                 surah, from, to);
         if (from < 1 || to < from || ayahs.size() != to - from + 1) {

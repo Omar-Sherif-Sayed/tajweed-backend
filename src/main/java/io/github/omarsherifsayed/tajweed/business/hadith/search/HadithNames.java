@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.search;
 
+import io.github.omarsherifsayed.tajweed.business.text.search.SearchWords;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,13 +11,13 @@ import java.util.List;
 public final class HadithNames {
 
     /** The words between the first Name and the second in al-Tirmidhi's narration; they are not a Name. */
-    private static final List<String> TAWHID = HadithWords.words("الذي لا إله إلا هو");
+    private static final List<String> TAWHID = SearchWords.words("الذي لا إله إلا هو");
 
     /** «مالك الملك», one Name of two words. */
-    private static final List<String> OWNER = HadithWords.words("مالك الملك");
+    private static final List<String> OWNER = SearchWords.words("مالك الملك");
 
     /** «ذو», the first of a Name of three words: «ذو الجلال والإكرام», «ذو القوة المتين». */
-    private static final String POSSESSOR = HadithWords.words("ذو").getFirst();
+    private static final String POSSESSOR = SearchWords.words("ذو").getFirst();
 
     /**
      * Not instantiated: static methods only.
@@ -36,14 +37,14 @@ public final class HadithNames {
         List<String> shown = new ArrayList<>();
         List<String> keys = new ArrayList<>();
         for (String word : body.replaceAll("<[^>]*>", " ").split("\\s+")) {
-            String key = HadithWords.plain(word).strip();
+            String key = SearchWords.plain(word).strip();
             if (!key.isEmpty()) {
                 shown.add(word);
                 keys.add(key);
             }
         }
-        int start = after(keys, HadithWords.words(before), 0);
-        int end = start < 0 ? -1 : after(keys, HadithWords.words(last), start);
+        int start = after(keys, SearchWords.words(before), 0);
+        int end = start < 0 ? -1 : after(keys, SearchWords.words(last), start);
         if (end < 0) {
             return List.of();
         }

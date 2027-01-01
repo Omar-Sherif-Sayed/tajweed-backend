@@ -1,4 +1,4 @@
 /**
- * The answers of the duas endpoints ({@code Dto*} records).
+ * The answers of the endpoints of the books ({@code Dto*} records).
  */
 package io.github.omarsherifsayed.tajweed.business.book.schema.response;

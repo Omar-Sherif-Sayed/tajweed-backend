@@ -3,7 +3,7 @@ package db.migration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import db.migration.support.ContentFiles;
+import io.github.omarsherifsayed.tajweed.general.content.ContentFiles;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

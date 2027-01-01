@@ -2,6 +2,7 @@ package io.github.omarsherifsayed.tajweed.business.hadith.search;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.omarsherifsayed.tajweed.business.text.search.SearchWords;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
@@ -18,11 +19,11 @@ class SameHadithTest {
     @Test
     @DisplayName("A text that holds the words is found, whatever stands around them; one that holds a part of a short one is not")
     void findsTheWords() {
-        SameHadith same = new SameHadith(Map.of(1, HadithWords.plain(SHORT)));
-        assertThat(same.in(HadithWords.plain("narrators " + SHORT + " and more"))).containsExactly(1);
-        assertThat(same.in(HadithWords.plain("one two three four five six other words"))).isEmpty();
-        assertThat(same.in(HadithWords.plain("nothing of it here"))).isEmpty();
-        assertThat(same.in(HadithWords.plain("two"))).isEmpty();
+        SameHadith same = new SameHadith(Map.of(1, SearchWords.plain(SHORT)));
+        assertThat(same.in(SearchWords.plain("narrators " + SHORT + " and more"))).containsExactly(1);
+        assertThat(same.in(SearchWords.plain("one two three four five six other words"))).isEmpty();
+        assertThat(same.in(SearchWords.plain("nothing of it here"))).isEmpty();
+        assertThat(same.in(SearchWords.plain("two"))).isEmpty();
     }
 
     @Test
@@ -33,9 +34,9 @@ class SameHadithTest {
             words.append("w").append(i).append(' ');
         }
         String whole = words.toString();
-        SameHadith same = new SameHadith(Map.of(1, HadithWords.plain(whole + whole.replace("w", "z")), 2, HadithWords.plain(whole + "a b c")));
-        assertThat(same.in(HadithWords.plain(whole))).containsExactly(2);
-        assertThat(same.in(HadithWords.plain(whole + whole.replace("w", "z")))).containsExactly(1, 2);
+        SameHadith same = new SameHadith(Map.of(1, SearchWords.plain(whole + whole.replace("w", "z")), 2, SearchWords.plain(whole + "a b c")));
+        assertThat(same.in(SearchWords.plain(whole))).containsExactly(2);
+        assertThat(same.in(SearchWords.plain(whole + whole.replace("w", "z")))).containsExactly(1, 2);
     }
 
     @Test
@@ -43,8 +44,8 @@ class SameHadithTest {
     void leavesOutWhatManyShare() {
         Map<Integer, String> many = new LinkedHashMap<>();
         for (int i = 0; i < 31; i++) {
-            many.put(i, HadithWords.plain("said the teacher of all people x" + i));
+            many.put(i, SearchWords.plain("said the teacher of all people x" + i));
         }
-        assertThat(new SameHadith(many).in(HadithWords.plain("said the teacher of all people x3"))).isEmpty();
+        assertThat(new SameHadith(many).in(SearchWords.plain("said the teacher of all people x3"))).isEmpty();
     }
 }

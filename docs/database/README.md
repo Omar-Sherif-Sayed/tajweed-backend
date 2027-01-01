@@ -34,8 +34,8 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
 | 1.8.0 | `V1_8_0__dictionary.sql` | `dictionary`, `dictionary_entry`, `dictionary_entry_root`, `ayah_word_root`, `ayah_word_meaning`, `dictionary_entry_ayah` — filled at run time |
 | 1.9.0 | `V1_9_0__books.sql` | the books: `book`, `book_chapter`, `book_item`, `book_footnote`, `book_quran_passage`, `book_name_of_allah` |
-| 1.9.1 | `V1_9_1__ImportDuas` | the duas and the ruqyah, from `content/duas/` |
-| 1.9.2 | `V1_9_2__ImportNames` | the Names of Allah, from `content/duas/names-sharh.json`, and its 99 Names |
+| 1.9.1 | `V1_9_1__ImportDuas` | the duas and the ruqyah, from `content/books/` |
+| 1.9.2 | `V1_9_2__ImportNames` | the Names of Allah, from `content/books/names-sharh.json`, and its 99 Names |
 | 1.10.0 | `V1_10_0__hadith_books.sql` | the books of hadith that are not sunnah.com's: `hadith_book`, `hadith_section`, `hadith_chapter`, `hadith_item`, `hadith_quran_passage` — filled at the start from the private folder (2026-12-27); the scholars' commentaries on the books of hadith: `hadith_commentary`, `hadith_commentary_passage`, `hadith_commentary_link` — filled at the start from the private folder (2026-12-31, approved by the author) |
 | 1.11.0 | `V1_11_0__topics.sql` | «أبواب العلم»: `topic_group`, `topic`, `topic_station`, `topic_station_chapter`, `topic_ayah`, `topic_link`; keys and titles only, written again at every start from `content/reviewed/topics.json` ([the columns](../../../tajweed-docs/docs/plan/topics-plan.md)) (2026-12-29) |
 | 1.12.0 | `V1_12_0__lives.sql` | «السير»: `life`, `life_group`, `life_group_member`, `life_group_hadith`, `life_chapter`, `life_ayah`, `life_link`, `life_book`; names and keys only, no text of any book (2026-12-30, approved by the author) |
@@ -45,7 +45,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 copy made before that day is brought to the new names by [`upgrades/2027-01-01-books.sql`](upgrades/2027-01-01-books.sql), run once with the backend stopped;
 no content changes. **From the first deployment on, a migration is never edited or renumbered**: every change is a new one.
 
-Shared code — reading a file with its checksum, CSV, manifests, zips — is in `db.migration.support`, so no migration
+Shared code — reading a file with its checksum, CSV, manifests, zips — is in `general.content.ContentFiles`, the catalogue in `db.migration.support`, so no migration
 depends on another. A versioned migration, once applied, is never edited; a repeatable one is rerun by design.
 
 ## `content_source` — every file the content comes from (module `source`)
@@ -429,7 +429,7 @@ Quranic Arabic Corpus 0.4 once, by a switch that is off by default. 49,968 rows,
 
 The state of the import is the row `WORD_ROOTS` of `content_sync`.
 
-## The meanings of the ayahs' words — `ayah_word_meaning`, `dictionary_entry_ayah` (module `study`, F34, since 1.13.0)
+## The meanings of the ayahs' words — `ayah_word_meaning`, `dictionary_entry_ayah` (module `meaning`, F34, since 1.13.0)
 
 Approved by the author on 2026-12-26 (`tajweed-docs/docs/plan/ayah-short-meaning-plan.md` §4). No migration writes the rows.
 

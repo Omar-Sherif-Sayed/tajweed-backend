@@ -1,6 +1,6 @@
 package db.migration;
 
-import db.migration.support.ContentFiles;
+import io.github.omarsherifsayed.tajweed.general.content.ContentFiles;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;

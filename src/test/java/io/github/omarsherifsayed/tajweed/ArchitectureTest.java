@@ -2,6 +2,7 @@ package io.github.omarsherifsayed.tajweed;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.junit.AnalyzeClasses;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
  * Proves, on every build, the layering rules of {@code AGENTS.md} §9, so they cannot be broken by accident:
  * {@code general} never depends on a business module; controllers never reach repositories or entities; nothing
  * outside a module's service layer uses its {@code impl}; controllers and their names live where the convention says;
- * mappers are {@code final}.
+ * mappers are {@code final}; no two modules use each other, directly or through others; and nothing that runs uses a migration.
  */
 @AnalyzeClasses(packages = "io.github.omarsherifsayed.tajweed", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTest {
@@ -61,4 +62,16 @@ class ArchitectureTest {
             .that().resideInAPackage("..mapper..").and().haveSimpleNameEndingWith("Mapper")
             .should().haveModifier(com.tngtech.archunit.core.domain.JavaModifier.FINAL)
             .allowEmptyShould(true);
+
+    /** A module may use another, never in a circle: what two of them share lives in a module of its own ({@code text}). */
+    @ArchTest
+    static final ArchRule modulesAreNotCircular = slices()
+            .matching("..tajweed.business.(*)..")
+            .should().beFreeOfCycles();
+
+    /** The migrations may use the application's tools; the application never uses a migration. */
+    @ArchTest
+    static final ArchRule migrationsAreNotUsed = noClasses()
+            .that().resideInAPackage("..tajweed..")
+            .should().dependOnClassesThat().resideInAPackage("db.migration..");
 }

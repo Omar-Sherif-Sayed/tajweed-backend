@@ -1,6 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.book.schema.response;
 
-import io.github.omarsherifsayed.tajweed.business.adhkar.schema.response.DtoAdhkarText;
+import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoBookText;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 
@@ -18,6 +18,6 @@ import java.util.List;
  * @param source   the book
  */
 @Schema(description = "One chapter with all it holds.")
-public record DtoBookChapter(int number, String title, String part, Integer page, DtoAdhkarText intro,
+public record DtoBookChapter(int number, String title, String part, Integer page, DtoBookText intro,
         List<DtoBookItem> items, Integer previous, Integer next, DtoBookSource source) {
 }

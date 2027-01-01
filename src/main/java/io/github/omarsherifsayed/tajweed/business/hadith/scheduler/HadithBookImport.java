@@ -1,8 +1,8 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.scheduler;
 
-import db.migration.support.ContentFiles;
-import db.migration.support.BookContent;
+import io.github.omarsherifsayed.tajweed.business.book.content.BookContent;
 import io.github.omarsherifsayed.tajweed.business.book.scheduler.PrivateBookProperties;
+import io.github.omarsherifsayed.tajweed.general.content.ContentFiles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;

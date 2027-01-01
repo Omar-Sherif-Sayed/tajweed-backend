@@ -2,9 +2,9 @@ package io.github.omarsherifsayed.tajweed.business.quran.service.impl;
 
 import io.github.omarsherifsayed.tajweed.business.quran.schema.response.DtoSurah;
 import io.github.omarsherifsayed.tajweed.business.quran.service.SurahMeaningService;
-import io.github.omarsherifsayed.tajweed.business.tafsir.client.QuranFoundationClient;
-import io.github.omarsherifsayed.tajweed.business.tafsir.client.QuranFoundationException;
-import io.github.omarsherifsayed.tajweed.business.tafsir.client.QuranFoundationProperties;
+import io.github.omarsherifsayed.tajweed.business.source.client.QuranFoundationClient;
+import io.github.omarsherifsayed.tajweed.business.source.client.QuranFoundationException;
+import io.github.omarsherifsayed.tajweed.business.source.client.QuranFoundationProperties;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;

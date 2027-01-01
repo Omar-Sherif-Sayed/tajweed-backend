@@ -1,8 +1,8 @@
 package db.migration;
 
-import db.migration.support.ContentFiles;
-import db.migration.support.BookContent;
-import db.migration.support.BookContent.Book;
+import io.github.omarsherifsayed.tajweed.business.book.content.BookContent;
+import io.github.omarsherifsayed.tajweed.business.book.content.BookContent.Book;
+import io.github.omarsherifsayed.tajweed.general.content.ContentFiles;
 import java.sql.Connection;
 import java.util.List;
 import java.util.Map;
@@ -28,9 +28,9 @@ public class V1_9_1__ImportDuas extends BaseJavaMigration {
 
     /** The two books, in the order of their keys. */
     static final List<Book> BOOKS = List.of(
-            new Book("content/duas/dua-kitab-sunnah.json",
+            new Book("content/books/dua-kitab-sunnah.json",
                     "fd06dd4a4813905dca94434429edb245b5563c4736209073f49d4ee489a8f9e3", 6, 215, 165, 53, 1),
-            new Book("content/duas/ruqyah-kitab-sunnah.json",
+            new Book("content/books/ruqyah-kitab-sunnah.json",
                     "9b91c503ddbd41eecfd57074f033ceb167c2c56c78ad544fcec14db6957f22c4", 19, 170, 133, 29, 2));
 
     /**

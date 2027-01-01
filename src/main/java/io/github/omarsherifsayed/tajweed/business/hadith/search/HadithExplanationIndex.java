@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.search;
 
+import io.github.omarsherifsayed.tajweed.business.text.search.SearchWords;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -98,14 +99,14 @@ public class HadithExplanationIndex {
         Map<Integer, String> explained = new HashMap<>();
         jdbc.query("select hadith_id, hadeeth from hadeethenc_hadith_text where language = 'ar' and explanation <> ''",
                 rs -> {
-                    explained.put(rs.getInt(1), HadithWords.plain(rs.getString(2)));
+                    explained.put(rs.getInt(1), SearchWords.plain(rs.getString(2)));
                 });
         SameHadith same = new SameHadith(explained);
         Map<Integer, List<Integer>> byRow = new HashMap<>();
         for (int book : jdbc.queryForList("select pk_id from sunnah_book", Integer.class)) {
             jdbc.query("select t.hadith_id, t.body from sunnah_hadith_text t join sunnah_hadith h on h.pk_id = t.hadith_id "
                     + "where h.book_id = ? and t.language = 'ar'", rs -> {
-                        List<Integer> ids = same.in(HadithWords.plain(rs.getString(2)));
+                        List<Integer> ids = same.in(SearchWords.plain(rs.getString(2)));
                         if (!ids.isEmpty()) {
                             byRow.put(rs.getInt(1), ids);
                         }

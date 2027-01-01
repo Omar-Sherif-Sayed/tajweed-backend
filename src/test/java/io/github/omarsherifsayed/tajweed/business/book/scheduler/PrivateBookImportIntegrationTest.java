@@ -6,10 +6,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import db.migration.support.ContentFiles;
-import db.migration.support.BookContent.Book;
 import io.github.omarsherifsayed.tajweed.TestcontainersConfiguration;
+import io.github.omarsherifsayed.tajweed.business.book.content.BookContent.Book;
 import io.github.omarsherifsayed.tajweed.business.book.scheduler.PrivateBookImport.PrivateBook;
+import io.github.omarsherifsayed.tajweed.general.content.ContentFiles;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;

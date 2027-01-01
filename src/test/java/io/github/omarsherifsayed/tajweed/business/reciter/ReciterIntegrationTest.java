@@ -5,8 +5,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import db.migration.support.ContentFiles;
 import io.github.omarsherifsayed.tajweed.TestcontainersConfiguration;
+import io.github.omarsherifsayed.tajweed.general.content.ContentFiles;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

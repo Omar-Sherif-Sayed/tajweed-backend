@@ -1,10 +1,10 @@
 package io.github.omarsherifsayed.tajweed.business.translation.scheduler;
 
+import io.github.omarsherifsayed.tajweed.business.source.client.QuranFoundationClient;
+import io.github.omarsherifsayed.tajweed.business.source.client.QuranFoundationException;
+import io.github.omarsherifsayed.tajweed.business.source.client.QuranFoundationProperties;
 import io.github.omarsherifsayed.tajweed.business.source.entity.ContentSync;
 import io.github.omarsherifsayed.tajweed.business.source.repository.ContentSyncRepository;
-import io.github.omarsherifsayed.tajweed.business.tafsir.client.QuranFoundationClient;
-import io.github.omarsherifsayed.tajweed.business.tafsir.client.QuranFoundationException;
-import io.github.omarsherifsayed.tajweed.business.tafsir.client.QuranFoundationProperties;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.util.ArrayList;

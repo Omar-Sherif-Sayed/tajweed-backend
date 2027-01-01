@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.adhkar.schema.response;
 
+import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoBookText;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
@@ -16,5 +17,5 @@ import io.swagger.v3.oas.annotations.media.Schema;
  */
 @Schema(description = "A virtue stated by Hisn al-Muslim.")
 public record DtoAdhkarVirtue(int position, String kind, int chapter, String chapterTitle, Integer item,
-        DtoAdhkarText body) {
+        DtoBookText body) {
 }
