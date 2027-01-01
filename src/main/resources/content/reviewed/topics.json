@@ -9652,7 +9652,9 @@
       "tafsir": "(?:بال|من ال|لل)تجارة|والتجارة التي|المسلمين تجارة|تشغلهم تجارة|اتركوا البيع|وتجاراتكم|لجلب ما يحتاجون|(?:لتطلبوا رزق الله|لتبتغوا من فضله|ولتبتغوا من فضله)|الاسواق لطلب|ويمشون في الاسواق|فيه لطلب الرزق|لطلب رزقكم|طلب الرزق والمكاسب|تطلبوا (?:فيه )?معايشكم|صناعة الدروع|حلق الدروع|ويصنع نوح|صناعة ما يريده|والنا له الحديد|المعادن|لهم الحديد|قطع الحديد|له الحديد|له النحاس|لكم من الحديد",
       "links": [
         "lands",
-        "earth"
+        "earth",
+        "sales",
+        "debts"
       ],
       "stations": [
         {
@@ -9762,6 +9764,1086 @@
             "NUZHAT_IDRISI/32:76",
             "NUZHAT_IDRISI/32:124",
             "NUZHAT_IDRISI/58:5"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sales",
+      "group": "dealings",
+      "nameAr": "البيوع",
+      "status": "REVIEWED",
+      "opening": "4:29",
+      "tafsir": "عذاب شديد للذين يبخسون المكيال|ويا قوم اتموا المكيال|واتموا الكيل|لا يحل لكم ان ياكل بعضكم مال بعض|اشهدوا على ذلك",
+      "links": [
+        "trade",
+        "debts",
+        "emancipation",
+        "lands"
+      ],
+      "stations": [
+        {
+          "title": "الكسب الطيب، والإجمال في طلب الرزق",
+          "chapters": [
+            "bukhari/34/7.00",
+            "bukhari/34/13.00",
+            "ibnmajah/12/2.00"
+          ]
+        },
+        {
+          "title": "الحلال بيّن والحرام بيّن",
+          "chapters": [
+            "bukhari/34/2.00",
+            "bukhari/34/3.00",
+            "bukhari/34/4.00",
+            "bukhari/34/5.00",
+            "muslim/22/20.00",
+            "abudawud/23/3.00",
+            "tirmidhi/14/1.00",
+            "nasai/44/2.00",
+            "SUNAN_DARIMI/18/1",
+            "SUNAN_DARIMI/18/2",
+            "JAMI_ULUM/7"
+          ]
+        },
+        {
+          "title": "السماحة في البيع والشراء",
+          "chapters": [
+            "bukhari/34/16.00",
+            "tirmidhi/14/76.00",
+            "ibnmajah/12/28.00",
+            "riyadussalihin/11/240.00",
+            "MUWATTA_YAHYA/31/46",
+            "SUNAN_DARIMI/18/14"
+          ]
+        },
+        {
+          "title": "الصدق والبيان في البيع",
+          "chapters": [
+            "bukhari/34/19.00",
+            "bukhari/34/22.00",
+            "muslim/21/11.00",
+            "ibnmajah/12/45.00",
+            "SUNAN_DARIMI/18/9"
+          ]
+        },
+        {
+          "title": "النهي عن الغش",
+          "chapters": [
+            "muslim/1/43.00",
+            "abudawud/24/16.00",
+            "tirmidhi/14/74.00",
+            "ibnmajah/12/36.00",
+            "riyadussalihin/17/276.00",
+            "SUNAN_DARIMI/18/10"
+          ]
+        },
+        {
+          "title": "كراهية الحلف في البيع",
+          "quoted": [
+            "3:77"
+          ],
+          "chapters": [
+            "bukhari/34/27.00",
+            "muslim/22/27.00",
+            "abudawud/23/6.00",
+            "tirmidhi/14/5.00",
+            "nasai/44/5.00",
+            "nasai/44/6.00",
+            "nasai/44/7.00",
+            "ibnmajah/12/30.00",
+            "riyadussalihin/17/318.00"
+          ]
+        },
+        {
+          "title": "إيفاء الكيل والوزن",
+          "tafsir": "عذاب شديد للذين يبخسون المكيال|ويا قوم اتموا المكيال|واتموا الكيل",
+          "quoted": [
+            "83:1-6"
+          ],
+          "chapters": [
+            "bukhari/34/51.00",
+            "bukhari/34/52.00",
+            "bukhari/34/53.00",
+            "abudawud/23/7.00",
+            "abudawud/23/8.00",
+            "tirmidhi/14/66.00",
+            "nasai/44/53.00",
+            "nasai/44/54.00",
+            "ibnmajah/12/34.00",
+            "ibnmajah/12/35.00",
+            "ibnmajah/12/39.00",
+            "SUNAN_DARIMI/18/39",
+            "SUNAN_DARIMI/18/47",
+            "KABAIR_DHAHABI/68"
+          ]
+        },
+        {
+          "title": "البيع عن تراض",
+          "tafsir": "لا يحل لكم ان ياكل بعضكم مال بعض",
+          "quoted": [
+            "4:29"
+          ],
+          "chapters": [
+            "ibnmajah/12/18.00"
+          ]
+        },
+        {
+          "title": "البيعان بالخيار ما لم يتفرقا",
+          "chapters": [
+            "bukhari/34/42.00",
+            "bukhari/34/43.00",
+            "bukhari/34/44.00",
+            "bukhari/34/45.00",
+            "bukhari/34/46.00",
+            "muslim/21/10.00",
+            "abudawud/24/17.00",
+            "tirmidhi/14/26.00",
+            "nasai/44/8.00",
+            "nasai/44/9.00",
+            "nasai/44/10.00",
+            "nasai/44/11.00",
+            "ibnmajah/12/17.00",
+            "MUWATTA_YAHYA/31/38",
+            "SUNAN_DARIMI/18/15"
+          ]
+        },
+        {
+          "title": "من يخدع في البيع",
+          "chapters": [
+            "bukhari/34/48.00",
+            "muslim/21/12.00",
+            "abudawud/24/32.00",
+            "tirmidhi/14/28.00",
+            "nasai/44/12.00"
+          ]
+        },
+        {
+          "title": "الشروط في البيع",
+          "chapters": [
+            "bukhari/34/73.00",
+            "bukhari/54/3.00",
+            "bukhari/54/4.00",
+            "muslim/22/21.00",
+            "abudawud/24/35.00",
+            "tirmidhi/14/30.00",
+            "nasai/44/77.00",
+            "nasai/44/78.00"
+          ]
+        },
+        {
+          "title": "النهي عن بيعتين في بيعة",
+          "chapters": [
+            "abudawud/24/19.00",
+            "tirmidhi/14/18.00",
+            "nasai/44/71.00",
+            "nasai/44/72.00",
+            "nasai/44/73.00",
+            "MUWATTA_YAHYA/31/30",
+            "MUWATTA_YAHYA/31/33",
+            "SUNAN_DARIMI/18/26"
+          ]
+        },
+        {
+          "title": "لا تبع ما ليس عندك",
+          "chapters": [
+            "abudawud/24/34.00",
+            "tirmidhi/14/19.00",
+            "nasai/44/60.00",
+            "ibnmajah/12/20.00",
+            "ZAD_MAAD/1029",
+            "ZAD_MAAD/1030"
+          ]
+        },
+        {
+          "title": "بيع الطعام قبل قبضه",
+          "chapters": [
+            "bukhari/34/54.00",
+            "bukhari/34/55.00",
+            "bukhari/34/56.00",
+            "bukhari/34/57.00",
+            "muslim/21/8.00",
+            "abudawud/24/31.00",
+            "tirmidhi/14/56.00",
+            "nasai/44/55.00",
+            "nasai/44/56.00",
+            "nasai/44/57.00",
+            "ibnmajah/12/37.00",
+            "ibnmajah/12/38.00",
+            "MUWATTA_YAHYA/31/23",
+            "SUNAN_DARIMI/18/25"
+          ]
+        },
+        {
+          "title": "النهي عن الاحتكار",
+          "chapters": [
+            "muslim/22/26.00",
+            "abudawud/24/13.00",
+            "tirmidhi/14/40.00",
+            "ibnmajah/12/6.00",
+            "MUWATTA_YAHYA/31/24"
+          ]
+        },
+        {
+          "title": "التسعير",
+          "chapters": [
+            "abudawud/24/15.00",
+            "tirmidhi/14/73.00",
+            "ibnmajah/12/27.00",
+            "SUNAN_DARIMI/18/13"
+          ]
+        },
+        {
+          "title": "لا يبع بعضكم على بيع بعض",
+          "chapters": [
+            "bukhari/34/58.00",
+            "muslim/21/4.00",
+            "tirmidhi/14/57.00",
+            "nasai/44/19.00",
+            "nasai/44/20.00",
+            "ibnmajah/12/13.00",
+            "MUWATTA_YAHYA/31/45",
+            "SUNAN_DARIMI/18/17",
+            "SUNAN_DARIMI/18/33"
+          ]
+        },
+        {
+          "title": "النهي عن النجش",
+          "chapters": [
+            "bukhari/34/60.00",
+            "abudawud/24/10.00",
+            "tirmidhi/14/65.00",
+            "nasai/44/21.00",
+            "ibnmajah/12/14.00"
+          ]
+        },
+        {
+          "title": "بيع المزايدة",
+          "chapters": [
+            "bukhari/34/59.00",
+            "tirmidhi/14/10.00",
+            "nasai/44/22.00",
+            "ibnmajah/12/25.00"
+          ]
+        },
+        {
+          "title": "النهي عن تلقي الركبان",
+          "chapters": [
+            "bukhari/34/71.00",
+            "bukhari/34/72.00",
+            "muslim/21/5.00",
+            "abudawud/24/9.00",
+            "tirmidhi/14/12.00",
+            "nasai/44/18.00",
+            "ibnmajah/12/16.00",
+            "SUNAN_DARIMI/18/32"
+          ]
+        },
+        {
+          "title": "لا يبع حاضر لباد",
+          "chapters": [
+            "bukhari/34/68.00",
+            "bukhari/34/69.00",
+            "bukhari/34/70.00",
+            "muslim/21/6.00",
+            "abudawud/24/11.00",
+            "tirmidhi/14/13.00",
+            "nasai/44/16.00",
+            "nasai/44/17.00",
+            "ibnmajah/12/15.00",
+            "riyadussalihin/17/355.00"
+          ]
+        },
+        {
+          "title": "بيع المصراة",
+          "chapters": [
+            "bukhari/34/64.00",
+            "bukhari/34/65.00",
+            "muslim/21/7.00",
+            "abudawud/24/12.00",
+            "tirmidhi/14/29.00",
+            "tirmidhi/14/41.00",
+            "nasai/44/13.00",
+            "nasai/44/14.00",
+            "ibnmajah/12/42.00",
+            "SUNAN_DARIMI/18/19"
+          ]
+        },
+        {
+          "title": "العيب في المبيع، والخراج بالضمان",
+          "chapters": [
+            "bukhari/34/36.00",
+            "abudawud/24/37.00",
+            "tirmidhi/14/53.00",
+            "nasai/44/15.00",
+            "ibnmajah/12/43.00",
+            "MUWATTA_YAHYA/36/32"
+          ]
+        },
+        {
+          "title": "النهي عن بيع الغرر وحبل الحبلة",
+          "chapters": [
+            "bukhari/34/61.00",
+            "muslim/21/2.00",
+            "muslim/21/3.00",
+            "abudawud/23/25.00",
+            "tirmidhi/14/16.00",
+            "tirmidhi/14/17.00",
+            "nasai/44/67.00",
+            "nasai/44/68.00",
+            "ibnmajah/12/23.00",
+            "ibnmajah/12/24.00",
+            "MUWATTA_YAHYA/31/26",
+            "MUWATTA_YAHYA/31/34",
+            "SUNAN_DARIMI/18/20",
+            "ZAD_MAAD/1032",
+            "ZAD_MAAD/1033",
+            "ZAD_MAAD/1034",
+            "ZAD_MAAD/1035",
+            "ZAD_MAAD/1036",
+            "ZAD_MAAD/1037"
+          ]
+        },
+        {
+          "title": "النهي عن الملامسة والمنابذة وبيع الحصاة",
+          "chapters": [
+            "bukhari/34/62.00",
+            "bukhari/34/63.00",
+            "muslim/21/1.00",
+            "tirmidhi/14/69.00",
+            "nasai/44/23.00",
+            "nasai/44/24.00",
+            "nasai/44/25.00",
+            "nasai/44/26.00",
+            "nasai/44/27.00",
+            "ibnmajah/12/12.00",
+            "MUWATTA_YAHYA/31/35",
+            "SUNAN_DARIMI/18/28",
+            "SUNAN_DARIMI/18/29",
+            "ZAD_MAAD/1031"
+          ]
+        },
+        {
+          "title": "بيع الثمار قبل أن يبدو صلاحها",
+          "chapters": [
+            "bukhari/34/85.00",
+            "bukhari/34/86.00",
+            "bukhari/34/87.00",
+            "bukhari/34/93.00",
+            "muslim/21/13.00",
+            "abudawud/23/23.00",
+            "tirmidhi/14/15.00",
+            "nasai/44/28.00",
+            "nasai/44/29.00",
+            "nasai/44/40.00",
+            "ibnmajah/12/32.00",
+            "MUWATTA_YAHYA/31/8",
+            "SUNAN_DARIMI/18/21"
+          ]
+        },
+        {
+          "title": "وضع الجوائح، والنهي عن بيع السنين",
+          "chapters": [
+            "muslim/22/3.00",
+            "abudawud/23/24.00",
+            "abudawud/24/24.00",
+            "abudawud/24/25.00",
+            "nasai/44/30.00",
+            "nasai/44/31.00",
+            "nasai/44/69.00",
+            "ibnmajah/12/33.00",
+            "MUWATTA_YAHYA/31/10",
+            "SUNAN_DARIMI/18/22"
+          ]
+        },
+        {
+          "title": "النهي عن المزابنة والمحاقلة",
+          "chapters": [
+            "bukhari/34/82.00",
+            "bukhari/34/91.00",
+            "muslim/21/9.00",
+            "muslim/21/16.00",
+            "abudawud/23/19.00",
+            "tirmidhi/14/14.00",
+            "tirmidhi/14/72.00",
+            "nasai/44/32.00",
+            "nasai/44/33.00",
+            "nasai/44/37.00",
+            "nasai/44/39.00",
+            "ibnmajah/12/54.00",
+            "MUWATTA_YAHYA/31/13",
+            "SUNAN_DARIMI/18/23"
+          ]
+        },
+        {
+          "title": "الرخصة في العرايا",
+          "chapters": [
+            "bukhari/34/83.00",
+            "bukhari/34/84.00",
+            "muslim/21/14.00",
+            "abudawud/23/20.00",
+            "abudawud/23/21.00",
+            "abudawud/23/22.00",
+            "tirmidhi/14/63.00",
+            "tirmidhi/14/64.00",
+            "nasai/44/34.00",
+            "nasai/44/35.00",
+            "ibnmajah/12/55.00",
+            "MUWATTA_YAHYA/31/9",
+            "SUNAN_DARIMI/18/24"
+          ]
+        },
+        {
+          "title": "من باع نخلا قد أُبّرت، أو عبدا له مال",
+          "chapters": [
+            "bukhari/34/90.00",
+            "bukhari/34/92.00",
+            "muslim/21/15.00",
+            "abudawud/24/8.00",
+            "tirmidhi/14/25.00",
+            "nasai/44/75.00",
+            "nasai/44/76.00",
+            "ibnmajah/12/31.00",
+            "MUWATTA_YAHYA/31/7",
+            "SUNAN_DARIMI/18/27"
+          ]
+        },
+        {
+          "title": "الاستثناء في البيع",
+          "chapters": [
+            "tirmidhi/14/55.00",
+            "nasai/44/74.00",
+            "MUWATTA_YAHYA/31/11"
+          ]
+        },
+        {
+          "title": "السلم",
+          "chapters": [
+            "bukhari/35/1.00",
+            "bukhari/35/2.00",
+            "bukhari/35/3.00",
+            "bukhari/35/4.00",
+            "bukhari/35/5.00",
+            "bukhari/35/6.00",
+            "bukhari/35/7.00",
+            "bukhari/35/8.00",
+            "muslim/22/25.00",
+            "abudawud/24/21.00",
+            "tirmidhi/14/70.00",
+            "nasai/44/61.00",
+            "nasai/44/62.00",
+            "nasai/44/63.00",
+            "ibnmajah/12/59.00",
+            "ibnmajah/12/60.00",
+            "ibnmajah/12/62.00",
+            "MUWATTA_YAHYA/31/21",
+            "MUWATTA_YAHYA/31/31",
+            "SUNAN_DARIMI/18/45"
+          ]
+        },
+        {
+          "title": "الشراء إلى أجل",
+          "chapters": [
+            "bukhari/34/14.00",
+            "bukhari/34/88.00",
+            "tirmidhi/14/7.00",
+            "nasai/44/58.00",
+            "nasai/44/70.00"
+          ]
+        },
+        {
+          "title": "الإقالة",
+          "chapters": [
+            "abudawud/24/18.00",
+            "MUWATTA_YAHYA/31/41"
+          ]
+        },
+        {
+          "title": "إذا اختلف المتبايعان",
+          "chapters": [
+            "abudawud/24/38.00",
+            "tirmidhi/14/43.00",
+            "nasai/44/82.00",
+            "ibnmajah/12/19.00",
+            "SUNAN_DARIMI/18/16"
+          ]
+        },
+        {
+          "title": "كتابة البيع والإشهاد عليه",
+          "tafsir": "اشهدوا على ذلك",
+          "quoted": [
+            "2:282"
+          ],
+          "chapters": [
+            "tirmidhi/14/8.00",
+            "nasai/44/81.00"
+          ]
+        },
+        {
+          "title": "شراء النبي ﷺ وبيعه",
+          "chapters": [
+            "bukhari/34/33.00",
+            "bukhari/34/34.00",
+            "bukhari/34/47.00",
+            "ZAD_MAAD/44",
+            "ZAD_MAAD/46"
+          ]
+        },
+        {
+          "title": "البيع والشراء مع النساء وأهل الكتاب",
+          "chapters": [
+            "bukhari/34/67.00",
+            "bukhari/34/99.00",
+            "nasai/44/83.00"
+          ]
+        },
+        {
+          "title": "من اشترى لغيره بغير إذنه فرضي",
+          "chapters": [
+            "bukhari/34/98.00",
+            "tirmidhi/14/34.00"
+          ]
+        },
+        {
+          "title": "بيع المرابحة، والبيع على الصفة",
+          "chapters": [
+            "MUWATTA_YAHYA/31/36",
+            "MUWATTA_YAHYA/31/37"
+          ]
+        },
+        {
+          "title": "الشفعة",
+          "chapters": [
+            "bukhari/36/1.00",
+            "bukhari/36/2.00",
+            "bukhari/34/96.00",
+            "bukhari/34/97.00",
+            "muslim/22/28.00",
+            "abudawud/24/39.00",
+            "tirmidhi/14/71.00",
+            "tirmidhi/15/31.00",
+            "tirmidhi/15/32.00",
+            "tirmidhi/15/33.00",
+            "nasai/44/109.00",
+            "ibnmajah/17/1.00",
+            "ibnmajah/17/2.00",
+            "ibnmajah/17/3.00",
+            "MUWATTA_YAHYA/35/1",
+            "MUWATTA_YAHYA/35/2",
+            "SUNAN_DARIMI/18/83"
+          ]
+        },
+        {
+          "title": "البكور في التجارة",
+          "chapters": [
+            "tirmidhi/14/6.00",
+            "ibnmajah/12/41.00",
+            "SUNAN_DARIMI/17/1"
+          ]
+        },
+        {
+          "title": "ما يقول إذا اشترى",
+          "chapters": [
+            "ibnmajah/12/47.00",
+            "YAWM_NASAI/97"
+          ]
+        },
+        {
+          "title": "النهي عن البيع في المسجد",
+          "chapters": [
+            "tirmidhi/14/77.00",
+            "tirmidhi/2/123.00",
+            "nasai/8/22.00",
+            "SUNAN_DARIMI/2/118",
+            "YAWM_NASAI/71",
+            "YAWM_SUNNI/136"
+          ]
+        },
+        {
+          "title": "تحريم بيع الخمر والميتة والخنزير والأصنام",
+          "chapters": [
+            "bukhari/34/103.00",
+            "bukhari/34/105.00",
+            "bukhari/34/112.00",
+            "muslim/22/12.00",
+            "muslim/22/13.00",
+            "abudawud/24/30.00",
+            "tirmidhi/14/37.00",
+            "tirmidhi/14/58.00",
+            "tirmidhi/14/59.00",
+            "tirmidhi/14/61.00",
+            "nasai/44/90.00",
+            "nasai/44/93.00",
+            "ibnmajah/12/11.00",
+            "SUNAN_DARIMI/18/35",
+            "ZAD_MAAD/1010",
+            "ZAD_MAAD/1011",
+            "ZAD_MAAD/1012",
+            "ZAD_MAAD/1013",
+            "ZAD_MAAD/1014",
+            "ZAD_MAAD/1015",
+            "ZAD_MAAD/1016",
+            "ZAD_MAAD/1017"
+          ]
+        },
+        {
+          "title": "ثمن الكلب والسنور، وحلوان الكاهن",
+          "chapters": [
+            "bukhari/34/113.00",
+            "muslim/22/9.00",
+            "abudawud/24/5.00",
+            "abudawud/24/28.00",
+            "abudawud/24/29.00",
+            "tirmidhi/14/46.00",
+            "tirmidhi/14/49.00",
+            "nasai/44/91.00",
+            "ibnmajah/12/9.00",
+            "MUWATTA_YAHYA/31/29",
+            "SUNAN_DARIMI/18/34",
+            "ZAD_MAAD/1018",
+            "ZAD_MAAD/1019",
+            "ZAD_MAAD/1023"
+          ]
+        },
+        {
+          "title": "كسب الحجام",
+          "chapters": [
+            "bukhari/34/39.00",
+            "bukhari/37/18.00",
+            "bukhari/37/19.00",
+            "muslim/22/11.00",
+            "abudawud/24/3.00",
+            "tirmidhi/14/47.00",
+            "tirmidhi/14/48.00",
+            "ibnmajah/12/10.00",
+            "SUNAN_DARIMI/18/78",
+            "SUNAN_DARIMI/18/79",
+            "ZAD_MAAD/1024"
+          ]
+        },
+        {
+          "title": "عسب الفحل",
+          "chapters": [
+            "bukhari/37/21.00",
+            "abudawud/24/6.00",
+            "tirmidhi/14/45.00",
+            "nasai/44/94.00",
+            "SUNAN_DARIMI/18/80",
+            "ZAD_MAAD/1025"
+          ]
+        },
+        {
+          "title": "بيع فضل الماء",
+          "chapters": [
+            "bukhari/42/2.00",
+            "bukhari/42/5.00",
+            "muslim/22/8.00",
+            "abudawud/24/26.00",
+            "abudawud/24/27.00",
+            "tirmidhi/14/44.00",
+            "nasai/44/88.00",
+            "nasai/44/89.00",
+            "ibnmajah/16/19.00",
+            "SUNAN_DARIMI/18/69",
+            "SUNAN_DARIMI/18/70",
+            "ZAD_MAAD/1026",
+            "ZAD_MAAD/1027",
+            "ZAD_MAAD/1028"
+          ]
+        },
+        {
+          "title": "بيع ما فيه صورة، وما يكره لبسه",
+          "chapters": [
+            "bukhari/34/40.00",
+            "bukhari/34/104.00"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "debts",
+      "group": "dealings",
+      "nameAr": "الربا والديون",
+      "status": "REVIEWED",
+      "opening": "2:275",
+      "tafsir": "الذين يتعاملون بالربا|يذهب الله الربا|لا تاخذوا الربا في القرض|ما بقي لكم من زيادة على رؤوس اموالكم|اذا تعاملتم بدين الى وقت معلوم|المدين غير قادر على السداد|وان كنتم مسافرين ولم تجدوا من يكتب لكم|ولا تؤتوا -ايها الاولياء-",
+      "links": [
+        "sales",
+        "trade",
+        "charity",
+        "funerals"
+      ],
+      "stations": [
+        {
+          "title": "تحريم الربا، ولعن آكله",
+          "tafsir": "الذين يتعاملون بالربا|يذهب الله الربا|لا تاخذوا الربا في القرض|ما بقي لكم من زيادة على رؤوس اموالكم",
+          "quoted": [
+            "2:275",
+            "3:130"
+          ],
+          "chapters": [
+            "bukhari/34/24.00",
+            "bukhari/34/25.00",
+            "bukhari/34/26.00",
+            "bukhari/65/2.49",
+            "bukhari/65/2.50",
+            "muslim/22/19.00",
+            "abudawud/23/4.00",
+            "tirmidhi/14/2.00",
+            "riyadussalihin/17/287.00",
+            "SUNAN_DARIMI/18/4",
+            "SUNAN_DARIMI/18/5",
+            "KABAIR_DHAHABI/8"
+          ]
+        },
+        {
+          "title": "وضع ربا الجاهلية",
+          "quoted": [
+            "2:279"
+          ],
+          "chapters": [
+            "abudawud/23/5.00",
+            "MUWATTA_YAHYA/31/39",
+            "SUNAN_DARIMI/18/3"
+          ]
+        },
+        {
+          "title": "الذهب بالذهب والفضة بالفضة مثلا بمثل",
+          "chapters": [
+            "bukhari/34/77.00",
+            "bukhari/34/78.00",
+            "muslim/22/14.00",
+            "tirmidhi/14/24.00",
+            "nasai/44/45.00",
+            "nasai/44/46.00",
+            "nasai/44/47.00",
+            "ibnmajah/12/48.00",
+            "MUWATTA_YAHYA/31/16",
+            "MUWATTA_YAHYA/31/18",
+            "SUNAN_DARIMI/18/41"
+          ]
+        },
+        {
+          "title": "الصرف يدا بيد",
+          "chapters": [
+            "bukhari/34/79.00",
+            "bukhari/34/80.00",
+            "bukhari/34/81.00",
+            "muslim/22/15.00",
+            "muslim/22/16.00",
+            "abudawud/23/12.00",
+            "nasai/44/49.00",
+            "nasai/44/50.00",
+            "ibnmajah/12/50.00",
+            "MUWATTA_YAHYA/31/17"
+          ]
+        },
+        {
+          "title": "أخذ الورق من الذهب",
+          "chapters": [
+            "abudawud/23/14.00",
+            "nasai/44/51.00",
+            "nasai/44/52.00",
+            "ibnmajah/12/51.00",
+            "SUNAN_DARIMI/18/43"
+          ]
+        },
+        {
+          "title": "بيع القلادة فيها ذهب وخرز",
+          "chapters": [
+            "muslim/22/17.00",
+            "abudawud/23/13.00",
+            "tirmidhi/14/32.00",
+            "nasai/44/48.00"
+          ]
+        },
+        {
+          "title": "البر بالبر والشعير بالشعير والتمر بالتمر",
+          "chapters": [
+            "bukhari/34/74.00",
+            "bukhari/34/75.00",
+            "bukhari/34/76.00",
+            "muslim/22/18.00",
+            "abudawud/23/18.00",
+            "tirmidhi/14/23.00",
+            "nasai/44/38.00",
+            "nasai/44/42.00",
+            "nasai/44/43.00",
+            "nasai/44/44.00",
+            "MUWATTA_YAHYA/31/22",
+            "SUNAN_DARIMI/18/40"
+          ]
+        },
+        {
+          "title": "إذا أراد بيع تمر بتمر خير منه",
+          "chapters": [
+            "bukhari/34/20.00",
+            "bukhari/34/89.00",
+            "bukhari/40/3.00",
+            "bukhari/40/11.00",
+            "nasai/44/36.00",
+            "nasai/44/41.00",
+            "ibnmajah/12/53.00",
+            "MUWATTA_YAHYA/31/12"
+          ]
+        },
+        {
+          "title": "لا ربا إلا في النسيئة",
+          "chapters": [
+            "ibnmajah/12/49.00",
+            "SUNAN_DARIMI/18/42"
+          ]
+        },
+        {
+          "title": "بيع الحيوان بالحيوان، واللحم بالحيوان",
+          "chapters": [
+            "bukhari/34/108.00",
+            "muslim/22/23.00",
+            "abudawud/23/15.00",
+            "abudawud/23/17.00",
+            "tirmidhi/14/21.00",
+            "tirmidhi/14/22.00",
+            "nasai/44/65.00",
+            "nasai/44/66.00",
+            "ibnmajah/12/56.00",
+            "ibnmajah/12/57.00",
+            "MUWATTA_YAHYA/31/25",
+            "MUWATTA_YAHYA/31/27",
+            "MUWATTA_YAHYA/31/28",
+            "SUNAN_DARIMI/18/30"
+          ]
+        },
+        {
+          "title": "النهي عن العينة",
+          "chapters": [
+            "abudawud/24/20.00",
+            "MUWATTA_YAHYA/31/19"
+          ]
+        },
+        {
+          "title": "كتابة الدين والإشهاد عليه",
+          "tafsir": "اذا تعاملتم بدين الى وقت معلوم",
+          "quoted": [
+            "2:282"
+          ],
+          "chapters": [
+            "bukhari/43/17.00",
+            "bukhari/54/16.00",
+            "ibnmajah/13/29.00"
+          ]
+        },
+        {
+          "title": "من أخذ أموال الناس يريد أداءها",
+          "chapters": [
+            "bukhari/43/1.00",
+            "bukhari/43/2.00",
+            "bukhari/43/3.00",
+            "nasai/44/99.00",
+            "ibnmajah/15/10.00",
+            "ibnmajah/15/11.00",
+            "SUNAN_DARIMI/18/55"
+          ]
+        },
+        {
+          "title": "التشديد في الدين",
+          "chapters": [
+            "muslim/33/32.00",
+            "abudawud/23/9.00",
+            "tirmidhi/23/32.00",
+            "nasai/44/98.00",
+            "ibnmajah/15/12.00",
+            "SUNAN_DARIMI/18/52"
+          ]
+        },
+        {
+          "title": "التعوذ من الدين، والدعاء بقضائه",
+          "chapters": [
+            "bukhari/43/10.00",
+            "nasai/50/9.00",
+            "nasai/50/22.00",
+            "nasai/50/24.00",
+            "nasai/50/25.00",
+            "hisn/1/41.00",
+            "ADHKAR_NAWAWI/95",
+            "KALIM_TAYYIB/25",
+            "WABIL_SAYYIB/108"
+          ]
+        },
+        {
+          "title": "حسن القضاء",
+          "chapters": [
+            "bukhari/43/4.00",
+            "bukhari/43/6.00",
+            "bukhari/43/7.00",
+            "muslim/22/22.00",
+            "abudawud/23/11.00",
+            "tirmidhi/14/75.00",
+            "nasai/44/64.00",
+            "nasai/44/103.00",
+            "ibnmajah/15/16.00",
+            "MUWATTA_YAHYA/31/43",
+            "SUNAN_DARIMI/18/31",
+            "SUNAN_DARIMI/18/46"
+          ]
+        },
+        {
+          "title": "الدعاء لمن أقرضه",
+          "chapters": [
+            "nasai/44/97.00",
+            "hisn/1/91.00",
+            "YAWM_NASAI/140",
+            "YAWM_SUNNI/247",
+            "ADHKAR_NAWAWI/307"
+          ]
+        },
+        {
+          "title": "حسن المطالبة، ولصاحب الحق مقال",
+          "chapters": [
+            "bukhari/43/5.00",
+            "bukhari/43/13.00",
+            "bukhari/44/9.00",
+            "bukhari/44/10.00",
+            "nasai/44/104.00",
+            "ibnmajah/15/15.00",
+            "ibnmajah/15/17.00"
+          ]
+        },
+        {
+          "title": "إنظار المعسر",
+          "tafsir": "المدين غير قادر على السداد",
+          "quoted": [
+            "2:280"
+          ],
+          "chapters": [
+            "bukhari/34/17.00",
+            "bukhari/34/18.00",
+            "muslim/22/6.00",
+            "tirmidhi/14/67.00",
+            "ibnmajah/15/14.00",
+            "SUNAN_DARIMI/18/49",
+            "SUNAN_DARIMI/18/50"
+          ]
+        },
+        {
+          "title": "الوضع من الدين، والشفاعة فيه",
+          "chapters": [
+            "bukhari/43/8.00",
+            "bukhari/43/9.00",
+            "bukhari/43/18.00",
+            "bukhari/53/14.00",
+            "muslim/22/4.00"
+          ]
+        },
+        {
+          "title": "مطل الغني ظلم",
+          "chapters": [
+            "bukhari/43/12.00",
+            "muslim/22/7.00",
+            "abudawud/23/10.00",
+            "tirmidhi/14/68.00",
+            "nasai/44/100.00",
+            "ibnmajah/15/18.00",
+            "SUNAN_DARIMI/18/48"
+          ]
+        },
+        {
+          "title": "الحوالة",
+          "chapters": [
+            "bukhari/38/1.00",
+            "bukhari/38/2.00",
+            "nasai/44/101.00",
+            "ibnmajah/15/8.00",
+            "MUWATTA_YAHYA/36/31"
+          ]
+        },
+        {
+          "title": "الكفالة في الدين",
+          "chapters": [
+            "bukhari/38/3.00",
+            "bukhari/39/1.00",
+            "bukhari/39/3.00",
+            "nasai/44/102.00",
+            "ibnmajah/15/9.00"
+          ]
+        },
+        {
+          "title": "قضاء الدين عن الميت",
+          "quoted": [
+            "4:11"
+          ],
+          "chapters": [
+            "bukhari/43/11.00",
+            "bukhari/39/5.00",
+            "bukhari/55/36.00",
+            "tirmidhi/10/69.00",
+            "tirmidhi/10/76.00",
+            "tirmidhi/30/6.00",
+            "nasai/30/4.00",
+            "ibnmajah/15/13.00",
+            "ibnmajah/15/20.00",
+            "riyadussalihin/6/159.00",
+            "SUNAN_DARIMI/18/53",
+            "SUNAN_DARIMI/18/54"
+          ]
+        },
+        {
+          "title": "الرهن",
+          "tafsir": "وان كنتم مسافرين ولم تجدوا من يكتب لكم",
+          "quoted": [
+            "2:283"
+          ],
+          "chapters": [
+            "bukhari/48/1.00",
+            "bukhari/48/2.00",
+            "bukhari/48/3.00",
+            "bukhari/48/4.00",
+            "bukhari/48/5.00",
+            "bukhari/48/6.00",
+            "muslim/22/24.00",
+            "abudawud/24/42.00",
+            "tirmidhi/14/31.00",
+            "nasai/44/59.00",
+            "ibnmajah/16/1.00",
+            "ibnmajah/16/2.00",
+            "MUWATTA_YAHYA/36/10",
+            "MUWATTA_YAHYA/36/11",
+            "MUWATTA_YAHYA/36/12",
+            "MUWATTA_YAHYA/36/13",
+            "MUWATTA_YAHYA/36/14",
+            "SUNAN_DARIMI/18/44"
+          ]
+        },
+        {
+          "title": "إذا أفلس المدين",
+          "chapters": [
+            "bukhari/43/14.00",
+            "bukhari/43/16.00",
+            "muslim/22/5.00",
+            "abudawud/24/40.00",
+            "tirmidhi/14/36.00",
+            "nasai/44/95.00",
+            "ibnmajah/13/26.00",
+            "MUWATTA_YAHYA/31/42",
+            "SUNAN_DARIMI/18/51"
+          ]
+        },
+        {
+          "title": "من أسلف سلفا فلا يشترط إلا قضاءه",
+          "chapters": [
+            "MUWATTA_YAHYA/31/44"
+          ]
+        },
+        {
+          "title": "النهي عن إضاعة المال، والحجر على من يفسده",
+          "tafsir": "ولا تؤتوا -ايها الاولياء-",
+          "quoted": [
+            "4:5",
+            "2:205"
+          ],
+          "chapters": [
+            "bukhari/43/19.00",
+            "bukhari/44/3.00",
+            "ibnmajah/13/24.00"
           ]
         }
       ]
@@ -10101,7 +11183,12 @@
             "nasai/27/30.00",
             "nasai/27/31.00",
             "ibnmajah/10/29.00",
-            "SUNAN_DARIMI/12/15"
+            "SUNAN_DARIMI/12/15",
+            "ZAD_MAAD/837",
+            "ZAD_MAAD/838",
+            "ZAD_MAAD/839",
+            "ZAD_MAAD/840",
+            "ZAD_MAAD/841"
           ]
         },
         {
@@ -10123,7 +11210,9 @@
             "MUWATTA_YAHYA/29/24",
             "MUWATTA_YAHYA/29/32",
             "MUWATTA_YAHYA/29/33",
-            "SUNAN_DARIMI/12/17"
+            "SUNAN_DARIMI/12/17",
+            "ZAD_MAAD/857",
+            "ZAD_MAAD/983"
           ]
         },
         {
@@ -10135,7 +11224,13 @@
             "tirmidhi/11/35.00",
             "tirmidhi/21/15.00",
             "SUNAN_DARIMI/12/18",
-            "SUNAN_DARIMI/17/37"
+            "SUNAN_DARIMI/17/37",
+            "ZAD_MAAD/1000",
+            "ZAD_MAAD/1002",
+            "ZAD_MAAD/1003",
+            "ZAD_MAAD/1004",
+            "ZAD_MAAD/1005",
+            "ZAD_MAAD/1009"
           ]
         },
         {
@@ -10146,7 +11241,9 @@
           "chapters": [
             "muslim/17/9.00",
             "tirmidhi/11/36.00",
-            "nasai/26/59.00"
+            "nasai/26/59.00",
+            "ZAD_MAAD/828",
+            "ZAD_MAAD/833"
           ]
         },
         {
@@ -14263,7 +15360,8 @@
       "links": [
         "character",
         "patience",
-        "marriage"
+        "marriage",
+        "children"
       ],
       "stations": [
         {
@@ -14480,7 +15578,8 @@
             "muslim/12/14.00",
             "nasai/23/82.00",
             "tirmidhi/7/26.00",
-            "SUNAN_DARIMI/3/38"
+            "SUNAN_DARIMI/3/38",
+            "ZAD_MAAD/968"
           ]
         },
         {
@@ -14503,7 +15602,8 @@
         "kinship",
         "character",
         "clothing",
-        "trade"
+        "trade",
+        "children"
       ],
       "stations": [
         {
@@ -14704,7 +15804,8 @@
           "title": "إذا زوج المرأة وليان",
           "chapters": [
             "tirmidhi/11/20.00",
-            "SUNAN_DARIMI/11/15"
+            "SUNAN_DARIMI/11/15",
+            "ZAD_MAAD/812"
           ]
         },
         {
@@ -14734,7 +15835,8 @@
             "nasai/26/36.00",
             "ibnmajah/9/12.00",
             "SUNAN_DARIMI/11/14",
-            "ZAD_MAAD/808"
+            "ZAD_MAAD/808",
+            "ZAD_MAAD/835"
           ]
         },
         {
@@ -14742,7 +15844,8 @@
           "chapters": [
             "bukhari/67/43.00",
             "tirmidhi/11/19.00",
-            "SUNAN_DARIMI/11/12"
+            "SUNAN_DARIMI/11/12",
+            "ZAD_MAAD/810"
           ]
         },
         {
@@ -14832,7 +15935,8 @@
             "abudawud/12/32.00",
             "tirmidhi/11/44.00",
             "nasai/26/68.00",
-            "SUNAN_DARIMI/11/47"
+            "SUNAN_DARIMI/11/47",
+            "ZAD_MAAD/813"
           ]
         },
         {
@@ -14855,7 +15959,8 @@
             "ibnmajah/9/41.00",
             "MUWATTA_YAHYA/28/6",
             "SUNAN_DARIMI/11/21",
-            "ZAD_MAAD/815"
+            "ZAD_MAAD/815",
+            "ZAD_MAAD/823"
           ]
         },
         {
@@ -14872,7 +15977,11 @@
             "nasai/26/44.00",
             "nasai/26/45.00",
             "nasai/26/46.00",
-            "MUWATTA_YAHYA/28/9"
+            "MUWATTA_YAHYA/28/9",
+            "ZAD_MAAD/820",
+            "ZAD_MAAD/824",
+            "ZAD_MAAD/825",
+            "ZAD_MAAD/826"
           ]
         },
         {
@@ -14886,7 +15995,8 @@
             "nasai/26/48.00",
             "ibnmajah/9/31.00",
             "MUWATTA_YAHYA/28/8",
-            "SUNAN_DARIMI/11/8"
+            "SUNAN_DARIMI/11/8",
+            "ZAD_MAAD/827"
           ]
         },
         {
@@ -14896,7 +16006,8 @@
             "4:3"
           ],
           "chapters": [
-            "bukhari/67/19.00"
+            "bukhari/67/19.00",
+            "ZAD_MAAD/821"
           ]
         },
         {
@@ -14910,7 +16021,8 @@
             "nasai/26/61.00",
             "ibnmajah/9/16.00",
             "MUWATTA_YAHYA/28/11",
-            "SUNAN_DARIMI/11/9"
+            "SUNAN_DARIMI/11/9",
+            "ZAD_MAAD/816"
           ]
         },
         {
@@ -14923,7 +16035,8 @@
             "nasai/26/71.00",
             "ibnmajah/9/44.00",
             "MUWATTA_YAHYA/28/18",
-            "SUNAN_DARIMI/11/16"
+            "SUNAN_DARIMI/11/16",
+            "ZAD_MAAD/818"
           ]
         },
         {
@@ -14934,7 +16047,8 @@
             "nasai/26/37.00",
             "nasai/26/38.00",
             "ibnmajah/9/45.00",
-            "SUNAN_DARIMI/11/17"
+            "SUNAN_DARIMI/11/17",
+            "ZAD_MAAD/819"
           ]
         },
         {
@@ -14943,7 +16057,8 @@
             "abudawud/12/16.00",
             "ibnmajah/9/33.00",
             "MUWATTA_YAHYA/28/7",
-            "SUNAN_DARIMI/11/53"
+            "SUNAN_DARIMI/11/53",
+            "ZAD_MAAD/817"
           ]
         },
         {
@@ -15114,7 +16229,9 @@
             "ibnmajah/9/30.00",
             "ibnmajah/9/61.00",
             "SUNAN_DARIMI/11/33",
-            "SUNAN_DARIMI/11/36"
+            "SUNAN_DARIMI/11/36",
+            "ZAD_MAAD/830",
+            "ZAD_MAAD/831"
           ]
         },
         {
@@ -15247,7 +16364,8 @@
             "abudawud/12/39.00",
             "ibnmajah/9/47.00",
             "SUNAN_DARIMI/11/25",
-            "SUNAN_DARIMI/11/26"
+            "SUNAN_DARIMI/11/26",
+            "ZAD_MAAD/832"
           ]
         },
         {
@@ -15308,7 +16426,12 @@
             "bukhari/69/11.00",
             "bukhari/69/13.00",
             "bukhari/69/14.00",
-            "SUNAN_DARIMI/11/54"
+            "SUNAN_DARIMI/11/54",
+            "ZAD_MAAD/949",
+            "ZAD_MAAD/950",
+            "ZAD_MAAD/951",
+            "ZAD_MAAD/952",
+            "ZAD_MAAD/953"
           ]
         },
         {
@@ -15326,7 +16449,8 @@
             "bukhari/69/7.00",
             "bukhari/69/8.00",
             "bukhari/69/12.00",
-            "bukhari/78/40.00"
+            "bukhari/78/40.00",
+            "ZAD_MAAD/844"
           ]
         },
         {
@@ -15408,6 +16532,7 @@
             "MUWATTA_YAHYA/30/1",
             "MUWATTA_YAHYA/30/3",
             "SUNAN_DARIMI/11/48",
+            "ZAD_MAAD/969",
             "JAMI_ULUM/45"
           ]
         },
@@ -15419,7 +16544,8 @@
             "abudawud/12/8.00",
             "tirmidhi/12/2.00",
             "nasai/26/52.00",
-            "ibnmajah/9/38.00"
+            "ibnmajah/9/38.00",
+            "ZAD_MAAD/970"
           ]
         },
         {
@@ -15431,7 +16557,9 @@
             "tirmidhi/12/3.00",
             "nasai/26/51.00",
             "ibnmajah/9/35.00",
-            "SUNAN_DARIMI/11/49"
+            "SUNAN_DARIMI/11/49",
+            "ZAD_MAAD/972",
+            "ZAD_MAAD/973"
           ]
         },
         {
@@ -15450,7 +16578,10 @@
             "ibnmajah/9/36.00",
             "ibnmajah/9/37.00",
             "MUWATTA_YAHYA/30/2",
-            "SUNAN_DARIMI/11/52"
+            "SUNAN_DARIMI/11/52",
+            "ZAD_MAAD/974",
+            "ZAD_MAAD/975",
+            "ZAD_MAAD/976"
           ]
         },
         {
@@ -15474,6 +16605,496 @@
       ]
     },
     {
+      "code": "children",
+      "group": "family",
+      "nameAr": "الأولاد وتربيتهم",
+      "status": "REVIEWED",
+      "opening": "25:74",
+      "tafsir": "هب لنا من ازواجنا وذرياتنا|اعطني من عندك ولدا صالحا مباركا|رب اعطني ولدا صالحا|يهب لمن يشاء من عباده اناثا|غلاما اسمه يحيى|فطر الله الناس عليه|يا بني اقم الصلاة|بولادة انثى|بئس الحكم الذي حكموه من جعل البنات|وامر - ايها النبي - اهلك بالصلاة|وكان يامر اهله باقام الصلاة|واحفظوا اهليكم بما تحفظون به|نصيحة لقمان لابنه|واذا بلغ الاطفال منكم|فاما اليتيم فلا تسئ معاملته|وانتم لا تكرمون اليتيم|يدفع اليتيم الذي مات ابوه|فليراقبوا الله فيمن تحت ايديهم من اليتامى|واعطوا من مات اباؤهم وهم دون البلوغ|واختبروا من تحت ايديكم من اليتامى|ان الذين يعتدون على اموال اليتامى|ولا تقربوا ايها الاوصياء مال من مات ابوه|ولا تتصرفوا في اموال الاطفال الذين مات اباؤهم|ويسالونك -ايها النبي- عن اليتامى|فلا تقتلوا -ايها الناس- اولادكم خوفا من الفقر|انسبوا ادعياءكم لابائهم|واتبعتهم ذريتهم في الايمان",
+      "links": [
+        "kinship",
+        "marriage",
+        "divorce",
+        "character",
+        "funerals"
+      ],
+      "stations": [
+        {
+          "title": "الولد قرة العين",
+          "tafsir": "هب لنا من ازواجنا وذرياتنا",
+          "quoted": [
+            "25:74",
+            "18:46"
+          ],
+          "chapters": [
+            "adab/5/45.00",
+            "adab/5/47.00"
+          ]
+        },
+        {
+          "title": "سؤال الله الذرية الطيبة، وكثرة الولد مع البركة",
+          "tafsir": "اعطني من عندك ولدا صالحا مباركا|رب اعطني ولدا صالحا|يهب لمن يشاء من عباده اناثا",
+          "quoted": [
+            "3:38"
+          ],
+          "chapters": [
+            "bukhari/80/47.00",
+            "bukhari/80/47.10",
+            "adab/5/48.00"
+          ]
+        },
+        {
+          "title": "الأذان في أذن المولود",
+          "chapters": [
+            "abudawud/43/117.00",
+            "ZAD_MAAD/253"
+          ]
+        },
+        {
+          "title": "تحنيك المولود والدعاء له بالبركة",
+          "chapters": [
+            "bukhari/71/1.00",
+            "bukhari/78/21.00",
+            "muslim/38/5.00",
+            "ADHKAR_NAWAWI/243"
+          ]
+        },
+        {
+          "title": "التهنئة بالمولود",
+          "chapters": [
+            "hisn/1/47.00",
+            "DUA_TABARANI/152",
+            "ADHKAR_NAWAWI/248"
+          ]
+        },
+        {
+          "title": "العقيقة عن المولود",
+          "chapters": [
+            "bukhari/71/2.00",
+            "abudawud/16/21.00",
+            "tirmidhi/19/16.00",
+            "tirmidhi/19/17.00",
+            "tirmidhi/19/20.00",
+            "tirmidhi/19/23.00",
+            "nasai/40/1.00",
+            "nasai/40/2.00",
+            "nasai/40/3.00",
+            "nasai/40/4.00",
+            "nasai/40/5.00",
+            "ibnmajah/27/1.00",
+            "mishkat/20/3.10",
+            "MUWATTA_YAHYA/26/1",
+            "MUWATTA_YAHYA/26/2",
+            "SUNAN_DARIMI/6/9",
+            "ZAD_MAAD/249",
+            "ZAD_MAAD/250"
+          ]
+        },
+        {
+          "title": "متى يسمى المولود",
+          "chapters": [
+            "tirmidhi/43/63.00",
+            "ADHKAR_NAWAWI/244",
+            "ZAD_MAAD/254"
+          ]
+        },
+        {
+          "title": "أحب الأسماء إلى الله",
+          "chapters": [
+            "bukhari/78/105.00",
+            "muslim/38/1.00",
+            "tirmidhi/43/64.00",
+            "ibnmajah/33/30.00",
+            "adab/34/356.00",
+            "SUNAN_DARIMI/19/60",
+            "ADHKAR_NAWAWI/247",
+            "ZAD_MAAD/255",
+            "ZAD_MAAD/256",
+            "ZAD_MAAD/259"
+          ]
+        },
+        {
+          "title": "التسمي بأسماء الأنبياء",
+          "tafsir": "غلاما اسمه يحيى",
+          "quoted": [
+            "19:7"
+          ],
+          "chapters": [
+            "bukhari/78/109.00",
+            "bukhari/78/110.00",
+            "abudawud/43/69.00",
+            "adab/34/371.00"
+          ]
+        },
+        {
+          "title": "ما يكره من الأسماء",
+          "chapters": [
+            "bukhari/78/114.00",
+            "muslim/38/2.00",
+            "muslim/38/4.00",
+            "tirmidhi/43/65.00",
+            "ibnmajah/33/31.00",
+            "adab/34/358.00",
+            "adab/34/369.00",
+            "adab/34/370.00",
+            "SUNAN_DARIMI/19/61",
+            "ADHKAR_NAWAWI/249",
+            "ZAD_MAAD/257",
+            "ZAD_MAAD/258",
+            "ZAD_MAAD/260"
+          ]
+        },
+        {
+          "title": "تغيير الاسم إلى أحسن منه",
+          "chapters": [
+            "bukhari/78/107.00",
+            "bukhari/78/108.00",
+            "muslim/38/3.00",
+            "abudawud/43/70.00",
+            "tirmidhi/43/66.00",
+            "ibnmajah/33/32.00",
+            "adab/34/357.00",
+            "adab/34/361.00",
+            "adab/34/364.00",
+            "adab/34/365.00",
+            "adab/34/367.00",
+            "adab/34/368.00",
+            "adab/34/372.00",
+            "SUNAN_DARIMI/19/62",
+            "ADHKAR_NAWAWI/253"
+          ]
+        },
+        {
+          "title": "الكنية للصبي ولمن لم يولد له",
+          "chapters": [
+            "bukhari/78/112.00",
+            "abudawud/43/72.00",
+            "abudawud/43/77.00",
+            "abudawud/43/78.00",
+            "ibnmajah/33/34.00",
+            "adab/35/375.00",
+            "adab/35/376.00",
+            "adab/35/377.00",
+            "YAWM_SUNNI/369",
+            "ADHKAR_NAWAWI/257",
+            "ADHKAR_NAWAWI/258",
+            "ADHKAR_NAWAWI/260",
+            "ZAD_MAAD/261",
+            "ZAD_MAAD/262"
+          ]
+        },
+        {
+          "title": "التسمي باسم النبي ﷺ، والتكني بكنيته",
+          "chapters": [
+            "bukhari/78/106.00",
+            "bukhari/61/20.00",
+            "abudawud/43/74.00",
+            "abudawud/43/76.00",
+            "tirmidhi/43/68.00",
+            "ibnmajah/33/33.00",
+            "adab/35/373.00",
+            "SUNAN_DARIMI/19/58",
+            "ADHKAR_NAWAWI/261"
+          ]
+        },
+        {
+          "title": "الختان",
+          "chapters": [
+            "bukhari/79/51.00"
+          ]
+        },
+        {
+          "title": "كل مولود يولد على الفطرة",
+          "tafsir": "فطر الله الناس عليه",
+          "quoted": [
+            "30:30"
+          ],
+          "chapters": [
+            "muslim/46/6.00",
+            "tirmidhi/32/5.00"
+          ]
+        },
+        {
+          "title": "رحمة الأولاد وتقبيلهم",
+          "chapters": [
+            "bukhari/78/18.00",
+            "bukhari/78/22.00",
+            "muslim/43/15.00",
+            "abudawud/43/157.00",
+            "tirmidhi/27/12.00",
+            "tirmidhi/27/15.00",
+            "adab/5/46.00",
+            "adab/5/49.00",
+            "adab/5/50.00",
+            "adab/19/169.00",
+            "adab/19/170.00"
+          ]
+        },
+        {
+          "title": "الدعاء للصبيان ومسح رؤوسهم",
+          "chapters": [
+            "bukhari/80/31.00",
+            "adab/19/172.00",
+            "YAWM_NASAI/132"
+          ]
+        },
+        {
+          "title": "ممازحة الصغار وتركهم يلعبون",
+          "chapters": [
+            "bukhari/78/17.00",
+            "bukhari/78/81.00",
+            "abudawud/43/62.00",
+            "adab/19/168.00"
+          ]
+        },
+        {
+          "title": "حمل الصبي في الصلاة",
+          "chapters": [
+            "bukhari/8/106.00",
+            "muslim/5/9.00",
+            "nasai/13/13.00"
+          ]
+        },
+        {
+          "title": "قول الرجل للصغير: يا بني",
+          "tafsir": "يا بني اقم الصلاة",
+          "quoted": [
+            "31:17"
+          ],
+          "chapters": [
+            "muslim/38/6.00",
+            "abudawud/43/73.00",
+            "tirmidhi/43/62.00",
+            "adab/19/173.00",
+            "YAWM_SUNNI/350"
+          ]
+        },
+        {
+          "title": "الإحسان إلى البنات",
+          "tafsir": "بولادة انثى|بئس الحكم الذي حكموه من جعل البنات",
+          "quoted": [
+            "16:58"
+          ],
+          "chapters": [
+            "muslim/45/46.00",
+            "tirmidhi/27/13.00",
+            "ibnmajah/33/3.00",
+            "adab/4/41.00",
+            "adab/4/42.00",
+            "adab/4/43.00",
+            "riyadussalihin/introduction/33.00"
+          ]
+        },
+        {
+          "title": "العدل بين الأولاد في العطية",
+          "chapters": [
+            "bukhari/51/12.00",
+            "bukhari/51/13.00",
+            "muslim/24/3.00",
+            "abudawud/24/49.00",
+            "tirmidhi/15/30.00",
+            "nasai/31/1.00",
+            "ibnmajah/14/1.00",
+            "adab/5/51.00",
+            "riyadussalihin/17/353.00",
+            "MUWATTA_YAHYA/36/33"
+          ]
+        },
+        {
+          "title": "رجوع الوالد فيما أعطى ولده",
+          "chapters": [
+            "nasai/32/2.00",
+            "ibnmajah/14/2.00",
+            "MUWATTA_YAHYA/36/36"
+          ]
+        },
+        {
+          "title": "ما للوالد من مال ولده",
+          "chapters": [
+            "abudawud/24/43.00",
+            "tirmidhi/15/22.00",
+            "ibnmajah/12/64.00"
+          ]
+        },
+        {
+          "title": "أمر الأولاد بالصلاة",
+          "tafsir": "وامر - ايها النبي - اهلك بالصلاة|وكان يامر اهله باقام الصلاة",
+          "quoted": [
+            "20:132"
+          ],
+          "chapters": [
+            "abudawud/2/26.00",
+            "tirmidhi/2/182.00",
+            "SUNAN_DARIMI/2/141"
+          ]
+        },
+        {
+          "title": "تأديب الأولاد ونصيحتهم",
+          "tafsir": "واحفظوا اهليكم بما تحفظون به|نصيحة لقمان لابنه",
+          "quoted": [
+            "66:6",
+            "31:13"
+          ],
+          "chapters": [
+            "riyadussalihin/introduction/38.00",
+            "YAWM_SUNNI/383"
+          ]
+        },
+        {
+          "title": "تعليم الصبيان القرآن والعلم",
+          "chapters": [
+            "bukhari/66/25.00",
+            "bukhari/3/18.00",
+            "FADAIL_QURAN/17"
+          ]
+        },
+        {
+          "title": "الصبيان والعبادة: الصلاة والصوم والحج",
+          "chapters": [
+            "bukhari/10/161.00",
+            "bukhari/30/47.00",
+            "muslim/15/72.00",
+            "nasai/8/19.00"
+          ]
+        },
+        {
+          "title": "تعويذ الأولاد",
+          "chapters": [
+            "hisn/1/48.00",
+            "YAWM_SUNNI/585",
+            "ADHKAR_NAWAWI/99"
+          ]
+        },
+        {
+          "title": "النهي عن الدعاء على الأولاد",
+          "chapters": [
+            "abudawud/8/27.00",
+            "ADHKAR_NAWAWI/354"
+          ]
+        },
+        {
+          "title": "كف الصبيان عند المساء",
+          "chapters": [
+            "muslim/36/12.00"
+          ]
+        },
+        {
+          "title": "بلوغ الصبي",
+          "tafsir": "واذا بلغ الاطفال منكم",
+          "quoted": [
+            "24:59"
+          ],
+          "chapters": [
+            "bukhari/52/18.00",
+            "muslim/33/23.00",
+            "abudawud/43/99.00",
+            "tirmidhi/15/24.00"
+          ]
+        },
+        {
+          "title": "استخدام الصغير والرفق به",
+          "chapters": [
+            "bukhari/55/25.00",
+            "bukhari/87/27.00"
+          ]
+        },
+        {
+          "title": "كفالة اليتيم والإحسان إليه",
+          "tafsir": "فاما اليتيم فلا تسئ معاملته|وانتم لا تكرمون اليتيم|يدفع اليتيم الذي مات ابوه|فليراقبوا الله فيمن تحت ايديهم من اليتامى",
+          "quoted": [
+            "93:9"
+          ],
+          "chapters": [
+            "bukhari/78/24.00",
+            "muslim/55/2.00",
+            "abudawud/43/132.00",
+            "tirmidhi/27/14.00",
+            "ibnmajah/33/6.00",
+            "adab/7/74.00",
+            "adab/7/75.00",
+            "adab/7/76.00",
+            "adab/7/77.00",
+            "DAWAT_KABIR/129",
+            "ADHKAR_NAWAWI/338"
+          ]
+        },
+        {
+          "title": "مال اليتيم",
+          "tafsir": "واعطوا من مات اباؤهم وهم دون البلوغ|واختبروا من تحت ايديكم من اليتامى|ان الذين يعتدون على اموال اليتامى|ولا تقربوا ايها الاوصياء مال من مات ابوه|ولا تتصرفوا في اموال الاطفال الذين مات اباؤهم|ويسالونك -ايها النبي- عن اليتامى",
+          "quoted": [
+            "4:2",
+            "4:6",
+            "4:10",
+            "2:220"
+          ],
+          "chapters": [
+            "bukhari/55/21.00",
+            "bukhari/55/22.10",
+            "bukhari/55/23.00",
+            "bukhari/55/24.00",
+            "abudawud/18/7.00",
+            "abudawud/18/8.00",
+            "abudawud/18/9.00",
+            "abudawud/18/10.00",
+            "nasai/30/10.00",
+            "nasai/30/11.00",
+            "nasai/30/12.00",
+            "ibnmajah/22/9.00",
+            "riyadussalihin/17/286.00",
+            "KABAIR_DHAHABI/9"
+          ]
+        },
+        {
+          "title": "الساعي على الأرملة والمسكين",
+          "chapters": [
+            "bukhari/78/25.00",
+            "tirmidhi/27/44.00",
+            "adab/7/73.00"
+          ]
+        },
+        {
+          "title": "تحريم قتل الأولاد",
+          "tafsir": "فلا تقتلوا -ايها الناس- اولادكم خوفا من الفقر",
+          "quoted": [
+            "17:31"
+          ],
+          "chapters": [
+            "bukhari/78/20.00"
+          ]
+        },
+        {
+          "title": "النهي عن الانتساب إلى غير الأب",
+          "tafsir": "انسبوا ادعياءكم لابائهم",
+          "quoted": [
+            "33:5"
+          ],
+          "chapters": [
+            "bukhari/65/33.02",
+            "bukhari/85/29.00",
+            "muslim/1/27.00",
+            "abudawud/43/120.00",
+            "tirmidhi/31/3.00",
+            "ibnmajah/20/36.00",
+            "riyadussalihin/17/367.00",
+            "SUNAN_DARIMI/21/2"
+          ]
+        },
+        {
+          "title": "الولد الصالح يدعو لأبيه",
+          "tafsir": "واتبعتهم ذريتهم في الايمان",
+          "quoted": [
+            "52:21"
+          ],
+          "chapters": [
+            "muslim/25/3.00",
+            "abudawud/18/14.00",
+            "tirmidhi/15/36.00",
+            "nasai/30/8.00"
+          ]
+        }
+      ]
+    },
+    {
       "code": "divorce",
       "group": "family",
       "nameAr": "الطلاق والعدة",
@@ -15482,7 +17103,8 @@
       "tafsir": "فطلقوهن مستقبلات لعدتهن|فارسلوا اليهما حكما عدلا|وازواج المطلقات احق بمراجعتهن في العدة|هو امساك المراة بالمعروف|تردن الحياة الدنيا وزينتها فاقبلن امتعكن|انتظار اربعة اشهر|قول خولة بنت ثعلبة|ان يشهد امام القاضي اربع مرات|ان ينتظرن دون نكاح بعد الطلاق مدة ثلاثة اطهار|وذوات الحمل من النساء عدتهن ان يضعن حملهن|الانتظار بانفسهن مدة اربعة اشهر وعشرة ايام|ومتعوهن بشيء ينتفعن به جبرا لهن",
       "links": [
         "marriage",
-        "kinship"
+        "kinship",
+        "children"
       ],
       "stations": [
         {
@@ -15510,7 +17132,8 @@
             "bukhari/68/45.00",
             "nasai/27/3.00",
             "nasai/27/4.00",
-            "nasai/27/5.00"
+            "nasai/27/5.00",
+            "ZAD_MAAD/853"
           ]
         },
         {
@@ -15538,7 +17161,8 @@
           ],
           "chapters": [
             "bukhari/68/13.00",
-            "MUWATTA_YAHYA/29/26"
+            "MUWATTA_YAHYA/29/26",
+            "ZAD_MAAD/845"
           ]
         },
         {
@@ -15553,7 +17177,8 @@
             "abudawud/13/38.00",
             "nasai/27/76.00",
             "ibnmajah/10/5.00",
-            "SUNAN_DARIMI/12/2"
+            "SUNAN_DARIMI/12/2",
+            "ZAD_MAAD/859"
           ]
         },
         {
@@ -15579,7 +17204,10 @@
             "nasai/27/6.00",
             "nasai/27/7.00",
             "nasai/27/8.00",
-            "MUWATTA_YAHYA/29/15"
+            "MUWATTA_YAHYA/29/15",
+            "ZAD_MAAD/854",
+            "ZAD_MAAD/855",
+            "ZAD_MAAD/856"
           ]
         },
         {
@@ -15603,7 +17231,8 @@
             "nasai/27/13.00",
             "nasai/26/43.00",
             "ibnmajah/9/32.00",
-            "SUNAN_DARIMI/12/4"
+            "SUNAN_DARIMI/12/4",
+            "ZAD_MAAD/860"
           ]
         },
         {
@@ -15616,7 +17245,8 @@
             "nasai/27/18.00",
             "nasai/27/25.00",
             "ibnmajah/10/18.00",
-            "MUWATTA_YAHYA/29/2"
+            "MUWATTA_YAHYA/29/2",
+            "ZAD_MAAD/876"
           ]
         },
         {
@@ -15643,7 +17273,9 @@
             "bukhari/68/10.00",
             "bukhari/68/11.00",
             "abudawud/13/8.00",
-            "ibnmajah/10/16.00"
+            "ibnmajah/10/16.00",
+            "ZAD_MAAD/850",
+            "ZAD_MAAD/851"
           ]
         },
         {
@@ -15660,7 +17292,8 @@
           "chapters": [
             "abudawud/13/9.00",
             "tirmidhi/13/9.00",
-            "ibnmajah/10/13.00"
+            "ibnmajah/10/13.00",
+            "ZAD_MAAD/849"
           ]
         },
         {
@@ -15702,7 +17335,8 @@
             "abudawud/13/13.00",
             "MUWATTA_YAHYA/29/3",
             "MUWATTA_YAHYA/29/4",
-            "MUWATTA_YAHYA/29/5"
+            "MUWATTA_YAHYA/29/5",
+            "ZAD_MAAD/858"
           ]
         },
         {
@@ -15716,7 +17350,20 @@
             "muslim/18/3.00",
             "nasai/27/16.00",
             "nasai/27/17.00",
-            "ibnmajah/10/28.00"
+            "ibnmajah/10/28.00",
+            "ZAD_MAAD/863",
+            "ZAD_MAAD/864",
+            "ZAD_MAAD/865",
+            "ZAD_MAAD/866",
+            "ZAD_MAAD/867",
+            "ZAD_MAAD/868",
+            "ZAD_MAAD/869",
+            "ZAD_MAAD/870",
+            "ZAD_MAAD/871",
+            "ZAD_MAAD/872",
+            "ZAD_MAAD/873",
+            "ZAD_MAAD/874",
+            "ZAD_MAAD/875"
           ]
         },
         {
@@ -15730,7 +17377,9 @@
             "muslim/18/5.00",
             "nasai/27/32.00",
             "ibnmajah/10/24.00",
-            "MUWATTA_YAHYA/29/6"
+            "MUWATTA_YAHYA/29/6",
+            "ZAD_MAAD/891",
+            "ZAD_MAAD/892"
           ]
         },
         {
@@ -15748,7 +17397,21 @@
             "ibnmajah/10/25.00",
             "ibnmajah/10/26.00",
             "MUWATTA_YAHYA/29/8",
-            "SUNAN_DARIMI/12/9"
+            "SUNAN_DARIMI/12/9",
+            "ZAD_MAAD/877",
+            "ZAD_MAAD/878",
+            "ZAD_MAAD/879",
+            "ZAD_MAAD/880",
+            "ZAD_MAAD/881",
+            "ZAD_MAAD/882",
+            "ZAD_MAAD/883",
+            "ZAD_MAAD/884",
+            "ZAD_MAAD/885",
+            "ZAD_MAAD/886",
+            "ZAD_MAAD/887",
+            "ZAD_MAAD/888",
+            "ZAD_MAAD/889",
+            "ZAD_MAAD/890"
           ]
         },
         {
@@ -15764,7 +17427,8 @@
             "ibnmajah/10/22.00",
             "MUWATTA_YAHYA/29/11",
             "SUNAN_DARIMI/12/7",
-            "ZAD_MAAD/846"
+            "ZAD_MAAD/846",
+            "ZAD_MAAD/847"
           ]
         },
         {
@@ -15772,7 +17436,9 @@
           "chapters": [
             "nasai/27/53.00",
             "ibnmajah/10/23.00",
-            "MUWATTA_YAHYA/29/12"
+            "MUWATTA_YAHYA/29/12",
+            "ZAD_MAAD/848",
+            "ZAD_MAAD/988"
           ]
         },
         {
@@ -15801,7 +17467,16 @@
             "nasai/27/44.00",
             "ibnmajah/10/27.00",
             "MUWATTA_YAHYA/29/13",
-            "SUNAN_DARIMI/11/39"
+            "SUNAN_DARIMI/11/39",
+            "ZAD_MAAD/893",
+            "ZAD_MAAD/897",
+            "ZAD_MAAD/898",
+            "ZAD_MAAD/899",
+            "ZAD_MAAD/900",
+            "ZAD_MAAD/901",
+            "ZAD_MAAD/902",
+            "ZAD_MAAD/903",
+            "ZAD_MAAD/905"
           ]
         },
         {
@@ -15812,7 +17487,17 @@
             "bukhari/68/33.00",
             "bukhari/68/34.00",
             "nasai/27/42.00",
-            "nasai/27/43.00"
+            "nasai/27/43.00",
+            "ZAD_MAAD/906",
+            "ZAD_MAAD/907",
+            "ZAD_MAAD/908",
+            "ZAD_MAAD/909",
+            "ZAD_MAAD/910",
+            "ZAD_MAAD/911",
+            "ZAD_MAAD/912",
+            "ZAD_MAAD/914",
+            "ZAD_MAAD/915",
+            "ZAD_MAAD/916"
           ]
         },
         {
@@ -15825,7 +17510,8 @@
             "nasai/27/46.00",
             "nasai/27/47.00",
             "ibnmajah/9/58.00",
-            "SUNAN_DARIMI/11/42"
+            "SUNAN_DARIMI/11/42",
+            "ZAD_MAAD/918"
           ]
         },
         {
@@ -15837,7 +17523,11 @@
             "abudawud/13/34.00",
             "nasai/27/48.00",
             "ibnmajah/9/59.00",
-            "SUNAN_DARIMI/11/41"
+            "SUNAN_DARIMI/11/41",
+            "ZAD_MAAD/919",
+            "ZAD_MAAD/920",
+            "ZAD_MAAD/921",
+            "ZAD_MAAD/922"
           ]
         },
         {
@@ -15846,7 +17536,8 @@
             "muslim/17/11.00",
             "abudawud/13/31.00",
             "nasai/27/51.00",
-            "ibnmajah/13/21.00"
+            "ibnmajah/13/21.00",
+            "ZAD_MAAD/923"
           ]
         },
         {
@@ -15863,7 +17554,14 @@
             "nasai/27/54.00",
             "nasai/27/74.00",
             "MUWATTA_YAHYA/29/21",
-            "MUWATTA_YAHYA/29/25"
+            "MUWATTA_YAHYA/29/25",
+            "ZAD_MAAD/977",
+            "ZAD_MAAD/980",
+            "ZAD_MAAD/981",
+            "ZAD_MAAD/982",
+            "ZAD_MAAD/984",
+            "ZAD_MAAD/986",
+            "ZAD_MAAD/987"
           ]
         },
         {
@@ -15880,7 +17578,9 @@
             "nasai/27/56.00",
             "ibnmajah/10/7.00",
             "MUWATTA_YAHYA/29/30",
-            "SUNAN_DARIMI/12/11"
+            "SUNAN_DARIMI/12/11",
+            "ZAD_MAAD/978",
+            "ZAD_MAAD/979"
           ]
         },
         {
@@ -15910,7 +17610,8 @@
             "nasai/27/61.00",
             "ibnmajah/10/8.00",
             "MUWATTA_YAHYA/29/31",
-            "SUNAN_DARIMI/12/14"
+            "SUNAN_DARIMI/12/14",
+            "ZAD_MAAD/989"
           ]
         },
         {
@@ -15925,7 +17626,11 @@
             "ibnmajah/10/35.00",
             "riyadussalihin/17/354.00",
             "MUWATTA_YAHYA/29/35",
-            "SUNAN_DARIMI/12/12"
+            "SUNAN_DARIMI/12/12",
+            "ZAD_MAAD/990",
+            "ZAD_MAAD/991",
+            "ZAD_MAAD/992",
+            "ZAD_MAAD/993"
           ]
         },
         {
@@ -15942,7 +17647,12 @@
             "nasai/27/68.00",
             "ibnmajah/10/34.00",
             "SUNAN_DARIMI/12/13",
-            "ZAD_MAAD/994"
+            "ZAD_MAAD/994",
+            "ZAD_MAAD/995",
+            "ZAD_MAAD/996",
+            "ZAD_MAAD/997",
+            "ZAD_MAAD/998",
+            "ZAD_MAAD/999"
           ]
         },
         {
@@ -15964,7 +17674,9 @@
             "ibnmajah/10/10.00",
             "MUWATTA_YAHYA/29/22",
             "MUWATTA_YAHYA/29/23",
-            "SUNAN_DARIMI/12/10"
+            "SUNAN_DARIMI/12/10",
+            "ZAD_MAAD/954",
+            "ZAD_MAAD/955"
           ]
         },
         {
@@ -16004,7 +17716,29 @@
             "tirmidhi/15/21.00",
             "ibnmajah/13/22.00",
             "SUNAN_DARIMI/12/16",
-            "ZAD_MAAD/926"
+            "ZAD_MAAD/926",
+            "ZAD_MAAD/927",
+            "ZAD_MAAD/928",
+            "ZAD_MAAD/929",
+            "ZAD_MAAD/930",
+            "ZAD_MAAD/931",
+            "ZAD_MAAD/932",
+            "ZAD_MAAD/933",
+            "ZAD_MAAD/934",
+            "ZAD_MAAD/935",
+            "ZAD_MAAD/936",
+            "ZAD_MAAD/937",
+            "ZAD_MAAD/938",
+            "ZAD_MAAD/939",
+            "ZAD_MAAD/940",
+            "ZAD_MAAD/941",
+            "ZAD_MAAD/942",
+            "ZAD_MAAD/943",
+            "ZAD_MAAD/944",
+            "ZAD_MAAD/945",
+            "ZAD_MAAD/946",
+            "ZAD_MAAD/947",
+            "ZAD_MAAD/948"
           ]
         },
         {
@@ -16022,7 +17756,8 @@
             "abudawud/13/26.00",
             "tirmidhi/11/34.00",
             "ibnmajah/9/39.00",
-            "MUWATTA_YAHYA/28/20"
+            "MUWATTA_YAHYA/28/20",
+            "ZAD_MAAD/829"
           ]
         },
         {
@@ -16635,6 +18370,9 @@
     },
     "ibnmajah/32/20.00": {
       "8:28": "64:15"
+    },
+    "bukhari/43/11.00": {
+      "33:5": "33:6"
     }
   }
 }

@@ -169,6 +169,8 @@ that still bind are in `AGENTS.md`. The migrations' numbers are those of before 
 > A subject may have no opening ayah (`sleep`). The chapters on nabidh and its vessels stand in no subject (R22).
 > `purification`, `friday` and `night-prayer` followed ([session](../../tajweed-docs/docs/sessions/2027-01-01-purity-friday-night.md)); thirty-three subjects, 923 stations. ⚠ The check of the marks does not see a
 > wrong one between two ayahs that begin alike (2:164, 3:190): run it with `--twins` too and read what it lists.
+> `clothing`, `marriage`, `divorce` and `emancipation` followed ([session](../../tajweed-docs/docs/sessions/2027-01-01-clothing-family.md)), then `children`, `sales` and `debts`
+> ([session](../../tajweed-docs/docs/sessions/2027-01-01-children-sales-debts.md)); forty subjects, 1,289 stations. ⚠ al-Darimi and the scholars' chapters carry no grade that hides a weak hadith: read them before they are listed.
 
 > **2027-01-01 (approved the same day): the books' tables are named after what they hold** — `dua_*` is `book_*`, `/v1/duas/books` is `/v1/books`, the module `dua` is `book`, and Flyway's 34 versioned
 > migrations are 19 ([the plan](../../tajweed-docs/docs/plan/book-tables-plan.md)). The numbers of migrations in the notes above and below (1.14.0, 1.25.0 …) are those of before. An older database or copy:
