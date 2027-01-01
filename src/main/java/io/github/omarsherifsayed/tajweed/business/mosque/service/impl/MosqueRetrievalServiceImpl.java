@@ -6,6 +6,7 @@ import io.github.omarsherifsayed.tajweed.business.mosque.entity.OsmMosque;
 import io.github.omarsherifsayed.tajweed.business.mosque.entity.OsmMosqueCell;
 import io.github.omarsherifsayed.tajweed.business.mosque.repository.OsmMosqueCellRepository;
 import io.github.omarsherifsayed.tajweed.business.mosque.repository.OsmMosqueRepository;
+import io.github.omarsherifsayed.tajweed.business.mosque.repository.OsmSquareWriter;
 import io.github.omarsherifsayed.tajweed.business.mosque.schema.response.DtoMosque;
 import io.github.omarsherifsayed.tajweed.business.mosque.schema.response.DtoMosqueCell;
 import io.github.omarsherifsayed.tajweed.business.mosque.service.MosqueCell;
@@ -14,7 +15,6 @@ import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -26,7 +26,6 @@ import java.util.Optional;
 import java.util.concurrent.locks.ReentrantLock;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.JsonNode;
@@ -56,7 +55,7 @@ public class MosqueRetrievalServiceImpl implements MosqueRetrievalService {
     private final OsmProperties properties;
 
     /** Writes a square and its mosques. */
-    private final JdbcTemplate jdbc;
+    private final OsmSquareWriter writer;
 
     /** One transaction for a square's rows. */
     private final TransactionTemplate transaction;
@@ -154,7 +153,7 @@ public class MosqueRetrievalServiceImpl implements MosqueRetrievalService {
         JsonNode elements = json.readTree(overpass.interpret("data=" + URLEncoder.encode(query, StandardCharsets.UTF_8)))
                 .path("elements");
         Instant now = clock.instant();
-        List<Object[]> rows = new ArrayList<>();
+        List<OsmSquareWriter.Mosque> rows = new ArrayList<>();
         for (JsonNode e : elements) {
             String type = e.path("type").asString("");
             JsonNode place = "node".equals(type) ? e : e.path("center");
@@ -168,20 +167,10 @@ public class MosqueRetrievalServiceImpl implements MosqueRetrievalService {
             }
             JsonNode tags = e.path("tags");
             String stamp = e.path("timestamp").asString("");
-            rows.add(new Object[] {type, e.path("id").asLong(), text(tags, "name"), text(tags, "name:ar"), lat, lon,
-                    stamp.isEmpty() ? null : Timestamp.from(Instant.parse(stamp)), Timestamp.from(now)});
+            rows.add(new OsmSquareWriter.Mosque(type, e.path("id").asLong(), text(tags, "name"), text(tags, "name:ar"), lat, lon,
+                    stamp.isEmpty() ? null : Instant.parse(stamp)));
         }
-        transaction.executeWithoutResult(status -> {
-            jdbc.update("DELETE FROM osm_mosque_cell WHERE cell = ?", square.key());
-            Integer cellId = jdbc.queryForObject("INSERT INTO osm_mosque_cell (cell, mosque_count, fetched_at) "
-                    + "VALUES (?, ?, ?) RETURNING pk_id", Integer.class, square.key(), rows.size(), Timestamp.from(now));
-            for (Object[] r : rows) {
-                jdbc.update("DELETE FROM osm_mosque WHERE osm_type = ? AND osm_id = ?", r[0], r[1]);
-                jdbc.update("INSERT INTO osm_mosque (cell_id, osm_type, osm_id, name, name_ar, latitude, longitude, "
-                        + "osm_timestamp, imported_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                        cellId, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7]);
-            }
-        });
+        transaction.executeWithoutResult(status -> writer.replace(square.key(), rows, now));
         log.info("Overpass square {}: {} mosques", square.key(), rows.size());
     }
 

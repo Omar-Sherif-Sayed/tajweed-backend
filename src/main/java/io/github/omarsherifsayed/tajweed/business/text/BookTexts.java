@@ -1,6 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.text;
 
 import io.github.omarsherifsayed.tajweed.business.quran.search.QuranWording;
+import io.github.omarsherifsayed.tajweed.business.text.repository.QuranTextRepository;
 import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoBookFootnote;
 import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoBookText;
 import io.github.omarsherifsayed.tajweed.business.text.schema.response.DtoPassageAyah;
@@ -14,7 +15,6 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 /**
@@ -33,8 +33,8 @@ public class BookTexts {
     /** A letter: a piece of an ayah holding one is a word; a pause mark or ۞ alone is not. */
     private static final Pattern LETTER = Pattern.compile("[\\u0621-\\u064A\\u0671]");
 
-    /** The database. */
-    private final JdbcTemplate jdbc;
+    /** Reads the Quran's text. */
+    private final QuranTextRepository quran;
 
     /** The runs of Quran words, built on first use from the search text (content that changes only by migration). */
     private volatile QuranWording wording;
@@ -80,8 +80,7 @@ public class BookTexts {
     private QuranWording wording() {
         QuranWording w = wording;
         if (w == null) {
-            w = new QuranWording(jdbc.queryForList(
-                    "select text_simple_clean from ayah_search_text order by ayah_id", String.class));
+            w = new QuranWording(quran.cleanTexts());
             wording = w;
         }
         return w;
@@ -104,13 +103,11 @@ public class BookTexts {
      * @return its ayahs
      */
     private List<DtoPassageAyah> ayahs(BookPassage p) {
-        return jdbc.query("select number_in_surah, text_uthmani from ayah where surah_id = ? "
-                + "and number_in_surah between ? and ? order by number_in_surah", (rs, n) -> {
-                    int a = rs.getInt(1);
-                    Integer from = a == p.ayahFrom() ? p.wordFrom() : null;
-                    Integer to = a == p.ayahTo() ? p.wordTo() : null;
-                    return new DtoPassageAyah(a, words(rs.getString(2), from, to), from == null, to == null);
-                }, p.surah(), p.ayahFrom(), p.ayahTo());
+        return quran.ayahs(p.surah(), p.ayahFrom(), p.ayahTo()).stream().map(a -> {
+            Integer from = a.number() == p.ayahFrom() ? p.wordFrom() : null;
+            Integer to = a.number() == p.ayahTo() ? p.wordTo() : null;
+            return new DtoPassageAyah(a.number(), words(a.text(), from, to), from == null, to == null);
+        }).toList();
     }
 
     /**

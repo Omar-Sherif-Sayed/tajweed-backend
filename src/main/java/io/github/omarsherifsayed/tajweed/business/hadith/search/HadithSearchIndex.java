@@ -1,5 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.search;
 
+import io.github.omarsherifsayed.tajweed.business.hadith.repository.HadithSearchRepository;
+import io.github.omarsherifsayed.tajweed.business.hadith.repository.Keyed;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithBook;
 import io.github.omarsherifsayed.tajweed.business.text.search.SearchWords;
 import java.util.ArrayList;
@@ -13,7 +15,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 /**
@@ -30,8 +31,8 @@ public class HadithSearchIndex {
     /** The digits and the end of a number typed alone. */
     private static final String DIGITS = "[0-9]{1,6}";
 
-    /** The database. */
-    private final JdbcTemplate jdbc;
+    /** Reads the texts. */
+    private final HadithSearchRepository repository;
 
     /** What is searched now, or {@code null} before the first reading. */
     private volatile Snapshot snapshot;
@@ -167,10 +168,8 @@ public class HadithSearchIndex {
      */
     private Snapshot current() {
         Snapshot now = snapshot;
-        String sync = jdbc.query("select status, last_finished_at from content_sync where code = 'SUNNAH_COM'",
-                rs -> rs.next() ? rs.getString(1) + " " + rs.getString(2) : "");
-        String own = jdbc.queryForObject("select coalesce(string_agg(code || sha256, ' ' order by pk_id), '') from hadith_book",
-                String.class);
+        String sync = repository.sunnahSync();
+        String own = repository.editions();
         if (now != null && now.own().equals(own) && (Objects.equals(now.sync(), sync) || sync.startsWith("RUNNING"))) {
             return now;
         }
@@ -192,38 +191,22 @@ public class HadithSearchIndex {
     private Snapshot read(String sync, String own) {
         long start = System.nanoTime();
         Map<Integer, Place> places = new LinkedHashMap<>();
-        jdbc.query("select b.pk_id, c.name, "
-                + "(select title from sunnah_collection_text t where t.collection_id = c.pk_id and t.language = 'ar'), "
-                + "(select title from sunnah_collection_text t where t.collection_id = c.pk_id and t.language = 'en'), "
-                + "b.book_number, "
-                + "(select name from sunnah_book_text t where t.book_id = b.pk_id and t.language = 'ar'), "
-                + "(select name from sunnah_book_text t where t.book_id = b.pk_id and t.language = 'en'), "
-                + "b.hadith_start_number, b.hadith_end_number, "
-                + "(select count(*) from sunnah_hadith h where h.book_id = b.pk_id) "
-                + "from sunnah_book b join sunnah_collection c on c.pk_id = b.collection_id "
-                + "order by c.position, b.position", rs -> {
-                    DtoHadithBook book = new DtoHadithBook(rs.getString(5), rs.getString(6), rs.getString(7),
-                            (Integer) rs.getObject(8), (Integer) rs.getObject(9), rs.getInt(10));
-                    if (book.hadithCount() > 0) {
-                        places.put(rs.getInt(1), new Place(rs.getString(2), rs.getString(3), rs.getString(4), book,
-                                Arrays.asList(book.nameAr(), book.nameEn()).stream().filter(Objects::nonNull)
-                                        .map(SearchWords::plain).toList(), false));
-                    }
-                });
+        for (HadithSearchRepository.Shelved b : repository.sunnahBooks()) {
+            if (b.book().hadithCount() > 0) {
+                places.put(b.id(), new Place(b.collection(), b.titleAr(), b.titleEn(), b.book(),
+                        Arrays.asList(b.book().nameAr(), b.book().nameEn()).stream().filter(Objects::nonNull)
+                                .map(SearchWords::plain).toList(), false));
+            }
+        }
         List<Entry> entries = new ArrayList<>();
         for (Map.Entry<Integer, Place> p : places.entrySet()) {
             Map<Integer, String[]> texts = new HashMap<>();
-            jdbc.query("select t.hadith_id, t.language, t.body from sunnah_hadith_text t "
-                    + "join sunnah_hadith h on h.pk_id = t.hadith_id where h.book_id = ? and t.language in ('ar', 'en')",
-                    rs -> {
-                        texts.computeIfAbsent(rs.getInt(1), k -> new String[] {"", ""})["ar".equals(rs.getString(2)) ? 0 : 1]
-                                = SearchWords.plain(rs.getString(3));
-                    }, p.getKey());
-            jdbc.query("select pk_id, hadith_number from sunnah_hadith where book_id = ? order by position", rs -> {
-                String[] bodies = texts.getOrDefault(rs.getInt(1), new String[] {"", ""});
-                entries.add(new Entry(rs.getInt(1), p.getValue(),
-                        " " + rs.getString(2).replaceAll("[^0-9]+", " ").strip() + " ", bodies[0], bodies[1]));
-            }, p.getKey());
+            repository.sunnahTexts(p.getKey(), List.of("ar", "en"), (hadith, language, text) ->
+                    texts.computeIfAbsent(hadith, k -> new String[] {"", ""})["ar".equals(language) ? 0 : 1] = SearchWords.plain(text));
+            for (Keyed<String> h : repository.sunnahNumbers(p.getKey())) {
+                String[] bodies = texts.getOrDefault(h.id(), new String[] {"", ""});
+                entries.add(new Entry(h.id(), p.getValue(), digits(h.value()), bodies[0], bodies[1]));
+            }
         }
         List<Place> all = new ArrayList<>(places.values());
         readOwn(entries, all);
@@ -240,20 +223,21 @@ public class HadithSearchIndex {
      */
     private void readOwn(List<Entry> entries, List<Place> places) {
         Map<Integer, Place> own = new LinkedHashMap<>();
-        jdbc.query("select s.pk_id, replace(lower(b.code), '_', '-'), b.title, coalesce(s.number_in_book, 0), s.title, "
-                + "(select count(*) from hadith_item i join hadith_chapter c on c.pk_id = i.chapter_id "
-                + "where c.section_id = s.pk_id) from hadith_section s join hadith_book b on b.pk_id = s.book_id "
-                + "order by b.pk_id, s.position", rs -> {
-                    own.put(rs.getInt(1), new Place(rs.getString(2), rs.getString(3), null, new DtoHadithBook(
-                            rs.getString(4), rs.getString(5), null, null, null, rs.getInt(6)),
-                            List.of(SearchWords.plain(rs.getString(5))), true));
-                });
-        jdbc.query("select i.pk_id, c.section_id, coalesce(i.number_in_book, ''), i.text from hadith_item i "
-                + "join hadith_chapter c on c.pk_id = i.chapter_id join hadith_section s on s.pk_id = c.section_id "
-                + "order by s.book_id, s.position, c.position, i.position", rs -> {
-                    entries.add(new Entry(rs.getInt(1), own.get(rs.getInt(2)),
-                            " " + rs.getString(3).replaceAll("[^0-9]+", " ").strip() + " ", SearchWords.plain(rs.getString(4)), ""));
-                });
+        for (HadithSearchRepository.Shelved b : repository.sections()) {
+            own.put(b.id(), new Place(b.collection(), b.titleAr(), null, b.book(), List.of(SearchWords.plain(b.book().nameAr())), true));
+        }
+        repository.sectionTexts((item, section, number, text) ->
+                entries.add(new Entry(item, own.get(section), digits(number), SearchWords.plain(text), "")));
         places.addAll(own.values());
+    }
+
+    /**
+     * The digits of a hadith's number, each group between spaces.
+     *
+     * @param number the number as its book writes it
+     * @return its digits
+     */
+    private static String digits(String number) {
+        return " " + number.replaceAll("[^0-9]+", " ").strip() + " ";
     }
 }

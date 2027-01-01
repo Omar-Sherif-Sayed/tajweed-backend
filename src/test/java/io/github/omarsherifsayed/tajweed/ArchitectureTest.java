@@ -15,7 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
  * Proves, on every build, the layering rules of {@code AGENTS.md} §9, so they cannot be broken by accident:
  * {@code general} never depends on a business module; controllers never reach repositories or entities; nothing
  * outside a module's service layer uses its {@code impl}; controllers and their names live where the convention says;
- * mappers are {@code final}; no two modules use each other, directly or through others; and nothing that runs uses a migration.
+ * mappers are {@code final}; no two modules use each other, directly or through others; nothing that runs uses a migration;
+ * and the SQL of a module stands in its repositories, that of an import in its job.
  */
 @AnalyzeClasses(packages = "io.github.omarsherifsayed.tajweed", importOptions = ImportOption.DoNotIncludeTests.class)
 class ArchitectureTest {
@@ -74,4 +75,11 @@ class ArchitectureTest {
     static final ArchRule migrationsAreNotUsed = noClasses()
             .that().resideInAPackage("..tajweed..")
             .should().dependOnClassesThat().resideInAPackage("db.migration..");
+
+    /** What is read from the database is asked for in {@code repository}; an import or a sync writes with statements of its own, in {@code scheduler}. */
+    @ArchTest
+    static final ArchRule sqlStandsInTheRepositories = noClasses()
+            .that().resideInAPackage("..tajweed.business..")
+            .and().resideOutsideOfPackages("..repository..", "..scheduler..", "..book.content..")
+            .should().dependOnClassesThat().resideInAnyPackage("org.springframework.jdbc..", "java.sql..");
 }

@@ -10,6 +10,7 @@ import io.github.omarsherifsayed.tajweed.business.hadith.repository.HadeethEncCa
 import io.github.omarsherifsayed.tajweed.business.hadith.repository.HadeethEncHadithCategoryRepository;
 import io.github.omarsherifsayed.tajweed.business.hadith.repository.HadeethEncHadithRepository;
 import io.github.omarsherifsayed.tajweed.business.hadith.repository.HadeethEncHadithTextRepository;
+import io.github.omarsherifsayed.tajweed.business.hadith.repository.HadithSearchRepository;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadith;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCategories;
 import io.github.omarsherifsayed.tajweed.business.hadith.schema.response.DtoHadithCategory;
@@ -31,7 +32,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import lombok.RequiredArgsConstructor;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -63,7 +63,7 @@ public class HadithRetrievalServiceImpl implements HadithRetrievalService {
     private final HadeethEncHadithTextRepository hadithTextRepository;
 
     /** Reads only the titles and the hadiths for a search. */
-    private final JdbcTemplate jdbc;
+    private final HadithSearchRepository searchRepository;
 
     /**
      * {@inheritDoc}
@@ -150,15 +150,14 @@ public class HadithRetrievalServiceImpl implements HadithRetrievalService {
         TreeSet<Integer> others = new TreeSet<>();
         if (!words.isEmpty()) {
             Set<Integer> searched = within;
-            jdbc.query("select hadith_id, title, hadeeth from hadeethenc_hadith_text where language in ('ar', ?)", rs -> {
-                int id = rs.getInt(1);
+            searchRepository.hadeethEncTexts(locale.getLanguage(), (id, title, text) -> {
                 if (searched == null || searched.contains(id)) {
-                    int match = SearchWords.match(SearchWords.plain(rs.getString(2) + " \u00b7 " + rs.getString(3)), words);
+                    int match = SearchWords.match(SearchWords.plain(title + " \u00b7 " + text), words);
                     if (match != SearchWords.NONE) {
                         (match == SearchWords.TOGETHER ? together : others).add(id);
                     }
                 }
-            }, locale.getLanguage());
+            });
         }
         others.removeAll(together);
         List<Integer> found = new ArrayList<>(together);

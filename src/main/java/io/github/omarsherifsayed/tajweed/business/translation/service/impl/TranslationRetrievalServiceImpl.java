@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.translation.service.impl;
 
+import io.github.omarsherifsayed.tajweed.business.translation.repository.TranslationRepository;
 import io.github.omarsherifsayed.tajweed.business.translation.scheduler.TranslationChoice;
 import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoAyahTranslation;
 import io.github.omarsherifsayed.tajweed.business.translation.schema.response.DtoSurahTranslations;
@@ -8,12 +9,10 @@ import io.github.omarsherifsayed.tajweed.business.translation.schema.response.Dt
 import io.github.omarsherifsayed.tajweed.business.translation.service.TranslationRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
-import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,8 +34,8 @@ public class TranslationRetrievalServiceImpl implements TranslationRetrievalServ
     /** QuranEnc's site. */
     static final String QURANENC_URL = "https://quranenc.com/";
 
-    /** The database. */
-    private final JdbcTemplate jdbc;
+    /** Reads the translations. */
+    private final TranslationRepository repository;
 
     /**
      * {@inheritDoc}
@@ -50,25 +49,15 @@ public class TranslationRetrievalServiceImpl implements TranslationRetrievalServ
         if (surahNumber < 1 || surahNumber > 114) {
             throw new BaseException(ErrorCode.NOT_FOUND_PATH);
         }
-        List<DtoTranslationSource> sources = jdbc.query("select pk_id, provider, name, translator, language, "
-                + "source_version, source_updated_at, quranenc_key from translation where language = ? "
-                + "order by sort_order", (rs, i) -> {
-                    boolean quranEnc = TranslationChoice.QURANENC.equals(rs.getString(2));
-                    Timestamp updated = rs.getTimestamp(7);
-                    String key = rs.getString(8);
-                    return new DtoTranslationSource(rs.getInt(1), rs.getString(2),
-                            quranEnc ? QURANENC : QURAN_FOUNDATION, quranEnc ? QURANENC_URL : QURAN_FOUNDATION_URL,
-                            rs.getString(3), rs.getString(4), rs.getString(5), rs.getString(6),
-                            updated == null ? null : updated.toInstant(),
-                            key == null ? null : "https://quranenc.com/en/browse/" + key);
-                }, locale.getLanguage());
+        List<DtoTranslationSource> sources = repository.inLanguage(locale.getLanguage()).stream().map(t -> {
+            boolean quranEnc = TranslationChoice.QURANENC.equals(t.provider());
+            return new DtoTranslationSource(t.id(), t.provider(), quranEnc ? QURANENC : QURAN_FOUNDATION,
+                    quranEnc ? QURANENC_URL : QURAN_FOUNDATION_URL, t.name(), t.translator(), t.language(), t.version(), t.updatedAt(),
+                    t.quranEncKey() == null ? null : "https://quranenc.com/en/browse/" + t.quranEncKey());
+        }).toList();
         List<DtoTranslation> translations = new ArrayList<>();
         for (DtoTranslationSource source : sources) {
-            List<DtoAyahTranslation> ayahs = jdbc.query("select a.number_in_surah, t.text, t.footnotes "
-                    + "from translation_text t join ayah a on a.pk_id = t.ayah_id where t.translation_id = ? "
-                    + "and a.surah_id = ? order by a.number_in_surah",
-                    (rs, i) -> new DtoAyahTranslation(rs.getInt(1), rs.getString(2), rs.getString(3)),
-                    source.id(), surahNumber);
+            List<DtoAyahTranslation> ayahs = repository.surah(source.id(), surahNumber);
             if (!ayahs.isEmpty()) {
                 translations.add(new DtoTranslation(source, ayahs));
             }

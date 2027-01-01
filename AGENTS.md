@@ -120,7 +120,7 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*)
                              · …/surahs/{n}/waveform — audio_waveform: client/ (SurahAudioReader: HTTP + ffmpeg, LoudnessMeter,
                              WaveformProperties: tajweed.waveform.*), service/impl/WaveformQueue (one file at a time)
-    dictionary/              F52: GET /v1/dictionaries, /search?q=, /roots?letter=, /{book}/entries/{number} (JdbcTemplate) ·
+    dictionary/              F52: GET /v1/dictionaries, /search?q=, /roots?letter=, /{book}/entries/{number} ·
                              client/DictionaryFileClient · scheduler/: DictionaryManifest, DictionaryImport (each file's SHA-256,
                              each book's count, then the book's rows in one transaction), DictionaryStartupImport (off by default)
                              · search/DictionaryWords — the one place that tidies a word, for the kept words and for the typed ones
@@ -128,7 +128,7 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              (marks, hamza, ة/ه, ى/ي, «ال»); the title's words carry «^» in search_vector
     radio/                   radio_station, radio_stream: GET /v1/radios, /v1/radios/{id} · scheduler/:
                              RadioStreamHealthChecker (a GET, first 4 KB, up to three tries), daily with ShedLock
-    meaning/                 F34: GET /v1/surahs/{n}/ayahs/{a}/meanings (JdbcTemplate) · scheduler/: WordMeaningManifest, WordMeaningSync
+    meaning/                 F34: GET /v1/surahs/{n}/ayahs/{a}/meanings · scheduler/: WordMeaningManifest, WordMeaningSync
                              (QuranEnc, through translation/client), EntryAyahImport, WordMeaningStartup (off by default) · search/AyahPhrase
                              — a phrase in modern spelling found in the mushaf's
     translation/             §8.9: GET /v1/surahs/{n}/translations — every kept translation of the language, each with its
@@ -188,7 +188,9 @@ src/test/java/…              mirrors main; ArchitectureTest; ApplicationIntegr
   `Vary: Accept-Language`. Content that can change without a migration (a private book, a synced collection) takes `HttpCaching.REVISED`, never a day: a client
   would go on showing the old list (found by the author, 2026-12-28).
 - **A list counts once for all its lines** (2027-01-01): one grouped query joined to the rows, never a query for each row. Example
-  `BookRetrievalServiceImpl.CHAPTERS`, `TopicRetrievalServiceImpl.summaries`; the three slow lists were slow for this alone.
+  `BookRepository.CHAPTERS`, `TopicRepository.countHadiths`; the three slow lists were slow for this alone.
+- **The SQL has one place** (2027-01-01, `ArchitectureTest`): what is read is asked for in `repository/`, by Spring Data for a simple table of ours or by a class with `JdbcTemplate` that returns records
+  (`HisnRepository`, `SunnahRepository`); a service, a search index and a text tool hold none. An import or a sync keeps its writing beside its checks, in `scheduler/`. A long text is handed on as it is read (`HadithSearchRepository`).
 - **Every answer is a `BaseResponse<T>`** (`success`, `code`, `message` in the request's language, `data`). No time
   stamp in the body: equal content gives an equal body, so the `ETag` works (a repeated request answers `304`).
 - **Errors**: throw `new BaseException(ErrorCode.X)`; `GlobalExceptionHandler` answers with the code's status and its
@@ -245,7 +247,7 @@ src/test/java/…              mirrors main; ArchitectureTest; ApplicationIntegr
 - **Architecture rules** (`ArchitectureTest`, every build): `general` never depends on `business`; controllers never
   touch repositories or entities; nothing outside `service.impl` uses an implementation; REST controllers live in
   `controller` and end in `Controller`; entities live in `entity`; mappers are `final`; **no two modules use each other, directly or
-  through others** (what two of them share goes to a module of its own, as `text`); nothing that runs uses a migration.
+  through others** (what two of them share goes to a module of its own, as `text`); nothing that runs uses a migration; SQL only in `repository/` and `scheduler/`.
 - **One name for one thing** (the author, 2027-01-01): the table, the module, the address, the answer and the web's folder carry the same word. What
   serves every book is named `Book…`, never after the first book that needed it; two answers never have one name (the contract would show one of them).
 

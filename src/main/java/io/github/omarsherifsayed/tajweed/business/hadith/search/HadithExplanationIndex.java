@@ -1,5 +1,6 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.search;
 
+import io.github.omarsherifsayed.tajweed.business.hadith.repository.HadithSearchRepository;
 import io.github.omarsherifsayed.tajweed.business.text.search.SearchWords;
 import java.util.HashMap;
 import java.util.List;
@@ -9,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 /**
@@ -22,8 +22,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class HadithExplanationIndex {
 
-    /** The database. */
-    private final JdbcTemplate jdbc;
+    /** Reads the texts. */
+    private final HadithSearchRepository repository;
 
     /** What was joined, or {@code null} before the first reading. */
     private volatile Snapshot snapshot;
@@ -75,8 +75,7 @@ public class HadithExplanationIndex {
      */
     private Snapshot current() {
         Snapshot now = snapshot;
-        String syncs = jdbc.queryForObject("select coalesce(string_agg(status || ' ' || last_finished_at, ' ' order by code), '') "
-                + "from content_sync where code in ('SUNNAH_COM', 'HADEETHENC')", String.class);
+        String syncs = repository.syncs();
         if (now != null && (Objects.equals(now.syncs(), syncs) || syncs.contains("RUNNING"))) {
             return now;
         }
@@ -97,20 +96,16 @@ public class HadithExplanationIndex {
     private Snapshot read(String syncs) {
         long start = System.nanoTime();
         Map<Integer, String> explained = new HashMap<>();
-        jdbc.query("select hadith_id, hadeeth from hadeethenc_hadith_text where language = 'ar' and explanation <> ''",
-                rs -> {
-                    explained.put(rs.getInt(1), SearchWords.plain(rs.getString(2)));
-                });
+        repository.hadeethEncExplained((id, language, text) -> explained.put(id, SearchWords.plain(text)));
         SameHadith same = new SameHadith(explained);
         Map<Integer, List<Integer>> byRow = new HashMap<>();
-        for (int book : jdbc.queryForList("select pk_id from sunnah_book", Integer.class)) {
-            jdbc.query("select t.hadith_id, t.body from sunnah_hadith_text t join sunnah_hadith h on h.pk_id = t.hadith_id "
-                    + "where h.book_id = ? and t.language = 'ar'", rs -> {
-                        List<Integer> ids = same.in(SearchWords.plain(rs.getString(2)));
-                        if (!ids.isEmpty()) {
-                            byRow.put(rs.getInt(1), ids);
-                        }
-                    }, book);
+        for (HadithSearchRepository.Shelved book : repository.sunnahBooks()) {
+            repository.sunnahTexts(book.id(), List.of("ar"), (hadith, language, text) -> {
+                List<Integer> ids = same.in(SearchWords.plain(text));
+                if (!ids.isEmpty()) {
+                    byRow.put(hadith, ids);
+                }
+            });
         }
         log.info("Hadiths explained by HadeethEnc: {} of the collections, read in {} ms", byRow.size(),
                 (System.nanoTime() - start) / 1_000_000);

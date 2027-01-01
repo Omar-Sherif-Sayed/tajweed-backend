@@ -1,6 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.meaning.service.impl;
 
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryManifest;
+import io.github.omarsherifsayed.tajweed.business.meaning.repository.AyahMeaningRepository;
 import io.github.omarsherifsayed.tajweed.business.meaning.scheduler.EntryAyahImport;
 import io.github.omarsherifsayed.tajweed.business.meaning.scheduler.WordMeaningManifest;
 import io.github.omarsherifsayed.tajweed.business.meaning.scheduler.WordMeaningSync;
@@ -10,13 +11,13 @@ import io.github.omarsherifsayed.tajweed.business.meaning.schema.response.DtoWor
 import io.github.omarsherifsayed.tajweed.business.meaning.service.AyahMeaningRetrievalService;
 import io.github.omarsherifsayed.tajweed.business.quran.entity.Ayah;
 import io.github.omarsherifsayed.tajweed.business.quran.repository.AyahRepository;
+import io.github.omarsherifsayed.tajweed.business.source.repository.SyncStateRepository;
 import io.github.omarsherifsayed.tajweed.business.source.schema.response.DtoCredit;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,8 +40,11 @@ public class AyahMeaningRetrievalServiceImpl implements AyahMeaningRetrievalServ
     /** The source of the dictionary's books. */
     private static final DtoCredit DICTIONARY = dictionary();
 
-    /** The database. */
-    private final JdbcTemplate jdbc;
+    /** Reads the meanings. */
+    private final AyahMeaningRepository repository;
+
+    /** Tells whether the meanings are there. */
+    private final SyncStateRepository syncs;
 
     /** Reads the ayahs. */
     private final AyahRepository ayahRepository;
@@ -52,9 +56,7 @@ public class AyahMeaningRetrievalServiceImpl implements AyahMeaningRetrievalServ
      */
     @Override
     public boolean isLoaded() {
-        Integer read = jdbc.queryForObject("select count(*) from content_sync where code in (?, ?) and status = 'OK'",
-                Integer.class, WordMeaningSync.CODE, EntryAyahImport.CODE);
-        return read != null && read == 2;
+        return syncs.endedWell(WordMeaningSync.CODE, EntryAyahImport.CODE);
     }
 
     /**
@@ -69,23 +71,15 @@ public class AyahMeaningRetrievalServiceImpl implements AyahMeaningRetrievalServ
         Ayah found = ayahRepository.findBySurahIdAndNumberInSurah((short) surah, (short) ayah)
                 .orElseThrow(() -> new BaseException(ErrorCode.NOT_FOUND_AYAH));
         List<DtoMeaningBook> books = new ArrayList<>();
-        jdbc.query("select m.text, s.sync_token from ayah_word_meaning m left join content_sync s on s.code = ? "
-                + "where m.ayah_id = ?", rs -> {
-                    boolean reviewed = BOOKS.quranEnc().sha256().equals(rs.getString(2));
-                    books.add(new DtoMeaningBook(BOOKS.quranEnc().code(), BOOKS.quranEnc().title(), null,
-                            reviewed ? BOOKS.quranEnc().version() : null, QURANENC, lines(rs.getString(1))));
-                }, WordMeaningSync.CODE, found.getId());
-        List<DtoWordMeaning> entries = new ArrayList<>();
-        String[] book = new String[2];
-        jdbc.query("select d.title, d.author, e.head, e.text, e.source_number from dictionary_entry_ayah a "
-                + "join dictionary_entry e on e.pk_id = a.entry_id join dictionary d on d.pk_id = e.dictionary_id "
-                + "where a.ayah_id = ? order by e.position", rs -> {
-                    book[0] = rs.getString(1);
-                    book[1] = rs.getString(2);
-                    entries.add(new DtoWordMeaning(rs.getString(3), rs.getString(4), rs.getInt(5)));
-                }, found.getId());
+        repository.received(found.getId(), WordMeaningSync.CODE).ifPresent(r -> {
+            boolean reviewed = BOOKS.quranEnc().sha256().equals(r.version());
+            books.add(new DtoMeaningBook(BOOKS.quranEnc().code(), BOOKS.quranEnc().title(), null,
+                    reviewed ? BOOKS.quranEnc().version() : null, QURANENC, lines(r.text())));
+        });
+        List<AyahMeaningRepository.Entry> entries = repository.entries(found.getId());
         if (!entries.isEmpty()) {
-            books.add(new DtoMeaningBook(BOOKS.entries().dictionary(), book[0], book[1], null, DICTIONARY, entries));
+            books.add(new DtoMeaningBook(BOOKS.entries().dictionary(), entries.getFirst().title(), entries.getFirst().author(), null, DICTIONARY,
+                    entries.stream().map(e -> new DtoWordMeaning(e.head(), e.text(), e.number())).toList()));
         }
         return new DtoAyahMeanings(books);
     }
