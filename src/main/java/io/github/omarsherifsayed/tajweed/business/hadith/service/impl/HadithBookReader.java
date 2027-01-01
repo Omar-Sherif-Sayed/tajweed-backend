@@ -20,7 +20,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 /**
- * Reads the books of hadith that are not sunnah.com's (the tables of V1_19_0) in the shape of the collections, so that they are
+ * Reads the books of hadith that are not sunnah.com's (the tables of V1_10_0) in the shape of the collections, so that they are
  * browsed and searched beside them. Nothing of the books is changed.
  */
 @Component

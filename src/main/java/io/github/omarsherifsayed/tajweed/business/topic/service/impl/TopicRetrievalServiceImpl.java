@@ -162,8 +162,8 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
                 (rs, n) -> new Object[] {rs.getInt(1), rs.getBoolean(2)}, station)
                 .forEach(c -> hadiths.getChapter((Integer) c[0], (Boolean) c[1]).ifPresent(chapters::add));
         List<DtoTopicScholarPlace> scholars = jdbc.query("select b.code, b.title, b.author, d.position, d.title, c.item_from, c.item_to, "
-                + "i.text from topic_station_chapter c join dua_chapter d on d.pk_id = c.dua_chapter_id join dua_book b on b.pk_id = d.book_id "
-                + "left join dua_item i on i.chapter_id = d.pk_id and i.position = c.item_from where c.station_id = ? order by c.position",
+                + "i.text from topic_station_chapter c join book_chapter d on d.pk_id = c.book_chapter_id join book b on b.pk_id = d.book_id "
+                + "left join book_item i on i.chapter_id = d.pk_id and i.position = c.item_from where c.station_id = ? order by c.position",
                 (rs, n) -> new DtoTopicScholarPlace(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getString(5),
                         rs.getObject(6, Integer.class), rs.getObject(7, Integer.class),
                         rs.getString(8) == null ? null : OpeningWords.of(rs.getString(8))), station);

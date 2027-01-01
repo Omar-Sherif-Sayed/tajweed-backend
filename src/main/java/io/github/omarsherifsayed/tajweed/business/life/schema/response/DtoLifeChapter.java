@@ -3,7 +3,7 @@ package io.github.omarsherifsayed.tajweed.business.life.schema.response;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
- * A chapter of a scholar's book in a life. It is read whole under {@code /v1/duas/books/{book}/chapters/{number}}.
+ * A chapter of a scholar's book in a life. It is read whole under {@code /v1/books/{book}/chapters/{number}}.
  *
  * @param book      the book's code
  * @param bookTitle the book's title

@@ -78,11 +78,11 @@ class LifeImportIntegrationTest {
     @AfterEach
     void clean() {
         jdbc.update("delete from sunnah_collection where name = 'testlives'");
-        jdbc.update("delete from dua_quran_passage where item_id in (select i.pk_id from dua_item i join dua_chapter c on c.pk_id = i.chapter_id "
+        jdbc.update("delete from book_quran_passage where item_id in (select i.pk_id from book_item i join book_chapter c on c.pk_id = i.chapter_id "
                 + "where c.book_id in (9001, 9002))");
-        jdbc.update("delete from dua_item where chapter_id in (select pk_id from dua_chapter where book_id in (9001, 9002))");
-        jdbc.update("delete from dua_chapter where book_id in (9001, 9002)");
-        jdbc.update("delete from dua_book where pk_id in (9001, 9002)");
+        jdbc.update("delete from book_item where chapter_id in (select pk_id from book_chapter where book_id in (9001, 9002))");
+        jdbc.update("delete from book_chapter where book_id in (9001, 9002)");
+        jdbc.update("delete from book where pk_id in (9001, 9002)");
         lifeImport.onReady();
     }
 
@@ -282,7 +282,7 @@ class LifeImportIntegrationTest {
      * @param author its author
      */
     private void book(int id, String code, String author) {
-        jdbc.update("insert into dua_book (pk_id, code, kind, title, author, edition, source_url, sha256) values (?, ?, "
+        jdbc.update("insert into book (pk_id, code, kind, title, author, edition, source_url, sha256) values (?, ?, "
                 + "'KNOWLEDGE', 'TEST KNOWLEDGE', ?, 'TEST ONLY', 'https://example.test/', repeat('0', 64))", id, code, author);
     }
 
@@ -295,8 +295,8 @@ class LifeImportIntegrationTest {
      * @return the text's row
      */
     private int chapter(int book, int n, String text) {
-        int chapter = key("insert into dua_chapter (book_id, position, title) values (?, ?, 'TEST TITLE') returning pk_id", book, n);
-        return key("insert into dua_item (chapter_id, position, text) values (?, 1, ?) returning pk_id", chapter, text);
+        int chapter = key("insert into book_chapter (book_id, position, title) values (?, ?, 'TEST TITLE') returning pk_id", book, n);
+        return key("insert into book_item (chapter_id, position, text) values (?, 1, ?) returning pk_id", chapter, text);
     }
 
     /**
@@ -309,7 +309,7 @@ class LifeImportIntegrationTest {
      * @param to    the last ayah
      */
     private void quoted(int item, int n, int surah, int from, int to) {
-        jdbc.update("insert into dua_quran_passage (item_id, occurrence, surah_id, ayah_from, ayah_to) values (?, ?, ?, ?, ?)", item, n, surah, from, to);
+        jdbc.update("insert into book_quran_passage (item_id, occurrence, surah_id, ayah_from, ayah_to) values (?, ?, ?, ?, ?)", item, n, surah, from, to);
     }
 
     /**

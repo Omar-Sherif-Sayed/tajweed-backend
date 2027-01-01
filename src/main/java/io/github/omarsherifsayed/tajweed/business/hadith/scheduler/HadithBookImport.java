@@ -1,8 +1,8 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.scheduler;
 
 import db.migration.support.ContentFiles;
-import db.migration.support.DuaBooks;
-import io.github.omarsherifsayed.tajweed.business.dua.scheduler.PrivateBookProperties;
+import db.migration.support.BookContent;
+import io.github.omarsherifsayed.tajweed.business.book.scheduler.PrivateBookProperties;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
@@ -27,7 +27,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Reads the books of hadith that are not sunnah.com's (F13) from the private folder {@link PrivateBookProperties#folder()} into the
- * tables of V1_19_0: Malik's Muwatta in the narration of Yahya al-Laythi, and the Sunan of al-Darimi. No line of their text
+ * tables of V1_10_0: Malik's Muwatta in the narration of Yahya al-Laythi, and the Sunan of al-Darimi. No line of their text
  * is in the repository: only their counts and checksums are here.
  *
  * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela. The
@@ -147,7 +147,7 @@ public class HadithBookImport {
      */
     private static Map<Integer, Integer> ayahCounts(Connection connection) {
         try {
-            return DuaBooks.ayahCounts(connection);
+            return BookContent.ayahCounts(connection);
         } catch (Exception e) {
             throw new IllegalStateException("The surahs could not be read", e);
         }

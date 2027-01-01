@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Reads what the books say of a hadith of sunnah.com's collections: HadeethEnc's short explanation, and the commentaries of
- * V1_25_0. Every text is passed on exactly as stored, each book apart.
+ * V1_10_0. Every text is passed on exactly as stored, each book apart.
  */
 @Component
 @RequiredArgsConstructor

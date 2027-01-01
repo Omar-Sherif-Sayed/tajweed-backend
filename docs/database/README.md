@@ -24,38 +24,26 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.0.1 | `db/migration/V1_0_1__ImportQuranText.java` | the Quran text and metadata, after every file's SHA-256 and every count |
 | 1.0.2 | `db/migration/V1_0_2__ImportQuranSearchText.java` | Tanzil «Simple» and «Simple (Clean)», after their SHA-256 and the order of the 6,236 ayahs |
 | 1.0.3 | `db/migration/V1_0_3__ImportMushafLines.java` | the printed lines, after the DigitalKhatt file's SHA-256 and every line matched to the Tanzil words |
-| 1.1.0 | `V1_1_0__reciter.sql` | the reciter module's tables, `audio_source_check` and `shedlock` |
+| 1.1.0 | `V1_1_0__reciter.sql` | the reciter module's tables, `audio_source_check`, `shedlock` and `audio_waveform` |
 | 1.2.0 | `V1_2_0__radio.sql` | `radio_station`, `radio_stream`, `radio_stream_check` |
 | 1.3.0 | `V1_3_0__hadith.sql` | `content_sync` and HadeethEnc's tables — filled at run time |
 | 1.4.0 | `V1_4_0__tafsir_and_translation.sql` | the tafsirs and the translations of the meanings — filled at run time |
 | 1.5.0 | `V1_5_0__mosque.sql` | `osm_mosque_cell`, `osm_mosque` — filled at run time |
 | 1.6.0 | `V1_6_0__sunnah_com.sql` | sunnah.com's nine tables; `content_sync` may be `PAUSED` — filled at run time (2026-12-07) |
 | 1.7.0 | `V1_7_0__adhkar.sql` | «حصن المسلم»: `hisn_chapter`, `hisn_item`, `hisn_footnote`, `hisn_quran_passage`, `hisn_virtue` (2026-12-08) |
-| 1.8.0 | `V1_8_0__translation_sources.sql` | the translations from two sources: `translation`'s source columns, `translation_text.footnotes` (2026-12-18) |
-| 1.9.0 | `V1_9_0__audio_waveform.sql` | `audio_waveform` — filled at run time (2026-12-25) |
-| 1.10.0 | `V1_10_0__dictionary.sql` | `dictionary`, `dictionary_entry`, `dictionary_entry_root` — filled at run time (2026-12-25) |
-| 1.11.0 | `V1_11_0__dictionary_more_books.sql` | the kind of a dictionary, longer titles and chapters, an entry without a page, `ix_dictionary_entry_place` (2026-12-25) |
-| 1.12.0 | `V1_12_0__ayah_word_root.sql` | `ayah_word_root` — filled at run time (2026-12-26) |
-| 1.13.0 | `V1_13_0__ayah_word_meaning.sql` | `ayah_word_meaning`, `dictionary_entry_ayah` — filled at run time (2026-12-26) |
-| 1.14.0 | `V1_14_0__duas.sql` | the duas and the ruqyah: `dua_book`, `dua_chapter`, `dua_item`, `dua_footnote`, `dua_quran_passage` (2026-12-26) |
-| 1.14.1 | `V1_14_1__ImportDuas` | the two books, from `content/duas/` |
-| 1.14.2 | `V1_14_2__CorrectDuas` | brings a database imported before the corrections of 2026-12-26 to the corrected files (texts only; nothing on a new database) |
-| 1.14.3 | `V1_14_3__CorrectRuqyah` | the same work once more: five vowel slips of the ruqyah (texts only; nothing on a new database) |
-| 1.15.0 | `V1_15_0__names_of_allah.sql` | the Names of Allah: `dua_name`, and `NAMES` among the kinds of `dua_book` (2026-12-26) |
-| 1.15.1 | `V1_15_1__ImportNames` | the book, from `content/duas/names-sharh.json`, and its 99 Names |
-| 1.16.0 | `V1_16_0__hadith_occurrence.sql` | `sunnah_hadith.occurrence`, a longer `hadith_number`: every hadith of a book is kept (2026-12-26) |
-| 1.17.0 | `V1_17_0__names_in_more_books.sql` | `dua_chapter.page` and `dua_item.page` may be null, `dua_name.number` up to 100: the Names in two more books (2026-12-27) |
-| 1.18.0 | `V1_18_0__adhkar_in_more_books.sql` | the kind `ADHKAR` in `dua_book.kind`, `dua_chapter.part`: the adhkar in a second book (2026-12-27) |
-| 1.19.0 | `V1_19_0__hadith_books.sql` | the books of hadith that are not sunnah.com's: `hadith_book`, `hadith_section`, `hadith_chapter`, `hadith_item`, `hadith_quran_passage` — filled at the start from the private folder (2026-12-27) |
-| 1.20.0 | `V1_20_0__virtues_in_a_book.sql` | the kind `VIRTUES` in `dua_book.kind`: Ibn Kathir's «فضائل القرآن»; no new table or column (2026-12-27) |
-| 1.21.0 | `V1_21_0__topics.sql` | «أبواب العلم»: `topic_group`, `topic`, `topic_station`, `topic_station_chapter`, `topic_ayah`, `topic_link`; keys and titles only, written again at every start from `content/reviewed/topics.json` ([the columns](../../../tajweed-docs/docs/plan/topics-plan.md)) (2026-12-29) |
-| 1.22.0 | `V1_22_0__books_of_knowledge.sql` | the kind `KNOWLEDGE` in `dua_book.kind`, for whole books of the scholars; no new table or column (2026-12-29) |
-| 1.23.0 | `V1_23_0__lives.sql` | «السير»: `life`, `life_group`, `life_group_member`, `life_group_hadith`, `life_chapter`, `life_ayah`, `life_link`, `life_book`; names and keys only, no text of any book (2026-12-30, approved by the author) |
-| 1.24.0 | `V1_24_0__topic_texts.sql` | `topic_station_chapter.item_from`, `item_to`: a station may point to some texts of a chapter (2026-12-30, approved by the author) |
-| 1.25.0 | `V1_25_0__hadith_commentary.sql` | the scholars' commentaries on the books of hadith: `hadith_commentary`, `hadith_commentary_passage`, `hadith_commentary_link` — filled at the start from the private folder (2026-12-31, approved by the author) |
 | 1.7.1 | `db/migration/V1_7_1__ImportHisnAlMuslim.java` | the book from `content/hisn-almuslim/hisn-almuslim.json` and the counts from `content/reviewed/hisn-repeat-counts.csv`, after both files' SHA-256 and every count |
-| repeatable | `db/migration/R__01_Reciters.java` | the reciter catalogue from `content/reviewed/recitations.csv`; runs again when `catalogue.sha256` changes and writes only the difference |
-| repeatable | `db/migration/R__02_Radios.java` | the radio stations from `content/reviewed/radios.csv`, after the reciters; the same rule |
+| 1.8.0 | `V1_8_0__dictionary.sql` | `dictionary`, `dictionary_entry`, `dictionary_entry_root`, `ayah_word_root`, `ayah_word_meaning`, `dictionary_entry_ayah` — filled at run time |
+| 1.9.0 | `V1_9_0__books.sql` | the books: `book`, `book_chapter`, `book_item`, `book_footnote`, `book_quran_passage`, `book_name_of_allah` |
+| 1.9.1 | `V1_9_1__ImportDuas` | the duas and the ruqyah, from `content/duas/` |
+| 1.9.2 | `V1_9_2__ImportNames` | the Names of Allah, from `content/duas/names-sharh.json`, and its 99 Names |
+| 1.10.0 | `V1_10_0__hadith_books.sql` | the books of hadith that are not sunnah.com's: `hadith_book`, `hadith_section`, `hadith_chapter`, `hadith_item`, `hadith_quran_passage` — filled at the start from the private folder (2026-12-27); the scholars' commentaries on the books of hadith: `hadith_commentary`, `hadith_commentary_passage`, `hadith_commentary_link` — filled at the start from the private folder (2026-12-31, approved by the author) |
+| 1.11.0 | `V1_11_0__topics.sql` | «أبواب العلم»: `topic_group`, `topic`, `topic_station`, `topic_station_chapter`, `topic_ayah`, `topic_link`; keys and titles only, written again at every start from `content/reviewed/topics.json` ([the columns](../../../tajweed-docs/docs/plan/topics-plan.md)) (2026-12-29) |
+| 1.12.0 | `V1_12_0__lives.sql` | «السير»: `life`, `life_group`, `life_group_member`, `life_group_hadith`, `life_chapter`, `life_ayah`, `life_link`, `life_book`; names and keys only, no text of any book (2026-12-30, approved by the author) |
+
+**Gathered on 2027-01-01, before the first deployment** ([the plan](../../../tajweed-docs/docs/plan/book-tables-plan.md)): 34 versioned migrations became the 19 above, and the tables
+`dua_*` became `book_*` (`dua_name` is `book_name_of_allah`). Where this file says «since 1.14.0» and the like, it means the numbers of before. A database or a
+copy made before that day is brought to the new names by [`upgrades/2027-01-01-books.sql`](upgrades/2027-01-01-books.sql), run once with the backend stopped;
+no content changes. **From the first deployment on, a migration is never edited or renumbered**: every change is a new one.
 
 Shared code — reading a file with its checksum, CSV, manifests, zips — is in `db.migration.support`, so no migration
 depends on another. A versioned migration, once applied, is never edited; a repeatable one is rerun by design.
@@ -321,7 +309,7 @@ folder `NAME_BOOKS_FOLDER`; a corrected file replaces its book whole, under the 
 - `hadith_item` — `chapter_id` · `position` (unique in the chapter) · `number_in_book` (a text: «1224 م»; null when the
   edition does not number it) · `text` (plain, a line break between paragraphs, the Quran between ﴿ ﴾) · `page`.
 - `hadith_quran_passage` — `item_id` · `occurrence` (its n-th ﴿ ﴾; unique in the item) · `surah_id` · `ayah_from` · `ayah_to` ·
-  `word_from` · `word_to` (null when whole): shown from the Tanzil text, as in `dua_quran_passage`.
+  `word_from` · `word_to` (null when whole): shown from the Tanzil text, as in `book_quran_passage`.
 
 ### The commentaries on the books of hadith (F13, since 1.25.0 — approved by the author 2026-12-31)
 
@@ -572,17 +560,17 @@ Quran passage inside its owner's ﴿ ﴾ and inside its surah; every count's wor
 Every table has the audit columns. The Quran is never shown from the book's letters: the API gives the ayahs of every
 passage from `ayah.text_uthmani` (Tanzil), cut at `word_from` / `word_to`.
 
-## The duas, the ruqyah and the Names of Allah (module `dua`: F23 and F38 since 1.14.0, F39 since 1.15.0)
+## The duas, the ruqyah and the Names of Allah (module `book`: F23 and F38 since 1.14.0, F39 since 1.15.0)
 
 Approved by the author on 2026-12-26 (`tajweed-docs/docs/plan/duas-ruqyah-plan.md` §4). Two books of Sa'id ibn Ali ibn Wahf
 al-Qahtani as printed: «الدعاء من الكتاب والسنة» and «العلاج بالرقى من الكتاب والسنة» (`docs/data-sources/README.md`). His notice
 allows them to be printed and distributed free of charge, without deletion, addition or change. The import,
-`V1_14_1__ImportDuas`, checks before writing a row: each file's SHA-256; the counts (duas: 6 chapters, 215 items, 165
+`V1_9_1__ImportDuas`, checks before writing a row: each file's SHA-256; the counts (duas: 6 chapters, 215 items, 165
 footnotes, 53 Quran passages, 1 count; ruqyah: 19, 170, 133, 29, 2); the order; every footnote mark present once, in the
 text of its footnote's owner; every passage inside its owner's ﴿ ﴾ and inside its surah.
 
 The third book, «شرح أسماء الله الحسنى في ضوء الكتاب والسنة» (approved the same day, `tajweed-docs/docs/plan/names-of-allah-plan.md` §4),
-is written by `V1_15_1__ImportNames` after the same checks (83 chapters, 564 items, 592 footnotes, 373 Quran passages) and two
+is written by `V1_9_2__ImportNames` after the same checks (83 chapters, 564 items, 592 footnotes, 373 Quran passages) and two
 more: 99 Names numbered 1 – 99, and each Name inside the title of the chapter it points to.
 
 Two more books of the Names (approved on 2026-12-27) are not in the repository: «تفسير أسماء الله الحسنى» of al-Zajjaj (98 chapters, 276 items, 44 Quran
@@ -611,31 +599,31 @@ The books of `KNOWLEDGE` (2026-12-29), all from the private folder: al-Bayhaqi's
 numbers al-Qurtubi's «التذكرة» (296, 6,144, 1,282), Ibn al-Qayyim's «حادي الأرواح» (137, 1,084, 571), Ibn Rajab's «التخويف من النار» (86, 1,870, 471) and «أهوال القبور» (30, 985, 90).
 Since 2026-12-30 also Ibn Hisham's «السيرة النبوية» (264, 5,844, 875), Ibn al-Qayyim's «زاد المعاد» (1,037 in the five volumes of `part`, 10,149, 1,012) and Ibn Kathir's «قصص الأنبياء» (86, 1,177, 867), then al-Suyuti's «تاريخ الخلفاء» (154, 2,953, 103; `part` is the caliph of the first four, then the dynasty), then fifteen books of
 biographies with chosen lives only (111 chapters, 2,544 items, [the list](../../../tajweed-docs/docs/sessions/2026-12-30-sciences-scholars.md)).
-Their chapters are those `topic_station_chapter.dua_chapter_id` points to.
+Their chapters are those `topic_station_chapter.book_chapter_id` points to.
 
 A third book of `ADHKAR` beside «حصن المسلم» (2026-12-27): his «عمل اليوم والليلة», from the same work (380 chapters in no parts, 1,175 items, 71 Quran passages). Its numbers are
 those printed, 9743 – 10913; five items have none, and one stands under two, 9775 and 9776: the file's `numberTo` says the second, and only the check before the import reads it.
 
 | Table · column | Type | Meaning |
 | --- | --- | --- |
-| `dua_book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI`, `YAWM_NASAI`, `YAWM_SUNNI`, `WABIL_SAYYIB`, `DUA_TABARANI`, `TIBYAN_NAWAWI` |
-| `dua_book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) · `KNOWLEDGE` (since 1.22.0) | the section it is shown in |
-| `dua_book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
-| `dua_book.sha256` | char(64) | of the content file its rows came from |
-| `dua_chapter.book_id`, `position` | → `dua_book`, smallint; unique together | its place in the book, from 1 |
-| `dua_chapter.title`, `page` | text, smallint | as printed; the page is null when the text names none (since 1.17.0) |
-| `dua_chapter.part` | text, null | the part of the book it stands in («كتاب أذكار الصيام»); null for none (since 1.18.0) |
-| `dua_chapter.text` | text, null | a chapter that is prose, a line per paragraph — or only the mark of a footnote that stands on the title |
-| `dua_item.chapter_id`, `position` | → `dua_chapter`, smallint; unique together | its place in the chapter |
-| `dua_item.number_in_book` | smallint, null | the dua's or the point's number; null for a paragraph between them |
-| `dua_item.text`, `page` | text, smallint | as printed, the page null when the text names none (since 1.17.0); a text that starts with `§ ` is a heading of the book inside the chapter |
-| `dua_item.repeat_count`, `repeat_text` | smallint > 1, text | the count and its words in the book; both null when it gives no single count |
-| `dua_footnote.chapter_id` / `item_id` | → (exactly one) | whose text carries the mark `⟦page:position⟧` |
-| `dua_footnote.page`, `position`, `text` | smallint, smallint, text | the takhrij or note, as printed |
-| `dua_quran_passage.…` | | as `hisn_quran_passage`: the n-th ﴿ ﴾, its ayahs, and the quoted words when it is part of an ayah |
-| `dua_name.book_id`, `number` | → `dua_book`, smallint 1 – 100 (99 before 1.17.0); unique together | the book's own number of the Name |
-| `dua_name.chapter_id` | → `dua_chapter` | the entry that explains it; one entry can explain several Names |
-| `dua_name.name` | text | the Name as the entry's title writes it |
+| `book.code` | varchar(30), unique | `DUA_KITAB_SUNNAH`, `RUQYAH_KITAB_SUNNAH`, `ASMA_SHARH`; from the private folder `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI`, `FADAIL_QURAN`, `KALIM_TAYYIB`, `DAWAT_KABIR`, `FADAIL_NASAI`, `YAWM_NASAI`, `YAWM_SUNNI`, `WABIL_SAYYIB`, `DUA_TABARANI`, `TIBYAN_NAWAWI` |
+| `book.kind` | `DUA` · `RUQYAH` · `NAMES` · `ADHKAR` (since 1.18.0) · `VIRTUES` (since 1.20.0) · `KNOWLEDGE` (since 1.22.0) | the section it is shown in |
+| `book.title`, `author`, `edition`, `source_url` | text | shown on every screen |
+| `book.sha256` | char(64) | of the content file its rows came from |
+| `book_chapter.book_id`, `position` | → `book`, smallint; unique together | its place in the book, from 1 |
+| `book_chapter.title`, `page` | text, smallint | as printed; the page is null when the text names none (since 1.17.0) |
+| `book_chapter.part` | text, null | the part of the book it stands in («كتاب أذكار الصيام»); null for none (since 1.18.0) |
+| `book_chapter.text` | text, null | a chapter that is prose, a line per paragraph — or only the mark of a footnote that stands on the title |
+| `book_item.chapter_id`, `position` | → `book_chapter`, smallint; unique together | its place in the chapter |
+| `book_item.number_in_book` | smallint, null | the dua's or the point's number; null for a paragraph between them |
+| `book_item.text`, `page` | text, smallint | as printed, the page null when the text names none (since 1.17.0); a text that starts with `§ ` is a heading of the book inside the chapter |
+| `book_item.repeat_count`, `repeat_text` | smallint > 1, text | the count and its words in the book; both null when it gives no single count |
+| `book_footnote.chapter_id` / `item_id` | → (exactly one) | whose text carries the mark `⟦page:position⟧` |
+| `book_footnote.page`, `position`, `text` | smallint, smallint, text | the takhrij or note, as printed |
+| `book_quran_passage.…` | | as `hisn_quran_passage`: the n-th ﴿ ﴾, its ayahs, and the quoted words when it is part of an ayah |
+| `book_name_of_allah.book_id`, `number` | → `book`, smallint 1 – 100 (99 before 1.17.0); unique together | the book's own number of the Name |
+| `book_name_of_allah.chapter_id` | → `book_chapter` | the entry that explains it; one entry can explain several Names |
+| `book_name_of_allah.name` | text | the Name as the entry's title writes it |
 
 Every table has the audit columns. As in the adhkar, the Quran comes from `ayah.text_uthmani`, never from the book's letters.
 

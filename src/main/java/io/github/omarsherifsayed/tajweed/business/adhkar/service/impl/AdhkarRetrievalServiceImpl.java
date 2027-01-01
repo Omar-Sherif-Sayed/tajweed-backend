@@ -189,7 +189,7 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
         List<DtoAdhkarBookCount> counts = new ArrayList<>();
         found.counts().forEach((code, count) -> counts.add(AdhkarSearchIndex.HISN.equals(code)
                 ? new DtoAdhkarBookCount(code, SOURCE.title(), SOURCE.author(), count)
-                : jdbc.queryForObject("select title, author from dua_book where code = ?",
+                : jdbc.queryForObject("select title, author from book where code = ?",
                         (rs, n) -> new DtoAdhkarBookCount(code, rs.getString(1), rs.getString(2), count), code)));
         return new DtoAdhkarSearch(found.hits().stream().map(this::hit).toList(), page, size, found.total(), counts);
     }
@@ -202,13 +202,13 @@ public class AdhkarRetrievalServiceImpl implements AdhkarRetrievalService {
      */
     private DtoAdhkarSearchHit hit(AdhkarSearchIndex.Hit h) {
         boolean hisn = AdhkarSearchIndex.HISN.equals(h.book());
-        String table = hisn ? "hisn_item" : h.own() ? "dua_chapter" : "dua_item";
+        String table = hisn ? "hisn_item" : h.own() ? "book_chapter" : "book_item";
         String owner = h.own() ? "chapter_id = ?" : "item_id = ?";
         String text = jdbc.queryForObject("select text from " + table + " where pk_id = ?",
                 String.class, h.id());
         List<BookFootnote> footnotes = footnotes((hisn ? FOOTNOTES
-                : "select pk_id, chapter_id, item_id, page, position, text from dua_footnote") + " where " + owner, h.id());
-        List<BookPassage> passages = passages((hisn ? PASSAGES : PASSAGES.replace("hisn_", "dua_")) + " where p." + owner,
+                : "select pk_id, chapter_id, item_id, page, position, text from book_footnote") + " where " + owner, h.id());
+        List<BookPassage> passages = passages((hisn ? PASSAGES : PASSAGES.replace("hisn_", "book_")) + " where p." + owner,
                 h.id());
         return new DtoAdhkarSearchHit(h.book(), h.chapter(), h.title(), h.number(), h.page(),
                 texts.text(text, footnotes, passages, 0));

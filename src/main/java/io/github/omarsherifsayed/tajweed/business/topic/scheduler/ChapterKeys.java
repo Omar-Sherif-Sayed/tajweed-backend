@@ -28,7 +28,7 @@ public class ChapterKeys {
         HADITH,
 
         /** The books of the scholars, kept with those of duas. */
-        DUA;
+        BOOK;
 
         /**
          * The tables a key points into.
@@ -40,7 +40,7 @@ public class ChapterKeys {
             if (!Character.isUpperCase(key.charAt(0))) {
                 return SUNNAH;
             }
-            return key.indexOf('/') == key.lastIndexOf('/') ? DUA : HADITH;
+            return key.indexOf('/') == key.lastIndexOf('/') ? BOOK : HADITH;
         }
     }
 
@@ -63,7 +63,7 @@ public class ChapterKeys {
         String[] k = key.split("/");
         Shelf shelf = Shelf.of(key);
         return (switch (shelf) {
-            case DUA -> jdbc.queryForList("select c.pk_id from dua_chapter c join dua_book b on b.pk_id = c.book_id where b.code = ? "
+            case BOOK -> jdbc.queryForList("select c.pk_id from book_chapter c join book b on b.pk_id = c.book_id where b.code = ? "
                     + "and c.position = ?", Integer.class, k[0], Integer.valueOf(k[1]));
             case HADITH -> jdbc.queryForList("select c.pk_id from hadith_chapter c join hadith_section s on s.pk_id = c.section_id "
                     + "join hadith_book b on b.pk_id = s.book_id where b.code = ? and coalesce(s.number_in_book, 0) = ? and c.position = ?",

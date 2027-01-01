@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * The texts of the books of adhkar, duas, ruqyah, virtues and the Names in memory, tidied for the search by the rules of the
- * hadiths ({@link HadithWords}): «حصن المسلم», then each {@code dua_book} (about 3 MB in all). A search stays in the books of
+ * hadiths ({@link HadithWords}): «حصن المسلم», then each {@code book} (about 3 MB in all). A search stays in the books of
  * one kind. Read at the first search, and again when a book was added or corrected.
  */
 @Component
@@ -33,10 +33,10 @@ public class AdhkarSearchIndex {
             + "' as kind, 0 as book, i.pk_id, false as own, i.chapter_id as chapter, "
             + "c.title, i.pk_id as number, i.page, i.text, i.pk_id as place from hisn_item i join hisn_chapter c on c.pk_id = i.chapter_id "
             + "union all select b.code, b.kind, b.pk_id, i.pk_id, false, c.position, c.title, i.number_in_book, i.page, i.text, i.position "
-            + "from dua_item i join dua_chapter c on c.pk_id = i.chapter_id join dua_book b on b.pk_id = c.book_id "
+            + "from book_item i join book_chapter c on c.pk_id = i.chapter_id join book b on b.pk_id = c.book_id "
             + "where i.text not like '§ %' "
             + "union all select b.code, b.kind, b.pk_id, c.pk_id, true, c.position, c.title, null, c.page, c.text, 0 "
-            + "from dua_chapter c join dua_book b on b.pk_id = c.book_id where c.text is not null) t order by book, chapter, place";
+            + "from book_chapter c join book b on b.pk_id = c.book_id where c.text is not null) t order by book, chapter, place";
 
     /** The database. */
     private final JdbcTemplate jdbc;
@@ -124,7 +124,7 @@ public class AdhkarSearchIndex {
      * @return the texts
      */
     private Snapshot current() {
-        String books = jdbc.queryForObject("select coalesce(string_agg(code || sha256, ' ' order by pk_id), '') from dua_book",
+        String books = jdbc.queryForObject("select coalesce(string_agg(code || sha256, ' ' order by pk_id), '') from book",
                 String.class);
         Snapshot now = snapshot;
         if (now == null || !now.books().equals(books)) {

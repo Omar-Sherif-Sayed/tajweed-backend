@@ -66,11 +66,11 @@ class TopicImportIntegrationTest {
                 "TEST ONLY [quran sura=\"112\" aya_start=\"1\" aya_end=\"1\"]x[/quran] [quran sura=\"99\" aya_start=\"2\" aya_end=\"2\"]"
                         + " [quran sura=\"2\" aya_start=\"1\" aya_end=\"200\"] [quran sura=\"112\" aya_start=\"4\" aya_end=\"9\"]");
         chapter(collection, book, 2, "TEST OTHER CHAPTER", "TEST ONLY");
-        jdbc.update("insert into dua_book (pk_id, code, kind, title, author, edition, source_url, sha256) values (9000, 'TEST_KNOWLEDGE', "
+        jdbc.update("insert into book (pk_id, code, kind, title, author, edition, source_url, sha256) values (9000, 'TEST_KNOWLEDGE', "
                 + "'KNOWLEDGE', 'TEST KNOWLEDGE', 'TEST AUTHOR', 'TEST ONLY', 'https://example.test/', repeat('0', 64))");
-        jdbc.update("insert into dua_chapter (book_id, position, title, page) values (9000, 1, 'TEST FIRST', 1), (9000, 2, 'TEST SECOND', 2)");
-        jdbc.update("insert into dua_item (chapter_id, position, text, page) select pk_id, n, 'TEST ONLY  text ' || n || repeat(' word', 60), 1 "
-                + "from dua_chapter, generate_series(1, 3) n where book_id = 9000 and position = 1");
+        jdbc.update("insert into book_chapter (book_id, position, title, page) values (9000, 1, 'TEST FIRST', 1), (9000, 2, 'TEST SECOND', 2)");
+        jdbc.update("insert into book_item (chapter_id, position, text, page) select pk_id, n, 'TEST ONLY  text ' || n || repeat(' word', 60), 1 "
+                + "from book_chapter, generate_series(1, 3) n where book_id = 9000 and position = 1");
         // The made-up books of the tafsir test may still be here: the tests share one database.
         jdbc.update("delete from tafsir where pk_id = ?", TopicImport.MUYASSAR);
         jdbc.update("insert into tafsir (pk_id, provider, name_ar, name_en, language, sort_order) "
@@ -87,9 +87,9 @@ class TopicImportIntegrationTest {
     void clean() {
         jdbc.update("delete from sunnah_collection where name = 'testonly'");
         jdbc.update("delete from tafsir where pk_id = ? and name_ar = 'TEST TAFSIR'", TopicImport.MUYASSAR);
-        jdbc.update("delete from dua_item where chapter_id in (select pk_id from dua_chapter where book_id = 9000)");
-        jdbc.update("delete from dua_chapter where book_id = 9000");
-        jdbc.update("delete from dua_book where pk_id = 9000");
+        jdbc.update("delete from book_item where chapter_id in (select pk_id from book_chapter where book_id = 9000)");
+        jdbc.update("delete from book_chapter where book_id = 9000");
+        jdbc.update("delete from book where pk_id = 9000");
         jdbc.update("delete from hadith_chapter where section_id in (select pk_id from hadith_section where book_id = 9000)");
         jdbc.update("delete from hadith_section where book_id = 9000");
         jdbc.update("delete from hadith_book where pk_id = 9000");

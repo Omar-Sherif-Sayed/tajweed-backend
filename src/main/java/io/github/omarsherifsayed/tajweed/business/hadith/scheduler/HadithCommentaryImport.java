@@ -1,7 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.hadith.scheduler;
 
 import db.migration.support.ContentFiles;
-import io.github.omarsherifsayed.tajweed.business.dua.scheduler.PrivateBookProperties;
+import io.github.omarsherifsayed.tajweed.business.book.scheduler.PrivateBookProperties;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Date;
@@ -23,7 +23,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Reads the scholars' commentaries on the books of hadith (F13) from the private folder {@link PrivateBookProperties#folder()} into the
- * tables of V1_25_0: Ibn Hajar's «فتح الباري» on al-Bukhari, al-Nawawi's on Muslim, al-Mubarakfuri's on at-Tirmidhi, al-Azimabadi's on
+ * tables of V1_10_0: Ibn Hajar's «فتح الباري» on al-Bukhari, al-Nawawi's on Muslim, al-Mubarakfuri's on at-Tirmidhi, al-Azimabadi's on
  * Abu Dawud, and al-Sindi's notes on Ibn Majah and an-Nasa'i. Beside each stands a second one: al-Suyuti's «التوشيح», «الديباج»,
  * «قوت المغتذي» and «زهر الربى», Ibn al-Qayyim's notes on Abu Dawud, and on Ibn Majah the notes of al-Suyuti, Abd al-Ghani
  * al-Mujaddidi and Fakhr al-Hasan al-Kankuhi. No line of their text is in the repository: only their counts and checksums are here.

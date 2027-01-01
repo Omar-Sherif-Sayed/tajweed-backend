@@ -29,7 +29,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Reads the tables of V1_10_0 and V1_11_0. A search asks the root list and the index of the words ({@link DictionaryWords}); each
+ * Reads the tables of V1_8_0. A search asks the root list and the index of the words ({@link DictionaryWords}); each
  * entry counts once, at its best place. The texts are never changed: a snippet is cut between two words, and the places
  * found are given beside it.
  */

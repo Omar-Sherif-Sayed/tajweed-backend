@@ -208,7 +208,7 @@ public class TopicImport {
                     case SUNNAH -> quoted.addAll(theirs(chapter.id(), marks.getOrDefault(key, Map.of())));
                     case HADITH -> quoted.addAll(ours(chapter.id()));
                     // a scholar's chapter is long and quotes in passing: its ayahs are read in their place there
-                    case DUA -> { }
+                    case BOOK -> { }
                 }
             }
             List<Passage> named = named(s.tafsir(), s.tafsirExcept(), explanations);
@@ -254,7 +254,7 @@ public class TopicImport {
         }
         int from = Integer.parseInt(m.group(2));
         int to = m.group(3) == null ? from : Integer.parseInt(m.group(3));
-        return keys.find(m.group(1)).filter(c -> to >= from && jdbc.queryForObject("select count(*) from dua_item where chapter_id = ? "
+        return keys.find(m.group(1)).filter(c -> to >= from && jdbc.queryForObject("select count(*) from book_item where chapter_id = ? "
                 + "and position between ? and ?", Integer.class, c.id(), from, to) == to - from + 1).map(c -> new Place(c, from, to));
     }
 

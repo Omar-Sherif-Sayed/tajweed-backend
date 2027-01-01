@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * A chapter of a scholar's book, by its title alone: it is read whole under
- * {@code /v1/duas/books/{book}/chapters/{number}}.
+ * {@code /v1/books/{book}/chapters/{number}}.
  *
  * @param book      the book's code
  * @param bookTitle the book's title

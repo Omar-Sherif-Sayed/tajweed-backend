@@ -59,8 +59,8 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
     private static final List<Integer> LISTS = List.of(109, 147, 148, 163, 260);
 
     /** The columns of a scholar's chapter by its title. */
-    private static final String TITLE = "select b.code, b.title, b.author, d.position, d.title from dua_chapter d "
-            + "join dua_book b on b.pk_id = d.book_id ";
+    private static final String TITLE = "select b.code, b.title, b.author, d.position, d.title from book_chapter d "
+            + "join book b on b.pk_id = d.book_id ";
 
     /** The database. */
     private final JdbcTemplate jdbc;
@@ -96,7 +96,7 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
                 .forEach(e -> hadiths.getHadith(e.getValue()).ifPresent(h -> opening.add(new DtoLifeGroupHadith(e.getKey(), h))));
         List<DtoTopicScholarChapter> chapters = switch (part) {
             case PROPHET -> titles("where b.code = ? and not exists (select 1 from life_chapter c join life l on l.pk_id = c.life_id "
-                    + "where c.dua_chapter_id = d.pk_id and l.part = 'PROPHET')", STORIES);
+                    + "where c.book_chapter_id = d.pk_id and l.part = 'PROPHET')", STORIES);
             case SEERAH -> titles("where b.code = ?", SEERAH);
             case COMPANION -> titles("where b.code = ?", SEERAH).stream().filter(c -> LISTS.contains(c.number())).toList();
             case SCHOLAR -> List.of();
@@ -128,7 +128,7 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
                 (rs, n) -> passages.getPassage(rs.getInt(1), rs.getInt(2), rs.getInt(2), true), id);
         List<DtoHadithChapter> hadithChapters = new ArrayList<>();
         jdbc.query("select coalesce(sunnah_chapter_id, hadith_chapter_id), hadith_chapter_id is not null from life_chapter "
-                + "where life_id = ? and dua_chapter_id is null order by position",
+                + "where life_id = ? and book_chapter_id is null order by position",
                 (rs, n) -> Map.entry(rs.getInt(1), rs.getBoolean(2)), id)
                 .forEach(c -> hadiths.getChapter(c.getKey(), c.getValue()).ifPresent(hadithChapters::add));
         List<DtoCredit> credits = Stream.of(
@@ -185,14 +185,14 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
         String of = "join life l on l.pk_id = x.life_id where l.part = '" + part.name() + "' and l.status = 'REVIEWED' ";
         Map<Integer, List<String>> in = grouped("select x.life_id, g.code from life_group_member x join life_group g on g.pk_id = x.group_id "
                 + of + "order by g.position", (rs, n) -> rs.getString(2));
-        Map<Integer, List<int[]>> counts = grouped("select x.life_id, count(x.dua_chapter_id), "
+        Map<Integer, List<int[]>> counts = grouped("select x.life_id, count(x.book_chapter_id), "
                 + "coalesce(sum((select count(*) from sunnah_hadith h where h.chapter_id = x.sunnah_chapter_id) "
                 + "+ (select count(*) from hadith_item i where i.chapter_id = x.hadith_chapter_id)), 0) from life_chapter x " + of
                 + "group by x.life_id", (rs, n) -> new int[] {rs.getInt(2), rs.getInt(3)});
         Map<Integer, List<DtoTopicSurah>> surahs = grouped("select x.life_id, x.surah_id, sum(x.times) from life_ayah x " + of
                 + "group by x.life_id, x.surah_id order by x.surah_id", (rs, n) -> new DtoTopicSurah(rs.getInt(2), rs.getInt(3)));
         Map<Integer, List<DtoLifeDate>> dates = grouped("select x.life_id, b.code, b.author, x.date_words from life_chapter x "
-                + "join dua_chapter d on d.pk_id = x.dua_chapter_id join dua_book b on b.pk_id = d.book_id " + of
+                + "join book_chapter d on d.pk_id = x.book_chapter_id join book b on b.pk_id = d.book_id " + of
                 + "and x.date_words is not null order by x.position",
                 (rs, n) -> new DtoLifeDate(rs.getString(2), rs.getString(3), rs.getString(4)));
         Map<Integer, List<DtoLifeBook>> books = books(part, of);
@@ -221,13 +221,13 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
         String title = "coalesce(" + titleAr + ", k.title, d.title, t.name_ar)";
         String from = part == LifePart.SCHOLAR
                 ? " from life_book x left join sunnah_collection s on s.pk_id = x.sunnah_collection_id "
-                + "left join hadith_book k on k.pk_id = x.hadith_book_id left join dua_book d on d.pk_id = x.dua_book_id "
+                + "left join hadith_book k on k.pk_id = x.hadith_book_id left join book d on d.pk_id = x.book_id "
                 + "left join tafsir t on t.pk_id = x.tafsir_id "
                 : " from life_chapter x left join sunnah_chapter sc on sc.pk_id = x.sunnah_chapter_id "
                 + "left join sunnah_book sb on sb.pk_id = sc.book_id left join sunnah_collection s on s.pk_id = sb.collection_id "
                 + "left join hadith_chapter hc on hc.pk_id = x.hadith_chapter_id left join hadith_section hs on hs.pk_id = hc.section_id "
-                + "left join hadith_book k on k.pk_id = hs.book_id left join dua_chapter dc on dc.pk_id = x.dua_chapter_id "
-                + "left join dua_book d on d.pk_id = dc.book_id left join tafsir t on false ";
+                + "left join hadith_book k on k.pk_id = hs.book_id left join book_chapter dc on dc.pk_id = x.book_chapter_id "
+                + "left join book d on d.pk_id = dc.book_id left join tafsir t on false ";
         return grouped("select x.life_id, " + kind + ", " + code + ", min(" + title + ")" + from + of + "group by 1, 2, 3 order by min(x.position)",
                 (rs, n) -> new DtoLifeBook(rs.getString(2), rs.getString(3), rs.getString(4).replaceAll("\\p{Cf}", "").strip()));
     }
@@ -283,8 +283,8 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
      */
     private List<DtoLifeChapter> chapters(int life) {
         return jdbc.query("select b.code, b.title, b.author, d.position, d.title, coalesce(d.text || ' ', '') "
-                + "|| coalesce((select string_agg(i.text, ' ' order by i.position) from dua_item i where i.chapter_id = d.pk_id), '') "
-                + "from life_chapter c join dua_chapter d on d.pk_id = c.dua_chapter_id join dua_book b on b.pk_id = d.book_id "
+                + "|| coalesce((select string_agg(i.text, ' ' order by i.position) from book_item i where i.chapter_id = d.pk_id), '') "
+                + "from life_chapter c join book_chapter d on d.pk_id = c.book_chapter_id join book b on b.pk_id = d.book_id "
                 + "where c.life_id = ? order by c.position", (rs, n) -> {
                     String text = rs.getString(6).strip();
                     return new DtoLifeChapter(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getString(5), OpeningWords.of(text),
@@ -300,10 +300,10 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
      */
     private List<DtoLifePlace> quoted(int life) {
         List<DtoLifePlace> places = new ArrayList<>();
-        jdbc.query("select q.surah_id, u.name_ar, q.ayah_from, q.ayah_to from dua_quran_passage q "
-                + "left join dua_item i on i.pk_id = q.item_id join dua_chapter d on d.pk_id = coalesce(q.chapter_id, i.chapter_id) "
-                + "join surah u on u.pk_id = q.surah_id where d.pk_id in (select dua_chapter_id from life_chapter where life_id = ?) "
-                + "and d.book_id = (select f.book_id from life_chapter c join dua_chapter f on f.pk_id = c.dua_chapter_id "
+        jdbc.query("select q.surah_id, u.name_ar, q.ayah_from, q.ayah_to from book_quran_passage q "
+                + "left join book_item i on i.pk_id = q.item_id join book_chapter d on d.pk_id = coalesce(q.chapter_id, i.chapter_id) "
+                + "join surah u on u.pk_id = q.surah_id where d.pk_id in (select book_chapter_id from life_chapter where life_id = ?) "
+                + "and d.book_id = (select f.book_id from life_chapter c join book_chapter f on f.pk_id = c.book_chapter_id "
                 + "where c.life_id = ? order by c.position limit 1) order by q.surah_id, q.ayah_from, q.ayah_to desc", rs -> {
                     DtoLifePlace next = new DtoLifePlace(rs.getInt(1), rs.getString(2), rs.getInt(3), rs.getInt(4));
                     DtoLifePlace last = places.isEmpty() ? null : places.getLast();

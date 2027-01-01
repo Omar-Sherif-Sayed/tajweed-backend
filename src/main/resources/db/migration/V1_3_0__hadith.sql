@@ -11,7 +11,7 @@
 CREATE TABLE content_sync (
     pk_id            serial       CONSTRAINT pk_content_sync PRIMARY KEY,
     code             varchar(60)  NOT NULL CONSTRAINT uk_content_sync_code UNIQUE,
-    status           varchar(10)  NOT NULL CONSTRAINT ck_content_sync_status CHECK (status IN ('RUNNING', 'OK', 'FAILED')),
+    status           varchar(10)  NOT NULL CONSTRAINT ck_content_sync_status CHECK (status IN ('RUNNING', 'OK', 'FAILED', 'PAUSED')),
     last_started_at  timestamptz  NOT NULL,
     last_finished_at timestamptz,
     last_success_at  timestamptz,

@@ -42,15 +42,25 @@ CREATE INDEX ix_tafsir_text_ayah ON tafsir_text (ayah_id, ayah_to_id);
 -- their only permitted way to keep a copy, synced at least every 7 days; their content is never committed to a
 -- repository. The text is stored as received. Every column: docs/database/README.md.
 
+-- From two sources, QuranEnc and the Quran Foundation, each shown with its own source (the author, 2026-12-18:
+-- tajweed-docs/docs/plan/translations-quranenc-plan.md §3). source_key: the provider's own key of the translation; quranenc_key: the
+-- QuranEnc page that reviewed it. footnotes: QuranEnc gives a translator's notes apart from the text (the text keeps their marks,
+-- «[4]»): kept as received.
 CREATE TABLE translation (
     pk_id      integer      CONSTRAINT pk_translation PRIMARY KEY,
-    provider   varchar(20)  NOT NULL CONSTRAINT ck_translation_provider CHECK (provider IN ('QURAN_FOUNDATION')),
+    provider   varchar(20)  NOT NULL CONSTRAINT ck_translation_provider CHECK (provider IN ('QURAN_FOUNDATION', 'QURANENC')),
     name       varchar(300) NOT NULL,
     translator varchar(300) NOT NULL,
     language   varchar(8)   NOT NULL,
     sort_order smallint     NOT NULL CONSTRAINT uk_translation_sort_order UNIQUE,
     created_at timestamptz  NOT NULL DEFAULT now(),
-    updated_at timestamptz  NOT NULL DEFAULT now()
+    updated_at timestamptz  NOT NULL DEFAULT now(),
+    source_key        varchar(60) NOT NULL,
+    quranenc_key      varchar(60),
+    source_version    varchar(20),
+    source_updated_at timestamptz,
+    checked_at        timestamptz,
+    CONSTRAINT uk_translation_provider_source_key UNIQUE (provider, source_key)
 );
 
 CREATE TABLE translation_text (
@@ -62,6 +72,7 @@ CREATE TABLE translation_text (
     synced_at        timestamptz NOT NULL,
     created_at       timestamptz NOT NULL DEFAULT now(),
     updated_at       timestamptz NOT NULL DEFAULT now(),
+    footnotes        text,
     CONSTRAINT uk_translation_text_record UNIQUE (translation_id, source_record_id)
 );
 CREATE INDEX ix_translation_text_ayah ON translation_text (ayah_id);

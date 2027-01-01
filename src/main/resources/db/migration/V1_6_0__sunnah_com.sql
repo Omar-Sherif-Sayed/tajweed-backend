@@ -3,10 +3,6 @@
 -- (2026-12-07) require our own copy, refreshed at least monthly; their texts live in the database only, never in a
 -- repository (the same rule as HadeethEnc). The texts are kept exactly as received. Every column: docs/database/README.md.
 
--- A sync that stopped at a provider's daily limit is PAUSED, not FAILED: it goes on the next day from where it stopped.
-ALTER TABLE content_sync DROP CONSTRAINT ck_content_sync_status;
-ALTER TABLE content_sync ADD CONSTRAINT ck_content_sync_status CHECK (status IN ('RUNNING', 'OK', 'FAILED', 'PAUSED'));
-
 CREATE TABLE sunnah_collection (
     pk_id                  serial      CONSTRAINT pk_sunnah_collection PRIMARY KEY,
     name                   varchar(40) NOT NULL CONSTRAINT uk_sunnah_collection_name UNIQUE,
@@ -82,18 +78,21 @@ CREATE TABLE sunnah_chapter_text (
 );
 
 -- A hadith's number is unique inside its book: some collections (Malik's Muwatta) number every book from 1.
+-- occurrence: some hadiths of one book have the same number (two narrations under it); a few numbers are a list
+-- («4294, 4295, 4296, 4297, 4298») and one is empty.
 CREATE TABLE sunnah_hadith (
     pk_id         serial      CONSTRAINT pk_sunnah_hadith PRIMARY KEY,
     collection_id integer     NOT NULL CONSTRAINT fk_sunnah_hadith_collection REFERENCES sunnah_collection (pk_id)
                                        ON DELETE CASCADE,
     book_id       integer     NOT NULL CONSTRAINT fk_sunnah_hadith_book REFERENCES sunnah_book (pk_id) ON DELETE CASCADE,
     chapter_id    integer     CONSTRAINT fk_sunnah_hadith_chapter REFERENCES sunnah_chapter (pk_id) ON DELETE SET NULL,
-    hadith_number varchar(20) NOT NULL,
+    hadith_number varchar(100) NOT NULL,
     position      integer     NOT NULL,
     fetched_at    timestamptz NOT NULL,
     created_at    timestamptz NOT NULL DEFAULT now(),
     updated_at    timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT uk_sunnah_hadith UNIQUE (book_id, hadith_number)
+    occurrence    smallint    NOT NULL DEFAULT 1 CONSTRAINT ck_sunnah_hadith_occurrence CHECK (occurrence > 0),
+    CONSTRAINT uk_sunnah_hadith UNIQUE (book_id, hadith_number, occurrence)
 );
 CREATE INDEX ix_sunnah_hadith_collection ON sunnah_hadith (collection_id);
 CREATE INDEX ix_sunnah_hadith_chapter ON sunnah_hadith (chapter_id);

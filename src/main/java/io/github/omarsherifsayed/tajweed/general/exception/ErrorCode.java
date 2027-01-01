@@ -47,7 +47,7 @@ public enum ErrorCode {
     NOT_FOUND_ADHKAR_CHAPTER(HttpStatus.NOT_FOUND, "error.not_found_adhkar_chapter"),
 
     /** The books of duas and ruqyah have no such book or chapter. */
-    NOT_FOUND_DUA_CHAPTER(HttpStatus.NOT_FOUND, "error.not_found_dua_chapter"),
+    NOT_FOUND_BOOK_CHAPTER(HttpStatus.NOT_FOUND, "error.not_found_book_chapter"),
 
     /** No subject has this code, or it has no station with this place. */
     NOT_FOUND_TOPIC(HttpStatus.NOT_FOUND, "error.not_found_topic"),

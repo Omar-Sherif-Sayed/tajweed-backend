@@ -293,9 +293,9 @@ Rules:
 
 | Need | Call |
 | --- | --- |
-| The three books, each with its chapters, and the 99 Names | `GET /v1/duas/books` |
-| One chapter: its own text, its items, the previous and next chapter | `GET /v1/duas/books/{code}/chapters/{number}` |
-| A search in the texts of the books of one kind, in one of them or in all (since 1.20.0) | `GET /v1/duas/search?kind=RUQYAH&q=…&book=…&page=0&size=20` |
+| The three books, each with its chapters, and the 99 Names | `GET /v1/books` |
+| One chapter: its own text, its items, the previous and next chapter | `GET /v1/books/{code}/chapters/{number}` |
+| A search in the texts of the books of one kind, in one of them or in all (since 1.20.0) | `GET /v1/books/search?kind=RUQYAH&q=…&book=…&page=0&size=20` |
 
 - `code` is `DUA_KITAB_SUNNAH` («الأدعية»), `RUQYAH_KITAB_SUNNAH` («الرقية الشرعية») or `ASMA_SHARH` («أسماء الله الحسنى»); choose a
   book by its code, never by its place in the list. A text is `text` + `footnotes` + `quran`,
@@ -307,13 +307,13 @@ Rules:
 - `intro` that is only a mark is the footnote of the chapter's title.
 - **On every screen**: `source.title`, `author`, `edition`, a link to `source.sourceUrl`, `source.notice`, and the link that reports
   a mistake.
-- `GET /v1/duas/search` without `kind` searches every book, «حصن المسلم» among them (2026-12-29, for the library F14).
+- `GET /v1/books/search` without `kind` searches every book, «حصن المسلم» among them (2026-12-29, for the library F14).
 - `source.kind` is the section: `DUA`, `RUQYAH`, `NAMES`, `ADHKAR`, `VIRTUES` or `KNOWLEDGE` (since 1.22.0: the scholars' books, F14). Books beside al-Qahtani's come from private files and may be missing:
   `ASMA_ZAJJAJ`, `ASMA_KHATTABI`, `ADHKAR_NAWAWI`, `TIBB_NABAWI` («الطب النبوي»), `FADAIL_QURAN` («فضائل القرآن»), `KALIM_TAYYIB` («الكلم الطيب»), `DAWAT_KABIR` («الدعوات الكبير»), `FADAIL_NASAI` (al-Nasa'i's «فضائل القرآن»: the same title as Ibn Kathir's, so show the author), `YAWM_NASAI` (al-Nasa'i's «عمل اليوم والليلة»: 43 of its chapters have the one title «نوع آخر», so show them in the book's order), `YAWM_SUNNI` (Ibn al-Sunni's «عمل اليوم والليلة»: the same title again, and so many chapters titled «نوع آخر»), `WABIL_SAYYIB` (Ibn al-Qayyim’s «الوابل الصيب», including the opening treatise). Its paragraphs have null numbers and pages. The page belongs to the chapter. `DUA_TABARANI` (al-Tabarani's «الدعاء», kind `DUA`: 32 of its chapters are titled «باب منه», so show the page and the `part`), `TIBYAN_NAWAWI` (al-Nawawi's «التبيان في آداب حملة القرآن», kind `VIRTUES`: a book of prose without numbers; a «فصل» the author left without a title has its opening words as `title`, and its text begins whole with «فصل: »). Offer only those in the list; `chapters[].part`
   is the part of the book a chapter stands in.
 - The search answers whole texts (`body`), those that hold the words together first; `counts` says how many each book of the kind holds, whatever
   book was chosen. «حصن المسلم» (`HISN_ALMUSLIM`) is among the kind `ADHKAR`.
-- Unknown book or chapter: `404` with `NOT_FOUND_DUA_CHAPTER`.
+- Unknown book or chapter: `404` with `NOT_FOUND_BOOK_CHAPTER`.
 
 ## 14. What is not here yet
 
@@ -336,7 +336,7 @@ Foundation's or sunnah.com's APIs itself — only the audio files and streams, t
   complete index of the Quran: name the book above it.
 - A hadith its source grades weak is shown apart, with its grade. A chapter's `title` and `intro` are the source's HTML.
 - `scholars` (since 1.22.0): chapters of the books of `KNOWLEDGE`, already by the years their authors died in; one opens with
-  `GET /v1/duas/books/{book}/chapters/{number}`.
+  `GET /v1/books/{book}/chapters/{number}`.
 - `stations[].title` is Arabic, from the scholars' chapter titles; the names of the subjects in the 22 languages are texts of the client.
 - Unknown subject or station: `404` with `NOT_FOUND_TOPIC`.
 
@@ -353,7 +353,7 @@ Foundation's or sunnah.com's APIs itself — only the audio files and streams, t
 - **Two lists of ayahs, never joined**: `named` are the ayahs in which the prophet's name itself stands (`surahs[].ayahs` counts the times
   the name stands), `quoted` the places the first scholar quotes in these chapters, without their text: ask for the one the visitor opens.
 - `hadithChapters` are whole, like a station's (§15), the two Sahihs first; a hadith its source grades weak is shown apart with its grade.
-- `chapters[]` give a chapter's first words and its number of words; it opens with `GET /v1/duas/books/{book}/chapters/{number}`.
+- `chapters[]` give a chapter's first words and its number of words; it opens with `GET /v1/books/{book}/chapters/{number}`.
 - `dates[]` are the words of each book, side by side; where two books differ both are shown, and none is preferred.
 - `links[]` are the kinships an ayah states, with that ayah. A scholar's `books[]` say where each is read: a collection of hadith, a
   book of the scholars or a tafsir. `diedAh` is null when no source here records the year.

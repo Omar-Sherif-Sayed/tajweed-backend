@@ -201,8 +201,8 @@ public class LifeImport {
      * @return {@code true} when its title or its text has them
      */
     private boolean stands(String words, ChapterKeys.Found chapter) {
-        return chapter.shelf() == ChapterKeys.Shelf.DUA && jdbc.queryForList("select title from dua_chapter where pk_id = ? union all "
-                + "select text from dua_chapter where pk_id = ? and text is not null union all select text from dua_item where chapter_id = ?",
+        return chapter.shelf() == ChapterKeys.Shelf.BOOK && jdbc.queryForList("select title from book_chapter where pk_id = ? union all "
+                + "select text from book_chapter where pk_id = ? and text is not null union all select text from book_item where chapter_id = ?",
                 String.class, chapter.id(), chapter.id(), chapter.id()).stream()
                 .anyMatch(t -> t.replaceAll("\\s+", " ").contains(words));
     }
@@ -231,7 +231,7 @@ public class LifeImport {
         for (String key : Optional.ofNullable(l.books()).orElse(List.of())) {
             boolean written = false;
             for (String[] shelf : new String[][] {{"sunnah_collection_id", "sunnah_collection", "name"}, {"hadith_book_id", "hadith_book", "code"},
-                {"dua_book_id", "dua_book", "code"}, {"tafsir_id", "tafsir", "pk_id::text"}}) {
+                {"book_id", "book", "code"}, {"tafsir_id", "tafsir", "pk_id::text"}}) {
                 List<Integer> found = jdbc.queryForList("select pk_id from " + shelf[1] + " where " + shelf[2] + " = ?", Integer.class, key);
                 if (!found.isEmpty()) {
                     jdbc.update("insert into life_book (life_id, position, " + shelf[0] + ") values (?, ?, ?)", life, ++n, found.getFirst());

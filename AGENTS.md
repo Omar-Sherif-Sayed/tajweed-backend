@@ -81,29 +81,29 @@
 > tie a meaning to an ayah by the root or the spelling alone**: measured, it shows another word's meaning. `WORD_MEANINGS_LOAD_ON_START=true` fills both,
 > **after** the dictionary, and again whenever the dictionary is read again (the places go with its entries). The version is shown only while the text's
 > checksum is the reviewed one (`content/reviewed/word-meanings.json`). `GET /v1/surahs/{s}/ayahs/{a}/meanings`.
-> **2026-12-26 (approved the same day): the duas and the ruqyah (F23, F38)** — module `dua`, 1.14.0 (five tables `dua_*`) and `V1_14_1__ImportDuas` from
+> **2026-12-26 (approved the same day): the duas and the ruqyah (F23, F38)** — module `book` (`dua` until 2027-01-01), five tables `book_*` and `V1_9_1__ImportDuas` from
 > `content/duas/*.json`; what they share with the adhkar (marks, passages, the words of the Quran) moved to `adhkar/text/BookTexts`. A text is corrected only
-> in its file, with a row in its `corrections`, then its SHA-256 in the import and a migration like `V1_14_3__CorrectRuqyah` for the databases that hold it. The tests' database allows 300 connections: more than ten contexts hold ten each.
-> **2026-12-26 (approved the same day): the Names of Allah (F39)** — 1.15.0 (`dua_name`, the kind `NAMES`) and `V1_15_1__ImportNames`, which uses the checks and
-> the writing of `V1_14_1__ImportDuas`. The book is not in `V1_14_1`'s `BOOKS`: that list runs before the kind exists.
+> in its file, with a row in its `corrections`, then its SHA-256 in the import and a migration that rewrites the texts that differ, for the databases that hold it (as `V1_14_2__CorrectDuas` did, in the history of Git). The tests' database allows 300 connections: more than ten contexts hold ten each.
+> **2026-12-26 (approved the same day): the Names of Allah (F39)** — `book_name_of_allah`, the kind `NAMES` and `V1_9_2__ImportNames`, which uses the checks and
+> the writing of `V1_9_1__ImportDuas`.
 > **2026-12-26 (approved the same day): the hadith whole and searched (F13)** — 1.16.0: sunnah.com gives a second narration the **same number**, so
 > `sunnah_hadith` is unique by book, number and `occurrence` (before, the second was dropped); a book answered empty though the API counts hadiths in it is asked
 > for again, and fewer stored than counted is logged. `hadith/search/HadithSearchIndex` searches every hadith **in memory** (one byte a letter, about 40 MB,
 > 8 s to read at the start): the same search in SQL took 4 – 6 s. `HadithNames` cuts the Names of Allah out of the narrations of al-Tirmidhi and Ibn Majah when asked:
 > the lists are sunnah.com's text, so they are **never in a file here**.
-> **2026-12-27 (approved the same day): the Names of Allah in two more books (F39)** — 1.17.0 (a page may be empty in `dua_chapter` and `dua_item`; a Name's number
-> goes to 100). al-Zajjaj and al-Khattabi are OpenITI's text (CC BY-NC-SA 4.0): **never in a file here**. `dua/scheduler/PrivateBookImport` (`NameBookImport` before 1.18.0) reads them once at start from the
+> **2026-12-27 (approved the same day): the Names of Allah in two more books (F39)** — 1.17.0 (a page may be empty in `book_chapter` and `book_item`; a Name's number
+> goes to 100). al-Zajjaj and al-Khattabi are OpenITI's text (CC BY-NC-SA 4.0): **never in a file here**. `book/scheduler/PrivateBookImport` (`NameBookImport` before 1.18.0) reads them once at start from the
 > private folder `NAME_BOOKS_FOLDER`, each after its SHA-256; empty: nothing is read, and the web does not offer them. A corrected file needs its new SHA-256 there: the book is
-> then replaced whole and keeps its number, so its place among the books. The checks and the writing of a book are in `db.migration.support.DuaBooks`, for the migrations and this import. `content_source.licence` holds 100 letters.
-> **2026-12-27 (approved the same day): the adhkar in a second book (F12)** — 1.18.0 (the kind `ADHKAR`; `dua_chapter.part`, the part of the book a chapter stands in, null for
-> none). al-Nawawi's «الأذكار» is read by `PrivateBookImport` like the two books of the Names: **never in a file here**. `DuaBooks.write` runs in migrations older than `part`: what
+> then replaced whole and keeps its number, so its place among the books. The checks and the writing of a book are in `db.migration.support.BookContent`, for the migrations and this import. `content_source.licence` holds 100 letters.
+> **2026-12-27 (approved the same day): the adhkar in a second book (F12)** — 1.18.0 (the kind `ADHKAR`; `book_chapter.part`, the part of the book a chapter stands in, null for
+> none). al-Nawawi's «الأذكار» is read by `PrivateBookImport` like the two books of the Names: **never in a file here**. `BookContent.write` runs in migrations older than `part`: what
 > a later version adds is written by a method of its own (`writeParts`). «حصن المسلم» keeps its `hisn_*` tables. `adhkar/search/AdhkarSearchIndex` searches the texts of both in
 > memory with the rules of the hadith search (`HadithWords`); it is read again when a book's checksum changes.
 > **2026-12-27 (approved the same day): Malik's Muwatta and al-Darimi (F13)** — 1.19.0 (`hadith_*`, apart from sunnah.com's `sunnah_*`). OpenITI's text again: **never in a file here**;
 > `hadith/scheduler/HadithBookImport` reads them from `NAME_BOOKS_FOLDER`. They are served as two more collections of `/v1/hadith-collections` (`HadithBookReader`): `edition` is not null, the
 > introduction is book `0`, a hadith may have no number, no grade is given, and `texts[].quran` holds the passages of the plain text. `HadithSearchIndex` holds them beside sunnah.com's (`Place.own`: whose key it is) and reads again when a file changes.
 > **2026-12-27 (approved the same day): «الطب النبوي» beside the ruqyah (F38) and Ibn Kathir's «فضائل القرآن» among the virtues (F29)** — 1.20.0 (only the kind `VIRTUES`). Read by
-> `PrivateBookImport`: **never in a file here**. `AdhkarSearchIndex` now holds the texts of every `dua_book`, each search staying in one kind (`GET /v1/duas/search?kind=`); a book's headings
+> `PrivateBookImport`: **never in a file here**. `AdhkarSearchIndex` now holds the texts of every `book`, each search staying in one kind (`GET /v1/books/search?kind=`); a book's headings
 > (`§ `) are no texts, a chapter's own text is one. `GET /v1/hadiths/search` takes several `category`. No line of ours stands beside a book's words.
 > **2026-12-27: Ibn Taymiyyah's «الكلم الطيب» among the adhkar (F12) and al-Bayhaqi's «الدعوات الكبير» among the duas (F23)** — no migration: a book of a kind already there is a file in the
 > private folder and an entry of `PrivateBookImport.BOOKS`. `KALIM_TAYYIB` has no numbers; `DAWAT_KABIR` has no page beside its items and at some chapters none.
@@ -127,7 +127,7 @@
 > **Then five books on death and the hereafter** (1.22.0, approved by the author: only the kind `KNOWLEDGE`; [session](../tajweed-docs/docs/sessions/2026-12-29-books-of-the-hereafter.md)): `BATH_NUSHUR`, `TADHKIRA`, `HADI_ARWAH`, `TAKHWIF_NAR`,
 > `AHWAL_QUBUR`, from the private folder. A key of **two** parts in `topics.json` (`TADHKIRA/114`) is a chapter of such a book: it stands after the books of hadith, by the years the authors died
 > in, and is served by its title (`scholars`). The ayahs quoted in it are not added to the station's. For the library ([session](../tajweed-docs/docs/sessions/2026-12-29-library.md)) `kind` may be left out of
-> `GET /v1/duas/search`: every book is searched, «حصن المسلم» among them.
+> `GET /v1/books/search`: every book is searched, «حصن المسلم» among them.
 
 > **Then prayer, the fourth subject** ([session](../tajweed-docs/docs/sessions/2026-12-29-prayer.md)): only `topics.json` changed. Before a chapter is listed its hadiths are read: sunnah.com's copy sometimes puts a
 > chapter's hadiths under its neighbour (`bukhari/65/2.42`), and a page of a station opens with the first of them.
@@ -157,13 +157,18 @@
 >
 > **Then four subjects of the heart and of character** (2026-12-31, [session](../tajweed-docs/docs/sessions/2026-12-31-jami-ulum-heart.md)): `intention`, `repentance`, `zuhd`, `character`, and the private book `JAMI_ULUM`. ⚠ The opening
 > words of al-Bukhari's chapters quote ayahs that sunnah.com does not mark: search a new subject's chapters for them and list them in the station's `quoted`. «الصبر والشكر» (`patience`) was added after them the same way. «حفظ اللسان» (`tongue`) then took six stations out of `character` and thirteen new ones ([session](../tajweed-docs/docs/sessions/2026-12-31-tongue-enemy.md)). «السلام والاستئذان» (`greeting`), 24 stations, followed ([session](../tajweed-docs/docs/sessions/2026-12-31-kabair-greeting.md)). «تلاوة القرآن وتجويده» (`recitation`), 21 stations, and the private book `KABAIR_DHAHABI` came next
-> ([session](../tajweed-docs/docs/sessions/2026-12-31-recitation-search.md)). `DuaBooks` accepts a book whose own numbers skip one: «الكبائر» has no 292 and no 317, in the print itself. ⚠ Its chapters on rulers stand in no subject (the author). «العلم وفضله» (`learning`), 24 stations, and «بر الوالدين وصلة الرحم» (`kinship`), 23,
+> ([session](../tajweed-docs/docs/sessions/2026-12-31-recitation-search.md)). `BookContent` accepts a book whose own numbers skip one: «الكبائر» has no 292 and no 317, in the print itself. ⚠ Its chapters on rulers stand in no subject (the author). «العلم وفضله» (`learning`), 24 stations, and «بر الوالدين وصلة الرحم» (`kinship`), 23,
 > followed ([session](../tajweed-docs/docs/sessions/2026-12-31-knowledge-kin-tv.md)). A book's introduction has no number: its key is 0 (`SUNAN_DARIMI/0/32`). A subject's opening ayah must be quoted in one of its chapters, or it is not shown (the log warns). «الذكر والدعاء»
 > (`remembrance`), 30 stations, and «الصيام ورمضان» (`fasting`), 39, followed ([session](../tajweed-docs/docs/sessions/2026-12-31-remembrance-explanations.md)). The passages on penalties and on greeting non-Muslims stand in no subject (R24).
 > **Then the last eight approved** (2027-01-01, [session](../tajweed-docs/docs/sessions/2027-01-01-second-commentaries-subjects.md)): `charity`, `hajj`, `funerals`, `sickness`, `food`, `sleep`, `travel`, `revelation`; thirty subjects, 742 stations.
 > A subject may have no opening ayah (`sleep`). The chapters on nabidh and its vessels stand in no subject (R22).
 > `purification`, `friday` and `night-prayer` followed ([session](../tajweed-docs/docs/sessions/2027-01-01-purity-friday-night.md)); thirty-three subjects, 923 stations. ⚠ The check of the marks does not see a
 > wrong one between two ayahs that begin alike (2:164, 3:190): run it with `--twins` too and read what it lists.
+
+> **2027-01-01 (approved the same day): the books' tables are named after what they hold** — `dua_*` is `book_*`, `/v1/duas/books` is `/v1/books`, the module `dua` is `book`, and Flyway's 34 versioned
+> migrations are 19 ([the plan](../tajweed-docs/docs/plan/book-tables-plan.md)). The numbers of migrations in the notes above and below (1.14.0, 1.25.0 …) are those of before. An older database or copy:
+> `docs/database/upgrades/2027-01-01-books.sql`. ⚠ `LifeImport` and `TopicImport` build a column's name from the shelf's (`BOOK` + `_chapter_id`), and the search of the adhkar makes the books' queries out of
+> those of `hisn_*`: a search for the full name of a table does not find them.
 
 > **An explanation under every hadith** (F13, 1.25.0, 2026-12-31, [session](../tajweed-docs/docs/sessions/2026-12-31-hadith-explanations.md)): a hadith's `explained` is the key of
 > `GET /v1/hadith-collections/explanations/{key}`: HadeethEnc's short explanation, joined by the words alone (`SameHadith`: every three words that follow each other), then the scholars'
@@ -291,8 +296,8 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              GET /v1/hadith-collections/search, …/names-of-allah, …/explanations/{key}, /v1/hadiths/search · search/
     adhkar/                  F12, F29: GET /v1/adhkar/chapters, …/chapters/{number}, /v1/adhkar/virtues — «حصن المسلم»
                              (JdbcTemplate; the Quran passages from ayah.text_uthmani; sunnah.com's link and English) ·
-                             text/ (BookTexts: a printed book's text with its marks and passages, shared with dua/)
-    dua/                     F23, F38, F39: GET /v1/duas/books, …/books/{code}/chapters/{number}
+                             text/ (BookTexts: a printed book's text with its marks and passages, shared with book/)
+    book/                    F12, F23, F29, F38, F39, F54: GET /v1/books, …/{code}/chapters/{number}, …/search · scheduler/PrivateBookImport
     topic/                   F54: GET /v1/topics, …/{code}, …/{code}/stations/{position}, …/{code}/ayahs · scheduler/TopicImport
                              (the rows from content/reviewed/topics.json) · text/ExplanationWords
     life/                    F20, F21, F22, F51, F55: GET /v1/lives, …/{part}, …/{part}/{code}, …/passages/{surah}/{from}/{to} ·
@@ -301,15 +306,16 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              client credentials, token cache) · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit
 src/main/java/db/migration/  Java migrations that import content: V1_0_1__ImportQuranText (checksums, counts, insert),
-                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines, V1_7_1__ImportHisnAlMuslim, V1_14_1__ImportDuas, V1_14_2__CorrectDuas, V1_14_3__CorrectRuqyah, V1_15_1__ImportNames; the repeatable catalogues
+                             V1_0_2__ImportQuranSearchText, V1_0_3__ImportMushafLines, V1_7_1__ImportHisnAlMuslim, V1_9_1__ImportDuas, V1_9_2__ImportNames; the repeatable catalogues
                              R__01_Reciters, R__02_Radios (every choice checked against the sources, every timing file
                              against the Tanzil ayah count; only the difference written); support/ (ContentFiles,
                              Catalogue — what they share)
 src/main/resources/
   application.properties     every setting, with its environment variable
   db/migration/              V1_0_0__quran.sql, V1_1_0__reciter.sql, V1_2_0__radio.sql, V1_3_0__hadith.sql,
-                             V1_4_0__tafsir_and_translation.sql, V1_5_0__mosque.sql (squashed 2026-12-01),
-                             V1_6_0__sunnah_com.sql (2026-12-07), V1_7_0__adhkar.sql (2026-12-08)
+                             V1_4_0__tafsir_and_translation.sql, V1_5_0__mosque.sql, V1_6_0__sunnah_com.sql, V1_7_0__adhkar.sql,
+                             V1_8_0__dictionary.sql, V1_9_0__books.sql, V1_10_0__hadith_books.sql, V1_11_0__topics.sql,
+                             V1_12_0__lives.sql (gathered 2027-01-01; from the first deployment on, never edited)
   content/                   source files, byte for byte (-text in .gitattributes): tanzil/quran-uthmani.txt,
                              tanzil/quran-data.xml, tanzil/quran-simple.txt, tanzil/quran-simple-clean.txt,
                              reviewed/hizb-quarter-corrections.csv; mp3quran/ (catalogue, riwayat, 1,482 timing
