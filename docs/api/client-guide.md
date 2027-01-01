@@ -154,6 +154,8 @@ Rules:
 5. **Resilient playback (§8.3)**: try the sources in `priority` order. On an error, retry the same source with a
    growing delay (capped at 30 s), then the next, round and round, **without limit**, until the user stops; when the
    device's network comes back, retry at once; a file resumes where it stopped; the screen shows «جارٍ إعادة الاتصال…».
+   **A failure is not only an error** (2027-01-01): a live stream that falls silent or «ends», a surah file that ends before its last ayah, and about
+   10 s without sound or data are failures too — a player often says nothing when the network goes. What the user or the device paused is never started again.
    `status: FAILING` only means the daily check failed three times — try it after the others, never drop it.
    A fallback source of the same recitation is the same recording (measured), so the position carries over; but a
    fallback `AYAH_FILE` source resumes at the ayah, not at the millisecond.
