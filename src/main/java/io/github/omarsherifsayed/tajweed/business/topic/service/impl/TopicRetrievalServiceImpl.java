@@ -22,6 +22,7 @@ import io.github.omarsherifsayed.tajweed.business.topic.text.OpeningWords;
 import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,6 +58,12 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
             + "from topic_station_chapter c join topic_station s on s.pk_id = c.station_id "
             + "join hadith_chapter ch on ch.pk_id = c.hadith_chapter_id join hadith_section e on e.pk_id = ch.section_id "
             + "join hadith_book k on k.pk_id = e.book_id where s.topic_id = ? order by station, position";
+
+    /** The hadiths of the subjects' chapters; a condition on the subjects follows. */
+    private static final String HADITHS = "select s.topic_id, sum((select count(*) from sunnah_hadith h "
+            + "where h.chapter_id = c.sunnah_chapter_id) + (select count(*) from hadith_item i where i.chapter_id = c.hadith_chapter_id)) "
+            + "from topic_station_chapter c join topic_station s on s.pk_id = c.station_id "
+            + "where num_nonnulls(c.sunnah_chapter_id, c.hadith_chapter_id) = 1 and s.topic_id";
 
     /** A passage's columns. */
     private static final String PASSAGE = "select y.surah_id, u.name_ar, y.ayah_from, y.ayah_to, y.tafsir_id from topic_ayah y "
@@ -101,9 +108,12 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
     @Override
     public DtoTopics getTopics() {
         Map<String, DtoTopicGroup> groups = new LinkedHashMap<>();
-        for (Topic t : topics("order by g.position, t.position")) {
+        List<Topic> shown = topics("order by g.position, t.position");
+        List<DtoTopicSummary> summaries = summaries(shown);
+        for (int i = 0; i < shown.size(); i++) {
+            Topic t = shown.get(i);
             groups.computeIfAbsent(t.group(), k -> new DtoTopicGroup(t.group(), t.groupName(), new ArrayList<>()))
-                    .topics().add(summary(t));
+                    .topics().add(summaries.get(i));
         }
         return new DtoTopics(List.copyOf(groups.values()));
     }
@@ -225,12 +235,44 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
      * @return the response object
      */
     private DtoTopicSummary summary(Topic t) {
-        Map<String, Object> counts = jdbc.queryForMap("select (select count(*) from topic_station where topic_id = ?) stations, "
-                + "(select count(distinct (surah_id, ayah_from, ayah_to)) from topic_ayah where topic_id = ? and kind = 'CHAPTER' "
-                + "and station_id is not null) passages", t.id(), t.id());
-        return new DtoTopicSummary(t.code(), t.name(), ((Number) counts.get("stations")).intValue(), sum(books(t)),
-                ((Number) counts.get("passages")).intValue(), passages(false, PASSAGE + "and y.station_id is null", t.id(), "CHAPTER")
-                .stream().findFirst().orElse(null));
+        return summaries(List.of(t)).getFirst();
+    }
+
+    /**
+     * Some subjects, counted: each thing is counted once for all of them.
+     *
+     * @param topics the subjects
+     * @return their response objects, in the same order
+     */
+    private List<DtoTopicSummary> summaries(List<Topic> topics) {
+        if (topics.isEmpty()) {
+            return List.of();
+        }
+        String in = " in (" + String.join(",", topics.stream().map(t -> String.valueOf(t.id())).toList()) + ") ";
+        Map<Integer, Integer> stations = counts("select topic_id, count(*) from topic_station where topic_id" + in + "group by topic_id");
+        Map<Integer, Integer> hadiths = counts(HADITHS + in + "group by s.topic_id");
+        Map<Integer, Integer> quoted = counts("select topic_id, count(distinct (surah_id, ayah_from, ayah_to)) from topic_ayah "
+                + "where kind = 'CHAPTER' and station_id is not null and topic_id" + in + "group by topic_id");
+        Map<Integer, DtoTopicPassage> openings = new HashMap<>();
+        jdbc.query("select topic_id, surah_id, ayah_from, ayah_to from topic_ayah where kind = 'CHAPTER' and station_id is null "
+                + "and topic_id" + in + "order by pk_id", (rs, n) -> new int[] {rs.getInt(1), rs.getInt(2), rs.getInt(3), rs.getInt(4)})
+                .forEach(o -> openings.computeIfAbsent(o[0], k -> passages.getPassage(o[1], o[2], o[3], false)));
+        return topics.stream().map(t -> new DtoTopicSummary(t.code(), t.name(), stations.getOrDefault(t.id(), 0),
+                hadiths.getOrDefault(t.id(), 0), quoted.getOrDefault(t.id(), 0), openings.get(t.id()))).toList();
+    }
+
+    /**
+     * Counts by key.
+     *
+     * @param sql a query of two columns: a key, and its count
+     * @return key → count; a key with nothing to count is absent
+     */
+    private Map<Integer, Integer> counts(String sql) {
+        Map<Integer, Integer> counts = new HashMap<>();
+        jdbc.query(sql, rs -> {
+            counts.put(rs.getInt(1), rs.getInt(2));
+        });
+        return counts;
     }
 
     /**
@@ -275,9 +317,9 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
      * @return those shown, in their order
      */
     private List<DtoTopicSummary> links(Topic t, int station) {
-        return jdbc.queryForList("select x.code from topic_link l join topic x on x.pk_id = l.linked_topic_id where l.topic_id = ? "
+        return summaries(jdbc.queryForList("select x.code from topic_link l join topic x on x.pk_id = l.linked_topic_id where l.topic_id = ? "
                 + "and coalesce(l.station_id, 0) = ? order by l.position", String.class, t.id(), station).stream()
-                .flatMap(code -> topics("and t.code = ?", code).stream()).map(this::summary).toList();
+                .flatMap(code -> topics("and t.code = ?", code).stream()).toList());
     }
 
     /**

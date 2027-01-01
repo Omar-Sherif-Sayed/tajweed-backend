@@ -338,6 +338,8 @@ src/test/java/…              mirrors main; ArchitectureTest; ApplicationIntegr
   takes the request's `Locale`, returns `ResponseEntity<BaseResponse<Dto…>>` with `Cache-Control` and
   `Vary: Accept-Language`. Content that can change without a migration (a private book, a synced collection) takes `HttpCaching.REVISED`, never a day: a client
   would go on showing the old list (found by the author, 2026-12-28).
+- **A list counts once for all its lines** (2027-01-01): one grouped query joined to the rows, never a query for each row. Example
+  `BookRetrievalServiceImpl.CHAPTERS`, `TopicRetrievalServiceImpl.summaries`; the three slow lists were slow for this alone.
 - **Every answer is a `BaseResponse<T>`** (`success`, `code`, `message` in the request's language, `data`). No time
   stamp in the body: equal content gives an equal body, so the `ETag` works (a repeated request answers `304`).
 - **Errors**: throw `new BaseException(ErrorCode.X)`; `GlobalExceptionHandler` answers with the code's status and its

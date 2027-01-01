@@ -38,9 +38,11 @@ class HadithExplanationReader {
      * @return them, by the years their authors died
      */
     List<DtoHadithCommentary> commentaries() {
-        return jdbc.query("select c.code, c.title, c.author, c.author_died, s.name, (select count(distinct l.hadith_id) "
-                + "from hadith_commentary_link l join hadith_commentary_passage p on p.pk_id = l.passage_id where p.commentary_id = c.pk_id) "
-                + "from hadith_commentary c join sunnah_collection s on s.pk_id = c.collection_id order by c.author_died, c.pk_id",
+        return jdbc.query("select c.code, c.title, c.author, c.author_died, s.name, coalesce(n.hadiths, 0) "
+                + "from hadith_commentary c join sunnah_collection s on s.pk_id = c.collection_id left join (select commentary_id, "
+                + "count(*) hadiths from (select distinct p.commentary_id, l.hadith_id from hadith_commentary_link l "
+                + "join hadith_commentary_passage p on p.pk_id = l.passage_id) explained group by commentary_id) n "
+                + "on n.commentary_id = c.pk_id order by c.author_died, c.pk_id",
                 (rs, n) -> new DtoHadithCommentary(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getString(5),
                         rs.getInt(6)));
     }

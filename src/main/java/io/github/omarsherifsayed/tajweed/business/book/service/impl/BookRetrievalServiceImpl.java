@@ -15,7 +15,10 @@ import io.github.omarsherifsayed.tajweed.general.exception.BaseException;
 import io.github.omarsherifsayed.tajweed.general.exception.ErrorCode;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -37,6 +40,15 @@ public class BookRetrievalServiceImpl implements BookRetrievalService {
     private static final String BOOKS = "select code, kind, title, author, edition, source_url, pk_id, "
             + "(select licence from content_source s where s.code = book.code) from book";
 
+    /** The chapters of every book, each with its numbered items; the items are counted once for all the chapters. */
+    private static final String CHAPTERS = "select c.book_id, c.position, c.title, c.part, c.page, coalesce(n.items, 0) "
+            + "from book_chapter c left join (select chapter_id, count(number_in_book) items from book_item group by chapter_id) n "
+            + "on n.chapter_id = c.pk_id order by c.book_id, c.position";
+
+    /** The Names of every book that explains them, each with its chapter. */
+    private static final String NAMES = "select a.book_id, a.number, a.name, c.position from book_name_of_allah a "
+            + "join book_chapter c on c.pk_id = a.chapter_id order by a.book_id, a.number";
+
     /** The items of one chapter. */
     private static final String OF_CHAPTER = " in (select pk_id from book_item where chapter_id = ?)";
 
@@ -53,15 +65,18 @@ public class BookRetrievalServiceImpl implements BookRetrievalService {
      */
     @Override
     public DtoBooks getBooks() {
+        Map<Integer, List<DtoBookChapterSummary>> chapters = new HashMap<>();
+        jdbc.query(CHAPTERS, rs -> {
+            chapters.computeIfAbsent(rs.getInt(1), k -> new ArrayList<>()).add(new DtoBookChapterSummary(rs.getInt(2),
+                    rs.getString(3), rs.getString(4), rs.getObject(5, Integer.class), rs.getInt(6)));
+        });
+        Map<Integer, List<DtoNameOfAllah>> names = new HashMap<>();
+        jdbc.query(NAMES, rs -> {
+            names.computeIfAbsent(rs.getInt(1), k -> new ArrayList<>())
+                    .add(new DtoNameOfAllah(rs.getInt(2), rs.getString(3), rs.getInt(4)));
+        });
         return new DtoBooks(jdbc.query(BOOKS + " order by pk_id", (rs, n) -> new DtoBook(source(rs),
-                jdbc.query("select c.position, c.title, c.part, c.page, (select count(i.number_in_book) from book_item i "
-                        + "where i.chapter_id = c.pk_id) from book_chapter c where c.book_id = ? order by c.position",
-                        (c, k) -> new DtoBookChapterSummary(c.getInt(1), c.getString(2), c.getString(3),
-                                c.getObject(4, Integer.class), c.getInt(5)),
-                        rs.getInt(7)),
-                jdbc.query("select a.number, a.name, c.position from book_name_of_allah a join book_chapter c on c.pk_id = a.chapter_id "
-                        + "where a.book_id = ? order by a.number",
-                        (a, k) -> new DtoNameOfAllah(a.getInt(1), a.getString(2), a.getInt(3)), rs.getInt(7)))));
+                chapters.getOrDefault(rs.getInt(7), List.of()), names.getOrDefault(rs.getInt(7), List.of()))));
     }
 
     /**
