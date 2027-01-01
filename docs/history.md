@@ -171,6 +171,8 @@ that still bind are in `AGENTS.md`. The migrations' numbers are those of before 
 > wrong one between two ayahs that begin alike (2:164, 3:190): run it with `--twins` too and read what it lists.
 > `clothing`, `marriage`, `divorce` and `emancipation` followed ([session](../../tajweed-docs/docs/sessions/2027-01-01-clothing-family.md)), then `children`, `sales` and `debts`
 > ([session](../../tajweed-docs/docs/sessions/2027-01-01-children-sales-debts.md)); forty subjects, 1,289 stations. ⚠ al-Darimi and the scholars' chapters carry no grade that hides a weak hadith: read them before they are listed.
+> The group of faith and two of the hereafter followed: `tawhid`, `belief`, `destiny`, `sunnah`, `angels`, `jinn`, `prophets`, `grave`, `hour` ([session](../../tajweed-docs/docs/sessions/2027-01-01-faith-isaba.md)); forty-nine
+> subjects, 1,498 stations. With them came two private books: «الاعتقاد» of al-Bayhaqi (`ITIQAD_BAYHAQI`, 41 chapters) and 75 lives of «الإصابة» of Ibn Hajar (`ISABA_IBN_HAJAR`), each joined to its Companion in `lives.json`.
 
 > **2027-01-01 (approved the same day): the books' tables are named after what they hold** — `dua_*` is `book_*`, `/v1/duas/books` is `/v1/books`, the module `dua` is `book`, and Flyway's 34 versioned
 > migrations are 19 ([the plan](../../tajweed-docs/docs/plan/book-tables-plan.md)). The numbers of migrations in the notes above and below (1.14.0, 1.25.0 …) are those of before. An older database or copy:
