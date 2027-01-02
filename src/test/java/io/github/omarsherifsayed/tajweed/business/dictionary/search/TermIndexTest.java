@@ -26,7 +26,7 @@ class TermIndexTest {
         TermManifest manifest = TermManifest.read();
 
         // then
-        assertThat(manifest.naming()).containsExactly("tarifat", "tawqif", "kulliyyat");
+        assertThat(manifest.naming()).containsExactly("tarifat", "tawqif", "kulliyyat", "kashshaf", "dustur");
         assertThat(manifest.joining()).containsExactly("talaba", "mutli");
         assertThat(manifest.notTerms()).allSatisfy((book, numbers) -> assertThat(numbers).doesNotHaveDuplicates());
         assertThat(manifest.allows("kulliyyat", manifest.notTerms().get("kulliyyat").getFirst())).isFalse();
