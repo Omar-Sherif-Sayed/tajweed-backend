@@ -88,6 +88,7 @@ every library, is `docs/plan/backend-plan.md` of the documentation repository.
 - The Quranic Arabic Corpus is used unchanged and named with its link; a root may be wrong, and a client says so. ⚠ The rights of the modern editions' tashkeel are settled before the public release.
 
 **The Quran Foundation**: a filter names a group once with its ids together; a refused token starts again from a bootstrap (`asksForBootstrap()`); the page glyphs are checked against `mushaf_line` before they are kept.
+The times of the words (`WordTimingSync` → `ayah_word_timing`): an ayah with all its words or not at all, in the time of the ayah's own file; where it is absent, play the ayah whole. Name quran-align (Collin Fair, CC BY 4.0) and the Quran Foundation beside them. **A copy is kept through Content Sync only.**
 
 ## Structure
 
@@ -119,10 +120,10 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              enums, repository + projections, services, mapper)
                              · GET /v1/quran-search — search/: ArabicSearchNormalizer (the one tidying function),
                              QuranSearchIndex (in memory, built on the first search), SurahNameMatcher (names, references)
-    reciter/                 riwayah, reciter, recitation, recitation_surah, audio_source, ayah_timing:
+    reciter/                 riwayah, reciter, recitation, recitation_surah, audio_source, ayah_timing, ayah_word_timing:
                              GET /v1/reciters, /v1/reciters/names, /v1/reciters/{id}, /v1/recitations/{id}, …/surahs/{n}/timings
                              · scheduler/: AudioSourceHealthChecker (one HEAD per source), AudioSourceHealthScheduler
-                             (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*)
+                             (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*), WordTimingSync (Content Sync, 6 days)
                              · …/surahs/{n}/waveform — audio_waveform: client/ (SurahAudioReader: HTTP + ffmpeg, LoudnessMeter,
                              WaveformProperties: tajweed.waveform.*), service/impl/WaveformQueue (one file at a time)
     dictionary/              F52: GET /v1/dictionaries, /search?q=, /roots?letter=, /{book}/entries/{number} ·

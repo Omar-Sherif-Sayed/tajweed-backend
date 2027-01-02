@@ -157,6 +157,16 @@ surah's name — in 12 of our languages (ru, es, it, fr, ur, id, zh, tr, bn, ms;
 others, which is not used. Kept in memory for a day only — never in the database or a file (their terms: a copy kept
 longer than a week only through Content Sync).
 
+## The Quran Foundation — the times of the words, since 2027-01-02
+
+| | |
+| --- | --- |
+| What | When each word of each ayah is recited, in three recitations of theirs: 12 (al-Husary teaching), 9 (al-Minshawi murattal), 2 (Abdul Basit murattal) — the recordings we play from EveryAyah |
+| Who made them | quran-align, © 2016 Collin Fair, **CC BY 4.0**, some corrected by the Quran Foundation. A page that uses them names both |
+| How | Content Sync, resource `recitations:2,9,12` (`WordTimingSync`, at least every 7 days). The ordinary address of the recitations is for reading online: a copy made from it may not be kept longer than a week |
+| Checks | Made by a machine, so each ayah is checked: as many words as our text, in order, none over another. An ayah that fails is not stored; a recitation with fewer than 6,000 good ayahs is refused whole |
+| Where | The table `ayah_word_timing` only, never in a file of a repository |
+
 ## The Quran Foundation — translations of the meanings, since 1.10.0
 
 Kept through Content Sync (`translations:<ids>`), like the tafsirs; the chosen list and why: `content/reviewed/translations.csv`

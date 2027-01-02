@@ -40,6 +40,7 @@ radio stations of the reciters added on 2026-12-01, now linked to them (the radi
 | 1.11.0 | `V1_11_0__topics.sql` | «أبواب العلم»: `topic_group`, `topic`, `topic_station`, `topic_station_chapter`, `topic_ayah`, `topic_link`; keys and titles only, written again at every start from `content/reviewed/topics.json` ([the columns](../../../tajweed-docs/docs/plan/topics-plan.md)) (2026-12-29) |
 | 1.12.0 | `V1_12_0__lives.sql` | «السير»: `life`, `life_group`, `life_group_member`, `life_group_hadith`, `life_chapter`, `life_ayah`, `life_link`, `life_book`; names and keys only, no text of any book (2026-12-30, approved by the author) |
 | 1.13.0 | `V1_13_0__life_teacher.sql` | «شجرة العلماء»: `life_teacher` — who learnt from whom, `student_id` and `teacher_id` (→ `life`), `manner` (`STUDIED`, `NARRATED`), and the sentence that says so: `book_id`, `chapter`, `item`, `quote`; written by `LifeImport` from `teachers.json` (places only) (2027-01-02, approved by the author) |
+| 1.14.0 | `V1_14_0__ayah_word_timing.sql` | `ayah_word_timing` — when each word of an ayah is recited, for the lessons of tajweed; filled by `WordTimingSync` (2027-01-02, approved by the author) |
 
 **Gathered on 2027-01-01, before the first deployment** ([the plan](../../../tajweed-docs/docs/plan/book-tables-plan.md)): 34 versioned migrations became the 19 above, and the tables
 `dua_*` became `book_*` (`dua_name` is `book_name_of_allah`). Where this file says «since 1.14.0» and the like, it means the numbers of before. A database or a
@@ -178,6 +179,13 @@ listed only when its audio file answered `200` with audio on the check day (`con
 are taken from each file; mp3quran's page drawings are not. A surah's timings are imported only when they hold every
 ayah of the Tanzil count and the times go forward; the ones that do not are listed with their reason in
 `content/reviewed/timing-exclusions.csv`, and the import refuses both an unlisted failure and a listed surah that passes.
+
+### `ayah_word_timing` — when each word is recited (since 1.14.0)
+
+`pk_id` serial · `recitation_id` · `surah_id` · `ayah_number` · `word` · `start_ms` · `end_ms` (`ck_ayah_word_timing_order`: end after start; `uk_ayah_word_timing`) · audit.
+Three recitations: 30 (al-Husary teaching), 1 (al-Minshawi murattal), 10 (Abdul Basit murattal). The times are from the start of **the ayah's own file** (the recitation's
+`audio_source` of the kind `AYAH_FILE`), never of the surah's file. `word` counts the pieces of `text_uthmani` that hold a letter, from 1, after the basmala
+(`basmala_word_count`). An ayah is here with all its words or not at all; where it is absent, the ayah is played whole. Content of the Quran Foundation: this database only.
 
 ### Run-time state (never content)
 
