@@ -1,7 +1,7 @@
 # AGENTS.md — tajweed-backend
 
 > **What there is** (2027-01-01): the Quran, its search and its printed pages; the reciters and the radio; the hadith (HadeethEnc, sunnah.com, and the editions of our own), with their
-> commentaries; the tafsirs, the translations, the meanings of the words and the dictionary; the adhkar and the books; the subjects and the Lives; the mosques. Flyway: 19 versioned migrations.
+> commentaries; the tafsirs, the translations, the meanings of the words and the dictionary; the adhkar and the books; the subjects and the Lives; the mosques. Flyway: 20 versioned migrations.
 > How it came to be, task by task: [`docs/history.md`](docs/history.md), then the session records of the documentation repository.
 
 ## Read first
@@ -76,11 +76,14 @@ every library, is `docs/plan/backend-plan.md` of the documentation repository.
 - ⚠ **After every change of the subjects' chapters** run `python -X utf8 tools/check-topic-marks.py`, and with `--twins`; it ends with «0 left to correct».
 - Rulers, penalties, greeting non-Muslims and nabidh stand in no subject (the author, R22, R24). A scholar's life is taken whole or left out.
 - The **first** group of an event of the Seerah is its stage (the one with `from` and `to`); a group without them, as `battles`, is a list across the stages. A Companion is in a group only when a book we hold says so.
+- **Who learnt from whom** (`teachers.json` → `life_teacher`): the places of the sentences only, `BOOK/chapter:item` and its words from – to; the sentence is cut from the book at import. A link is added when a book here states it, never from memory.
 - ⚠ A book read again with its texts numbered otherwise moves the places `book/chapter:from-to`: read them again.
 - ⚠ `LifeImport` and `TopicImport` build a column's name from the shelf's (`BOOK` + `_chapter_id`), and `BookPartRepository` a table's from `hisn_` or `book_`: a search for the full name does not find them.
 
 **The dictionary and the meanings**
 - **Never tie a meaning to an ayah by the root or the spelling alone**: measured, it shows another word's meaning. `WORD_MEANINGS_LOAD_ON_START=true` runs **after** the dictionary.
+- **The encyclopedia of terms** (`/v1/terms`, `search/TermIndex`) is gathered in memory from the titles of five books of terms; no table. `content/reviewed/terms.json` says which entries are left out (`hidden`: they teach
+  that creation is a manifestation of Allah or that men share in His command) and which titles are no term. A book added to it is searched for such words first.
 - The Quranic Arabic Corpus is used unchanged and named with its link; a root may be wrong, and a client says so. ⚠ The rights of the modern editions' tashkeel are settled before the public release.
 
 **The Quran Foundation**: a filter names a group once with its ids together; a refused token starts again from a bootstrap (`asksForBootstrap()`); the page glyphs are checked against `mushaf_line` before they are kept.

@@ -3,7 +3,9 @@ package io.github.omarsherifsayed.tajweed.business.life.repository;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeBook;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeDate;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeGroup;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePerson;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePlace;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeTeacher;
 import io.github.omarsherifsayed.tajweed.business.life.service.LifePart;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicScholarChapter;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicSurah;
@@ -222,6 +224,43 @@ public class LifeRepository {
                 + "and a.status = 'REVIEWED' and b.status = 'REVIEWED' and (?::text is null or ?::text in (a.code, b.code)) order by k.pk_id",
                 (rs, n) -> new Kinship(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getString(5),
                         new AyahPlace(rs.getInt(6), rs.getInt(7))), part.name(), code, code);
+    }
+
+    /**
+     * The links between students and their teachers.
+     *
+     * @param life one life, on either side, or {@code null} for all
+     * @return the links, by the years the books' authors died
+     */
+    public List<DtoLifeTeacher> teachers(Integer life) {
+        return jdbc.query("select s.part, s.code, t.part, t.code, k.manner, b.title, b.author, c.title, k.quote from life_teacher k "
+                + "join life s on s.pk_id = k.student_id join life t on t.pk_id = k.teacher_id join book b on b.pk_id = k.book_id "
+                + "join book_chapter c on c.book_id = b.pk_id and c.position = k.chapter where s.status = 'REVIEWED' and t.status = 'REVIEWED' "
+                + "and (?::int is null or ?::int in (k.student_id, k.teacher_id)) order by k.pk_id",
+                (rs, n) -> new DtoLifeTeacher(key(rs.getString(1), rs.getString(2)), key(rs.getString(3), rs.getString(4)), rs.getString(5),
+                        rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9)), life, life);
+    }
+
+    /**
+     * The men of the tree of teachers: everyone who is in a link.
+     *
+     * @return the men, by part, then in the order of the lives
+     */
+    public List<DtoLifePerson> people() {
+        return jdbc.query("select part, code, name_ar, died_ah from life where status = 'REVIEWED' and pk_id in "
+                + "(select student_id from life_teacher union select teacher_id from life_teacher) order by part, position",
+                (rs, n) -> new DtoLifePerson(key(rs.getString(1), rs.getString(2)), rs.getString(3), rs.getObject(4, Integer.class)));
+    }
+
+    /**
+     * A life's key in an answer, as its address ends.
+     *
+     * @param part its part in the table
+     * @param code its code
+     * @return e.g. {@code scholars/nafi}
+     */
+    private static String key(String part, String code) {
+        return LifePart.valueOf(part).getPath() + "/" + code;
     }
 
     /**

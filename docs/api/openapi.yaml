@@ -15,6 +15,9 @@ tags:
 - name: Lives
   description: "The prophets, the Seerah, the Companions with the Caliphs, and the\
     \ scholars: their ayahs, hadiths and books."
+- name: Terms
+  description: "The terms of the sciences, each as the classical books define it,\
+    \ by the year their authors died."
 - name: Hadith
   description: "HadeethEnc's encyclopedia: categories, hadiths, grades, explanations,\
     \ translations."
@@ -330,6 +333,137 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseListDtoTopicName"
+  /v1/terms:
+    get:
+      tags:
+      - Terms
+      summary: "The terms: those that answer a search, those of a letter, or all,\
+        \ the ones in most books first"
+      operationId: getTerms
+      parameters:
+      - name: q
+        in: query
+        description: "A term or a part of it, with or without tashkeel"
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          minLength: 0
+      - name: letter
+        in: query
+        description: "The first letter, without the article"
+        required: false
+        schema:
+          type: string
+          pattern: "[ابتثجحخدذرزسشصضطظعغفقكلمنهوي]"
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+          maximum: 5000
+          minimum: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 60
+          maximum: 200
+          minimum: 1
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoTerms"
+  /v1/terms/{slug}:
+    get:
+      tags:
+      - Terms
+      summary: "One term with what every book says of it, whole"
+      operationId: getTerm
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 150
+          minLength: 0
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoTerm"
   /v1/tafsirs:
     get:
       tags:
@@ -1648,6 +1782,108 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoLife"
+  /v1/lives/{part}/{code}/teachers:
+    get:
+      tags:
+      - Lives
+      summary: "The teachers and the students of a life, each with the book's sentence\
+        \ that says so"
+      operationId: getLifeTeachers
+      parameters:
+      - name: part
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: code
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoLifeTeachers"
+  /v1/lives/teachers:
+    get:
+      tags:
+      - Lives
+      summary: "Who learnt from whom among the lives: the men, and the links with\
+        \ the book's sentence that says so"
+      operationId: getTeachers
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseDtoLifeTeachers"
   /v1/lives/passages/{surah}/{from}/{to}:
     get:
       tags:
@@ -3696,6 +3932,162 @@ components:
           type: string
         nameAr:
           type: string
+    BaseResponseDtoTerms:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoTerms"
+    DtoDictionary:
+      type: object
+      description: "A book of the dictionary: kind, title, author, edition and the\
+        \ number of its entries."
+      properties:
+        code:
+          type: string
+        category:
+          type: string
+          enum:
+          - LANGUAGE
+          - GHARIB
+          - TERMS
+          - TOPICS
+          - COLLOQUIAL
+        title:
+          type: string
+        author:
+          type: string
+        deathYearHijri:
+          type: integer
+          format: int32
+        edition:
+          type: string
+        publisher:
+          type: string
+        sourceUrl:
+          type: string
+        entryCount:
+          type: integer
+          format: int32
+    DtoTermLetter:
+      type: object
+      description: A letter and how many terms begin with it.
+      properties:
+        letter:
+          type: string
+        count:
+          type: integer
+          format: int32
+    DtoTermSummary:
+      type: object
+      description: "A term in a list, with the books that define it."
+      properties:
+        slug:
+          type: string
+        name:
+          type: string
+        dictionaries:
+          type: array
+          items:
+            type: string
+    DtoTerms:
+      type: object
+      description: "One page of the terms: all of them, those of a letter, or those\
+        \ that answer a search."
+      properties:
+        all:
+          type: integer
+          format: int32
+        total:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+        letters:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTermLetter"
+        dictionaries:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoDictionary"
+        terms:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTermSummary"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
+    BaseResponseDtoTerm:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoTerm"
+    DtoTerm:
+      type: object
+      description: "A term as each scholar defined it, by the year he died."
+      properties:
+        slug:
+          type: string
+        name:
+          type: string
+        books:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTermBook"
+        previous:
+          $ref: "#/components/schemas/DtoTermSummary"
+        next:
+          $ref: "#/components/schemas/DtoTermSummary"
+        credit:
+          $ref: "#/components/schemas/DtoCredit"
+    DtoTermBook:
+      type: object
+      description: A book and its entries about a term.
+      properties:
+        dictionary:
+          $ref: "#/components/schemas/DtoDictionary"
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTermEntry"
+    DtoTermEntry:
+      type: object
+      description: "One entry of a book about a term, whole."
+      properties:
+        number:
+          type: integer
+          format: int32
+        head:
+          type: string
+        volume:
+          type: integer
+          format: int32
+        page:
+          type: integer
+          format: int32
+        chapter:
+          type: string
+        text:
+          type: string
     BaseResponseDtoTafsirs:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -5030,6 +5422,62 @@ components:
         ayahTo:
           type: integer
           format: int32
+    BaseResponseDtoLifeTeachers:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DtoLifeTeachers"
+    DtoLifePerson:
+      type: object
+      description: A man of the tree of teachers.
+      properties:
+        key:
+          type: string
+        nameAr:
+          type: string
+        diedAh:
+          type: integer
+          format: int32
+    DtoLifeTeacher:
+      type: object
+      description: "A student and his teacher, with the book's sentence that says\
+        \ so."
+      properties:
+        student:
+          type: string
+        teacher:
+          type: string
+        manner:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
+        chapter:
+          type: string
+        quote:
+          type: string
+    DtoLifeTeachers:
+      type: object
+      description: "Who learnt from whom among the lives: the men and the links between\
+        \ them."
+      properties:
+        people:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifePerson"
+        links:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeTeacher"
     BaseResponseDtoLifePassage:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -5613,37 +6061,6 @@ components:
             $ref: "#/components/schemas/DtoDictionary"
         credit:
           $ref: "#/components/schemas/DtoCredit"
-    DtoDictionary:
-      type: object
-      description: "A book of the dictionary: kind, title, author, edition and the\
-        \ number of its entries."
-      properties:
-        code:
-          type: string
-        category:
-          type: string
-          enum:
-          - LANGUAGE
-          - GHARIB
-          - TERMS
-          - TOPICS
-          - COLLOQUIAL
-        title:
-          type: string
-        author:
-          type: string
-        deathYearHijri:
-          type: integer
-          format: int32
-        edition:
-          type: string
-        publisher:
-          type: string
-        sourceUrl:
-          type: string
-        entryCount:
-          type: integer
-          format: int32
     BaseResponseDtoDictionaryEntry:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

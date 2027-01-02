@@ -25,7 +25,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * Writes the Lives from {@link LifeManifest}: every row anew, in one transaction, at start and daily, as a book that is read again or a sync
+ * Writes the Lives from {@link LifeManifest}, and who learnt from whom from {@link TeacherManifest}: every row anew, in one transaction, at start and daily, as a book that is read again or a sync
  * may have changed the chapters they point to. A key that is not found is told in the log and left out; an event or a Companion that
  * finds none of its chapters is left out too. A date is kept only when its words stand in its chapter.
  */
@@ -63,7 +63,7 @@ public class LifeImport {
      */
     @EventListener(ApplicationReadyEvent.class)
     public void onReady() {
-        run(LifeManifest.read());
+        run(LifeManifest.read(), TeacherManifest.read());
     }
 
     /**
@@ -72,17 +72,21 @@ public class LifeImport {
     @Scheduled(cron = "${tajweed.lives.cron}", zone = "UTC")
     @SchedulerLock(name = "lives", lockAtLeastFor = "PT5M", lockAtMostFor = "PT30M")
     public void daily() {
-        run(LifeManifest.read());
+        run(LifeManifest.read(), TeacherManifest.read());
     }
 
     /**
      * Writes every row anew. When something fails the rows stay as they were, and the log tells it.
      *
      * @param manifest the groups and the lives
+     * @param teachers who learnt from whom
      */
-    void run(LifeManifest manifest) {
+    void run(LifeManifest manifest, TeacherManifest teachers) {
         try {
-            transaction.executeWithoutResult(status -> write(manifest));
+            transaction.executeWithoutResult(status -> {
+                Map<LifePart, Map<String, Integer>> lives = write(manifest);
+                teachers(teachers, lives);
+            });
         } catch (RuntimeException e) {
             log.error("The Lives were not written", e);
         }
@@ -92,8 +96,9 @@ public class LifeImport {
      * Writes the groups, the lives with what they hold, then the kinships between them.
      *
      * @param manifest the groups and the lives
+     * @return the lives' rows by part and code
      */
-    private void write(LifeManifest manifest) {
+    private Map<LifePart, Map<String, Integer>> write(LifeManifest manifest) {
         jdbc.query("select pg_advisory_xact_lock(?)", rs -> { }, LOCK);
         jdbc.update("delete from life");
         jdbc.update("delete from life_group");
@@ -135,6 +140,47 @@ public class LifeImport {
             }
         }
         log.info("Lives written: {} lives, {} chapters, {} ayahs, {} books", id, count("life_chapter"), count("life_ayah"), count("life_book"));
+        return lives;
+    }
+
+    /**
+     * Writes who learnt from whom, each with the sentence of the book that says so, cut by its words. A link whose book or life is not here
+     * is left out and told in the log.
+     *
+     * @param manifest the links
+     * @param lives    the lives' rows by part and code
+     */
+    private void teachers(TeacherManifest manifest, Map<LifePart, Map<String, Integer>> lives) {
+        int left = 0;
+        for (TeacherManifest.Link l : manifest.links()) {
+            Integer student = row(lives, l.student());
+            Integer teacher = row(lives, l.teacher());
+            String[] at = l.place().split("[/:]");
+            List<Map<String, Object>> item = jdbc.queryForList("select b.pk_id, i.text from book_item i join book_chapter c on c.pk_id = i.chapter_id "
+                    + "join book b on b.pk_id = c.book_id where b.code = ? and c.position = ? and i.position = ?", at[0], Integer.valueOf(at[1]),
+                    Integer.valueOf(at[2]));
+            if (student == null || teacher == null || item.isEmpty()) {
+                left++;
+                continue;
+            }
+            List<String> words = List.of(item.getFirst().get("text").toString().strip().split("\\s+"));
+            jdbc.update("insert into life_teacher (student_id, teacher_id, manner, book_id, chapter, item, quote) values (?, ?, ?, ?, ?, ?, ?)", student,
+                    teacher, l.manner(), item.getFirst().get("pk_id"), Integer.valueOf(at[1]), Integer.valueOf(at[2]),
+                    String.join(" ", words.subList(l.words().getFirst() - 1, l.words().getLast())));
+        }
+        log.info("Teachers written: {} links, {} left out", count("life_teacher"), left);
+    }
+
+    /**
+     * The row of a life.
+     *
+     * @param lives the lives' rows by part and code
+     * @param key   its key: {@code SCHOLAR/nafi}
+     * @return its row, or {@code null}
+     */
+    private static Integer row(Map<LifePart, Map<String, Integer>> lives, String key) {
+        String[] k = key.split("/");
+        return lives.getOrDefault(LifePart.valueOf(k[0]), Map.of()).get(k[1]);
     }
 
     /**

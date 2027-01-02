@@ -90,7 +90,7 @@ class LifeImportIntegrationTest {
     @DisplayName("Every part gives its lives counted: an event without chapters is left out, a life under review is not shown")
     void lives() throws Exception {
         // when
-        lifeImport.run(manifest());
+        lifeImport.run(manifest(), teachers());
         // then
         mockMvc.perform(get("/v1/lives")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.parts.length()").value(4))
@@ -124,7 +124,7 @@ class LifeImportIntegrationTest {
     @DisplayName("An event gives its hadiths, its chapters with their first words, its dates in the books' words, and the joined places of its first book")
     void event() throws Exception {
         // when
-        lifeImport.run(manifest());
+        lifeImport.run(manifest(), teachers());
         // then: 2:5-7, 2:7-9 and 2:10 touch; the second book's place is not of the first; the third date's words are not in its chapter
         mockMvc.perform(get("/v1/lives/seerah/first")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.position").value(1))
@@ -151,7 +151,7 @@ class LifeImportIntegrationTest {
     @DisplayName("A prophet's page gives the ayahs of his name and the kinships on either side; a part's page its groups' hadiths")
     void prophet() throws Exception {
         // when
-        lifeImport.run(manifest());
+        lifeImport.run(manifest(), teachers());
         // then
         mockMvc.perform(get("/v1/lives/prophets/son")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.named.length()").value(1))
@@ -175,17 +175,65 @@ class LifeImportIntegrationTest {
     }
 
     @Test
+    @DisplayName("Who learnt from whom is told with the book's own words, for everyone and for one life; a link to a book or a life not here is left out")
+    void whoLearntFromWhom() throws Exception {
+        // when
+        lifeImport.run(manifest(), teachers());
+        // then
+        mockMvc.perform(get("/v1/lives/teachers")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.links.length()").value(1))
+                .andExpect(jsonPath("$.data.links[0].student").value("seerah/last"))
+                .andExpect(jsonPath("$.data.links[0].teacher").value("prophets/father"))
+                .andExpect(jsonPath("$.data.links[0].manner").value("STUDIED"))
+                .andExpect(jsonPath("$.data.links[0].author").value("TEST FIRST AUTHOR"))
+                .andExpect(jsonPath("$.data.links[0].quote").value("words of the chapter"))
+                .andExpect(jsonPath("$.data.people.length()").value(2))
+                .andExpect(jsonPath("$.data.people[0].key").value("prophets/father"));
+        mockMvc.perform(get("/v1/lives/prophets/father/teachers")).andExpect(jsonPath("$.data.links.length()").value(1));
+        mockMvc.perform(get("/v1/lives/prophets/son/teachers")).andExpect(status().isOk()).andExpect(jsonPath("$.data.people.length()").value(0));
+        mockMvc.perform(get("/v1/lives/prophets/none/teachers")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    @DisplayName("The list of teachers names lives that are there, no man is his own teacher, and the ten readers reach the Prophet")
+    void tree() {
+        // when
+        List<TeacherManifest.Link> links = TeacherManifest.read().links();
+        // then
+        List<String> lives = LifeManifest.read().lives().stream().map(l -> l.part() + "/" + l.code()).toList();
+        assertThat(links).hasSize(231).allSatisfy(l -> {
+            assertThat(lives).contains(l.student(), l.teacher());
+            assertThat(l.student()).isNotEqualTo(l.teacher());
+            assertThat(l.words().getFirst()).isPositive().isLessThanOrEqualTo(l.words().getLast());
+        });
+        assertThat(links).extracting(l -> l.student() + l.teacher() + l.manner() + l.place()).doesNotHaveDuplicates();
+        for (String reader : List.of("nafi", "ibnkathir-makki", "abuamr", "ibnamir", "asim", "hamzah-zayyat", "kisai", "abujafar", "yaqub-hadrami", "khalaf")) {
+            List<String> reached = new java.util.ArrayList<>(List.of("SCHOLAR/" + reader));
+            for (int i = 0; i < reached.size(); i++) {
+                String at = reached.get(i);
+                links.stream().filter(l -> l.student().equals(at) && "STUDIED".equals(l.manner()) && !reached.contains(l.teacher())).map(TeacherManifest.Link::teacher)
+                        .forEach(t -> {
+                            if (!reached.contains(t)) {
+                                reached.add(t);
+                            }
+                        });
+            }
+            assertThat(reached).as(reader).contains("PROPHET/muhammad");
+        }
+    }
+
+    @Test
     @DisplayName("Written again, the rows are the same; a wrong list changes nothing")
     void again() {
         // given
-        lifeImport.run(manifest());
+        lifeImport.run(manifest(), teachers());
         int rows = count("life_chapter");
         // when
-        lifeImport.run(manifest());
+        lifeImport.run(manifest(), teachers());
         // then
         assertThat(count("life_chapter")).isEqualTo(rows);
         // when
-        lifeImport.run(new LifeManifest(List.of(), List.of(life(LifePart.SCHOLAR, "x", List.of("no-group"), null, null, null, null, null))));
+        lifeImport.run(new LifeManifest(List.of(), List.of(life(LifePart.SCHOLAR, "x", List.of("no-group"), null, null, null, null, null))), teachers());
         // then
         assertThat(count("life_chapter")).isEqualTo(rows);
     }
@@ -196,7 +244,7 @@ class LifeImportIntegrationTest {
         // when
         LifeManifest manifest = LifeManifest.read();
         // then
-        assertThat(manifest.lives()).extracting(l -> l.part() + "/" + l.code()).doesNotHaveDuplicates().hasSize(373)
+        assertThat(manifest.lives()).extracting(l -> l.part() + "/" + l.code()).doesNotHaveDuplicates().hasSize(446)
                 .contains("PROPHET/adam", "SEERAH/badr", "COMPANION/abu-bakr", "SCHOLAR/ibnqayyim");
         List<String> groups = manifest.groups().stream().map(g -> g.part() + "/" + g.code()).toList();
         assertThat(groups).doesNotHaveDuplicates().hasSize(38);
@@ -242,6 +290,18 @@ class LifeImportIntegrationTest {
      */
     private static String letters(String text) {
         return text.replaceAll("[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640اأإآٱء]", "").replace('ى', 'ي').replace("وو", "و").replace("برهم", "برهيم");
+    }
+
+    /**
+     * Who learnt from whom, made up: one link that is there, one whose book is not, and one whose student is not.
+     *
+     * @return the list
+     */
+    private static TeacherManifest teachers() {
+        return new TeacherManifest("TEST ONLY", List.of(
+                new TeacherManifest.Link("SEERAH/last", "PROPHET/father", "STUDIED", "TEST_FIRST/1:1", List.of(3, 6)),
+                new TeacherManifest.Link("SEERAH/last", "PROPHET/father", "STUDIED", "TEST_NONE/1:1", List.of(1, 1)),
+                new TeacherManifest.Link("SEERAH/none", "PROPHET/father", "STUDIED", "TEST_FIRST/1:1", List.of(1, 1))));
     }
 
     /**

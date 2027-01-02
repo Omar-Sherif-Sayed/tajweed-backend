@@ -18,6 +18,9 @@ import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePa
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePassage;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePlace;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeSummary;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePerson;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeTeacher;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeTeachers;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLives;
 import io.github.omarsherifsayed.tajweed.business.life.service.LifePart;
 import io.github.omarsherifsayed.tajweed.business.life.service.LifeRetrievalService;
@@ -35,6 +38,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -138,6 +143,23 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
         return new DtoLife(part.getPath(), life, whole.groups().stream().filter(g -> life.groups().contains(g.code())).toList(), at + 1,
                 lives.size(), stage, at == 0 ? null : name(lives.get(at - 1)), at + 1 == lives.size() ? null : name(lives.get(at + 1)),
                 named, quoted(id), hadithChapters, chapters(id), links(part, code), passages.getTafsirName(), credits);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @param path its part's name in the address
+     * @param code its code
+     * @return the men and the links
+     */
+    @Override
+    public DtoLifeTeachers getTeachers(String path, String code) {
+        Integer life = path == null ? null : repository.lives(find(path)).stream().filter(l -> l.code().equals(code)).findFirst()
+                .orElseThrow(() -> new BaseException(ErrorCode.NOT_FOUND_LIFE)).id();
+        List<DtoLifeTeacher> links = repository.teachers(life);
+        Set<String> in = links.stream().flatMap(l -> Stream.of(l.student(), l.teacher())).collect(Collectors.toSet());
+        List<DtoLifePerson> people = repository.people().stream().filter(p -> in.contains(p.key())).toList();
+        return new DtoLifeTeachers(people, links);
     }
 
     /**

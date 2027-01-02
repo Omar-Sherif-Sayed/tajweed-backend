@@ -4,6 +4,7 @@ import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLife;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePartNames;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePartPage;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePassage;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeTeachers;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLives;
 import io.github.omarsherifsayed.tajweed.business.life.service.LifeRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
@@ -91,6 +92,32 @@ public class LifeRetrievalController {
     @GetMapping(path = "/{part}/{code}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoLife>> getLife(@PathVariable String part, @PathVariable String code, Locale locale) {
         return ok(locale, service.getLife(part, code));
+    }
+
+    /**
+     * Who learnt from whom.
+     *
+     * @param locale the request's language (for the message)
+     * @return {@code 200} with the men and the links
+     */
+    @Operation(summary = "Who learnt from whom among the lives: the men, and the links with the book's sentence that says so")
+    @GetMapping(path = "/teachers", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoLifeTeachers>> getTeachers(Locale locale) {
+        return ok(locale, service.getTeachers(null, null));
+    }
+
+    /**
+     * The teachers and the students of a life.
+     *
+     * @param part   its part
+     * @param code   its code
+     * @param locale the request's language
+     * @return {@code 200} with its links, none when no book here states one
+     */
+    @Operation(summary = "The teachers and the students of a life, each with the book's sentence that says so")
+    @GetMapping(path = "/{part}/{code}/teachers", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<DtoLifeTeachers>> getLifeTeachers(@PathVariable String part, @PathVariable String code, Locale locale) {
+        return ok(locale, service.getTeachers(part, code));
     }
 
     /**

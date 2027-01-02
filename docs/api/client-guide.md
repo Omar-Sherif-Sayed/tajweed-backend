@@ -118,6 +118,15 @@ Rules:
 - When `rootInferred` is true the screen says the root is not written in the book. An ayah inside an entry is shown as the book has it, never as the mushaf.
 - The books are Arabic in every interface language (`lang="ar"`, right to left).
 
+### The encyclopedia of terms
+
+| Need | Call |
+| --- | --- |
+| The terms of a letter, those that answer a search, or the ones in most books | `GET /v1/terms?letter=ش` · `?q=` · neither; with `page` and `size` — `letters` with their counts, `dictionaries` the books |
+| One term | `GET /v1/terms/{slug}` — `books` by the year their authors died, each with its entries whole; `previous`, `next` |
+
+- Two words that differ in their vowels alone are one page: show each entry under its own `head`.
+
 ## 4.2 The words of an ayah (F34, F52)
 
 | Need | Call |
@@ -353,6 +362,7 @@ Foundation's or sunnah.com's APIs itself — only the audio files and streams, t
 | The lives by name alone, for a search | `GET /v1/lives/names` |
 | A part with what its page shows | `GET /v1/lives/{part}` — `prophets`, `seerah`, `companions`, `scholars` |
 | A life, whole | `GET /v1/lives/{part}/{code}` |
+| Who learnt from whom, the men and the links with the book's sentence | `GET /v1/lives/teachers`; of one life: `GET /v1/lives/{part}/{code}/teachers` |
 | A place of the Quran with its explanation | `GET /v1/lives/passages/{surah}/{from}/{to}` |
 
 - The Rightly Guided Caliphs are the group `caliphs` of `companions`; `hadiths` of that part gives the hadith each group opens with.
