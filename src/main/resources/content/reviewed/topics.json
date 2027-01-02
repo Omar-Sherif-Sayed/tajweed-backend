@@ -7158,7 +7158,8 @@
         "prayer",
         "fasting",
         "sleep",
-        "remembrance"
+        "remembrance",
+        "prophet-day"
       ],
       "stations": [
         {
@@ -7602,6 +7603,194 @@
       ]
     },
     {
+      "code": "beginning",
+      "group": "creation",
+      "nameAr": "بدء الخلق",
+      "status": "REVIEWED",
+      "opening": "30:27",
+      "links": [
+        "heavens",
+        "earth",
+        "angels",
+        "jinn",
+        "human"
+      ],
+      "stations": [
+        {
+          "title": "وهو الذي يبدأ الخلق ثم يعيده",
+          "tafsir": "القيامة جميعا|هؤلاء كيف|الرسول- لمنكري|الذي يبدا|ان انتقام",
+          "quoted": [
+            "30:27"
+          ],
+          "chapters": [
+            "bukhari/59/1.00",
+            "bukhari/97/8.00"
+          ]
+        },
+        {
+          "title": "وكان عرشه على الماء",
+          "tafsir": "ايام، وكان",
+          "chapters": [
+            "bukhari/97/22.00"
+          ]
+        },
+        {
+          "title": "كتابة مقادير الخلائق",
+          "tafsir": "الامراض والجوع|شيء خلقناه|وعلا- مفاتح",
+          "links": [
+            "destiny"
+          ],
+          "chapters": [
+            "bukhari/82/2.00",
+            "muslim/46/2.00",
+            "tirmidhi/32/17.00"
+          ]
+        },
+        {
+          "title": "خلق السماوات والأرض في ستة أيام",
+          "tafsir": "استوى -سبحانه|ربكم الله|العرش -اي|ايام لحكمة|اصناف المخلوقات|خلقه استواء|المشركين موبخا|وجعل سبحانه|استوى سبحانه|فقضى الله",
+          "chapters": [
+            "bukhari/65/9.08"
+          ]
+        },
+        {
+          "title": "سبع سماوات، وسبع أرضين",
+          "tafsir": "سموات، وخلق|سموات متناسقة",
+          "links": [
+            "heavens",
+            "earth"
+          ],
+          "chapters": [
+            "bukhari/59/2.00"
+          ]
+        },
+        {
+          "title": "النجوم",
+          "tafsir": "ولقد زينا|الناس النجوم|الدنيا بزينة",
+          "links": [
+            "heavens"
+          ],
+          "chapters": [
+            "bukhari/59/3.00",
+            "abudawud/30/22.00"
+          ]
+        },
+        {
+          "title": "الشمس والقمر",
+          "tafsir": "ضياء، وجعل|لهم الشمس|والقمر اية|والقمر والليل",
+          "links": [
+            "heavens"
+          ],
+          "chapters": [
+            "bukhari/59/4.00"
+          ]
+        },
+        {
+          "title": "الرياح",
+          "tafsir": "الرياح الطيبة|الرياح فتثير",
+          "links": [
+            "weather"
+          ],
+          "chapters": [
+            "bukhari/59/5.00"
+          ]
+        },
+        {
+          "title": "وجعلنا من الماء كل شيء حي",
+          "tafsir": "والارض كانتا|ماء، فالماء",
+          "chapters": [
+            "muslim/46/1.00"
+          ]
+        },
+        {
+          "title": "ذكر الملائكة",
+          "tafsir": "والدنيوية، خالق|والارض، والذين|الله وينزهونه",
+          "links": [
+            "angels"
+          ],
+          "chapters": [
+            "bukhari/59/6.00",
+            "muslim/55/10.00"
+          ]
+        },
+        {
+          "title": "ما جاء في صفة الجنة وأنها مخلوقة",
+          "tafsir": "وبادروا بطاعتكم|واخبر -ايها",
+          "links": [
+            "paradise"
+          ],
+          "chapters": [
+            "bukhari/59/8.00",
+            "bukhari/59/9.00",
+            "abudawud/42/25.00"
+          ]
+        },
+        {
+          "title": "صفة النار وأنها مخلوقة",
+          "tafsir": "فان عجزتم",
+          "links": [
+            "fire"
+          ],
+          "chapters": [
+            "bukhari/59/10.00"
+          ]
+        },
+        {
+          "title": "ذكر الجن",
+          "tafsir": "وخلقنا ابا|ابا الانسان|خلقت الجن",
+          "links": [
+            "jinn"
+          ],
+          "chapters": [
+            "bukhari/59/12.00"
+          ]
+        },
+        {
+          "title": "صفة إبليس وجنوده",
+          "tafsir": "عليكم بخلق|تعالى منكرا|حين امرنا",
+          "links": [
+            "jinn"
+          ],
+          "chapters": [
+            "bukhari/59/11.00"
+          ]
+        },
+        {
+          "title": "وبث فيها من كل دابة",
+          "tafsir": "السماوات بارتفاعها|عظمته وقدرته",
+          "links": [
+            "animals"
+          ],
+          "chapters": [
+            "bukhari/59/14.00",
+            "bukhari/59/15.00",
+            "bukhari/59/16.00",
+            "bukhari/59/17.00"
+          ]
+        },
+        {
+          "title": "خلق آدم وذريته",
+          "tafsir": "للناس حين|صوت، وهذا|شيء، وبدا|الرسول-: حين",
+          "links": [
+            "human",
+            "prophets"
+          ],
+          "chapters": [
+            "bukhari/60/1.00",
+            "bukhari/97/19.00"
+          ]
+        },
+        {
+          "title": "إن رحمتي سبقت غضبي",
+          "tafsir": "صدقوا بايات|واجعلنا ممن",
+          "chapters": [
+            "bukhari/97/15.00",
+            "muslim/50/4.00"
+          ]
+        }
+      ]
+    },
+    {
       "code": "heavens",
       "group": "creation",
       "nameAr": "السماوات",
@@ -7613,7 +7802,8 @@
         "earth",
         "tawhid",
         "angels",
-        "weather"
+        "weather",
+        "beginning"
       ],
       "stations": [
         {
@@ -10378,7 +10568,8 @@
         "prayer",
         "charity",
         "remembrance",
-        "lands"
+        "lands",
+        "madinah"
       ],
       "stations": [
         {
@@ -15968,6 +16159,899 @@
       ]
     },
     {
+      "code": "prophet-day",
+      "group": "history",
+      "nameAr": "يوم النبي ﷺ",
+      "status": "REVIEWED",
+      "opening": "33:21",
+      "links": [
+        "shamail",
+        "night-prayer",
+        "prayer",
+        "remembrance",
+        "sleep",
+        "food"
+      ],
+      "stations": [
+        {
+          "title": "من نام أول الليل وأحيا آخره",
+          "chapters": [
+            "bukhari/19/15.00",
+            "bukhari/19/7.00",
+            "ZAD_MAAD/711"
+          ]
+        },
+        {
+          "title": "الدعاء إذا انتبه بالليل",
+          "chapters": [
+            "bukhari/80/10.00",
+            "bukhari/80/7.00",
+            "ZAD_MAAD/41:10-12"
+          ]
+        },
+        {
+          "title": "السواك إذا قام من الليل",
+          "chapters": [
+            "bukhari/4/73.00",
+            "muslim/2/15.00",
+            "abudawud/1/30.00",
+            "nasai/1/2.00",
+            "SUNAN_DARIMI/1/20"
+          ]
+        },
+        {
+          "title": "صلاته ﷺ بالليل",
+          "tafsir": "وقم -ايها|والذين يكثرون|ترتفع جنوب|قم للصلاة|النبي- يعلم",
+          "chapters": [
+            "bukhari/19/10.00",
+            "bukhari/19/16.00",
+            "muslim/6/17.00",
+            "muslim/6/26.00",
+            "nasai/20/13.00",
+            "ZAD_MAAD/79",
+            "ZAD_MAAD/80",
+            "SHAMAIL_TIRMIDHI/41:4-6"
+          ]
+        },
+        {
+          "title": "طول القيام حتى ترم قدماه",
+          "chapters": [
+            "bukhari/19/6.00",
+            "muslim/52/18.00"
+          ]
+        },
+        {
+          "title": "تعاهد ركعتي الفجر وتخفيفهما",
+          "chapters": [
+            "bukhari/19/26.00",
+            "bukhari/19/27.00",
+            "bukhari/10/12.00",
+            "muslim/6/14.00",
+            "nasai/20/56.00",
+            "nasai/11/40.00",
+            "riyadussalihin/8/197.00",
+            "MUWATTA_YAHYA/7/5"
+          ]
+        },
+        {
+          "title": "الضجعة على الشق الأيمن بعد ركعتي الفجر",
+          "chapters": [
+            "bukhari/19/23.00",
+            "bukhari/19/24.00",
+            "nasai/20/58.00",
+            "riyadussalihin/8/198.00",
+            "SUNAN_DARIMI/2/147",
+            "SUNAN_DARIMI/2/148",
+            "ZAD_MAAD/78"
+          ]
+        },
+        {
+          "title": "صلاة الفجر بغلس، والقراءة فيها",
+          "tafsir": "زوال الشمس",
+          "chapters": [
+            "bukhari/9/27.00",
+            "bukhari/10/104.00",
+            "bukhari/10/105.00",
+            "muslim/5/40.00",
+            "muslim/4/35.00"
+          ]
+        },
+        {
+          "title": "الجلوس في مصلاه بعد الصبح",
+          "chapters": [
+            "bukhari/10/156.00",
+            "muslim/5/52.00",
+            "nasai/13/99.00"
+          ]
+        },
+        {
+          "title": "تعبير الرؤيا بعد صلاة الصبح",
+          "chapters": [
+            "bukhari/91/48.00",
+            "bukhari/23/93.00"
+          ]
+        },
+        {
+          "title": "ما يقول إذا أصبح وإذا أمسى",
+          "tafsir": "فاصبر - ايها|يقوله المكذبون|المؤمنون سبحوا|بشرعه، اذكروا|فقد وعدناك",
+          "chapters": [
+            "bukhari/80/16.00",
+            "muslim/48/18.00",
+            "tirmidhi/48/13.00",
+            "ZAD_MAAD/268:15-21"
+          ]
+        },
+        {
+          "title": "دخوله ﷺ إلى منزله",
+          "chapters": [
+            "muslim/36/13.00",
+            "riyadussalihin/5/135.00",
+            "ZAD_MAAD/270:1"
+          ]
+        },
+        {
+          "title": "كيف يكون الرجل في أهله",
+          "chapters": [
+            "bukhari/78/40.00",
+            "bukhari/69/8.00",
+            "bukhari/10/44.00"
+          ]
+        },
+        {
+          "title": "صلاة الضحى",
+          "chapters": [
+            "bukhari/19/32.00",
+            "bukhari/19/33.00",
+            "muslim/6/13.00",
+            "riyadussalihin/8/206.00",
+            "riyadussalihin/8/207.00",
+            "SUNAN_DARIMI/2/151",
+            "ZAD_MAAD/83"
+          ]
+        },
+        {
+          "title": "إذا لم يجد طعاما صام",
+          "chapters": [
+            "bukhari/30/21.00",
+            "muslim/13/32.00",
+            "abudawud/14/72.00",
+            "nasai/22/67.00"
+          ]
+        },
+        {
+          "title": "ما كان النبي ﷺ وأصحابه يأكلون",
+          "chapters": [
+            "bukhari/70/23.00",
+            "bukhari/81/17.00",
+            "ZAD_MAAD/39:3-10"
+          ]
+        },
+        {
+          "title": "تعليمه أصحابه، وتخولهم بالموعظة",
+          "chapters": [
+            "bukhari/3/11.00",
+            "bukhari/3/12.00",
+            "bukhari/3/30.00",
+            "bukhari/3/8.00"
+          ]
+        },
+        {
+          "title": "القائلة",
+          "chapters": [
+            "bukhari/79/39.00",
+            "bukhari/79/41.00",
+            "bukhari/79/40.00"
+          ]
+        },
+        {
+          "title": "صلاة الظهر، والركعتان قبلها وبعدها",
+          "chapters": [
+            "bukhari/9/11.00",
+            "bukhari/19/34.00",
+            "bukhari/19/29.00",
+            "abudawud/5/7.00",
+            "tirmidhi/2/198.00",
+            "nasai/6/2.00",
+            "ZAD_MAAD/77"
+          ]
+        },
+        {
+          "title": "صلاة العصر",
+          "chapters": [
+            "bukhari/9/13.00",
+            "muslim/5/34.00",
+            "muslim/4/34.00",
+            "tirmidhi/2/201.00"
+          ]
+        },
+        {
+          "title": "دخول الرجل على نسائه في اليوم",
+          "chapters": [
+            "bukhari/67/103.00",
+            "ZAD_MAAD/40"
+          ]
+        },
+        {
+          "title": "صلاة المغرب، والركعتان بعدها في البيت",
+          "chapters": [
+            "bukhari/9/18.00",
+            "muslim/5/38.00",
+            "tirmidhi/2/8.00",
+            "tirmidhi/6/71.00",
+            "ibnmajah/5/111.00"
+          ]
+        },
+        {
+          "title": "صلاة العشاء، وكراهية النوم قبلها والحديث بعدها",
+          "chapters": [
+            "bukhari/9/21.00",
+            "bukhari/9/23.00",
+            "bukhari/9/39.00",
+            "bukhari/9/40.00",
+            "bukhari/9/41.00",
+            "muslim/5/39.00"
+          ]
+        },
+        {
+          "title": "ما يقول إذا أوى إلى فراشه",
+          "chapters": [
+            "bukhari/80/12.00",
+            "bukhari/80/8.00",
+            "bukhari/80/5.00",
+            "muslim/48/17.00",
+            "ZAD_MAAD/41:6-8",
+            "SHAMAIL_TIRMIDHI/40:3-4",
+            "SHAMAIL_TIRMIDHI/40:6"
+          ]
+        },
+        {
+          "title": "فراشه ونومه ﷺ",
+          "chapters": [
+            "bukhari/61/24.00",
+            "bukhari/81/17.00",
+            "tirmidhi/24/27.00",
+            "SHAMAIL_TIRMIDHI/47:1"
+          ]
+        },
+        {
+          "title": "هديه ﷺ في يوم الجمعة",
+          "tafsir": "نادى المؤذن",
+          "chapters": [
+            "bukhari/11/10.00",
+            "muslim/7/17.00",
+            "ZAD_MAAD/86",
+            "ZAD_MAAD/88"
+          ]
+        },
+        {
+          "title": "من أتى مسجد قباء كل سبت",
+          "tafsir": "النبي- للصلاة",
+          "chapters": [
+            "bukhari/20/3.00",
+            "bukhari/20/4.00",
+            "muslim/15/97.00"
+          ]
+        },
+        {
+          "title": "يوم الاثنين والخميس",
+          "chapters": [
+            "abudawud/14/61.00",
+            "tirmidhi/8/44.00",
+            "ibnmajah/7/42.00",
+            "riyadussalihin/8/229.00"
+          ]
+        },
+        {
+          "title": "القصد والمداومة على العمل",
+          "chapters": [
+            "bukhari/81/18.00",
+            "bukhari/30/64.00",
+            "muslim/6/30.00"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "shamail",
+      "group": "history",
+      "nameAr": "شمائل النبي ﷺ",
+      "status": "REVIEWED",
+      "opening": "33:45",
+      "links": [
+        "prophet-day",
+        "prophets",
+        "character",
+        "clothing",
+        "food"
+      ],
+      "stations": [
+        {
+          "title": "نسبه ﷺ",
+          "chapters": [
+            "bukhari/61/13.00",
+            "muslim/43/1.00",
+            "muslim/43/2.00"
+          ]
+        },
+        {
+          "title": "أسماؤه وكنيته ﷺ",
+          "tafsir": "الرسول لقومك|دينه اشداء|من رجالكم",
+          "chapters": [
+            "bukhari/61/17.00",
+            "bukhari/61/20.00",
+            "muslim/43/34.00",
+            "SHAMAIL_TIRMIDHI/52:1"
+          ]
+        },
+        {
+          "title": "صفته ﷺ في التوراة",
+          "chapters": [
+            "bukhari/65/48.03",
+            "bukhari/34/50.00"
+          ]
+        },
+        {
+          "title": "صفة النبي ﷺ",
+          "chapters": [
+            "bukhari/61/23.00",
+            "muslim/43/25.00",
+            "muslim/43/28.00",
+            "muslim/43/27.00",
+            "muslim/43/31.00",
+            "SHAMAIL_TIRMIDHI/1:3-5"
+          ]
+        },
+        {
+          "title": "شعره ﷺ",
+          "chapters": [
+            "bukhari/77/68.00",
+            "muslim/43/26.00",
+            "muslim/43/24.00",
+            "SHAMAIL_TIRMIDHI/3:7",
+            "SHAMAIL_TIRMIDHI/4:3"
+          ]
+        },
+        {
+          "title": "شيبه ﷺ",
+          "chapters": [
+            "bukhari/77/66.00",
+            "muslim/43/29.00",
+            "SHAMAIL_TIRMIDHI/5:3-5"
+          ]
+        },
+        {
+          "title": "خاتم النبوة",
+          "chapters": [
+            "bukhari/61/22.00",
+            "muslim/43/30.00",
+            "SHAMAIL_TIRMIDHI/2:1"
+          ]
+        },
+        {
+          "title": "طيب رائحته ولين مسه ﷺ",
+          "chapters": [
+            "bukhari/77/80.00",
+            "muslim/43/21.00",
+            "muslim/43/22.00",
+            "abudawud/35/6.00",
+            "SHAMAIL_TIRMIDHI/33:2-3"
+          ]
+        },
+        {
+          "title": "لباسه ﷺ",
+          "chapters": [
+            "bukhari/77/18.00",
+            "bukhari/77/12.00",
+            "abudawud/34/3.00",
+            "tirmidhi/24/28.00",
+            "ZAD_MAAD/36:2-3",
+            "ZAD_MAAD/36:6",
+            "SHAMAIL_TIRMIDHI/8:1-3",
+            "SHAMAIL_TIRMIDHI/8:16-17",
+            "SHAMAIL_TIRMIDHI/18:1"
+          ]
+        },
+        {
+          "title": "عمامته ﷺ",
+          "chapters": [
+            "SHAMAIL_TIRMIDHI/17:1-4"
+          ]
+        },
+        {
+          "title": "خاتمه ﷺ",
+          "chapters": [
+            "bukhari/77/50.00",
+            "bukhari/77/46.00",
+            "muslim/37/12.00",
+            "muslim/37/15.00",
+            "SHAMAIL_TIRMIDHI/12:1-2",
+            "SHAMAIL_TIRMIDHI/12:4-5",
+            "SHAMAIL_TIRMIDHI/12:8"
+          ]
+        },
+        {
+          "title": "نعله ﷺ",
+          "chapters": [
+            "bukhari/77/41.00",
+            "tirmidhi/24/33.00",
+            "SHAMAIL_TIRMIDHI/11:1-3"
+          ]
+        },
+        {
+          "title": "سلاحه وآنيته ﷺ",
+          "chapters": [
+            "bukhari/57/5.00",
+            "bukhari/56/89.00",
+            "bukhari/74/30.00",
+            "SHAMAIL_TIRMIDHI/14:1-2"
+          ]
+        },
+        {
+          "title": "فراشه ﷺ",
+          "chapters": [
+            "bukhari/81/17.00",
+            "muslim/37/6.00",
+            "tirmidhi/24/27.00",
+            "SHAMAIL_TIRMIDHI/47:1"
+          ]
+        },
+        {
+          "title": "جلوسه واتكاؤه ﷺ",
+          "chapters": [
+            "bukhari/79/34.00",
+            "bukhari/79/35.00",
+            "bukhari/79/44.00",
+            "muslim/37/22.00",
+            "abudawud/43/25.00",
+            "tirmidhi/43/23.00",
+            "SHAMAIL_TIRMIDHI/21:2",
+            "SHAMAIL_TIRMIDHI/22:1-5"
+          ]
+        },
+        {
+          "title": "طعامه ﷺ",
+          "chapters": [
+            "bukhari/70/23.00",
+            "bukhari/70/21.00",
+            "bukhari/70/33.00",
+            "bukhari/70/32.00",
+            "SHAMAIL_TIRMIDHI/25:1-3",
+            "SHAMAIL_TIRMIDHI/25:5",
+            "SHAMAIL_TIRMIDHI/26:12-14",
+            "SHAMAIL_TIRMIDHI/30:1-2"
+          ]
+        },
+        {
+          "title": "شرابه ﷺ",
+          "chapters": [
+            "bukhari/74/26.00",
+            "bukhari/74/16.00",
+            "SHAMAIL_TIRMIDHI/32:1-3",
+            "SHAMAIL_TIRMIDHI/32:5"
+          ]
+        },
+        {
+          "title": "كلامه ﷺ",
+          "chapters": [
+            "bukhari/3/30.00",
+            "muslim/44/35.00",
+            "SHAMAIL_TIRMIDHI/34:1-2"
+          ]
+        },
+        {
+          "title": "قراءته ﷺ",
+          "chapters": [
+            "bukhari/66/29.00",
+            "bukhari/66/30.00",
+            "SHAMAIL_TIRMIDHI/45:1",
+            "SHAMAIL_TIRMIDHI/45:4-5"
+          ]
+        },
+        {
+          "title": "تبسمه وضحكه ﷺ",
+          "chapters": [
+            "bukhari/78/68.00",
+            "muslim/43/17.00",
+            "tirmidhi/49/10.00",
+            "SHAMAIL_TIRMIDHI/35:2-3"
+          ]
+        },
+        {
+          "title": "مزاحه ﷺ",
+          "chapters": [
+            "bukhari/78/112.00",
+            "tirmidhi/27/57.00",
+            "SHAMAIL_TIRMIDHI/36:1-2"
+          ]
+        },
+        {
+          "title": "بكاؤه ﷺ",
+          "chapters": [
+            "bukhari/23/43.00",
+            "bukhari/66/33.00",
+            "bukhari/66/35.00",
+            "muslim/6/40.00",
+            "SHAMAIL_TIRMIDHI/46:1-2"
+          ]
+        },
+        {
+          "title": "كان رسول الله ﷺ أحسن الناس خلقا",
+          "tafsir": "الله بالقلم",
+          "chapters": [
+            "bukhari/78/39.00",
+            "muslim/43/13.00",
+            "SHAMAIL_TIRMIDHI/49:3",
+            "SHAMAIL_TIRMIDHI/49:5"
+          ]
+        },
+        {
+          "title": "كان النبي ﷺ أجود الناس",
+          "chapters": [
+            "bukhari/1/5.00",
+            "muslim/43/12.00",
+            "muslim/43/14.00",
+            "SHAMAIL_TIRMIDHI/49:11"
+          ]
+        },
+        {
+          "title": "تواضعه ﷺ",
+          "tafsir": "تنظر بعينيك|والن جانبك|مثلكم يوحى",
+          "chapters": [
+            "bukhari/78/61.00",
+            "bukhari/60/48.00",
+            "muslim/43/19.00",
+            "muslim/43/15.00",
+            "SHAMAIL_TIRMIDHI/48:6",
+            "SHAMAIL_TIRMIDHI/48:8-10",
+            "SHAMAIL_TIRMIDHI/48:13"
+          ]
+        },
+        {
+          "title": "حياؤه ﷺ",
+          "tafsir": "بيوت النبي",
+          "chapters": [
+            "bukhari/78/77.00",
+            "muslim/43/16.00",
+            "SHAMAIL_TIRMIDHI/50:1"
+          ]
+        },
+        {
+          "title": "ما انتقم لنفسه ﷺ",
+          "chapters": [
+            "bukhari/78/80.00",
+            "muslim/43/20.00"
+          ]
+        },
+        {
+          "title": "شجاعته ﷺ",
+          "chapters": [
+            "bukhari/56/24.00",
+            "bukhari/56/82.00",
+            "muslim/43/11.00",
+            "SHAMAIL_TIRMIDHI/37:5"
+          ]
+        },
+        {
+          "title": "رحمته وشفقته ﷺ على أمته",
+          "tafsir": "فبرحمة من|جاءكم ايها|رحمة لجميع",
+          "chapters": [
+            "bukhari/81/26.00",
+            "muslim/43/6.00",
+            "muslim/43/18.00"
+          ]
+        },
+        {
+          "title": "كيف كان عيشه ﷺ",
+          "chapters": [
+            "bukhari/81/17.00",
+            "muslim/55/0.10",
+            "SHAMAIL_TIRMIDHI/53:1-2"
+          ]
+        },
+        {
+          "title": "علمه بالله وشدة خشيته ﷺ",
+          "chapters": [
+            "bukhari/78/72.00",
+            "bukhari/19/6.00",
+            "muslim/43/35.00"
+          ]
+        },
+        {
+          "title": "خطبته ﷺ",
+          "chapters": [
+            "bukhari/11/26.00",
+            "muslim/7/13.00"
+          ]
+        },
+        {
+          "title": "من معجزاته ﷺ",
+          "tafsir": "دنت القيامة",
+          "chapters": [
+            "bukhari/61/27.00",
+            "muslim/43/3.00",
+            "muslim/36/20.00"
+          ]
+        },
+        {
+          "title": "توكله على الله، وعصمة الله له",
+          "tafsir": "الرسول بلغ",
+          "chapters": [
+            "bukhari/56/84.00",
+            "muslim/43/4.00"
+          ]
+        },
+        {
+          "title": "توقيره ﷺ واتباعه",
+          "tafsir": "لا ترفعوا|الذين يخفضون|الرسول- شاهدا|اقوال رسول",
+          "chapters": [
+            "muslim/43/39.00",
+            "muslim/43/37.00",
+            "muslim/43/36.00"
+          ]
+        },
+        {
+          "title": "الصلاة على النبي ﷺ",
+          "tafsir": "تعالى يثني",
+          "chapters": [
+            "bukhari/80/32.00",
+            "muslim/4/17.00"
+          ]
+        },
+        {
+          "title": "سنه ووفاته ﷺ",
+          "tafsir": "وسلم - الا|الرسول- ميت",
+          "chapters": [
+            "bukhari/61/19.00",
+            "bukhari/64/85.00",
+            "muslim/43/32.00",
+            "SHAMAIL_TIRMIDHI/54:1-3",
+            "SHAMAIL_TIRMIDHI/55:8",
+            "SHAMAIL_TIRMIDHI/55:13"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "madinah",
+      "group": "history",
+      "nameAr": "المدينة المنورة",
+      "status": "REVIEWED",
+      "opening": "59:9",
+      "links": [
+        "lands",
+        "hajj",
+        "prayer",
+        "shamail",
+        "prophet-day"
+      ],
+      "stations": [
+        {
+          "title": "هجرة النبي ﷺ وأصحابه إلى المدينة",
+          "tafsir": "معشر اصحاب|ارض الشرك|الله، ورسوله",
+          "chapters": [
+            "bukhari/63/45.00",
+            "bukhari/63/46.00",
+            "muslim/55/19.00",
+            "SIRA_IBN_HISHAM/111"
+          ]
+        },
+        {
+          "title": "فضل المدينة، وأنها طابة",
+          "chapters": [
+            "bukhari/29/2.00",
+            "bukhari/29/3.00",
+            "bukhari/29/12.00",
+            "muslim/15/88.00",
+            "tirmidhi/49/68.00"
+          ]
+        },
+        {
+          "title": "حرم المدينة",
+          "chapters": [
+            "bukhari/29/1.00",
+            "bukhari/29/4.00",
+            "muslim/15/85.00",
+            "MUWATTA_YAHYA/45/3"
+          ]
+        },
+        {
+          "title": "الدعاء للمدينة وأهلها",
+          "chapters": [
+            "bukhari/29/10.10",
+            "MUWATTA_YAHYA/45/1",
+            "MUWATTA_YAHYA/45/4"
+          ]
+        },
+        {
+          "title": "الترغيب في سكناها والصبر على لأوائها",
+          "chapters": [
+            "bukhari/29/5.00",
+            "muslim/15/86.00",
+            "muslim/15/90.00",
+            "MUWATTA_YAHYA/45/2"
+          ]
+        },
+        {
+          "title": "الإيمان يأرز إلى المدينة",
+          "chapters": [
+            "bukhari/29/6.00",
+            "muslim/1/65.00"
+          ]
+        },
+        {
+          "title": "إثم من كاد أهل المدينة",
+          "chapters": [
+            "bukhari/29/7.00",
+            "muslim/15/89.00"
+          ]
+        },
+        {
+          "title": "لا يدخلها الطاعون ولا الدجال",
+          "chapters": [
+            "bukhari/29/9.00",
+            "muslim/15/87.00",
+            "muslim/54/21.00"
+          ]
+        },
+        {
+          "title": "المسجد الذي أسس على التقوى، ومسجد قباء",
+          "tafsir": "النبي- للصلاة",
+          "chapters": [
+            "bukhari/20/2.00",
+            "bukhari/20/3.00",
+            "bukhari/20/4.00",
+            "muslim/15/96.00",
+            "muslim/15/97.00",
+            "nasai/8/8.00",
+            "nasai/8/9.00"
+          ]
+        },
+        {
+          "title": "بناء مسجد النبي ﷺ",
+          "chapters": [
+            "bukhari/8/48.00",
+            "bukhari/8/62.00",
+            "muslim/5/1.00",
+            "ZAD_MAAD/343"
+          ]
+        },
+        {
+          "title": "فضل الصلاة في مسجده ﷺ",
+          "chapters": [
+            "bukhari/20/1.00",
+            "muslim/15/94.00",
+            "nasai/8/7.00"
+          ]
+        },
+        {
+          "title": "ما بين القبر والمنبر",
+          "chapters": [
+            "bukhari/20/5.00",
+            "muslim/15/92.00"
+          ]
+        },
+        {
+          "title": "المنبر والأسطوانة",
+          "chapters": [
+            "bukhari/8/18.00",
+            "bukhari/8/64.00",
+            "bukhari/11/26.00",
+            "bukhari/8/95.00",
+            "abudawud/2/224.00",
+            "nasai/8/45.00"
+          ]
+        },
+        {
+          "title": "حجرات أزواجه ﷺ",
+          "tafsir": "بيوت النبي|الذين ينادونك|والزمن بيوتكن|واذكرن ما",
+          "chapters": [
+            "adab/25/212.00",
+            "adab/33/334.00"
+          ]
+        },
+        {
+          "title": "أهل الصفة",
+          "tafsir": "اجعلوا صدقاتكم|تبعد -ايها|واصبر نفسك",
+          "chapters": [
+            "bukhari/8/58.00",
+            "bukhari/81/17.00"
+          ]
+        },
+        {
+          "title": "الأنصار ودورهم",
+          "tafsir": "والذين استوطنوا|والذين سبقوا|الى الانابة|ورسوله، وتركوا",
+          "chapters": [
+            "bukhari/63/1.00",
+            "bukhari/63/3.00",
+            "bukhari/63/7.00",
+            "bukhari/63/9.00",
+            "bukhari/63/10.00",
+            "bukhari/2/10.00",
+            "muslim/44/43.00",
+            "muslim/44/44.00"
+          ]
+        },
+        {
+          "title": "أحد جبل يحبنا ونحبه",
+          "chapters": [
+            "bukhari/64/27.00",
+            "muslim/15/93.00"
+          ]
+        },
+        {
+          "title": "العقيق واد مبارك",
+          "chapters": [
+            "bukhari/25/16.00",
+            "abudawud/11/99.00"
+          ]
+        },
+        {
+          "title": "آبار المدينة",
+          "chapters": [
+            "bukhari/42/1.10",
+            "bukhari/24/44.00",
+            "bukhari/55/17.00",
+            "muslim/44/3.00",
+            "tirmidhi/1/49.00",
+            "nasai/29/4.00",
+            "nasai/2/1.00"
+          ]
+        },
+        {
+          "title": "البساتين والزرع",
+          "chapters": [
+            "bukhari/55/26.00",
+            "bukhari/41/18.00",
+            "bukhari/24/57.00",
+            "muslim/32/24.00",
+            "muslim/36/27.00"
+          ]
+        },
+        {
+          "title": "ما ذكر في الأسواق",
+          "tafsir": "فاذا سمعتم|المسلمين تجارة|لا تشغلهم",
+          "chapters": [
+            "bukhari/34/1.00",
+            "bukhari/34/49.00",
+            "bukhari/34/72.00"
+          ]
+        },
+        {
+          "title": "المدينة في الخوف",
+          "chapters": [
+            "bukhari/56/24.00",
+            "bukhari/29/8.00"
+          ]
+        },
+        {
+          "title": "من أسرع ناقته إذا بلغ المدينة",
+          "chapters": [
+            "bukhari/26/17.00"
+          ]
+        },
+        {
+          "title": "البقيع",
+          "chapters": [
+            "muslim/11/35.00",
+            "nasai/21/103.00"
+          ]
+        },
+        {
+          "title": "قبر النبي ﷺ وأبي بكر وعمر",
+          "chapters": [
+            "bukhari/23/96.00",
+            "abudawud/21/72.00"
+          ]
+        },
+        {
+          "title": "وصف المدينة",
+          "chapters": [
+            "NUZHAT_IDRISI/16:31-32"
+          ]
+        }
+      ]
+    },
+    {
       "code": "lands",
       "group": "history",
       "nameAr": "البلاد والمدن",
@@ -15978,7 +17062,8 @@
         "earth",
         "trade",
         "hajj",
-        "prophets"
+        "prophets",
+        "madinah"
       ],
       "stations": [
         {
@@ -16364,6 +17449,24 @@
             "tirmidhi/28/22.00",
             "ibnmajah/31/8.00",
             "SUNAN_DARIMI/20/115"
+          ]
+        },
+        {
+          "title": "القسط الهندي",
+          "chapters": [
+            "bukhari/76/10.00",
+            "muslim/39/28.00",
+            "TIBB_NABAWI/15",
+            "TIBB_NABAWI/18"
+          ]
+        },
+        {
+          "title": "الإثمد والكحل",
+          "chapters": [
+            "bukhari/76/18.00",
+            "abudawud/29/14.00",
+            "ibnmajah/31/25.00",
+            "SHAMAIL_TIRMIDHI/7:3-5"
           ]
         },
         {
@@ -17274,7 +18377,8 @@
         "tongue",
         "greeting",
         "kinship",
-        "neighbours"
+        "neighbours",
+        "shamail"
       ],
       "stations": [
         {
@@ -18682,7 +19786,8 @@
         "character",
         "friday",
         "purification",
-        "women"
+        "women",
+        "shamail"
       ],
       "stations": [
         {
@@ -24076,6 +25181,12 @@
     }
   ],
   "marks": {
+    "bukhari/65/48.03": {
+      "33:11": "48:8"
+    },
+    "bukhari/10/105.00": {
+      "71:5-6": "72:1-2"
+    },
     "bukhari/65/2.39": {
       "2:221": "2:223"
     },

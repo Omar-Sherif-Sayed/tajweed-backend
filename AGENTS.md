@@ -75,6 +75,7 @@ every library, is `docs/plan/backend-plan.md` of the documentation repository.
 - Read a chapter's hadiths before it is listed. Search a new subject's chapters for ayahs quoted without a mark and list them in `quoted`; an `opening` its chapters do not quote is refused.
 - ⚠ **After every change of the subjects' chapters** run `python -X utf8 tools/check-topic-marks.py`, and with `--twins`; it ends with «0 left to correct».
 - Rulers, penalties, greeting non-Muslims and nabidh stand in no subject (the author, R22, R24). A scholar's life is taken whole or left out.
+- The **first** group of an event of the Seerah is its stage (the one with `from` and `to`); a group without them, as `battles`, is a list across the stages. A Companion is in a group only when a book we hold says so.
 - ⚠ A book read again with its texts numbered otherwise moves the places `book/chapter:from-to`: read them again.
 - ⚠ `LifeImport` and `TopicImport` build a column's name from the shelf's (`BOOK` + `_chapter_id`), and `BookPartRepository` a table's from `hisn_` or `book_`: a search for the full name does not find them.
 

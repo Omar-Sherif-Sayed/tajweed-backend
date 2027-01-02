@@ -190,10 +190,11 @@ class LifeImportIntegrationTest {
         // when
         LifeManifest manifest = LifeManifest.read();
         // then
-        assertThat(manifest.lives()).extracting(l -> l.part() + "/" + l.code()).doesNotHaveDuplicates().hasSize(321)
+        assertThat(manifest.lives()).extracting(l -> l.part() + "/" + l.code()).doesNotHaveDuplicates().hasSize(373)
                 .contains("PROPHET/adam", "SEERAH/badr", "COMPANION/abu-bakr", "SCHOLAR/ibnqayyim");
         List<String> groups = manifest.groups().stream().map(g -> g.part() + "/" + g.code()).toList();
-        assertThat(groups).doesNotHaveDuplicates().hasSize(32);
+        assertThat(groups).doesNotHaveDuplicates().hasSize(38);
+        List<String> stages = manifest.groups().stream().filter(g -> g.part() == LifePart.SEERAH && g.from() != null).map(Group::code).toList();
         assertThat(manifest.lives()).allSatisfy(l -> {
             assertThat(groups).containsAll(l.groups().stream().map(g -> l.part() + "/" + g).toList());
             if (l.chapters() != null) {
@@ -205,7 +206,8 @@ class LifeImportIntegrationTest {
                 assertThat(l.chapters()).containsAll(l.dates().keySet());
             }
             if (l.part() == LifePart.SEERAH) {
-                assertThat(l.groups()).hasSize(1);
+                assertThat(stages).contains(l.groups().getFirst());
+                assertThat(l.groups().stream().skip(1)).allMatch("battles"::equals);
             }
             if (l.names() != null) {
                 String name = letters(l.nameAr().substring(l.nameAr().lastIndexOf(' ') + 1));
@@ -218,11 +220,11 @@ class LifeImportIntegrationTest {
             }
         });
         // the stages of the Seerah cover Ibn Hisham's chapters without a gap
-        List<Group> stages = manifest.groups().stream().filter(g -> g.part() == LifePart.SEERAH).toList();
-        for (int i = 1; i < stages.size(); i++) {
-            assertThat(stages.get(i).from()).isEqualTo(stages.get(i - 1).to() + 1);
+        List<Group> covered = manifest.groups().stream().filter(g -> g.part() == LifePart.SEERAH && g.from() != null).toList();
+        for (int i = 1; i < covered.size(); i++) {
+            assertThat(covered.get(i).from()).isEqualTo(covered.get(i - 1).to() + 1);
         }
-        assertThat(stages.getLast().to()).isEqualTo(264);
+        assertThat(covered.getLast().to()).isEqualTo(264);
     }
 
     /**
@@ -243,11 +245,12 @@ class LifeImportIntegrationTest {
      */
     private static LifeManifest manifest() {
         return new LifeManifest(List.of(new Group(LifePart.SEERAH, "stage", "TEST STAGE", 1, 2, null),
+                new Group(LifePart.SEERAH, "battles", "TEST BATTLES", null, null, null),
                 new Group(LifePart.COMPANION, "ten", "TEST TEN", null, null, List.of("testlives/2", "testlives/99")),
                 new Group(LifePart.SCHOLAR, "group", "TEST GROUP", null, null, null)), List.of(
                 life(LifePart.PROPHET, "father", List.of(), List.of("2:124x2", "2:125", "14:35"), null, null, List.of(new Link("son", "CHILD", "14:39")), null),
                 life(LifePart.PROPHET, "son", List.of(), List.of("2:5"), null, null, null, null),
-                life(LifePart.SEERAH, "first", List.of("stage"), null, List.of("testlives/7/1.00", "TEST_FIRST/1", "TEST_FIRST/2", "TEST_SECOND/1", "TEST_SECOND/9"),
+                life(LifePart.SEERAH, "first", List.of("stage", "battles"), null, List.of("testlives/7/1.00", "TEST_FIRST/1", "TEST_FIRST/2", "TEST_SECOND/1", "TEST_SECOND/9"),
                         Map.of("TEST_FIRST/1", "in the TEST YEAR FOUR", "TEST_SECOND/1", "in the TEST YEAR SIX"), null, null),
                 life(LifePart.SEERAH, "missing", List.of("stage"), null, List.of("TEST_FIRST/9"), null, null, null),
                 life(LifePart.SEERAH, "last", List.of("stage"), null, List.of("TEST_FIRST/2"), null, null, null),

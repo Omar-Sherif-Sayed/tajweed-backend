@@ -115,7 +115,7 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
         DtoLifeSummary life = lives.get(at);
         int id = repository.lives(part).get(at).id();
         List<DtoLifeName> stage = part == LifePart.SEERAH
-                ? lives.stream().filter(l -> l.groups().equals(life.groups())).map(LifeRetrievalServiceImpl::name).toList() : List.of();
+                ? lives.stream().filter(l -> l.groups().getFirst().equals(life.groups().getFirst())).map(LifeRetrievalServiceImpl::name).toList() : List.of();
         List<DtoTopicPassage> named = repository.ayahs(id).stream().map(a -> passages.getPassage(a.surah(), a.ayah(), a.ayah(), true)).toList();
         List<DtoHadithChapter> hadithChapters = repository.hadithChapters(id).stream()
                 .flatMap(c -> hadiths.getChapter(c.id(), c.own()).stream()).toList();
