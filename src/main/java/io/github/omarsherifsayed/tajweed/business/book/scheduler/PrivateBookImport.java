@@ -156,7 +156,15 @@ public class PrivateBookImport {
             new PrivateBook("NASHR_ASANID", new Book("nashr-asanid.json",
                     "be5e05046514be8c578945aab1343b55a9e1b3e27b61a2a4695c8d83b9411de9", 10, 19, 0, 0, 0), 0),
             new PrivateBook("GHAYAT_NIHAYA", new Book("sel-ghayat.json",
-                    "2aa7949383fb821fdbc5c664f1a22371c5cdcb89c49488dfa3f95eb90166e7c2", 73, 73, 0, 0, 0), 0));
+                    "2aa7949383fb821fdbc5c664f1a22371c5cdcb89c49488dfa3f95eb90166e7c2", 73, 73, 0, 0, 0), 0),
+            new PrivateBook("TAHDID_DANI", new Book("tahdid-dani.json",
+                    "d3c6fa2456b2e52e3b34a42525a9c6243c056a543839fcbace3792be177ddbb4", 42, 382, 0, 907, 0), 0),
+            new PrivateBook("MUKTAFA_DANI", new Book("muktafa-dani.json",
+                    "f7c9b88b703045bf045e803883f4ba898a05ee8601f1c428c354c58f82ae1a41", 121, 1451, 0, 4776, 0), 0),
+            new PrivateBook("TAMHID_JAZARI", new Book("tamhid-jazari.json",
+                    "eefe9cc5ca69fdd2bf0d83863090685c89d0add38dc5ff32256cfee60a6e246d", 68, 596, 0, 524, 0), 0),
+            new PrivateBook("TUHFAT_ATFAL", new Book("tuhfat-atfal.json",
+                    "74588ec391f399a449690455de8484f0ba61e7e29455b5601416cf0d2e78006e", 10, 61, 0, 0, 0), 0));
 
     /** The books that were taken out of the application: a database that still holds one loses it. */
     private static final List<String> GONE = List.of("FIHRIST_NADIM", "DAW_LAMI");
