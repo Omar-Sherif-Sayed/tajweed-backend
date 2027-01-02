@@ -24,7 +24,7 @@ import tools.jackson.databind.json.JsonMapper;
  * al-Qayyim (F38), «فضائل القرآن» by al-Nasa'i and by Ibn Kathir and «التبيان في آداب حملة القرآن» by al-Nawawi (F29), and the books of knowledge on death and the hereafter (F54, 2026-12-29) — «البعث
  * والنشور» by al-Bayhaqi, «التذكرة» by al-Qurtubi, «حادي الأرواح» by Ibn al-Qayyim, «التخويف من النار» and «أهوال القبور» by Ibn Rajab — from the private folder {@link PrivateBookProperties#folder()} into the tables of the duas (the author, 2026-12-26: never one source). No line of their text is in the repository: only their titles, counts and checksums are here.
  *
- * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela, but «الجبر والمقابلة» by al-Khwarizmi (F51, 2026-12-30), which is from Wikisource; the editor's notes and numbers
+ * <p>The texts are those of the OpenITI corpus (doi.org/10.5281/zenodo.17767721, CC BY-NC-SA 4.0), from al-Maktaba al-Shamela, but «الجبر والمقابلة» by al-Khwarizmi (F51, 2026-12-30), which is from Wikisource, and «المقدمة الجزرية» (F6, 2027-01-02), written from the pages of Dr Ayman Suwaid's fourth print; the editor's notes and numbers
  * are left out, the ayahs are shown from the Tanzil text, and each slip corrected is written inside its file
  * ({@code tajweed-docs/docs/plan/many-books-plan.md}). Each file is read after its SHA-256 and checked as the other books are; a
  * book is whole or absent, and one already there with the same checksum is not read again.
@@ -40,6 +40,10 @@ public class PrivateBookImport {
 
     /** The same for a book that is on Wikisource, its text corrected after the scanned pages of its edition. */
     private static final String WIKISOURCE = "Arabic Wikisource, CC BY-SA 4.0; corrected after the scanned edition";
+
+    /** The same for «المقدمة الجزرية», written from the pages of Dr Ayman Suwaid's fourth print, whose imprint permits it (the author, 2027-01-02). */
+    private static final String SUWAID =
+            "Dr Ayman Suwaid's 4th print (1427/2006): any Muslim may print it; without the editor's notes";
 
     /**
      * A private book.
@@ -164,7 +168,9 @@ public class PrivateBookImport {
             new PrivateBook("TAMHID_JAZARI", new Book("tamhid-jazari.json",
                     "eefe9cc5ca69fdd2bf0d83863090685c89d0add38dc5ff32256cfee60a6e246d", 68, 596, 0, 524, 0), 0),
             new PrivateBook("TUHFAT_ATFAL", new Book("tuhfat-atfal.json",
-                    "74588ec391f399a449690455de8484f0ba61e7e29455b5601416cf0d2e78006e", 10, 61, 0, 0, 0), 0));
+                    "74588ec391f399a449690455de8484f0ba61e7e29455b5601416cf0d2e78006e", 10, 61, 0, 0, 0), 0),
+            new PrivateBook("JAZARIYYA", new Book("jazariyya.json",
+                    "2c0835ce0f8e0ac7f1d3a42ecb9e3ef615b0e4ed0c12b489b060bfd8c7da284e", 16, 110, 0, 0, 0), 0));
 
     /** The books that were taken out of the application: a database that still holds one loses it. */
     private static final List<String> GONE = List.of("FIHRIST_NADIM", "DAW_LAMI");
@@ -253,6 +259,20 @@ public class PrivateBookImport {
     }
 
     /**
+     * What allows a book's text to be used.
+     *
+     * @param code   the book's code
+     * @param source where its text was taken from
+     * @return the words kept beside the book
+     */
+    private static String licence(String code, String source) {
+        if ("JAZARIYYA".equals(code)) {
+            return SUWAID;
+        }
+        return source.contains("wikisource.org") ? WIKISOURCE : LICENCE;
+    }
+
+    /**
      * Writes a book in place of its earlier rows. A corrected book keeps its number, and with it its place among the books.
      *
      * @param b       the book
@@ -267,7 +287,7 @@ public class PrivateBookImport {
                 BookContent.verify(b.book(), content, BookContent.ayahCounts(connection));
                 BookContent.verifyNames(content, b.names());
                 BookContent.write(connection, id, b.book(), content,
-                        content.get("source").asString().contains("wikisource.org") ? WIKISOURCE : LICENCE);
+                        licence(b.code(), content.get("source").asString()));
                 BookContent.writeParts(connection, id, content);
                 BookContent.writeNames(connection, id, content);
             } catch (Exception e) {
