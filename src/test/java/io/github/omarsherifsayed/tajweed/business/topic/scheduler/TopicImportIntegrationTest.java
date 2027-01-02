@@ -125,6 +125,10 @@ class TopicImportIntegrationTest {
                 .andExpect(jsonPath("$.data.groups[0].topics[0].passages").value(3))
                 .andExpect(jsonPath("$.data.groups[0].topics[0].opening.surah").value(112))
                 .andExpect(jsonPath("$.data.groups[0].topics[1].opening").isEmpty());
+        mockMvc.perform(get("/v1/topics/names")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(2))
+                .andExpect(jsonPath("$.data[0].code").isNotEmpty())
+                .andExpect(jsonPath("$.data[0].nameAr").isNotEmpty());
         mockMvc.perform(get(PATH)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.stations.length()").value(2))
                 .andExpect(jsonPath("$.data.stations[1].position").value(2))

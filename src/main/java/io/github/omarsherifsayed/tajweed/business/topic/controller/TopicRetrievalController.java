@@ -1,6 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.topic.controller;
 
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopic;
+import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicName;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassagePage;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicStation;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopics;
@@ -13,6 +14,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -52,6 +54,18 @@ public class TopicRetrievalController {
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoTopics>> getTopics(Locale locale) {
         return ok(locale, service.getTopics());
+    }
+
+    /**
+     * Every subject, by its name alone, for a search by name.
+     *
+     * @param locale the request's language (for the message)
+     * @return {@code 200} with the names
+     */
+    @Operation(summary = "Every subject by its name alone, for a search")
+    @GetMapping(path = "/names", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<List<DtoTopicName>>> getNames(Locale locale) {
+        return ok(locale, service.getNames());
     }
 
     /**

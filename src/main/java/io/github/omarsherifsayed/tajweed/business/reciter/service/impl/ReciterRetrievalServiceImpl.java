@@ -18,6 +18,7 @@ import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoAya
 import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoRecitation;
 import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoRecitationSummary;
 import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoReciter;
+import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoReciterName;
 import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoSurahTimings;
 import io.github.omarsherifsayed.tajweed.business.reciter.service.ReciterRetrievalService;
 import io.github.omarsherifsayed.tajweed.business.source.schema.response.DtoContentSource;
@@ -87,6 +88,16 @@ public class ReciterRetrievalServiceImpl implements ReciterRetrievalService {
         return reciterRepository.findAllByOrderByIdAsc().stream()
                 .map(r -> toDto(r, byReciter.getOrDefault(r.getId(), List.of()), riwayat))
                 .toList();
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return the names, in the order of the catalogue
+     */
+    @Override
+    public List<DtoReciterName> getNames() {
+        return reciterRepository.findAllByOrderByIdAsc().stream().map(r -> new DtoReciterName(r.getId(), r.getNameAr(), r.getNameEn())).toList();
     }
 
     /**

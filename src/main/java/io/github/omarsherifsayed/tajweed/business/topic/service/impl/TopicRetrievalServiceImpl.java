@@ -14,6 +14,7 @@ import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopic
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicBook;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicGroup;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassage;
+import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicName;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassagePage;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicScholarPlace;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicStation;
@@ -68,6 +69,16 @@ public class TopicRetrievalServiceImpl implements TopicRetrievalService {
                     .topics().add(summaries.get(i));
         }
         return new DtoTopics(List.copyOf(groups.values()));
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return the names, in the order of the groups
+     */
+    @Override
+    public List<DtoTopicName> getNames() {
+        return repository.shown().stream().map(t -> new DtoTopicName(t.code(), t.name())).toList();
     }
 
     /**

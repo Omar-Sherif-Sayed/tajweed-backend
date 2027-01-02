@@ -285,6 +285,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoTopicPassagePage"
+  /v1/topics/names:
+    get:
+      tags:
+      - Topics
+      summary: "Every subject by its name alone, for a search"
+      operationId: getNames
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseListDtoTopicName"
   /v1/tafsirs:
     get:
       tags:
@@ -951,6 +996,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoReciter"
+  /v1/reciters/names:
+    get:
+      tags:
+      - Reciters
+      summary: "The reciters by their names alone, for a search"
+      operationId: getNames_1
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseListDtoReciterName"
   /v1/recitations/{recitationId}:
     get:
       tags:
@@ -1628,6 +1718,51 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BaseResponseDtoLifePassage"
+  /v1/lives/names:
+    get:
+      tags:
+      - Lives
+      summary: "Every life by its name alone, for a search"
+      operationId: getNames_2
+      parameters:
+      - name: Accept-Language
+        in: header
+        description: The language of the texts in the answer; Arabic when absent or
+          not supported.
+        required: false
+        schema:
+          type: string
+          default: ar
+          enum:
+          - ar
+          - en
+          - ru
+          - es
+          - de
+          - it
+          - fr
+          - ur
+          - hi
+          - ko
+          - id
+          - ja
+          - zh
+          - tr
+          - bn
+          - fa
+          - ms
+          - sw
+          - ha
+          - pt
+          - ps
+          - uz
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaseResponseListDtoLifePartNames"
   /v1/juzs:
     get:
       tags:
@@ -3538,6 +3673,29 @@ components:
           format: int32
         credit:
           $ref: "#/components/schemas/DtoCredit"
+    BaseResponseListDtoTopicName:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoTopicName"
+    DtoTopicName:
+      type: object
+      description: "A subject, by its name."
+      properties:
+        code:
+          type: string
+        nameAr:
+          type: string
     BaseResponseDtoTafsirs:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -4104,6 +4262,32 @@ components:
           type: string
         data:
           $ref: "#/components/schemas/DtoReciter"
+    BaseResponseListDtoReciterName:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoReciterName"
+    DtoReciterName:
+      type: object
+      description: "A reciter, by his name."
+      properties:
+        id:
+          type: integer
+          format: int32
+        nameAr:
+          type: string
+        nameEn:
+          type: string
     BaseResponseDtoRecitation:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\
@@ -4869,6 +5053,31 @@ components:
           $ref: "#/components/schemas/DtoTopicPassage"
         credit:
           $ref: "#/components/schemas/DtoCredit"
+    BaseResponseListDtoLifePartNames:
+      type: object
+      description: "The envelope of every answer: success flag, code, message in the\
+        \ request's language, data."
+      properties:
+        success:
+          type: boolean
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifePartNames"
+    DtoLifePartNames:
+      type: object
+      description: "A part of the lives, with the name of each."
+      properties:
+        part:
+          type: string
+        lives:
+          type: array
+          items:
+            $ref: "#/components/schemas/DtoLifeName"
     BaseResponseListDtoJuz:
       type: object
       description: "The envelope of every answer: success flag, code, message in the\

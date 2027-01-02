@@ -181,6 +181,11 @@ class ReciterIntegrationTest {
         mockMvc.perform(get("/v1/reciters"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.length()").value(244));
+        mockMvc.perform(get("/v1/reciters/names"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(244))
+                .andExpect(jsonPath("$.data[0].nameAr").value("محمد صديق المنشاوي"))
+                .andExpect(jsonPath("$.data[0].recitations").doesNotExist());
     }
 
     @Test

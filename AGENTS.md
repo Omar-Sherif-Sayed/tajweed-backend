@@ -116,7 +116,7 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              · GET /v1/quran-search — search/: ArabicSearchNormalizer (the one tidying function),
                              QuranSearchIndex (in memory, built on the first search), SurahNameMatcher (names, references)
     reciter/                 riwayah, reciter, recitation, recitation_surah, audio_source, ayah_timing:
-                             GET /v1/reciters, /v1/reciters/{id}, /v1/recitations/{id}, …/surahs/{n}/timings
+                             GET /v1/reciters, /v1/reciters/names, /v1/reciters/{id}, /v1/recitations/{id}, …/surahs/{n}/timings
                              · scheduler/: AudioSourceHealthChecker (one HEAD per source), AudioSourceHealthScheduler
                              (daily, ShedLock), AudioHealthProperties (tajweed.audio-health.*)
                              · …/surahs/{n}/waveform — audio_waveform: client/ (SurahAudioReader: HTTP + ffmpeg, LoudnessMeter,
@@ -149,9 +149,9 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              passages), repository/BookPartRepository, search/SearchWords (the words of a text as it is searched)
     book/                    F12, F23, F29, F38, F39, F54: GET /v1/books, …/{code}/chapters/{number}, …/search · repository/, search/BookSearchIndex
                              (every book, «حصن المسلم» too: HisnBook), content/BookContent (a book's checks and writing), scheduler/PrivateBookImport
-    topic/                   F54: GET /v1/topics, …/{code}, …/{code}/stations/{position}, …/{code}/ayahs · scheduler/TopicImport
+    topic/                   F54: GET /v1/topics, …/names, …/{code}, …/{code}/stations/{position}, …/{code}/ayahs · scheduler/TopicImport
                              (the rows from content/reviewed/topics.json) · text/ExplanationWords
-    life/                    F20, F21, F22, F51, F55: GET /v1/lives, …/{part}, …/{part}/{code}, …/passages/{surah}/{from}/{to} ·
+    life/                    F20, F21, F22, F51, F55: GET /v1/lives, …/names, …/{part}, …/{part}/{code}, …/passages/{surah}/{from}/{to} ·
                              scheduler/LifeImport (the rows from content/reviewed/lives.json)
     tafsir/                  GET /v1/tafsirs, /v1/surahs/{n}/ayahs/{a}/tafsirs · scheduler/TafsirSync (Content Sync, 6 days)
     source/                  … and content_sync (ContentSync: the state of every run-time sync), DtoCredit · client/QuranFoundationClient (OAuth2

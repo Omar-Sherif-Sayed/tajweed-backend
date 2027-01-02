@@ -133,6 +133,7 @@ Rules:
 | Need | Call |
 | --- | --- |
 | The reciter picker | `GET /v1/reciters` — each reciter with his recitations, Hafs first |
+| The reciters by name alone, for a search | `GET /v1/reciters/names` |
 | What a player needs | `GET /v1/recitations/{id}` — `surahs`, `sources` in order, `credits` |
 | Following the ayahs in a surah file | `GET /v1/recitations/{id}/surahs/{n}/timings` |
 | The wave of the seek bar | `GET /v1/recitations/{id}/surahs/{n}/waveform` |
@@ -330,6 +331,7 @@ Foundation's or sunnah.com's APIs itself — only the audio files and streams, t
 | Need | Call |
 | --- | --- |
 | The subjects by group | `GET /v1/topics` |
+| The subjects by name alone, for a search | `GET /v1/topics/names` |
 | A subject: its stations, books, linked subjects, and the surahs whose explanation names it | `GET /v1/topics/{code}` |
 | A station: its ayahs, its chapters of hadith whole, then the scholars' chapters by title | `GET /v1/topics/{code}/stations/{position}` |
 | The ayahs whose explanation names the subject, all or of one surah | `GET /v1/topics/{code}/ayahs?surah=&page=0&size=20` |
@@ -348,6 +350,7 @@ Foundation's or sunnah.com's APIs itself — only the audio files and streams, t
 | Need | Call |
 | --- | --- |
 | Every life by its name and counts, in the four parts | `GET /v1/lives` |
+| The lives by name alone, for a search | `GET /v1/lives/names` |
 | A part with what its page shows | `GET /v1/lives/{part}` — `prophets`, `seerah`, `companions`, `scholars` |
 | A life, whole | `GET /v1/lives/{part}/{code}` |
 | A place of the Quran with its explanation | `GET /v1/lives/passages/{surah}/{from}/{to}` |

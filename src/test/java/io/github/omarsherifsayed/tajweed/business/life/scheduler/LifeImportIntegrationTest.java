@@ -108,6 +108,12 @@ class LifeImportIntegrationTest {
                 .andExpect(jsonPath("$.data.parts[3].lives[0].diedAh").value(700))
                 .andExpect(jsonPath("$.data.parts[3].lives[0].books.length()").value(2))
                 .andExpect(jsonPath("$.data.parts[3].lives[0].books[1].code").value("TEST_SECOND"));
+        mockMvc.perform(get("/v1/lives/names")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.length()").value(4))
+                .andExpect(jsonPath("$.data[0].part").value("prophets"))
+                .andExpect(jsonPath("$.data[0].lives.length()").value(2))
+                .andExpect(jsonPath("$.data[1].lives[1].code").value("last"))
+                .andExpect(jsonPath("$.data[3].lives.length()").value(1));
         mockMvc.perform(get("/v1/lives/scholars/draft")).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND_LIFE"));
         mockMvc.perform(get("/v1/lives/none")).andExpect(status().isNotFound());

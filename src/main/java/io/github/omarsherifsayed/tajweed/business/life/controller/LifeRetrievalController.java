@@ -1,6 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.life.controller;
 
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLife;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePartNames;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePartPage;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePassage;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLives;
@@ -12,6 +13,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import java.util.List;
 import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -50,6 +52,18 @@ public class LifeRetrievalController {
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<DtoLives>> getLives(Locale locale) {
         return ok(locale, service.getLives());
+    }
+
+    /**
+     * Every life, by its name alone: a tenth of {@link #getLives}, for a search by name.
+     *
+     * @param locale the request's language (for the message)
+     * @return {@code 200} with the names
+     */
+    @Operation(summary = "Every life by its name alone, for a search")
+    @GetMapping(path = "/names", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<List<DtoLifePartNames>>> getNames(Locale locale) {
+        return ok(locale, service.getNames());
     }
 
     /**

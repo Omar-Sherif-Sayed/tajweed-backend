@@ -2,6 +2,7 @@ package io.github.omarsherifsayed.tajweed.business.reciter.service;
 
 import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoRecitation;
 import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoReciter;
+import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoReciterName;
 import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoSurahTimings;
 import java.util.List;
 
@@ -16,6 +17,13 @@ public interface ReciterRetrievalService {
      * @return the reciters, in the order of the catalogue
      */
     List<DtoReciter> getReciters();
+
+    /**
+     * Every reciter, by his name alone.
+     *
+     * @return the names, in the order of the catalogue
+     */
+    List<DtoReciterName> getNames();
 
     /**
      * One reciter with his recitations.

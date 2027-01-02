@@ -1,9 +1,11 @@
 package io.github.omarsherifsayed.tajweed.business.topic.service;
 
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopic;
+import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicName;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicPassagePage;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopicStation;
 import io.github.omarsherifsayed.tajweed.business.topic.schema.response.DtoTopics;
+import java.util.List;
 
 /**
  * Reads the topics. Only a subject that is {@code REVIEWED} and has a station is given.
@@ -16,6 +18,13 @@ public interface TopicRetrievalService {
      * @return the groups that have a subject to show
      */
     DtoTopics getTopics();
+
+    /**
+     * Every subject shown, by its name alone.
+     *
+     * @return the names, in the order of the groups
+     */
+    List<DtoTopicName> getNames();
 
     /**
      * A subject.

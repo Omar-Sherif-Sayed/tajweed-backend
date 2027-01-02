@@ -1,6 +1,7 @@
 package io.github.omarsherifsayed.tajweed.business.reciter.controller;
 
 import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoReciter;
+import io.github.omarsherifsayed.tajweed.business.reciter.schema.response.DtoReciterName;
 import io.github.omarsherifsayed.tajweed.business.reciter.service.ReciterRetrievalService;
 import io.github.omarsherifsayed.tajweed.general.config.HttpCaching;
 import io.github.omarsherifsayed.tajweed.general.i18n.MessageService;
@@ -46,6 +47,18 @@ public class ReciterRetrievalController {
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<BaseResponse<List<DtoReciter>>> getReciters(Locale locale) {
         return ok(locale, reciterRetrievalService.getReciters());
+    }
+
+    /**
+     * Every reciter, by his name alone, for a search by name.
+     *
+     * @param locale the request's language (for the message)
+     * @return {@code 200} with the names
+     */
+    @Operation(summary = "The reciters by their names alone, for a search")
+    @GetMapping(path = "/names", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<BaseResponse<List<DtoReciterName>>> getNames(Locale locale) {
+        return ok(locale, reciterRetrievalService.getNames());
     }
 
     /**

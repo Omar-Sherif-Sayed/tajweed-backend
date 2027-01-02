@@ -13,6 +13,7 @@ import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeGr
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeLink;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifeName;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePart;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePartNames;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePartPage;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePassage;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePlace;
@@ -74,6 +75,18 @@ public class LifeRetrievalServiceImpl implements LifeRetrievalService {
     @Override
     public DtoLives getLives() {
         return new DtoLives(Arrays.stream(LifePart.values()).map(this::part).toList());
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return the parts, with the names of their lives
+     */
+    @Override
+    public List<DtoLifePartNames> getNames() {
+        return Arrays.stream(LifePart.values())
+                .map(part -> new DtoLifePartNames(part.getPath(), repository.lives(part).stream().map(l -> new DtoLifeName(l.code(), l.nameAr())).toList()))
+                .toList();
     }
 
     /**

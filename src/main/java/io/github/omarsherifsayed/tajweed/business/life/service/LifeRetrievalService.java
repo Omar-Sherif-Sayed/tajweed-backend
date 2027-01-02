@@ -1,9 +1,11 @@
 package io.github.omarsherifsayed.tajweed.business.life.service;
 
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLife;
+import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePartNames;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePartPage;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLifePassage;
 import io.github.omarsherifsayed.tajweed.business.life.schema.response.DtoLives;
+import java.util.List;
 
 /**
  * Reads the Lives and the texts they point to.
@@ -16,6 +18,13 @@ public interface LifeRetrievalService {
      * @return the parts
      */
     DtoLives getLives();
+
+    /**
+     * Every life, by its name alone.
+     *
+     * @return the parts, with the names of their lives
+     */
+    List<DtoLifePartNames> getNames();
 
     /**
      * A part with what its page shows.
