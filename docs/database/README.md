@@ -406,15 +406,15 @@ riwayah 12 (al-Duri an al-Kisai) added for Alafasy's six surahs; four surahs' ti
 ## The Arabic dictionary — `dictionary`, `dictionary_entry`, `dictionary_entry_root` (module `dictionary`, F52, since 1.10.0)
 
 Approved by the author on 2026-12-25, with the changes of 1.11.0 (`tajweed-docs/docs/plan/dictionary-plan.md` §2). No migration writes the rows: `DictionaryImport` reads the
-110 files named in `content/reviewed/dictionaries.json` once, by a switch that is off by default. 52 books, 250,132 entries, about 620 MB with the indexes. A book that left the application is deleted at the start (`GONE` in `DictionaryImport`).
+110 files named in `content/reviewed/dictionaries.json` once, by a switch that is off by default. 52 books, 250,132 entries less those of `dictionary-hidden.json`, about 620 MB with the indexes. A book that left the application is deleted at the start (`GONE` in `DictionaryImport`).
 
 | Table | Columns |
 | --- | --- |
 | `dictionary` | `pk_id` · `code` (unique) · `category` (`LANGUAGE`, `GHARIB`, `TERMS`, `TOPICS`, `COLLOQUIAL`) · `title`, `author`, `death_year_hijri`, `edition`, `publisher`, `source_url` · `entry_count` · `position` (unique) · audit |
-| `dictionary_entry` | `pk_id` · `dictionary_id` · `source_number` (the source's stable number) · `position` (the book's order) · `head` · `text` (as the file has it, never empty) · `volume`, `page` (null where the source gives none), `chapter` · `is_section` (a chapter's introduction) · `root_inferred` · `search_vector` (GIN; the tidied words, a title's with «^» before them) · audit; unique (`dictionary_id`, `source_number`) and (`dictionary_id`, `position`); `ix_dictionary_entry_place` (`pk_id`, with `dictionary_id` and `position`): counting and ordering results without reading the entries |
+| `dictionary_entry` | `pk_id` · `dictionary_id` · `source_number` (the source's stable number) · `position` (the book's order) · `head` · `text` (as the file has it, less its hidden passages; never empty) · `volume`, `page` (null where the source gives none), `chapter` · `is_section` (a chapter's introduction) · `root_inferred` · `search_vector` (GIN; the tidied words, a title's with «^» before them) · audit; unique (`dictionary_id`, `source_number`) and (`dictionary_id`, `position`); `ix_dictionary_entry_place` (`pk_id`, with `dictionary_id` and `position`): counting and ordering results without reading the entries |
 | `dictionary_entry_root` | `entry_id`, `root` (together the key; index on `root`) — an entry may stand under two roots |
 
-The state of the import is the row `DICTIONARIES` of `content_sync`, with the source's commit and the version of the word rules: when either changes,
+The state of the import is the row `DICTIONARIES` of `content_sync`, with the source's commit, the version of the word rules and a mark of what is hidden of each book: when one changes,
 the next start with the switch on writes the books again.
 
 ## The roots of the Quran's words — `ayah_word_root` (module `dictionary`, F52, since 1.12.0)

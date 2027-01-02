@@ -13,11 +13,9 @@ import tools.jackson.databind.json.JsonMapper;
  * @param naming   the codes of the books whose every entry is a term
  * @param joining  the codes of the books of the words of fiqh: an entry joins a term that is there, or is one when its title
  *                 is a single word with the article
- * @param hidden   the numbers of the entries that are never shown in the encyclopedia, by book
  * @param notTerms the numbers of the entries whose title is a heading or a piece of a sentence, by book
  */
-public record TermManifest(String about, List<String> naming, List<String> joining, Map<String, List<Integer>> hidden,
-                           Map<String, List<Integer>> notTerms) {
+public record TermManifest(String about, List<String> naming, List<String> joining, Map<String, List<Integer>> notTerms) {
 
     /** The file. */
     public static final String FILE = "content/reviewed/terms.json";
@@ -43,9 +41,9 @@ public record TermManifest(String about, List<String> naming, List<String> joini
      *
      * @param dictionary its book's code
      * @param number     its number
-     * @return {@code false} when it is hidden or its title is not a term
+     * @return {@code false} when its title is not a term
      */
     public boolean allows(String dictionary, int number) {
-        return !hidden.getOrDefault(dictionary, List.of()).contains(number) && !notTerms.getOrDefault(dictionary, List.of()).contains(number);
+        return !notTerms.getOrDefault(dictionary, List.of()).contains(number);
     }
 }

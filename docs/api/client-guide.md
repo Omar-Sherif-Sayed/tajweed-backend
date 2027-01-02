@@ -117,6 +117,7 @@ Rules:
 - `marks` are character positions in `snippet` or `text`: a display layer, the text itself is never changed (§6.3).
 - When `rootInferred` is true the screen says the root is not written in the book. An ayah inside an entry is shown as the book has it, never as the mushaf.
 - The books are Arabic in every interface language (`lang="ar"`, right to left).
+- «[غير ظاهر لتعارضه مع سياسات الموقع]» inside a `text` is not the book's: it stands for a passage that is not shown. Write it in the visitor's language, apart from the book's words. A number that is missing between two entries was left out the same way.
 
 ### The encyclopedia of terms
 

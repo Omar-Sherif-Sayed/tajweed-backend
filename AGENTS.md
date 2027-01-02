@@ -82,8 +82,9 @@ every library, is `docs/plan/backend-plan.md` of the documentation repository.
 
 **The dictionary and the meanings**
 - **Never tie a meaning to an ayah by the root or the spelling alone**: measured, it shows another word's meaning. `WORD_MEANINGS_LOAD_ON_START=true` runs **after** the dictionary.
-- **The encyclopedia of terms** (`/v1/terms`, `search/TermIndex`) is gathered in memory from the titles of five books of terms; no table. `content/reviewed/terms.json` says which entries are left out (`hidden`: they teach
-  that creation is a manifestation of Allah or that men share in His command) and which titles are no term. A book added to it is searched for such words first.
+- **The encyclopedia of terms** (`/v1/terms`, `search/TermIndex`) is gathered in memory from the titles of five books of terms; no table. `content/reviewed/terms.json` says which titles are no term.
+- **What the books hold and nobody reads** (R36): `content/reviewed/dictionary-hidden.json`, numbers and places only. An entry left out never enters the database; a passage becomes «[غير ظاهر لتعارضه مع سياسات الموقع]» and its
+  words leave the search. Another list is read at the next import, its own book alone. A book is read whole before it joins the terms, and the list is written by the private `dictionaries-read/write_hidden.py`, never by hand.
 - The Quranic Arabic Corpus is used unchanged and named with its link; a root may be wrong, and a client says so. ⚠ The rights of the modern editions' tashkeel are settled before the public release.
 
 **The Quran Foundation**: a filter names a group once with its ids together; a refused token starts again from a bootstrap (`asksForBootstrap()`); the page glyphs are checked against `mushaf_line` before they are kept.
@@ -126,7 +127,8 @@ src/main/java/io/github/omarsherifsayed/tajweed/
                              WaveformProperties: tajweed.waveform.*), service/impl/WaveformQueue (one file at a time)
     dictionary/              F52: GET /v1/dictionaries, /search?q=, /roots?letter=, /{book}/entries/{number} ·
                              client/DictionaryFileClient · scheduler/: DictionaryManifest, DictionaryImport (each file's SHA-256,
-                             each book's count, then the book's rows in one transaction), DictionaryStartupImport (off by default)
+                             each book's count, then the book's rows in one transaction), DictionaryStartupImport (off by default),
+                             DictionaryHiding (what is not shown)
                              · search/DictionaryWords — the one place that tidies a word, for the kept words and for the typed ones
                              · the words' roots: WordRootRetrievalController, scheduler/WordRootImport, search/CorpusWords (its alphabet)
                              (marks, hamza, ة/ه, ى/ي, «ال»); the title's words carry «^» in search_vector

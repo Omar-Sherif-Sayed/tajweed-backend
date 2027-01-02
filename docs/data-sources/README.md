@@ -115,6 +115,7 @@ listening only; riwayat 19 (هشام عن ابن عامر) and 20 (ابن جما
 | From | <https://github.com/samt-qa/khizanat-almaajim> 1.1.0, commit `16bd03902e58a724b9d9d57f884a2461a4441ed7`; the 110 files and their SHA-256 in `content/reviewed/dictionaries.json` (ours, no text in it) |
 | Licence | The project's structure CC BY 4.0. ⚠ The project states that the tashkeel and page numbers of a modern edition belong to its editor or publisher: **to settle before the public release** |
 | Kept | In the database only — never a file in a repository, nor a copy of the database online |
+| Not shown | The entries and passages of `content/reviewed/dictionary-hidden.json` (ours: numbers and places, no text), from five books of terms (R36, 2027-01-02) |
 | Checked | 2026-12-25: every file's SHA-256 and every book's count at each import; all 256,051 texts stored then equal to the files; 49 books compared with another copy (`tajweed-docs/docs/plan/dictionary-plan.md` §1.1, §1.2). 73 entries have no text in the source and are left out |
 
 ## Quranic Arabic Corpus — the roots of the Quran's words (F52), since 1.12.0

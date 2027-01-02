@@ -32,8 +32,8 @@ import org.springframework.test.web.servlet.MockMvc;
 @Import(TestcontainersConfiguration.class)
 class TermIntegrationTest {
 
-    /** An entry that the encyclopedia leaves out, by its number in the first book. */
-    private static final int HIDDEN = TermManifest.read().hidden().get("tarifat").getFirst();
+    /** An entry whose title is not a term, by its number in the first book. */
+    private static final int HIDDEN = TermManifest.read().notTerms().get("tarifat").getFirst();
 
     /** The database. */
     @Autowired
@@ -53,7 +53,7 @@ class TermIntegrationTest {
         entry("tarifat", 2_900_001, "الشُّفْعَة", "TEST ONLY tarifat 1");
         entry("tarifat", 2_900_002, "اسم الفاعل", "TEST ONLY tarifat 2");
         entry("tarifat", 2_900_003, "الشفعة", "TEST ONLY tarifat 3");
-        entry("tarifat", HIDDEN, "المستور", "TEST ONLY hidden");
+        entry("tarifat", HIDDEN, "المستور", "TEST ONLY not a term");
         entry("tawqif", 2_900_001, "والشفعه", "TEST ONLY tawqif 1");
         entry("talaba", 1, "الشُّفْعَةُ", "TEST ONLY talaba 1");
         entry("talaba", 2, "وَالْوَسْقُ", "TEST ONLY talaba 2");

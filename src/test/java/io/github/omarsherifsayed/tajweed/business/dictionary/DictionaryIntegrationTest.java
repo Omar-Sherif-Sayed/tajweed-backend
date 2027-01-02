@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.sun.net.httpserver.HttpServer;
 import io.github.omarsherifsayed.tajweed.TestcontainersConfiguration;
 import io.github.omarsherifsayed.tajweed.business.dictionary.enums.DictionaryCategory;
+import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryHiding;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryImport;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.DictionaryManifest;
 import io.github.omarsherifsayed.tajweed.business.dictionary.scheduler.WordRootImport;
@@ -188,6 +189,41 @@ class DictionaryIntegrationTest {
         assertThat(jdbcTemplate.queryForList("select code || position from dictionary order by position", String.class))
                 .containsExactly("aaa1", "bbb2");
         assertThat(jdbcTemplate.queryForObject("select count(*) from dictionary_entry", Integer.class)).isEqualTo(4);
+    }
+
+    @Test
+    @DisplayName("What is hidden is not in the database: an entry, a passage, a book that waits; only its book is read again")
+    void hides() throws Exception {
+        // given
+        dictionaryImport.run(manifest("c1"), DictionaryHiding.none());
+        // the state of an import from before anything was hidden
+        jdbcTemplate.update("update content_sync set sync_token = split_part(sync_token, ';', 1) where code = 'DICTIONARIES'");
+        REQUESTS.set(0);
+
+        // when: an entry of the first book, and a word of the text of another
+        DictionaryHiding hiding = new DictionaryHiding("test", List.of(), Map.of("aaa", List.of(3)),
+                Map.of("aaa", List.of(new DictionaryHiding.Passage(1, 28, 32))));
+        int written = dictionaryImport.run(manifest("c1"), hiding);
+
+        // then
+        assertThat(written).isEqualTo(1);
+        assertThat(REQUESTS).hasValue(1);
+        mockMvc.perform(get("/v1/dictionaries")).andExpect(jsonPath("$.data.dictionaries[*].entryCount", contains(1, 2)));
+        mockMvc.perform(get("/v1/dictionaries/aaa/entries/3")).andExpect(status().isNotFound());
+        mockMvc.perform(get("/v1/dictionaries/aaa/entries/1"))
+                .andExpect(jsonPath("$.data.text").value("نص تجريبي أول عن الْكِتَابِ " + DictionaryHiding.PHRASE + " الورق"));
+        mockMvc.perform(get("/v1/dictionaries/search").param("q", "سياسات")).andExpect(jsonPath("$.data.total").value(0));
+        assertThat(dictionaryImport.run(manifest("c1"), hiding)).isZero();
+
+        // and: a book that waits is refused before its files are asked for
+        FILES.put("/c1/data/dustur/01.json", THIRD.replace("mufradat", "dustur"));
+        DictionaryManifest more = new DictionaryManifest("test", manifest("c1").source(), List.of(book("aaa", 2, 3, FIRST),
+                book("dustur", 1, 1, THIRD.replace("mufradat", "dustur")), book("bbb", 2, 2, SECOND)));
+        REQUESTS.set(0);
+        dictionaryImport.run(more, new DictionaryHiding("test", List.of("dustur"), Map.of(), Map.of()));
+        assertThat(REQUESTS).hasValue(1);
+        assertThat(jdbcTemplate.queryForList("select code || position from dictionary order by position", String.class))
+                .containsExactly("aaa1", "bbb2");
     }
 
     @Test

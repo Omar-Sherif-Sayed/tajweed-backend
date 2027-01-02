@@ -20,7 +20,7 @@ class TermIndexTest {
     }
 
     @Test
-    @DisplayName("The list names its books and the entries it leaves out, each once")
+    @DisplayName("The list names its books and the titles that are not terms")
     void reads() {
         // when
         TermManifest manifest = TermManifest.read();
@@ -28,9 +28,8 @@ class TermIndexTest {
         // then
         assertThat(manifest.naming()).containsExactly("tarifat", "tawqif", "kulliyyat");
         assertThat(manifest.joining()).containsExactly("talaba", "mutli");
-        assertThat(manifest.hidden().values().stream().mapToInt(java.util.List::size).sum()).isEqualTo(213);
-        assertThat(manifest.hidden()).allSatisfy((book, numbers) -> assertThat(numbers).doesNotHaveDuplicates());
-        assertThat(manifest.allows("tarifat", manifest.hidden().get("tarifat").getFirst())).isFalse();
+        assertThat(manifest.notTerms()).allSatisfy((book, numbers) -> assertThat(numbers).doesNotHaveDuplicates());
+        assertThat(manifest.allows("kulliyyat", manifest.notTerms().get("kulliyyat").getFirst())).isFalse();
         assertThat(manifest.allows("tarifat", -1)).isTrue();
     }
 }

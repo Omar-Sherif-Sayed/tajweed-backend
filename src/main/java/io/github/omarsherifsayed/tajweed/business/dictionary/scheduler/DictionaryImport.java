@@ -13,6 +13,8 @@ import java.util.HexFormat;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -28,7 +30,10 @@ import tools.jackson.databind.json.JsonMapper;
  * counts, and a book's rows replaced in one transaction, so that a book is whole or absent. The text of an entry is
  * kept as the file has it; only the search words beside it are tidied ({@link DictionaryWords}).
  *
- * <p>A book already whole is not read again, unless the commit of the files or the way words are indexed changed.
+ * <p>What {@link DictionaryHiding} names never reaches the database: an entry is left out, a passage gives its place to the phrase
+ * that says so, and a book that waits is absent.
+ *
+ * <p>A book already whole is not read again, unless the commit of the files, the way words are indexed or what is hidden of it changed.
  */
 @Slf4j
 @Component
@@ -80,12 +85,21 @@ public class DictionaryImport {
     }
 
     /**
-     * Takes out the books that left the application, at every start, whether the books are read then or not. The books after one that
-     * leaves move up by one place, as they stand in the list.
+     * Takes out the books that left the application and those that wait, at every start, whether the books are read then or not. The
+     * books after one that leaves move up by one place, as they stand in the list.
      */
     @EventListener(ApplicationReadyEvent.class)
     public void onReady() {
-        for (String code : GONE) {
+        takeOut(Stream.concat(GONE.stream(), DictionaryHiding.read().waiting().stream()).toList());
+    }
+
+    /**
+     * Takes books out of the database.
+     *
+     * @param codes their codes
+     */
+    private void takeOut(List<String> codes) {
+        for (String code : codes) {
             for (int position : jdbc.queryForList("select position from dictionary where code = ?", Integer.class, code)) {
                 transaction.executeWithoutResult(status -> {
                     jdbc.update("delete from dictionary where code = ?", code);
@@ -98,23 +112,37 @@ public class DictionaryImport {
     }
 
     /**
-     * Runs the import.
+     * Runs the import, without what is hidden.
      *
      * @param manifest the books
      * @return how many entries were written
      */
-    public synchronized int run(DictionaryManifest manifest) {
+    public int run(DictionaryManifest manifest) {
+        return run(manifest, DictionaryHiding.read());
+    }
+
+    /**
+     * Runs the import.
+     *
+     * @param manifest the books
+     * @param hiding   what is not shown of them
+     * @return how many entries were written
+     */
+    public synchronized int run(DictionaryManifest manifest, DictionaryHiding hiding) {
         ContentSync state = contentSyncRepository.findByCode(CODE).orElseGet(() -> new ContentSync(CODE));
-        String version = manifest.source().commit() + ":" + DictionaryWords.VERSION;
-        boolean current = version.equals(state.getSyncToken());
+        List<DictionaryManifest.Book> books = manifest.dictionaries().stream().filter(b -> !hiding.waiting().contains(b.code())).toList();
+        String files = manifest.source().commit() + ":" + DictionaryWords.VERSION;
+        String version = books.stream().map(b -> b.code() + "=" + hiding.mark(b.code())).collect(Collectors.joining(",", files + ";", ""));
+        Set<String> marks = marks(state.getSyncToken(), files, books);
         state.start(clock.instant());
         state = contentSyncRepository.save(state);
         int written = 0;
         try {
-            for (int i = 0; i < manifest.dictionaries().size(); i++) {
-                DictionaryManifest.Book book = manifest.dictionaries().get(i);
-                if (!current || !isWhole(book)) {
-                    written += replace(book, i + 1, manifest.source().commit());
+            takeOut(hiding.waiting());
+            for (int i = 0; i < books.size(); i++) {
+                DictionaryManifest.Book book = books.get(i);
+                if (!marks.contains(book.code() + "=" + hiding.mark(book.code())) || !isWhole(book, hiding)) {
+                    written += replace(book, i + 1, manifest.source().commit(), hiding);
                 }
             }
             state.succeed(written, version, clock.instant());
@@ -128,15 +156,31 @@ public class DictionaryImport {
     }
 
     /**
+     * What was hidden of each book when it was read last.
+     *
+     * @param token what the last import kept, or {@code null}
+     * @param files the files it must have read
+     * @param books the books
+     * @return each book's code with its mark; none when other files were read. An import older than the marks hid nothing
+     */
+    private static Set<String> marks(String token, String files, List<DictionaryManifest.Book> books) {
+        if (files.equals(token)) {
+            return books.stream().map(b -> b.code() + "=" + DictionaryHiding.none().mark(b.code())).collect(Collectors.toSet());
+        }
+        return token == null || !token.startsWith(files + ";") ? Set.of() : Set.of(token.substring(files.length() + 1).split(","));
+    }
+
+    /**
      * Whether a book is in the database with all its entries.
      *
-     * @param book the book
+     * @param book   the book
+     * @param hiding what is not shown of it
      * @return {@code true} when nothing is missing
      */
-    private boolean isWhole(DictionaryManifest.Book book) {
+    private boolean isWhole(DictionaryManifest.Book book, DictionaryHiding hiding) {
         Integer count = jdbc.queryForObject("select count(*) from dictionary_entry e join dictionary d "
                 + "on d.pk_id = e.dictionary_id where d.code = ?", Integer.class, book.code());
-        return count != null && count == book.entryCount();
+        return count != null && count == book.entryCount() - hiding.entriesOf(book.code()).size();
     }
 
     /**
@@ -145,22 +189,26 @@ public class DictionaryImport {
      * @param book     the book
      * @param position its place among the books
      * @param commit   the commit its files are read at
+     * @param hiding   what is not shown of it
      * @return the entries written
      */
-    private int replace(DictionaryManifest.Book book, int position, String commit) {
-        List<Entry> entries = read(book, commit);
+    private int replace(DictionaryManifest.Book book, int position, String commit, DictionaryHiding hiding) {
+        List<Integer> hidden = hiding.entriesOf(book.code());
+        List<Entry> entries = read(book, commit).stream().filter(e -> !hidden.contains(e.number())).toList();
+        check(entries.size() == book.entryCount() - hidden.size(), "the hidden entries of " + book.code());
         transaction.executeWithoutResult(status -> {
             jdbc.update("delete from dictionary where code = ?", book.code());
             Integer id = jdbc.queryForObject("insert into dictionary (code, category, title, author, death_year_hijri, edition, "
                     + "publisher, source_url, entry_count, position) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) returning pk_id",
                     Integer.class, book.code(), book.category().name(), book.title(), book.author(), book.deathYearHijri(), book.edition(),
-                    book.publisher(), book.sourceUrl(), book.entryCount(), position);
+                    book.publisher(), book.sourceUrl(), entries.size(), position);
             List<Object[]> rows = new ArrayList<>(entries.size());
             List<Object[]> roots = new ArrayList<>();
             for (int i = 0; i < entries.size(); i++) {
                 Entry e = entries.get(i);
-                rows.add(new Object[] {id, e.number(), i + 1, e.head(), e.text(), e.volume(), e.page(), e.chapter(),
-                    e.section(), e.rootInferred(), DictionaryWords.vector(e.section() ? "" : e.head(), e.text())});
+                rows.add(new Object[] {id, e.number(), i + 1, e.head(), hiding.apply(book.code(), e.number(), e.text(), DictionaryHiding.PHRASE),
+                    e.volume(), e.page(), e.chapter(), e.section(), e.rootInferred(),
+                    DictionaryWords.vector(e.section() ? "" : e.head(), hiding.apply(book.code(), e.number(), e.text(), " "))});
                 e.roots().forEach(r -> roots.add(new Object[] {r, id, e.number()}));
             }
             jdbc.batchUpdate("insert into dictionary_entry (dictionary_id, source_number, position, head, text, volume, "
